@@ -688,12 +688,14 @@ router.post('/:weddingId/guests/import', authenticateToken, requireWeddingAccess
       let resolvedTableId: string | null = null;
       if (g.table_name) {
         const rawName = /^\d+$/.test(g.table_name) ? `Mesa ${g.table_name}` : g.table_name;
-        const key = rawName.toLowerCase();
+        const key = rawName.trim().toLowerCase();
         if (tableMap.has(key)) {
           resolvedTableId = tableMap.get(key)!;
         } else {
-          // Check partial match (e.g. "Mesa 1" matches "Mesa 1 - Familia Novia")
-          const partial = existingTables.find(t => t.name.toLowerCase().startsWith(key));
+          // Only match labeled tables with a clear separator (e.g. "Mesa 1" matches "Mesa 1 - Familia", NEVER "Mesa 10")
+          const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const boundaryRegex = new RegExp(`^${escapedKey}(?:\\s*[-–—:|(]|$)`, 'i');
+          const partial = existingTables.find(t => boundaryRegex.test(t.name.trim()));
           if (partial) {
             resolvedTableId = partial.id;
             tableMap.set(key, partial.id);
