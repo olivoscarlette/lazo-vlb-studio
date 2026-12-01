@@ -1191,8 +1191,41 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
     }
   };
 
+  const overcapacityTables =
+    eventTarget === 'principal'
+      ? tables.filter((t: any) => typeof t.used_seats === 'number' && typeof t.capacity === 'number' && t.used_seats > t.capacity)
+      : [];
+
   return (
     <div className="space-y-6">
+      {overcapacityTables.length > 0 && (
+        <div className="rounded-2xl border border-amber-300 bg-amber-50/90 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-2xs">
+          <div className="flex items-start gap-2.5 text-xs text-amber-950">
+            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-semibold">
+                Sobrecupo detectado en {overcapacityTables.length} {overcapacityTables.length === 1 ? 'mesa' : 'mesas'}
+              </p>
+              <p className="text-[11px] text-amber-800 mt-0.5">
+                Haz clic en una mesa para revisar sus invitados asignados o usa <strong>Restaurar Final</strong> si hubo un cambio accidental.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {overcapacityTables.map((t: any) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTableFilter(t.id)}
+                className="px-2.5 py-1 rounded-full bg-white border border-amber-300 text-amber-950 text-[11px] font-semibold hover:bg-amber-100 transition cursor-pointer"
+              >
+                {t.name}: {t.used_seats}/{t.capacity}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Top Header & Metrics */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>

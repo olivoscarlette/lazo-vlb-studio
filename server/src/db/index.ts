@@ -581,6 +581,15 @@ export function initDatabase() {
     db.exec("ALTER TABLE weddings ADD COLUMN novios_studio_json TEXT DEFAULT '{}';");
   } catch {}
   try {
+    db.exec("ALTER TABLE weddings ADD COLUMN is_locked_for_novios INTEGER DEFAULT 0;");
+  } catch {}
+  try {
+    db.exec("ALTER TABLE weddings ADD COLUMN final_snapshot_json TEXT;");
+  } catch {}
+  try {
+    db.exec("ALTER TABLE weddings ADD COLUMN final_snapshot_at TEXT;");
+  } catch {}
+  try {
     db.exec(`
       CREATE TABLE IF NOT EXISTS checkout_orders (
         id TEXT PRIMARY KEY,

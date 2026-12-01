@@ -33,6 +33,8 @@ export interface WeddingFlags {
   isVirtualNovios: boolean;
   hasWhatsappRsvp: boolean;
   hasLayout2d: boolean;
+  isLockedForNovios: boolean;
+  finalSnapshotAt: string | null;
   packageType: string;
 }
 
@@ -404,7 +406,10 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
   };
 }
 
-export const WeddingProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const WeddingProvider: React.FC<{ children: React.ReactNode; weddingDayMode?: boolean }> = ({
+  children,
+  weddingDayMode = false
+}) => {
   const { user, currentWedding, token, logout } = useAuth();
   const [wedding, setWedding] = useState<PersistedWeddingState | null>(null);
   const [flags, setFlags] = useState<WeddingFlags>(() => {
@@ -418,6 +423,8 @@ export const WeddingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       isVirtualNovios,
       hasWhatsappRsvp: Boolean((currentWedding as any)?.has_whatsapp_rsvp),
       hasLayout2d: Boolean((currentWedding as any)?.has_layout_2d),
+      isLockedForNovios: Boolean((currentWedding as any)?.is_locked_for_novios),
+      finalSnapshotAt: (currentWedding as any)?.final_snapshot_at || null,
       packageType: pkg
     };
   });
@@ -455,6 +462,8 @@ export const WeddingProvider: React.FC<{ children: React.ReactNode }> = ({ child
           isVirtualNovios,
           hasWhatsappRsvp: Boolean(data.wedding?.has_whatsapp_rsvp),
           hasLayout2d: Boolean(data.wedding?.has_layout_2d),
+          isLockedForNovios: Boolean(data.wedding?.is_locked_for_novios),
+          finalSnapshotAt: data.wedding?.final_snapshot_at || null,
           packageType: pkg
         });
         // ALWAYS hydrate operational tables live from SQLite so Admin <-> Novios stay 100% in sync!
@@ -542,17 +551,36 @@ export const WeddingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   const updateWedding = (updater: (prev: WeddingState) => WeddingState) => {
+    // Hard frontend guard: if wedding is frozen for Novios, block all edits cleanly
+    if (!flags.isAdmin && flags.isLockedForNovios) {
+      return;
+    }
     setWedding(prev => {
       if (!prev) return prev;
       const updated = updater(prev);
-      const keys = Object.keys(updated) as Array<keyof WeddingState>;
+      const protectedWeddingDayKeys = new Set(['tables', 'guests', 'floorElements', 'civilTables', 'civilFloorElements']);
+      const safeUpdated: WeddingState = weddingDayMode
+        ? {
+            ...updated,
+            tables: prev.tables,
+            guests: prev.guests,
+            floorElements: prev.floorElements,
+            civilTables: prev.civilTables,
+            civilFloorElements: prev.civilFloorElements
+          }
+        : updated;
+      let hasAllowedChange = false;
+      const keys = Object.keys(safeUpdated) as Array<keyof WeddingState>;
       for (const k of keys) {
-        if (updated[k] !== prev[k]) {
+        if (safeUpdated[k] !== prev[k]) {
+          if (weddingDayMode && protectedWeddingDayKeys.has(String(k))) continue;
           dirtyKeysRef.current.add(String(k));
+          hasAllowedChange = true;
         }
       }
+      if (!hasAllowedChange) return prev;
       const next: PersistedWeddingState = {
-        ...updated,
+        ...safeUpdated,
         studioVersion: CURRENT_STUDIO_VERSION
       };
       schedulePersist(next);

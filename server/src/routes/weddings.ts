@@ -1062,7 +1062,9 @@ router.get('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
       package_type: wedding.package_type,
       event_type: wedding.event_type,
       has_whatsapp_rsvp: Boolean(wedding.has_whatsapp_rsvp),
-      has_layout_2d: Boolean(wedding.has_layout_2d)
+      has_layout_2d: Boolean(wedding.has_layout_2d),
+      is_locked_for_novios: Boolean(wedding.is_locked_for_novios),
+      final_snapshot_at: wedding.final_snapshot_at || null
     },
     seedFromDb: {
       guests,
@@ -1086,6 +1088,17 @@ router.put('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
 
   if (!studio || typeof studio !== 'object') {
     return res.status(400).json({ error: 'Estado de estudio requerido.' });
+  }
+
+  // Hard server-side lock: if Admin froze the wedding for event day, reject writes from NOVIOS
+  if (req.user?.role === 'NOVIOS') {
+    const lockRow = db.prepare('SELECT is_locked_for_novios FROM weddings WHERE id = ?').get(weddingId) as any;
+    if (lockRow && Boolean(lockRow.is_locked_for_novios)) {
+      return res.status(403).json({
+        error: 'Tu boda está en modo producción final. Para cambios de último minuto contacta a tu coordinadora.',
+        locked: true
+      });
+    }
   }
 
   const now = new Date().toISOString();
@@ -1135,6 +1148,7 @@ router.put('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
     };
 
     // 2. Sync ALL operational data bidirectionally into the real SQLite tables inside a single transaction
+    let seatingChangedCount = 0;
     db.exec('BEGIN');
     try {
       // 2a. Wedding core profile columns
@@ -1241,9 +1255,11 @@ router.put('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
         const validTableIds = new Set(
           (db.prepare('SELECT id FROM tables WHERE wedding_id = ?').all(weddingId) as any[]).map(r => String(r.id))
         );
-        const existingIds = new Set(
-          (db.prepare('SELECT id FROM guests WHERE wedding_id = ?').all(weddingId) as any[]).map(r => String(r.id))
+        const existingGuestRows = db.prepare('SELECT id, table_id FROM guests WHERE wedding_id = ?').all(weddingId) as any[];
+        const existingTableByGuest = new Map<string, string | null>(
+          existingGuestRows.map(r => [String(r.id), r.table_id ? String(r.table_id) : null])
         );
+        const existingIds = new Set(existingGuestRows.map(r => String(r.id)));
         const keepIds = new Set<string>();
         for (const g of studio.guests) {
           const id = resolveUniqueId('guests', String(g.id));
@@ -1263,12 +1279,16 @@ router.put('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
           const obs = String(g.dietary || '').trim();
 
           if (existingIds.has(id)) {
+            if (existingTableByGuest.get(id) !== tableId) {
+              seatingChangedCount += 1;
+            }
             db.prepare(`
               UPDATE guests
               SET first_name = ?, last_name = ?, phone = ?, companion_count = ?, status = ?, table_id = ?, observations = ?, updated_at = ?
               WHERE id = ? AND wedding_id = ?
             `).run(fn, ln, phone, comp, dbStatus, tableId, obs, now, id, weddingId);
           } else {
+            if (tableId) seatingChangedCount += 1;
             db.prepare(`
               INSERT OR IGNORE INTO guests (id, wedding_id, first_name, last_name, phone, companion_count, status, table_id, observations, created_at, updated_at)
               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -1457,11 +1477,250 @@ router.put('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
       throw txErr;
     }
 
+    if (seatingChangedCount > 0 && req.user) {
+      logAudit(
+        weddingId,
+        req.user.id,
+        req.user.name,
+        'ACTUALIZAR_MESAS',
+        'SEATING',
+        weddingId,
+        `Asignación de mesa modificada para ${seatingChangedCount} invitado(s) desde Estudio/Layout`
+      );
+    }
+
     return res.json({ success: true });
   } catch (err: any) {
     console.error('Error saving novios-studio:', err);
     return res.status(500).json({ error: 'No se pudo guardar el estado de la boda.' });
   }
+});
+
+// PATCH /api/weddings/:weddingId/lock-novios - Congelar o descongelar edición para Novios (solo Admin/Coordinador)
+router.patch('/:weddingId/lock-novios', authenticateToken, requireWeddingAccess, (req, res) => {
+  const { weddingId } = req.params;
+  const { locked } = req.body;
+  const user = req.user!;
+
+  if (user.role !== 'ADMINISTRADOR' && user.role !== 'COORDINADOR') {
+    return res.status(403).json({ error: 'Solo administradores o coordinadores pueden congelar la edición de novios.' });
+  }
+
+  const wedding = db.prepare('SELECT id, name FROM weddings WHERE id = ?').get(weddingId) as any;
+  if (!wedding) {
+    return res.status(404).json({ error: 'Boda no encontrada.' });
+  }
+
+  const isLocked = locked ? 1 : 0;
+  const now = new Date().toISOString();
+  db.prepare('UPDATE weddings SET is_locked_for_novios = ?, updated_at = ? WHERE id = ?').run(isLocked, now, weddingId);
+
+  const actionMsg = isLocked
+    ? 'Boda congelada: edición bloqueada para Novios (Modo Producción Final)'
+    : 'Boda descongelada: edición rehabilitada para Novios';
+
+  logAudit(
+    weddingId,
+    user.id,
+    user.name,
+    isLocked ? 'BLOQUEAR_EDICION_NOVIOS' : 'DESBLOQUEAR_EDICION_NOVIOS',
+    'WEDDING',
+    weddingId,
+    actionMsg
+  );
+
+  return res.json({
+    success: true,
+    is_locked_for_novios: Boolean(isLocked),
+    message: actionMsg
+  });
+});
+
+// POST /api/weddings/:weddingId/final-snapshot - Guardar Versión Final inmutable de mesas, invitados y layout
+router.post('/:weddingId/final-snapshot', authenticateToken, requireWeddingAccess, (req, res) => {
+  const { weddingId } = req.params;
+  const user = req.user!;
+
+  if (user.role !== 'ADMINISTRADOR' && user.role !== 'COORDINADOR') {
+    return res.status(403).json({ error: 'Solo administradores o coordinadores pueden guardar la versión final.' });
+  }
+
+  const wedding = db.prepare('SELECT id, name, novios_studio_json FROM weddings WHERE id = ?').get(weddingId) as any;
+  if (!wedding) {
+    return res.status(404).json({ error: 'Boda no encontrada.' });
+  }
+
+  const tables = db.prepare('SELECT * FROM tables WHERE wedding_id = ?').all(weddingId) as any[];
+  const guests = db.prepare(`
+    SELECT id, first_name, last_name, table_id, status, confirmed_places, status_civil, confirmed_places_civil, observations
+    FROM guests
+    WHERE wedding_id = ?
+  `).all(weddingId) as any[];
+  const layoutElements = db.prepare('SELECT * FROM layout_elements WHERE wedding_id = ?').all(weddingId) as any[];
+
+  const now = new Date().toISOString();
+  const snapshot = {
+    saved_at: now,
+    saved_by: user.name,
+    tables,
+    guests,
+    layout_elements: layoutElements,
+    novios_studio_json: wedding.novios_studio_json || null
+  };
+
+  db.prepare(`
+    UPDATE weddings
+    SET final_snapshot_json = ?, final_snapshot_at = ?, updated_at = ?
+    WHERE id = ?
+  `).run(JSON.stringify(snapshot), now, now, weddingId);
+
+  logAudit(
+    weddingId,
+    user.id,
+    user.name,
+    'GUARDAR_VERSION_FINAL',
+    'WEDDING',
+    weddingId,
+    `Versión Final guardada (${tables.length} mesas, ${guests.length} invitados, ${layoutElements.length} elementos de plano)`
+  );
+
+  return res.json({
+    success: true,
+    final_snapshot_at: now,
+    tableCount: tables.length,
+    guestCount: guests.length,
+    message: `Versión Final guardada (${tables.length} mesas y ${guests.length} invitados).`
+  });
+});
+
+// POST /api/weddings/:weddingId/restore-final-snapshot - Restaurar mesas, asignaciones e invitados desde la Versión Final
+router.post('/:weddingId/restore-final-snapshot', authenticateToken, requireWeddingAccess, (req, res) => {
+  const { weddingId } = req.params;
+  const user = req.user!;
+
+  if (user.role !== 'ADMINISTRADOR' && user.role !== 'COORDINADOR') {
+    return res.status(403).json({ error: 'Solo administradores o coordinadores pueden restaurar la versión final.' });
+  }
+
+  const wedding = db.prepare('SELECT id, final_snapshot_json, final_snapshot_at FROM weddings WHERE id = ?').get(weddingId) as any;
+  if (!wedding || !wedding.final_snapshot_json) {
+    return res.status(404).json({ error: 'No existe una Versión Final guardada para esta boda.' });
+  }
+
+  let snapshot: any;
+  try {
+    snapshot = JSON.parse(wedding.final_snapshot_json);
+  } catch {
+    return res.status(500).json({ error: 'El respaldo de Versión Final está dañado.' });
+  }
+
+  const now = new Date().toISOString();
+
+  db.exec('BEGIN');
+  try {
+    // 1. Restore tables
+    if (Array.isArray(snapshot.tables)) {
+      db.prepare('DELETE FROM tables WHERE wedding_id = ?').run(weddingId);
+      const insertTable = db.prepare(`
+        INSERT INTO tables (id, wedding_id, name, type, capacity, x, y, rotation, width, height, seats_distribution, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `);
+      for (const t of snapshot.tables) {
+        insertTable.run(
+          t.id,
+          weddingId,
+          t.name,
+          t.type || 'redonda',
+          t.capacity || 10,
+          t.x ?? 100,
+          t.y ?? 100,
+          t.rotation ?? 0,
+          t.width ?? 120,
+          t.height ?? 120,
+          t.seats_distribution ?? null,
+          t.created_at || now,
+          now
+        );
+      }
+    }
+
+    // 2. Restore layout elements
+    if (Array.isArray(snapshot.layout_elements)) {
+      db.prepare('DELETE FROM layout_elements WHERE wedding_id = ?').run(weddingId);
+      const insertEl = db.prepare(`
+        INSERT INTO layout_elements (id, wedding_id, type, label, x, y, width, height, rotation, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `);
+      for (const el of snapshot.layout_elements) {
+        insertEl.run(
+          el.id,
+          weddingId,
+          el.type || 'decor',
+          el.label || '',
+          el.x ?? 100,
+          el.y ?? 100,
+          el.width ?? 100,
+          el.height ?? 100,
+          el.rotation ?? 0,
+          el.created_at || now,
+          now
+        );
+      }
+    }
+
+    // 3. Restore guest table assignments and RSVP states
+    if (Array.isArray(snapshot.guests)) {
+      const updateGuest = db.prepare(`
+        UPDATE guests
+        SET table_id = ?, status = ?, confirmed_places = ?, status_civil = ?, confirmed_places_civil = ?, observations = ?, updated_at = ?
+        WHERE id = ? AND wedding_id = ?
+      `);
+      for (const g of snapshot.guests) {
+        updateGuest.run(
+          g.table_id ?? null,
+          g.status || 'Pendiente de confirmar',
+          g.confirmed_places ?? 0,
+          g.status_civil || 'Pendiente de confirmar',
+          g.confirmed_places_civil ?? 0,
+          g.observations ?? '',
+          now,
+          g.id,
+          weddingId
+        );
+      }
+    }
+
+    // 4. Restore novios_studio_json if present
+    if (snapshot.novios_studio_json) {
+      db.prepare('UPDATE weddings SET novios_studio_json = ?, updated_at = ? WHERE id = ?').run(
+        snapshot.novios_studio_json,
+        now,
+        weddingId
+      );
+    }
+
+    db.exec('COMMIT');
+  } catch (err) {
+    try { db.exec('ROLLBACK'); } catch {}
+    console.error('Error restoring final snapshot:', err);
+    return res.status(500).json({ error: 'No se pudo restaurar la Versión Final.' });
+  }
+
+  logAudit(
+    weddingId,
+    user.id,
+    user.name,
+    'RESTAURAR_VERSION_FINAL',
+    'WEDDING',
+    weddingId,
+    `Se restauró la Versión Final guardada el ${wedding.final_snapshot_at}`
+  );
+
+  return res.json({
+    success: true,
+    restoredFrom: wedding.final_snapshot_at,
+    message: 'Versión Final restaurada correctamente.'
+  });
 });
 
 export default router;

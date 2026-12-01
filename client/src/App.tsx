@@ -26,7 +26,7 @@ import { PublicProposalView } from './modules/PublicProposalView';
 import { NoviosStudioRoot } from './novios/NoviosStudioRoot';
 import { LandingPage } from './novios/components/LandingPage';
 import {
-  Lock, Mail, ArrowRight, AlertCircle, CheckCircle2, ArrowLeft, KeyRound, Eye, EyeOff, Sparkles, BellRing, X,
+  Lock, Unlock, ShieldCheck, Camera, RotateCcw, Mail, ArrowRight, AlertCircle, CheckCircle2, ArrowLeft, KeyRound, Eye, EyeOff, Sparkles, BellRing, X,
   Clock3, Grid2x2Check, Users2, Phone
 } from 'lucide-react';
 
@@ -461,8 +461,105 @@ interface MainWorkspaceProps {
 }
 
 const MainWorkspace: React.FC<MainWorkspaceProps> = ({ sidebarOpen, setSidebarOpen }) => {
-  const { user, currentWedding, setCurrentWedding, activeTab, setActiveTab, activeModule, setActiveModule, setGeneralDashboardTab } = useAuth();
+  const { user, token, currentWedding, setCurrentWedding, activeTab, setActiveTab, activeModule, setActiveModule, setGeneralDashboardTab } = useAuth();
   const isNovios = user?.role === 'NOVIOS';
+  const canManageProtection = user?.role === 'ADMINISTRADOR' || user?.role === 'COORDINADOR';
+
+  // Wedding-Day Protection states (Novios Freeze + Immutable Final Snapshot)
+  const [isLockedForNovios, setIsLockedForNovios] = useState<boolean>(
+    Boolean((currentWedding as any)?.is_locked_for_novios)
+  );
+  const [finalSnapshotAt, setFinalSnapshotAt] = useState<string | null>(
+    (currentWedding as any)?.final_snapshot_at || null
+  );
+  const [protectionBusy, setProtectionBusy] = useState<string | null>(null);
+  const [protectionNotice, setProtectionNotice] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+
+  useEffect(() => {
+    setIsLockedForNovios(Boolean((currentWedding as any)?.is_locked_for_novios));
+    setFinalSnapshotAt((currentWedding as any)?.final_snapshot_at || null);
+    setProtectionNotice(null);
+  }, [currentWedding?.id, (currentWedding as any)?.is_locked_for_novios, (currentWedding as any)?.final_snapshot_at]);
+
+  const showProtectionNotice = (type: 'ok' | 'err', text: string) => {
+    setProtectionNotice({ type, text });
+    window.setTimeout(() => setProtectionNotice(prev => (prev?.text === text ? null : prev)), 4500);
+  };
+
+  const handleToggleNoviosLock = async () => {
+    if (!currentWedding?.id || !token || protectionBusy) return;
+    const nextLocked = !isLockedForNovios;
+    setProtectionBusy('lock');
+    try {
+      const res = await fetch(`/api/weddings/${currentWedding.id}/lock-novios`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ locked: nextLocked })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'No se pudo cambiar el candado.');
+      setIsLockedForNovios(Boolean(data.is_locked_for_novios));
+      setCurrentWedding({ ...(currentWedding as any), is_locked_for_novios: data.is_locked_for_novios ? 1 : 0 });
+      showProtectionNotice(
+        'ok',
+        data.is_locked_for_novios
+          ? '🔒 Edición bloqueada para Novios (solo lectura).'
+          : '🔓 Edición rehabilitada para Novios.'
+      );
+    } catch (err: any) {
+      showProtectionNotice('err', err.message || 'Error al actualizar candado.');
+    } finally {
+      setProtectionBusy(null);
+    }
+  };
+
+  const handleSaveFinalSnapshot = async () => {
+    if (!currentWedding?.id || !token || protectionBusy) return;
+    setProtectionBusy('snapshot');
+    try {
+      const res = await fetch(`/api/weddings/${currentWedding.id}/final-snapshot`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'No se pudo guardar la Versión Final.');
+      setFinalSnapshotAt(data.final_snapshot_at || new Date().toISOString());
+      setCurrentWedding({ ...(currentWedding as any), final_snapshot_at: data.final_snapshot_at });
+      showProtectionNotice('ok', `📸 ${data.message || 'Versión Final guardada.'}`);
+    } catch (err: any) {
+      showProtectionNotice('err', err.message || 'Error al guardar Versión Final.');
+    } finally {
+      setProtectionBusy(null);
+    }
+  };
+
+  const handleRestoreFinalSnapshot = async () => {
+    if (!currentWedding?.id || !token || protectionBusy || !finalSnapshotAt) return;
+    const formatted = new Date(finalSnapshotAt).toLocaleString('es-MX', {
+      day: '2-digit',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+    const ok = window.confirm(
+      `¿Restaurar la Versión Final guardada el ${formatted}?\n\nEsto recuperará exactamente las mesas, el plano y las asignaciones de invitados de ese respaldo.`
+    );
+    if (!ok) return;
+    setProtectionBusy('restore');
+    try {
+      const res = await fetch(`/api/weddings/${currentWedding.id}/restore-final-snapshot`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'No se pudo restaurar la Versión Final.');
+      showProtectionNotice('ok', '↺ Versión Final restaurada. Recargando...');
+      window.setTimeout(() => window.location.reload(), 650);
+    } catch (err: any) {
+      showProtectionNotice('err', err.message || 'Error al restaurar Versión Final.');
+      setProtectionBusy(null);
+    }
+  };
 
   // Check if today matches the wedding date
   const todayStr = new Date().toISOString().split('T')[0];
@@ -627,34 +724,152 @@ const MainWorkspace: React.FC<MainWorkspaceProps> = ({ sidebarOpen, setSidebarOp
         >
           {/* Banner exclusivo de Modo Día de la Boda (compacto 1 línea en celular) */}
           {weddingDayMode && (
-            <div className="mb-4 sm:mb-6 bg-gradient-to-r from-[#C48B81] via-[#85534A] to-[#6E433D] text-white px-3.5 py-2.5 sm:p-5 rounded-2xl shadow-sm flex items-center justify-between gap-2 sm:gap-4">
-              <div className="flex items-center space-x-2.5 sm:space-x-3.5 min-w-0">
-                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                  <Sparkles className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-white" />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center space-x-1.5 sm:space-x-2">
-                    <span className="font-bold text-[11px] sm:text-sm tracking-wide uppercase truncate">
-                      <span className="sm:hidden">Día de la Boda</span>
-                      <span className="hidden sm:inline">MODO DÍA DE LA BODA ACTIVO</span>
-                    </span>
-                    <span className="bg-white/20 text-white font-bold text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider border border-white/30 shrink-0">
-                      EN VIVO
-                    </span>
+            <div className="mb-4 sm:mb-6 bg-gradient-to-r from-[#C48B81] via-[#85534A] to-[#6E433D] text-white px-3.5 py-2.5 sm:p-5 rounded-2xl shadow-sm space-y-2.5">
+              <div className="flex items-center justify-between gap-2 sm:gap-4">
+                <div className="flex items-center space-x-2.5 sm:space-x-3.5 min-w-0">
+                  <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-white" />
                   </div>
-                  <p className="hidden sm:block text-xs text-stone-200 mt-0.5">
-                    Herramientas operativas en tiempo real: Cronograma en vivo, Plano de Mesas, Recepción y Proveedores del Día.
-                  </p>
+                  <div className="min-w-0">
+                    <div className="flex items-center space-x-1.5 sm:space-x-2">
+                      <span className="font-bold text-[11px] sm:text-sm tracking-wide uppercase truncate">
+                        <span className="sm:hidden">Día de la Boda</span>
+                        <span className="hidden sm:inline">MODO DÍA DE LA BODA ACTIVO</span>
+                      </span>
+                      <span className="bg-white/20 text-white font-bold text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider border border-white/30 shrink-0">
+                        EN VIVO
+                      </span>
+                    </div>
+                    <p className="hidden sm:block text-xs text-stone-200 mt-0.5">
+                      Herramientas operativas en tiempo real · Mesas y asignaciones protegidas contra ediciones accidentales.
+                    </p>
+                  </div>
                 </div>
+
+                <button
+                  onClick={handleToggleWeddingDayMode}
+                  className="px-3 py-1.5 bg-white/15 hover:bg-white/25 text-white text-[11px] sm:text-xs font-semibold rounded-xl border border-white/20 transition cursor-pointer shrink-0"
+                  title="Volver al menú de planeación general"
+                >
+                  <span className="sm:hidden">Salir</span>
+                  <span className="hidden sm:inline">Ver Planeación Completa</span>
+                </button>
               </div>
 
+              {canManageProtection && (
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-2 border-t border-white/15">
+                  <button
+                    type="button"
+                    disabled={protectionBusy !== null}
+                    onClick={handleToggleNoviosLock}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer disabled:opacity-60 ${
+                      isLockedForNovios
+                        ? 'bg-white text-[#6E433D] border-white'
+                        : 'bg-white/10 hover:bg-white/20 text-white border-white/25'
+                    }`}
+                  >
+                    {isLockedForNovios ? <Lock className="w-3 h-3" /> : <Unlock className="w-3 h-3" />}
+                    <span>{isLockedForNovios ? 'Novios bloqueados' : 'Bloquear Novios'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={protectionBusy !== null}
+                    onClick={handleSaveFinalSnapshot}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/25 transition cursor-pointer disabled:opacity-60"
+                  >
+                    <Camera className="w-3 h-3" />
+                    <span>{protectionBusy === 'snapshot' ? 'Guardando...' : 'Guardar Versión Final'}</span>
+                  </button>
+
+                  {finalSnapshotAt && (
+                    <button
+                      type="button"
+                      disabled={protectionBusy !== null}
+                      onClick={handleRestoreFinalSnapshot}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-300/20 hover:bg-amber-300/30 text-amber-50 border border-amber-200/40 transition cursor-pointer disabled:opacity-60"
+                      title={`Respaldo guardado el ${new Date(finalSnapshotAt).toLocaleString('es-MX')}`}
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                      <span>{protectionBusy === 'restore' ? 'Restaurando...' : 'Restaurar Final'}</span>
+                    </button>
+                  )}
+
+                  {finalSnapshotAt && (
+                    <span className="hidden sm:inline text-[10px] text-white/75 ml-auto">
+                      Respaldo: {new Date(finalSnapshotAt).toLocaleString('es-MX', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Barra discreta de Protección de Evento (visible para Admin/Coord en Invitados y Mesas antes del evento) */}
+          {!weddingDayMode && canManageProtection && (activeTab === 'invitados' || activeTab === 'mesas') && (
+            <div className="mb-4 rounded-2xl border border-[#EFE8E1] bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-[0_1px_2px_rgba(43,40,38,0.03)]">
+              <div className="flex items-center gap-2 text-xs text-[#6B5D59]">
+                <ShieldCheck className="w-4 h-4 text-[#C48B81] shrink-0" />
+                <span className="font-medium text-[#2B2826]">Protección del Evento</span>
+                {finalSnapshotAt && (
+                  <span className="hidden sm:inline text-[11px] text-[#7D6F6B]">
+                    · Versión Final: {new Date(finalSnapshotAt).toLocaleString('es-MX', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={protectionBusy !== null}
+                  onClick={handleToggleNoviosLock}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium border transition cursor-pointer disabled:opacity-60 ${
+                    isLockedForNovios
+                      ? 'bg-[#2B2826] text-white border-[#2B2826]'
+                      : 'bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border-[#E8DED6]'
+                  }`}
+                >
+                  {isLockedForNovios ? <Lock className="w-3 h-3" /> : <Unlock className="w-3 h-3" />}
+                  <span>{isLockedForNovios ? 'Novios bloqueados' : 'Congelar para Novios'}</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={protectionBusy !== null}
+                  onClick={handleSaveFinalSnapshot}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border border-[#E8DED6] transition cursor-pointer disabled:opacity-60"
+                >
+                  <Camera className="w-3 h-3 text-[#C48B81]" />
+                  <span>{protectionBusy === 'snapshot' ? 'Guardando...' : 'Guardar Versión Final'}</span>
+                </button>
+                {finalSnapshotAt && (
+                  <button
+                    type="button"
+                    disabled={protectionBusy !== null}
+                    onClick={handleRestoreFinalSnapshot}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition cursor-pointer disabled:opacity-60"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>{protectionBusy === 'restore' ? 'Restaurando...' : 'Restaurar Final'}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {protectionNotice && (
+            <div
+              className={`mb-4 rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2 border ${
+                protectionNotice.type === 'ok'
+                  ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
+                  : 'bg-red-50 text-red-900 border-red-200'
+              }`}
+            >
+              <span>{protectionNotice.text}</span>
               <button
-                onClick={handleToggleWeddingDayMode}
-                className="px-3 py-1.5 bg-white/15 hover:bg-white/25 text-white text-[11px] sm:text-xs font-semibold rounded-xl border border-white/20 transition cursor-pointer shrink-0"
-                title="Volver al menú de planeación general"
+                type="button"
+                onClick={() => setProtectionNotice(null)}
+                className="opacity-70 hover:opacity-100 cursor-pointer"
               >
-                <span className="sm:hidden">Salir</span>
-                <span className="hidden sm:inline">Ver Planeación Completa</span>
+                <X className="w-3.5 h-3.5" />
               </button>
             </div>
           )}

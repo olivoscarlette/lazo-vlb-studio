@@ -136,6 +136,14 @@ const NoviosStudioInner: React.FC<NoviosStudioRootProps> = ({
 
   return (
     <AppShell activeTab={activeTab} onSelectTab={handleSelectTab}>
+      {!flags.isAdmin && flags.isLockedForNovios && (
+        <div className="mb-4 rounded-2xl border border-[#C48B81]/35 bg-[#FDF8F6] px-4 py-3 flex items-center gap-3 text-[13px] text-[#5C4440]">
+          <span className="shrink-0 text-base">🔒</span>
+          <span>
+            <strong className="font-semibold text-[#2B2826]">Modo Producción Final activo</strong> — tu boda está cerrada para el evento en modo solo lectura. Si necesitas un cambio de último minuto, avísale a tu coordinadora.
+          </span>
+        </div>
+      )}
       {content}
     </AppShell>
   );
@@ -143,7 +151,7 @@ const NoviosStudioInner: React.FC<NoviosStudioRootProps> = ({
 
 export const NoviosStudioRoot: React.FC<NoviosStudioRootProps> = props => {
   return (
-    <WeddingProvider>
+    <WeddingProvider weddingDayMode={props.weddingDayMode}>
       <NoviosStudioInner {...props} />
     </WeddingProvider>
   );

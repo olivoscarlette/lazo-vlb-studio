@@ -108,19 +108,32 @@ export function requireWeddingAccess(req: Request, res: Response, next: NextFunc
 
   // 2. NOVIOS: Own wedding_id OR any wedding assigned to them in wedding_assignments (up to 3 events)
   if (user.role === 'NOVIOS') {
-    if (user.wedding_id === weddingId) {
-      return next();
-    }
-    const assignment = db.prepare(`
-      SELECT id FROM wedding_assignments
-      WHERE wedding_id = ? AND user_id = ?
-    `).get(weddingId, user.id);
+    const hasAccess =
+      user.wedding_id === weddingId ||
+      Boolean(
+        db.prepare(`
+          SELECT id FROM wedding_assignments
+          WHERE wedding_id = ? AND user_id = ?
+        `).get(weddingId, user.id)
+      );
 
-    if (!assignment) {
+    if (!hasAccess) {
       return res.status(403).json({
         error: 'Acceso denegado: Los novios solo pueden acceder a sus propios eventos asignados.'
       });
     }
+
+    // Hard server-side lock: if Admin/Coordinator froze the wedding for event day, block all mutations from NOVIOS
+    if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'OPTIONS') {
+      const lockRow = db.prepare('SELECT is_locked_for_novios FROM weddings WHERE id = ?').get(weddingId) as any;
+      if (lockRow && Boolean(lockRow.is_locked_for_novios)) {
+        return res.status(403).json({
+          error: 'Tu boda está en modo producción final. Para cambios de último minuto contacta a tu coordinadora.',
+          locked: true
+        });
+      }
+    }
+
     return next();
   }
 

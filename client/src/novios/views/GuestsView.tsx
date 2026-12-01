@@ -809,8 +809,50 @@ export const GuestsView: React.FC<{
     updateWedding(prev => ({ ...prev, guests: [] }));
   };
 
+  const overcapacityTables = useMemo(() => {
+    const seatsByTable = new Map<string, number>();
+    for (const g of guests) {
+      if (isCivilLayout) {
+        if (!g.isInvitedCivil || g.statusCivil === 'No asistirá' || !g.civilTableId) continue;
+        seatsByTable.set(g.civilTableId, (seatsByTable.get(g.civilTableId) || 0) + Math.max(1, g.passesCivil || g.passes || 1));
+      } else {
+        if (g.isInvitedPrincipal === false || g.status === 'No asistirá' || !g.tableId) continue;
+        seatsByTable.set(g.tableId, (seatsByTable.get(g.tableId) || 0) + Math.max(1, g.passes || 1));
+      }
+    }
+    return activeTables
+      .map(t => ({ ...t, usedSeats: seatsByTable.get(t.id) || 0 }))
+      .filter(t => t.usedSeats > (t.capacity || 0));
+  }, [activeTables, guests, isCivilLayout]);
+
   return (
     <div className="space-y-3.5">
+      {overcapacityTables.length > 0 && (
+        <div className="rounded-2xl border border-amber-300 bg-amber-50/90 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+          <div className="flex items-start gap-2.5 text-xs text-amber-950">
+            <span className="shrink-0 text-sm">⚠️</span>
+            <div>
+              <p className="font-semibold">
+                Sobrecupo detectado en {overcapacityTables.length} {overcapacityTables.length === 1 ? 'mesa' : 'mesas'}
+              </p>
+              <p className="text-[11px] text-amber-800 mt-0.5">
+                Revisa la asignación antes del evento para evitar lugares duplicados.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {overcapacityTables.map(t => (
+              <span
+                key={t.id}
+                className="px-2.5 py-1 rounded-full bg-white border border-amber-300 text-amber-950 text-[11px] font-semibold"
+              >
+                {t.name}: {t.usedSeats}/{t.capacity}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
