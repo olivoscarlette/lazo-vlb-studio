@@ -12,7 +12,8 @@ import {
   Plus,
   RotateCcw,
   ScanLine,
-  Keyboard
+  Keyboard,
+  MapPin
 } from 'lucide-react';
 
 export interface ScannedGuestResult {
@@ -90,6 +91,24 @@ export const DoorQrScannerModal: React.FC<DoorQrScannerModalProps> = ({
   const [manualOpen, setManualOpen] = useState(false);
   const [manualCode, setManualCode] = useState('');
   const [adjusting, setAdjusting] = useState(false);
+  const [layoutTables, setLayoutTables] = useState<any[]>([]);
+  const [layoutElements, setLayoutElements] = useState<any[]>([]);
+
+  // Pre-load 2D floor plan tables & elements once so table location highlights instantaneously on scan
+  useEffect(() => {
+    if (!weddingId || !token) return;
+    fetch(`/api/weddings/${weddingId}/tables`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: 'no-store'
+    })
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (!data) return;
+        setLayoutTables(Array.isArray(data.tables) ? data.tables : []);
+        setLayoutElements(Array.isArray(data.elements) ? data.elements : []);
+      })
+      .catch(() => {});
+  }, [weddingId, token]);
 
   const [scanResult, setScanResult] = useState<{
     kind: 'checked_in' | 'already_checked_in' | 'error';
@@ -536,6 +555,178 @@ export const DoorQrScannerModal: React.FC<DoorQrScannerModalProps> = ({
                       <span>Escanear siguiente</span>
                     </button>
                   </div>
+
+                  {/* Compact Mini-Layout Locator highlighting guest's table */}
+                  {g.table_id && layoutTables.length > 0 && (() => {
+                    const items: Array<{ x: number; y: number; w: number; h: number }> = [];
+                    layoutTables.forEach(t => {
+                      const w = Number(t.width) || (String(t.type || '').toLowerCase().includes('imp') ? 160 : String(t.type || '').toLowerCase().includes('rect') ? 140 : 96);
+                      const h = Number(t.height) || (String(t.type || '').toLowerCase().includes('imp') || String(t.type || '').toLowerCase().includes('rect') ? 76 : 96);
+                      items.push({ x: Number(t.x) || 0, y: Number(t.y) || 0, w, h });
+                    });
+                    layoutElements.forEach(el => {
+                      items.push({
+                        x: Number(el.x) || 0,
+                        y: Number(el.y) || 0,
+                        w: Number(el.width) || 120,
+                        h: Number(el.height) || 60
+                      });
+                    });
+
+                    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+                    items.forEach(it => {
+                      minX = Math.min(minX, it.x - it.w / 2);
+                      minY = Math.min(minY, it.y - it.h / 2);
+                      maxX = Math.max(maxX, it.x + it.w / 2);
+                      maxY = Math.max(maxY, it.y + it.h / 2);
+                    });
+                    if (!isFinite(minX)) {
+                      minX = 0; minY = 0; maxX = 800; maxY = 500;
+                    }
+                    const pad = 65;
+                    const vbX = minX - pad;
+                    const vbY = minY - pad;
+                    const vbW = Math.max(240, maxX - minX + pad * 2);
+                    const vbH = Math.max(180, maxY - minY + pad * 2);
+
+                    const shortTableLabel = (name: string) => {
+                      const m = String(name || '').match(/mesa\s*(\d+)/i);
+                      if (m) return `M${m[1]}`;
+                      const clean = String(name || '').split('·')[0].trim();
+                      return clean.length > 9 ? clean.slice(0, 8) + '…' : clean;
+                    };
+
+                    return (
+                      <div className="rounded-2xl border border-[#EFE8E1] bg-[#FAF8F5] overflow-hidden">
+                        <div className="px-3 py-1.5 bg-white/80 border-b border-[#EFE8E1] flex items-center justify-between text-[11px]">
+                          <span className="inline-flex items-center gap-1 font-semibold text-[#6B5D59]">
+                            <MapPin className="w-3 h-3 text-[#C48B81]" />
+                            <span>Ubicación en el salón</span>
+                          </span>
+                          <span className="font-semibold text-[#A66B61] truncate max-w-[160px]">
+                            {g.table_name}
+                          </span>
+                        </div>
+
+                        <div className="p-2">
+                          <svg
+                            viewBox={`${vbX} ${vbY} ${vbW} ${vbH}`}
+                            className="w-full h-40 sm:h-44 block"
+                            preserveAspectRatio="xMidYMid meet"
+                          >
+                            {/* Subtle architectural elements (Pista, DJ, Barra, Entrada, etc.) */}
+                            {layoutElements.map(el => {
+                              const x = Number(el.x) || 0;
+                              const y = Number(el.y) || 0;
+                              const w = Number(el.width) || 120;
+                              const h = Number(el.height) || 60;
+                              const rot = Number(el.rotation) || 0;
+                              return (
+                                <g key={el.id} transform={`translate(${x}, ${y}) rotate(${rot})`}>
+                                  <rect
+                                    x={-w / 2}
+                                    y={-h / 2}
+                                    width={w}
+                                    height={h}
+                                    rx={12}
+                                    fill="#EFE8E1"
+                                    stroke="#DDD2C8"
+                                    strokeWidth={2}
+                                  />
+                                  <text
+                                    x={0}
+                                    y={0}
+                                    textAnchor="middle"
+                                    dominantBaseline="central"
+                                    fill="#8A7C76"
+                                    fontSize={Math.max(14, Math.min(22, Math.min(w, h) * 0.24))}
+                                    fontWeight={600}
+                                  >
+                                    {String(el.label || el.type || '').slice(0, 14)}
+                                  </text>
+                                </g>
+                              );
+                            })}
+
+                            {/* Tables */}
+                            {layoutTables.map(t => {
+                              const isTarget = String(t.id) === String(g.table_id);
+                              const x = Number(t.x) || 0;
+                              const y = Number(t.y) || 0;
+                              const tType = String(t.type || '').toLowerCase();
+                              const isRound = tType.includes('redond') || tType.includes('circ') || (!tType.includes('rect') && !tType.includes('imp') && !tType.includes('cuadr'));
+                              const w = Number(t.width) || (tType.includes('imp') ? 160 : tType.includes('rect') ? 140 : 96);
+                              const h = Number(t.height) || (tType.includes('imp') || tType.includes('rect') ? 76 : 96);
+                              const rot = Number(t.rotation) || 0;
+                              const r = Math.max(w, h) / 2;
+
+                              return (
+                                <g key={t.id} transform={`translate(${x}, ${y}) rotate(${rot})`}>
+                                  {isTarget && (
+                                    isRound ? (
+                                      <circle
+                                        cx={0}
+                                        cy={0}
+                                        r={r + 22}
+                                        fill="#C48B81"
+                                        fillOpacity={0.28}
+                                        className="animate-pulse"
+                                      />
+                                    ) : (
+                                      <rect
+                                        x={-w / 2 - 18}
+                                        y={-h / 2 - 18}
+                                        width={w + 36}
+                                        height={h + 36}
+                                        rx={22}
+                                        fill="#C48B81"
+                                        fillOpacity={0.28}
+                                        className="animate-pulse"
+                                      />
+                                    )
+                                  )}
+
+                                  {isRound ? (
+                                    <circle
+                                      cx={0}
+                                      cy={0}
+                                      r={r}
+                                      fill={isTarget ? '#C48B81' : '#FFFFFF'}
+                                      stroke={isTarget ? '#85534A' : '#D5C7BE'}
+                                      strokeWidth={isTarget ? 5 : 2.5}
+                                    />
+                                  ) : (
+                                    <rect
+                                      x={-w / 2}
+                                      y={-h / 2}
+                                      width={w}
+                                      height={h}
+                                      rx={14}
+                                      fill={isTarget ? '#C48B81' : '#FFFFFF'}
+                                      stroke={isTarget ? '#85534A' : '#D5C7BE'}
+                                      strokeWidth={isTarget ? 5 : 2.5}
+                                    />
+                                  )}
+
+                                  <text
+                                    x={0}
+                                    y={0}
+                                    textAnchor="middle"
+                                    dominantBaseline="central"
+                                    fill={isTarget ? '#FFFFFF' : '#5C504C'}
+                                    fontSize={isTarget ? 26 : 20}
+                                    fontWeight={isTarget ? 700 : 600}
+                                  >
+                                    {shortTableLabel(t.name)}
+                                  </text>
+                                </g>
+                              );
+                            })}
+                          </svg>
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </div>
               );
             })()
