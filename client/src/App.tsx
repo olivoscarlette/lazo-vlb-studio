@@ -23,6 +23,7 @@ import { RsvpAutomationModule } from './modules/RsvpAutomationModule';
 import { CalendarioModule } from './modules/CalendarioModule';
 import { VivaLaBrideModule } from './modules/VivaLaBrideModule';
 import { PublicProposalView } from './modules/PublicProposalView';
+import { PublicPassView } from './modules/PublicPassView';
 import { NoviosStudioRoot } from './novios/NoviosStudioRoot';
 import { LandingPage } from './novios/components/LandingPage';
 import {
@@ -1018,6 +1019,14 @@ const AppContent: React.FC = () => {
   const proposalToken = currentPath.startsWith('/vlb/propuesta/')
     ? currentPath.replace('/vlb/propuesta/', '').split('/')[0].trim()
     : searchParams?.get('propuesta');
+
+  const passToken = currentPath.startsWith('/pase/')
+    ? currentPath.replace('/pase/', '').split('/')[0].trim()
+    : searchParams?.get('pase');
+
+  if (passToken) {
+    return <PublicPassView token={passToken} />;
+  }
 
   if (proposalToken) {
     return <PublicProposalView token={proposalToken} />;

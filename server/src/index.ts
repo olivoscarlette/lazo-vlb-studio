@@ -26,6 +26,7 @@ import whatsappWebhookRouter from './routes/whatsappWebhook.js';
 import calendarRouter from './routes/calendar.js';
 import vlbRouter from './routes/vlb.js';
 import checkoutRouter from './routes/checkout.js';
+import passesRouter from './routes/passes.js';
 import { BroadcastScheduler } from './services/broadcastScheduler.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -112,6 +113,7 @@ app.get('/api/version', (req, res) => {
 
 // Mount Routes
 app.use('/api/auth', authRouter);
+app.use('/api/passes', passesRouter);
 app.use('/api/weddings', weddingsRouter);
 app.use('/api/weddings', guestsRouter);
 app.use('/api/weddings', tablesRouter);

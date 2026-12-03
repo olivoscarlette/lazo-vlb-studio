@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { db } from '../db/index.js';
+import { db, generatePassToken } from '../db/index.js';
 import { authenticateToken, requireWeddingAccess, requireRole, check5DayTableLock, logAudit } from '../middleware/auth.js';
 import { WhatsAppService } from '../services/whatsapp.js';
 import * as XLSX from 'xlsx';
@@ -148,6 +148,17 @@ router.get('/:weddingId/guests', authenticateToken, requireWeddingAccess, (req, 
   }
 
   const allFiltered = db.prepare(query).all(...params) as any[];
+
+  // Ensure every guest has a unique pass_token for Digital Pass QR
+  for (const g of allFiltered) {
+    if (!g.pass_token) {
+      const tok = generatePassToken();
+      try {
+        db.prepare('UPDATE guests SET pass_token = ? WHERE id = ?').run(tok, g.id);
+        g.pass_token = tok;
+      } catch {}
+    }
+  }
 
   // Apply accent-insensitive search if search string is provided
   let filtered = allFiltered;

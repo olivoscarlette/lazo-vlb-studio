@@ -1,8 +1,13 @@
 import { DatabaseSync } from 'node:sqlite';
+import crypto from 'node:crypto';
 import path from 'path';
 import fs from 'fs';
 import bcrypt from 'bcryptjs';
 import { initVlbDatabase } from './vlb.js';
+
+export function generatePassToken(): string {
+  return crypto.randomBytes(6).toString('hex');
+}
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 if (!fs.existsSync(DATA_DIR)) {
@@ -588,6 +593,34 @@ export function initDatabase() {
   } catch {}
   try {
     db.exec("ALTER TABLE weddings ADD COLUMN final_snapshot_at TEXT;");
+  } catch {}
+  try {
+    db.exec("ALTER TABLE guests ADD COLUMN pass_token TEXT;");
+  } catch {}
+  try {
+    db.exec("ALTER TABLE guests ADD COLUMN checked_in INTEGER DEFAULT 0;");
+  } catch {}
+  try {
+    db.exec("ALTER TABLE guests ADD COLUMN checked_in_count INTEGER DEFAULT 0;");
+  } catch {}
+  try {
+    db.exec("ALTER TABLE guests ADD COLUMN checked_in_at TEXT;");
+  } catch {}
+  try {
+    db.exec("ALTER TABLE guests ADD COLUMN checked_in_by TEXT;");
+  } catch {}
+  try {
+    db.exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_guests_pass_token ON guests(pass_token);");
+  } catch {}
+  // Backfill unique pass_token for existing guests
+  try {
+    const missingPassGuests = db.prepare("SELECT id FROM guests WHERE pass_token IS NULL OR pass_token = ''").all() as any[];
+    if (missingPassGuests.length > 0) {
+      const updateToken = db.prepare('UPDATE guests SET pass_token = ? WHERE id = ?');
+      for (const g of missingPassGuests) {
+        updateToken.run(generatePassToken(), g.id);
+      }
+    }
   } catch {}
   try {
     db.exec(`

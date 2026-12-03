@@ -101,6 +101,11 @@ export interface Guest {
   status_civil?: 'Pendiente de confirmar' | 'Confirmado' | 'No asistirá';
   confirmed_places_civil?: number;
   rsvp_step?: 'NONE' | 'INVITATION_SENT' | 'CONFIRMING_PLACES' | 'AWAITING_PLACES_NUMBER' | 'CONFIRMING_DIET' | 'AWAITING_DIET_TEXT' | 'COMPLETED' | 'DECLINED';
+  pass_token?: string | null;
+  checked_in?: number | boolean;
+  checked_in_count?: number;
+  checked_in_at?: string | null;
+  checked_in_by?: string | null;
   created_at: string;
   updated_at: string;
 }

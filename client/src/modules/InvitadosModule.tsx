@@ -6,10 +6,11 @@ import {
   Search, Filter, ChevronLeft, ChevronRight, Phone, MessageSquare,
   AlertTriangle, CheckCircle, Clock, XCircle, Edit2, AlertCircle,
   Send, Loader2, Check, Copy, FileText, Sparkles, Link as LinkIcon, ExternalLink, Trash2,
-  ShieldAlert, ShieldCheck, Lock, Unlock, SlidersHorizontal, Settings2, X
+  ShieldAlert, ShieldCheck, Lock, Unlock, SlidersHorizontal, Settings2, X, QrCode
 } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import { BroadcastScheduleModal } from '../components/BroadcastScheduleModal';
+import { DoorQrScannerModal } from '../components/DoorQrScannerModal';
 
 export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMode = false }) => {
   const { currentWedding, setCurrentWedding, token, user } = useAuth();
@@ -46,10 +47,56 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
     setPage(1);
   }, [weddingDayMode]);
 
-  // Check-in en puerta para Modo Día de la Boda (persistido por boda y evento)
+  // Check-in en puerta para Modo Día de la Boda (sincronizado en servidor entre dispositivos)
   const [checkedInIds, setCheckedInIds] = useState<Record<string, boolean>>({});
   const [checkinFilter, setCheckinFilter] = useState<'all' | 'pending' | 'arrived'>('all');
   const [copiedPhoneId, setCopiedPhoneId] = useState<string | null>(null);
+  const [copiedPassId, setCopiedPassId] = useState<string | null>(null);
+  const [showQrScanner, setShowQrScanner] = useState(false);
+  const [showQrPassesModal, setShowQrPassesModal] = useState(false);
+
+  const getGuestPassUrl = (passToken: string) => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lazostudio.mx';
+    return `${origin}/pase/${encodeURIComponent(passToken)}`;
+  };
+
+  const handleCopyPassLink = async (guest: Guest) => {
+    if (!guest.pass_token) return;
+    const url = getGuestPassUrl(guest.pass_token);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = url;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+      setCopiedPassId(guest.id);
+      setTimeout(() => {
+        setCopiedPassId(prev => (prev === guest.id ? null : prev));
+      }, 1800);
+    } catch (err) {
+      console.error('Error al copiar enlace del pase:', err);
+    }
+  };
+
+  const buildWhatsAppPassHref = (guest: Guest) => {
+    let cleaned = (guest.phone || '').replace(/\D/g, '');
+    if (cleaned.length === 10) cleaned = '52' + cleaned;
+    if (cleaned.length === 13 && cleaned.startsWith('521')) cleaned = '52' + cleaned.slice(3);
+    const coupleName =
+      currentWedding?.partner_1_name && currentWedding?.partner_2_name
+        ? `${currentWedding.partner_1_name} & ${currentWedding.partner_2_name}`
+        : (currentWedding?.name || 'nuestra boda');
+    const url = guest.pass_token ? getGuestPassUrl(guest.pass_token) : '';
+    const text = `Hola ${guest.first_name}! Aquí tienes tu Pase Digital con código QR para la boda de ${coupleName}. Solo muéstralo al llegar a la recepción:\n${url}`;
+    return cleaned ? `https://wa.me/${cleaned}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`;
+  };
 
   const handleCopyPhone = async (guestId: string, phone: string) => {
     try {
@@ -104,9 +151,10 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
     }
   }, [checkinStorageKey]);
 
-  const toggleCheckIn = (guestId: string) => {
+  const toggleCheckIn = async (guestId: string) => {
+    const nextArrived = !checkedInIds[guestId];
     setCheckedInIds(prev => {
-      const next = { ...prev, [guestId]: !prev[guestId] };
+      const next = { ...prev, [guestId]: nextArrived };
       if (!next[guestId]) delete next[guestId];
       if (checkinStorageKey) {
         try {
@@ -115,6 +163,21 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
       }
       return next;
     });
+
+    if (currentWedding?.id && token) {
+      try {
+        await fetch(`/api/passes/weddings/${currentWedding.id}/guests/${guestId}/checkin`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({ checked_in: nextArrived })
+        });
+      } catch (err) {
+        console.error('Error syncing check-in:', err);
+      }
+    }
   };
   const [principalSummary, setPrincipalSummary] = useState<any>(null);
   const [civilSummary, setCivilSummary] = useState<any>(null);
@@ -253,7 +316,20 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
       });
       if (res.ok) {
         const data = await res.json();
-        setGuests(data.guests || []);
+        const loadedGuests: Guest[] = data.guests || [];
+        setGuests(loadedGuests);
+        // Hydrate server-synced check-in states so multiple hostesses stay in sync
+        setCheckedInIds(prev => {
+          const next = { ...prev };
+          for (const g of loadedGuests) {
+            if (g.checked_in) {
+              next[g.id] = true;
+            } else if (g.checked_in === 0 || g.checked_in === false) {
+              delete next[g.id];
+            }
+          }
+          return next;
+        });
         setPagination(data.pagination);
         setSummary(data.summary);
         setIsCivilDifferentDay(Boolean(data.isCivilDifferentDay));
@@ -298,6 +374,17 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
   useEffect(() => {
     fetchTables();
   }, [currentWedding, token]);
+
+  // Auto-refresh door check-ins every 15s while in Wedding Day Mode so multiple hostesses stay synced
+  useEffect(() => {
+    if (!weddingDayMode || !currentWedding?.id || !token) return;
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        fetchGuests();
+      }
+    }, 15000);
+    return () => window.clearInterval(id);
+  }, [weddingDayMode, currentWedding?.id, token, page, statusFilter, priorityFilter, tableFilter, sortBy, eventTarget, search]);
 
   // Inline Status Change (Direct update in backend)
   const handleInlineStatusChange = async (guest: Guest, newStatus: Guest['status']) => {
@@ -1242,6 +1329,19 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
           </p>
         </div>
 
+        {weddingDayMode && user?.role !== 'NOVIOS' && (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowQrScanner(true)}
+              className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#2B2826] hover:bg-[#3F3A37] text-white text-sm font-semibold rounded-2xl shadow-sm transition cursor-pointer"
+            >
+              <QrCode className="w-4 h-4 text-[#E3B7AF]" />
+              <span>Escanear QR en Puerta</span>
+            </button>
+          </div>
+        )}
+
         {!weddingDayMode && (
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {/* Menú Desplegable Unificado: Herramientas y Opciones */}
@@ -1309,6 +1409,21 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                   <div>
                     <div className="font-semibold text-[#2B2826]">Descargar plantilla vacía</div>
                     <div className="text-[10px] text-[#786C68]">Formato oficial para importar</div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowDownloadsMenu(false);
+                    setShowQrPassesModal(true);
+                  }}
+                  className="w-full text-left px-4 py-2 text-xs text-[#332C2A] hover:bg-[#FAF8F5] flex items-center space-x-2.5 cursor-pointer border-t border-[#F5EFEB]"
+                >
+                  <QrCode className="w-4 h-4 text-[#C48B81] shrink-0" />
+                  <div>
+                    <div className="font-semibold text-[#2B2826]">Pases Digitales QR</div>
+                    <div className="text-[10px] text-[#786C68]">Ver, copiar y enviar pases por WhatsApp</div>
                   </div>
                 </button>
 
@@ -2135,6 +2250,24 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                               <Copy className="w-3.5 h-3.5" />
                             )}
                           </button>
+                          {guest.pass_token && (
+                            <button
+                              type="button"
+                              onClick={() => handleCopyPassLink(guest)}
+                              className={`p-1.5 rounded-full transition shrink-0 cursor-pointer ${
+                                copiedPassId === guest.id
+                                  ? 'bg-[#E4ECE5] text-[#354B38]'
+                                  : 'bg-[#FDF6F4] hover:bg-[#F5E4DF] text-[#A66B61] border border-[#EBD6D0]'
+                              }`}
+                              title={copiedPassId === guest.id ? 'Enlace del Pase QR copiado' : 'Copiar enlace del Pase QR'}
+                            >
+                              {copiedPassId === guest.id ? (
+                                <Check className="w-3.5 h-3.5" />
+                              ) : (
+                                <QrCode className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                          )}
                         </div>
                       ) : (
                         <span className="text-xs text-[#8A7E72] italic font-light">Sin teléfono</span>
@@ -3359,6 +3492,122 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                   </>
                 )}
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal: Escáner QR de Puerta en Vivo */}
+      {showQrScanner && currentWedding?.id && token && (
+        <DoorQrScannerModal
+          weddingId={currentWedding.id}
+          token={token}
+          onClose={() => setShowQrScanner(false)}
+          onCheckInUpdated={(guestId, checkedIn, count, checkedInAt) => {
+            setCheckedInIds(prev => {
+              const next = { ...prev };
+              if (checkedIn) next[guestId] = true;
+              else delete next[guestId];
+              return next;
+            });
+            setGuests(prev =>
+              prev.map(g =>
+                g.id === guestId
+                  ? { ...g, checked_in: checkedIn ? 1 : 0, checked_in_count: count, checked_in_at: checkedInAt }
+                  : g
+              )
+            );
+          }}
+        />
+      )}
+
+      {/* Modal: Pases Digitales QR (Vista rápida para copiar o enviar por WhatsApp) */}
+      {showQrPassesModal && (
+        <div className="fixed inset-0 z-50 bg-[#2B2826]/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="w-full max-w-2xl bg-white rounded-3xl border border-[#EFE8E1] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+            <div className="px-6 py-4 bg-[#FAF8F5] border-b border-[#EFE8E1] flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-2xl bg-[#FDF6F4] border border-[#EBD6D0] flex items-center justify-center">
+                  <QrCode className="w-4 h-4 text-[#C48B81]" />
+                </div>
+                <div>
+                  <h3 className="font-novios text-xl text-[#2B2826]">Pases Digitales QR</h3>
+                  <p className="text-xs text-[#7D6F6B]">
+                    Cada invitado tiene un enlace único que actualiza su mesa automáticamente.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowQrPassesModal(false)}
+                className="w-8 h-8 rounded-full hover:bg-[#EFE8E1] flex items-center justify-center text-[#6B5D59] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-4 sm:p-6 overflow-y-auto divide-y divide-[#F3ECE6]">
+              {guests.filter(g => g.pass_token && g.status !== 'No asistirá').length === 0 ? (
+                <p className="text-center text-sm text-[#7D6F6B] py-10">
+                  No hay invitados visibles en esta página con pase generado.
+                </p>
+              ) : (
+                guests
+                  .filter(g => g.pass_token && g.status !== 'No asistirá')
+                  .map(guest => {
+                    const passUrl = getGuestPassUrl(guest.pass_token!);
+                    const tableLabel =
+                      guest.table_name || tables.find(t => t.id === guest.table_id)?.name || 'Sin mesa';
+                    return (
+                      <div key={guest.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-[#2B2826] truncate">
+                            {guest.first_name} {guest.last_name}
+                          </p>
+                          <p className="text-[11px] text-[#7D6F6B]">
+                            {1 + (guest.companion_count || 0)} {1 + (guest.companion_count || 0) === 1 ? 'pase' : 'pases'} · {tableLabel} · {guest.status}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <a
+                            href={passUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border border-[#E8DED6] text-[11px] font-medium transition"
+                            title="Abrir vista previa del pase"
+                          >
+                            <ExternalLink className="w-3 h-3 text-[#C48B81]" />
+                            <span>Ver pase</span>
+                          </a>
+
+                          <button
+                            type="button"
+                            onClick={() => handleCopyPassLink(guest)}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-medium border transition cursor-pointer ${
+                              copiedPassId === guest.id
+                                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                : 'bg-white hover:bg-[#FAF8F5] text-[#2B2826] border-[#E8DED6]'
+                            }`}
+                          >
+                            {copiedPassId === guest.id ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                            <span>{copiedPassId === guest.id ? 'Copiado' : 'Copiar'}</span>
+                          </button>
+
+                          <a
+                            href={buildWhatsAppPassHref(guest)}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#E4ECE5] hover:bg-[#D2E2D4] text-[#354B38] text-[11px] font-semibold transition"
+                          >
+                            <MessageSquare className="w-3 h-3" />
+                            <span>WhatsApp</span>
+                          </a>
+                        </div>
+                      </div>
+                    );
+                  })
+              )}
             </div>
           </div>
         </div>
