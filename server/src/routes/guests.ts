@@ -103,6 +103,11 @@ router.get('/:weddingId/guests', authenticateToken, requireWeddingAccess, (req, 
       COALESCE(g.is_invited_civil, 0) as is_invited_civil,
       COALESCE(g.status_civil, 'Pendiente de confirmar') as status_civil,
       COALESCE(g.confirmed_places_civil, 0) as confirmed_places_civil,
+      g.pass_token,
+      COALESCE(g.checked_in, 0) as checked_in,
+      COALESCE(g.checked_in_count, 0) as checked_in_count,
+      g.checked_in_at,
+      g.checked_in_by,
       g.created_at, g.updated_at,
       t.name as table_name
     FROM guests g
@@ -149,12 +154,12 @@ router.get('/:weddingId/guests', authenticateToken, requireWeddingAccess, (req, 
 
   const allFiltered = db.prepare(query).all(...params) as any[];
 
-  // Ensure every guest has a unique pass_token for Digital Pass QR
+  // Ensure every guest has a unique pass_token for Digital Pass QR (never overwrite an existing one)
   for (const g of allFiltered) {
     if (!g.pass_token) {
       const tok = generatePassToken();
       try {
-        db.prepare('UPDATE guests SET pass_token = ? WHERE id = ?').run(tok, g.id);
+        db.prepare("UPDATE guests SET pass_token = ? WHERE id = ? AND (pass_token IS NULL OR pass_token = '')").run(tok, g.id);
         g.pass_token = tok;
       } catch {}
     }
