@@ -101,6 +101,54 @@ export function formatCoupleNames(coupleNamesOrWedding?: any): string {
   return cleaned || 'los novios';
 }
 
+/**
+ * Formats a natural Spanish event phrase based on event_type and honoree/couple names.
+ * e.g. ("Despedida de Soltera", "Andrea") -> "la despedida de soltera de Andrea"
+ *      ("Boda Completa", "Regina y Jesús") -> "la boda de Regina y Jesús"
+ */
+export function formatEventPhrase(eventType?: string | null, coupleNamesOrWedding?: any): string {
+  const cleanNames = formatCoupleNames(coupleNamesOrWedding);
+  const rawType = (eventType || (typeof coupleNamesOrWedding === 'object' ? coupleNamesOrWedding?.event_type : '') || '').trim();
+  const lower = rawType.toLowerCase();
+
+  if (!lower || lower === 'boda' || lower.includes('boda completa') || lower.includes('boda religiosa')) {
+    return `la boda de ${cleanNames}`;
+  }
+  if (lower.includes('boda civil') || lower === 'civil') {
+    return `la boda civil de ${cleanNames}`;
+  }
+  if (lower.includes('despedida')) {
+    if (lower.includes('soltero')) return `la despedida de soltero de ${cleanNames}`;
+    if (lower.includes('soltera')) return `la despedida de soltera de ${cleanNames}`;
+    return `la despedida de ${cleanNames}`;
+  }
+  if (lower.includes('baby shower')) {
+    return `el baby shower de ${cleanNames}`;
+  }
+  if (lower.includes('xv') || lower.includes('quince')) {
+    return `los XV años de ${cleanNames}`;
+  }
+  if (lower.includes('bautizo')) {
+    return `el bautizo de ${cleanNames}`;
+  }
+  if (lower.includes('cumplea')) {
+    return `el cumpleaños de ${cleanNames}`;
+  }
+  if (lower.includes('aniversario')) {
+    return `el aniversario de ${cleanNames}`;
+  }
+  if (lower.includes('graduaci')) {
+    return `la graduación de ${cleanNames}`;
+  }
+  if (lower.includes('pedida') || lower.includes('compromiso')) {
+    return `el compromiso de ${cleanNames}`;
+  }
+  if (lower.includes('boda')) {
+    return `la boda de ${cleanNames}`;
+  }
+  return `el evento de ${cleanNames}`;
+}
+
 export class WhatsAppService {
   /**
    * Retrieves WhatsApp credentials and API configuration from environment variables
@@ -664,6 +712,7 @@ export class WhatsAppService {
     companionCount: number;
     coupleNames: string;
     weddingDate?: string;
+    eventType?: string;
     rsvpUrl?: string;
     weddingId?: string;
     guestId?: string;
@@ -677,37 +726,50 @@ export class WhatsAppService {
       };
     }
 
-    // Format wedding date and couple names in flawless, natural Spanish
+    // Resolve event_type automatically from DB if not explicitly provided
+    let resolvedEventType = params.eventType || '';
+    if (!resolvedEventType && params.weddingId) {
+      try {
+        const wRow = db.prepare('SELECT event_type FROM weddings WHERE id = ?').get(params.weddingId) as any;
+        if (wRow?.event_type) resolvedEventType = wRow.event_type;
+      } catch {}
+    }
+
+    // Format wedding date, couple names, and full event phrase in flawless, natural Spanish
     const formattedDate = formatWeddingDateHuman(params.weddingDate);
     const cleanCoupleNames = formatCoupleNames(params.coupleNames);
+    const eventPhrase = formatEventPhrase(resolvedEventType, cleanCoupleNames);
     const totalSeats = 1 + (params.companionCount || 0);
 
     const rawTemplateEnv = process.env.WHATSAPP_RSVP_TEMPLATE;
-    const preferredTemplates = rawTemplateEnv && rawTemplateEnv !== 'hello_world'
+    const universalTemplates = ['invitacion_evento_v1'];
+    const legacyWeddingTemplates = rawTemplateEnv && rawTemplateEnv !== 'hello_world'
       ? [rawTemplateEnv, 'invitacion_editorial_v2', 'invitacion_editorial_vlb', 'rsvp_viva_la_bride', 'rsvp_confirmacion_boda']
       : ['invitacion_editorial_v2', 'invitacion_editorial_vlb', 'rsvp_viva_la_bride', 'rsvp_confirmacion_boda'];
 
-    // Deduplicate template list
-    const candidateTemplates = Array.from(new Set(preferredTemplates));
-
-    // Store the exact message that is actually sent to the guest on WhatsApp
-    const contentSummary = `Hola ${params.guestName},\n\nEs un honor para nosotros invitarte a celebrar la boda de\n*${cleanCoupleNames}*\n\n🗓 ${formattedDate}\n🎟 Pases reservados: *${totalSeats} persona(s)*\n\nNos encantaría compartir este día tan especial contigo.\nPor favor, ayúdanos confirmando tu asistencia seleccionando una opción abajo:\n\n[ Confirmar Asistencia ]  [ No podré asistir ]`;
-
-    const components = [
-      {
-        type: 'body',
-        parameters: [
-          { type: 'text', text: params.guestName },
-          { type: 'text', text: cleanCoupleNames },
-          { type: 'text', text: formattedDate },
-          { type: 'text', text: totalSeats.toString() }
-        ]
-      }
-    ];
+    const candidateTemplates = Array.from(new Set([...universalTemplates, ...legacyWeddingTemplates]));
 
     let lastResult: SendMessageResult = { success: false, error: 'No se pudo enviar ninguna plantilla.' };
 
     for (const tName of candidateTemplates) {
+      const isUniversal = universalTemplates.includes(tName);
+      const param2 = isUniversal ? eventPhrase : cleanCoupleNames;
+      const contentSummary = isUniversal
+        ? `Hola ${params.guestName},\n\nEs un honor para nosotros invitarte a celebrar *${eventPhrase}*\n\n🗓 ${formattedDate}\n🎟 Pases reservados: *${totalSeats} persona(s)*\n\nNos encantaría compartir este día tan especial contigo.\nPor favor, ayúdanos confirmando tu asistencia seleccionando una opción abajo:\n\n[ Confirmar Asistencia ]  [ No podré asistir ]`
+        : `Hola ${params.guestName},\n\nEs un honor para nosotros invitarte a celebrar la boda de\n*${cleanCoupleNames}*\n\n🗓 ${formattedDate}\n🎟 Pases reservados: *${totalSeats} persona(s)*\n\nNos encantaría compartir este día tan especial contigo.\nPor favor, ayúdanos confirmando tu asistencia seleccionando una opción abajo:\n\n[ Confirmar Asistencia ]  [ No podré asistir ]`;
+
+      const components = [
+        {
+          type: 'body',
+          parameters: [
+            { type: 'text', text: params.guestName },
+            { type: 'text', text: param2 },
+            { type: 'text', text: formattedDate },
+            { type: 'text', text: totalSeats.toString() }
+          ]
+        }
+      ];
+
       for (const lang of ['es_MX', 'es']) {
         const result = await this.sendTemplate(toPhone, tName, lang, components, {
           weddingId: params.weddingId,

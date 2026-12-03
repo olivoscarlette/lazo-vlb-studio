@@ -85,16 +85,38 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
     }
   };
 
+  const getEventPhraseClient = () => {
+    const rawType = (currentWedding?.event_type || '').trim().toLowerCase();
+    const coupleName =
+      currentWedding?.partner_1_name && currentWedding?.partner_2_name
+        ? `${currentWedding.partner_1_name} & ${currentWedding.partner_2_name}`
+        : (currentWedding?.partner_1_name || currentWedding?.name || 'nuestro evento');
+    if (!rawType || rawType === 'boda' || rawType.includes('boda completa') || rawType.includes('boda religiosa')) {
+      return `la boda de ${coupleName}`;
+    }
+    if (rawType.includes('boda civil') || rawType === 'civil') return `la boda civil de ${coupleName}`;
+    if (rawType.includes('despedida')) {
+      if (rawType.includes('soltero')) return `la despedida de soltero de ${coupleName}`;
+      if (rawType.includes('soltera')) return `la despedida de soltera de ${coupleName}`;
+      return `la despedida de ${coupleName}`;
+    }
+    if (rawType.includes('baby shower')) return `el baby shower de ${coupleName}`;
+    if (rawType.includes('xv') || rawType.includes('quince')) return `los XV años de ${coupleName}`;
+    if (rawType.includes('bautizo')) return `el bautizo de ${coupleName}`;
+    if (rawType.includes('cumplea')) return `el cumpleaños de ${coupleName}`;
+    if (rawType.includes('aniversario')) return `el aniversario de ${coupleName}`;
+    if (rawType.includes('graduaci')) return `la graduación de ${coupleName}`;
+    if (rawType.includes('pedida') || rawType.includes('compromiso')) return `el compromiso de ${coupleName}`;
+    if (rawType.includes('boda')) return `la boda de ${coupleName}`;
+    return `el evento de ${coupleName}`;
+  };
+
   const buildWhatsAppPassHref = (guest: Guest) => {
     let cleaned = (guest.phone || '').replace(/\D/g, '');
     if (cleaned.length === 10) cleaned = '52' + cleaned;
     if (cleaned.length === 13 && cleaned.startsWith('521')) cleaned = '52' + cleaned.slice(3);
-    const coupleName =
-      currentWedding?.partner_1_name && currentWedding?.partner_2_name
-        ? `${currentWedding.partner_1_name} & ${currentWedding.partner_2_name}`
-        : (currentWedding?.name || 'nuestra boda');
     const url = guest.pass_token ? getGuestPassUrl(guest.pass_token) : '';
-    const text = `Hola ${guest.first_name}! Aquí tienes tu Pase Digital con código QR para la boda de ${coupleName}. Solo muéstralo al llegar a la recepción:\n${url}`;
+    const text = `Hola ${guest.first_name}! Aquí tienes tu Pase Digital con código QR para ${getEventPhraseClient()}. Solo muéstralo al llegar a la recepción:\n${url}`;
     return cleaned ? `https://wa.me/${cleaned}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`;
   };
 
@@ -2219,11 +2241,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                               let cleaned = guest.phone.replace(/\D/g, '');
                               if (cleaned.length === 10) cleaned = '52' + cleaned;
                               if (cleaned.length === 13 && cleaned.startsWith('521')) cleaned = '52' + cleaned.slice(3);
-                              const text = `Hola ${guest.first_name}! Nos emociona mucho celebrar nuestra boda contigo (${
-                                currentWedding?.partner_1_name && currentWedding?.partner_2_name
-                                  ? `${currentWedding.partner_1_name} & ${currentWedding.partner_2_name}`
-                                  : (currentWedding?.name || 'Lazo Studio')
-                              }). ¿Nos confirmas tu asistencia? (Tienes ${1 + guest.companion_count} ${1 + guest.companion_count === 1 ? 'pase reservado' : 'pases reservados'}).`;
+                              const text = `Hola ${guest.first_name}! Nos emociona mucho celebrar ${getEventPhraseClient()} contigo. ¿Nos confirmas tu asistencia? (Tienes ${1 + guest.companion_count} ${1 + guest.companion_count === 1 ? 'pase reservado' : 'pases reservados'}).`;
                               return `https://wa.me/${cleaned}?text=${encodeURIComponent(text)}`;
                             })()}
                             target="_blank"
@@ -2442,21 +2460,31 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                       </td>
                     )}
 
-                    {/* Mesa — Solo Informativa */}
-                    <td className="py-3 px-4 whitespace-nowrap min-w-[150px]">
+                    {/* Mesa — Asignación directa inline */}
+                    <td className="py-3 px-4 whitespace-nowrap min-w-[165px]">
                       {isCivilDifferentDay && eventTarget === 'civil' ? (
                         <span className="text-xs text-[#8A7E72] italic">Ceremonia Civil</span>
                       ) : guest.status === 'No asistirá' ? (
                         <span className="text-[#786C68] italic text-xs whitespace-nowrap">Liberada</span>
-                      ) : guest.table_id ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#FAF4F0] text-[#8C5E58] border border-[#ECD9D5]">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#C48B81]" />
-                          <span>{guest.table_name || tables.find(t => t.id === guest.table_id)?.name || 'Mesa asignada'}</span>
-                        </span>
                       ) : (
-                        <span className="text-xs text-[#8A7E72] italic">
-                          Sin mesa
-                        </span>
+                        <select
+                          value={guest.table_id || ''}
+                          onChange={e => handleInlineTableChange(guest, e.target.value)}
+                          className={`text-xs rounded-full px-3 py-1.5 border transition cursor-pointer focus:outline-none focus:border-[#C48B81] max-w-[180px] truncate ${
+                            guest.table_id
+                              ? 'bg-[#FAF4F0] text-[#7D4F48] border-[#E6CFC9] font-semibold'
+                              : 'bg-[#FAF8F5] text-[#8A7E72] border-[#EFE8E1] hover:border-[#D9CFC7]'
+                          }`}
+                          title="Asignar, cambiar o crear mesa directamente"
+                        >
+                          <option value="">Sin mesa</option>
+                          {tables.map((t: any) => (
+                            <option key={t.id} value={t.id}>
+                              {t.name}{typeof t.used_seats === 'number' ? ` (${t.used_seats}/${t.capacity})` : ''}
+                            </option>
+                          ))}
+                          <option value="__new__">+ Crear nueva mesa...</option>
+                        </select>
                       )}
                     </td>
 

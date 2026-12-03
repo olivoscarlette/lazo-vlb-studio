@@ -809,7 +809,7 @@ export const GuestsView: React.FC<{
     updateWedding(prev => ({ ...prev, guests: [] }));
   };
 
-  const overcapacityTables = useMemo(() => {
+  const overcapacityTables = (() => {
     const seatsByTable = new Map<string, number>();
     for (const g of guests) {
       if (isCivilLayout) {
@@ -823,7 +823,7 @@ export const GuestsView: React.FC<{
     return activeTables
       .map(t => ({ ...t, usedSeats: seatsByTable.get(t.id) || 0 }))
       .filter(t => t.usedSeats > (t.capacity || 0));
-  }, [activeTables, guests, isCivilLayout]);
+  })();
 
   return (
     <div className="space-y-3.5">

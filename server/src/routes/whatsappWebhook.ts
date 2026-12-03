@@ -1,7 +1,7 @@
 import { Router, Response } from 'express';
 import { db } from '../db/index.js';
 import { verifyMetaSignature, AuthenticatedMetaRequest } from '../middleware/metaSignature.js';
-import { WhatsAppService, formatCoupleNames, formatWeddingDateHuman } from '../services/whatsappService.js';
+import { WhatsAppService, formatCoupleNames, formatEventPhrase, formatWeddingDateHuman } from '../services/whatsappService.js';
 
 const router = Router();
 
@@ -98,7 +98,7 @@ async function sendFinalEventCardAndInvitation(guest: any, weddingId: string, ph
       phone,
       fullPdfUrl,
       wedding.invitation_pdf_filename || `Invitacion_${coupleNames.replace(/\s+/g, '_')}.pdf`,
-      `Aquí tienes tu invitación formal para la boda de *${coupleNames}*.`,
+      `Aquí tienes tu invitación formal para *${formatEventPhrase(wedding.event_type, wedding)}*.`,
       { weddingId, guestId: guest.id }
     );
   }

@@ -277,10 +277,14 @@ export const PublicPassView: React.FC<{ token: string }> = ({ token }) => {
     if (!data?.wedding.weddingDate) return;
     const cleanDate = data.wedding.weddingDate.replace(/[^0-9]/g, '').slice(0, 8);
     if (cleanDate.length !== 8) return;
+    const eventLabel = (data.wedding.eventType || '').trim();
+    const isBoda = !eventLabel || eventLabel.toLowerCase().includes('boda');
     const coupleTitle =
       data.wedding.partner1 && data.wedding.partner2
-        ? `Boda de ${data.wedding.partner1} & ${data.wedding.partner2}`
-        : data.wedding.name;
+        ? `${isBoda ? 'Boda' : eventLabel} de ${data.wedding.partner1} & ${data.wedding.partner2}`
+        : isBoda
+        ? data.wedding.name
+        : `${eventLabel} · ${data.wedding.partner1 || data.wedding.name}`;
     const location = data.wedding.receptionVenue || data.wedding.ceremonyVenue || '';
     const desc = `Pase digital de ${data.pass.guestName} (${data.pass.passes} ${data.pass.passes === 1 ? 'lugar' : 'lugares'})${data.pass.tableName ? ` - ${data.pass.tableName}` : ''}. Tu pase QR: ${passUrl}`;
     const ics = [
