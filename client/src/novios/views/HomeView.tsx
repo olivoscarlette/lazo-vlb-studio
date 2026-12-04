@@ -175,8 +175,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
     <div className="space-y-6">
       {/* 1. Luminous Editorial Magazine Spread Hero (Marfil + Rosa Empolvado + Foto Limpia) */}
       {(() => {
-        const savedFit = profile.coverFitMode || 'cover';
-        const useCrispFrame = savedFit === 'contain';
+        const savedFit = profile.coverFitMode || 'auto';
+        const useCrispFrame = savedFit === 'contain' || (savedFit === 'auto' && coverIsPortrait);
         const setPersistedFitMode = (nextMode: 'cover' | 'contain') => {
           updateWedding(prev => ({
             ...prev,
@@ -244,7 +244,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
               </div>
 
               {/* Right 7 cols (Desktop) / Top (Mobile): Wide Luminous Celebration Photograph */}
-              <div className="order-1 lg:order-2 lg:col-span-7 relative bg-[#FAF8F5] h-[220px] sm:h-[280px] lg:h-auto lg:min-h-[320px] overflow-hidden">
+              <div className="order-1 lg:order-2 lg:col-span-7 relative bg-[#FAF8F5] h-[220px] sm:h-[280px] lg:h-[360px] xl:h-[380px] overflow-hidden">
                 {useCrispFrame ? (
                   <>
                     <img

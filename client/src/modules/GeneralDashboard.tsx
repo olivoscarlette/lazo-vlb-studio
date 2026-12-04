@@ -21,6 +21,56 @@ import {
   sendBrowserNotification
 } from '../utils/browserNotifications';
 
+const CardCoverMedia: React.FC<{
+  src: string;
+  alt: string;
+  objectPosition?: string | null;
+}> = ({ src, alt, objectPosition }) => {
+  const [isPortrait, setIsPortrait] = useState(false);
+
+  return (
+    <>
+      {isPortrait ? (
+        <>
+          <img
+            src={src}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-65 brightness-95 pointer-events-none"
+            style={{ objectPosition: objectPosition || 'center 45%' }}
+          />
+          <div className="absolute inset-0 bg-[#FAF8F5]/25 pointer-events-none" />
+          <img
+            src={src}
+            alt={alt}
+            onLoad={e => {
+              const img = e.currentTarget;
+              setIsPortrait(img.naturalHeight > img.naturalWidth * 1.05);
+            }}
+            className="relative z-[1] w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        </>
+      ) : (
+        <>
+          <img
+            src={src}
+            alt={alt}
+            onLoad={e => {
+              const img = e.currentTarget;
+              if (img.naturalHeight > img.naturalWidth * 1.05) {
+                setIsPortrait(true);
+              }
+            }}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            style={{ objectPosition: objectPosition || 'center 45%' }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/10 pointer-events-none" />
+        </>
+      )}
+    </>
+  );
+};
+
 export const GeneralDashboard: React.FC = () => {
   const { user, token, setCurrentWedding, logout, notifications, refreshNotifications, generalDashboardTab, setGeneralDashboardTab, activeModule, setActiveModule } = useAuth();
   const activeTab = generalDashboardTab || 'weddings';
@@ -2208,17 +2258,13 @@ export const GeneralDashboard: React.FC = () => {
                               className="luxury-card bg-[#FFFFFF] rounded-3xl border border-[#EFE8E1] overflow-hidden transition-all duration-300 flex flex-col justify-between group cursor-pointer hover:border-[#DFCBC4] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(43,40,38,0.06)]"
                             >
                               {/* Editorial Lookbook Cover Strip or Monogram */}
-                              <div className="relative h-28 w-full bg-[#F6F1EC] overflow-hidden border-b border-[#F2EAE3]">
+                              <div className="relative h-40 w-full bg-[#F6F1EC] overflow-hidden border-b border-[#F2EAE3]">
                                 {w.cover_photo_url ? (
-                                  <>
-                                    <img
-                                      src={w.cover_photo_url}
-                                      alt={w.name}
-                                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                                      style={{ objectPosition: w.cover_photo_position || 'center 45%' }}
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/10 pointer-events-none" />
-                                  </>
+                                  <CardCoverMedia
+                                    src={w.cover_photo_url}
+                                    alt={w.name}
+                                    objectPosition={w.cover_photo_position}
+                                  />
                                 ) : (
                                   <div className="w-full h-full flex items-center justify-center select-none">
                                     <span className="font-editorial text-3xl tracking-[0.14em] text-[#7D6A63]/80">
@@ -2356,17 +2402,13 @@ export const GeneralDashboard: React.FC = () => {
                               className="luxury-card bg-[#FFFFFF] rounded-3xl border border-[#EFE8E1] overflow-hidden transition-all duration-300 flex flex-col justify-between group cursor-pointer hover:border-[#D5C9C1] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(43,40,38,0.06)]"
                             >
                               {/* Editorial Cover Strip or Monogram */}
-                              <div className="relative h-28 w-full bg-[#F6F1EC] overflow-hidden border-b border-[#F2EAE3]">
+                              <div className="relative h-40 w-full bg-[#F6F1EC] overflow-hidden border-b border-[#F2EAE3]">
                                 {w.cover_photo_url ? (
-                                  <>
-                                    <img
-                                      src={w.cover_photo_url}
-                                      alt={w.name}
-                                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                                      style={{ objectPosition: w.cover_photo_position || 'center 45%' }}
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/10 pointer-events-none" />
-                                  </>
+                                  <CardCoverMedia
+                                    src={w.cover_photo_url}
+                                    alt={w.name}
+                                    objectPosition={w.cover_photo_position}
+                                  />
                                 ) : (
                                   <div className="w-full h-full flex items-center justify-center select-none">
                                     <span className="font-editorial text-3xl tracking-[0.14em] text-[#7D6A63]/80">
