@@ -21,56 +21,6 @@ import {
   sendBrowserNotification
 } from '../utils/browserNotifications';
 
-const CardCoverMedia: React.FC<{
-  src: string;
-  alt: string;
-  objectPosition?: string | null;
-}> = ({ src, alt, objectPosition }) => {
-  const [isPortrait, setIsPortrait] = useState(false);
-
-  return (
-    <>
-      {isPortrait ? (
-        <>
-          <img
-            src={src}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-65 brightness-95 pointer-events-none"
-            style={{ objectPosition: objectPosition || 'center 45%' }}
-          />
-          <div className="absolute inset-0 bg-[#FAF8F5]/25 pointer-events-none" />
-          <img
-            src={src}
-            alt={alt}
-            onLoad={e => {
-              const img = e.currentTarget;
-              setIsPortrait(img.naturalHeight > img.naturalWidth * 1.05);
-            }}
-            className="relative z-[1] w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-          />
-        </>
-      ) : (
-        <>
-          <img
-            src={src}
-            alt={alt}
-            onLoad={e => {
-              const img = e.currentTarget;
-              if (img.naturalHeight > img.naturalWidth * 1.05) {
-                setIsPortrait(true);
-              }
-            }}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            style={{ objectPosition: objectPosition || 'center 45%' }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/10 pointer-events-none" />
-        </>
-      )}
-    </>
-  );
-};
-
 export const GeneralDashboard: React.FC = () => {
   const { user, token, setCurrentWedding, logout, notifications, refreshNotifications, generalDashboardTab, setGeneralDashboardTab, activeModule, setActiveModule } = useAuth();
   const activeTab = generalDashboardTab || 'weddings';
@@ -2255,97 +2205,94 @@ export const GeneralDashboard: React.FC = () => {
                             <div
                               key={w.id}
                               onClick={() => setCurrentWedding(w)}
-                              className="luxury-card bg-[#FFFFFF] rounded-3xl border border-[#EFE8E1] overflow-hidden transition-all duration-300 flex flex-col justify-between group cursor-pointer hover:border-[#DFCBC4] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(43,40,38,0.06)]"
+                              className="luxury-card bg-[#FFFFFF] rounded-3xl p-5 sm:p-6 border border-[#EFE8E1] transition-all duration-300 flex flex-col justify-between group cursor-pointer hover:border-[#DFCBC4] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(43,40,38,0.06)]"
                             >
-                              {/* Editorial Lookbook Cover Strip or Monogram */}
-                              <div className="relative h-40 w-full bg-[#F6F1EC] overflow-hidden border-b border-[#F2EAE3]">
-                                {w.cover_photo_url ? (
-                                  <CardCoverMedia
-                                    src={w.cover_photo_url}
-                                    alt={w.name}
-                                    objectPosition={w.cover_photo_position}
-                                  />
-                                ) : (
-                                  <div className="w-full h-full flex items-center justify-center select-none">
-                                    <span className="font-editorial text-3xl tracking-[0.14em] text-[#7D6A63]/80">
-                                      {monogram}
-                                    </span>
-                                  </div>
-                                )}
+                              <div>
+                                {/* Header: Square 1:1 Editorial Photo/Monogram + Couple Name + Actions */}
+                                <div className="flex items-start justify-between gap-3 mb-4">
+                                  <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                                    <div className="w-16 h-16 rounded-2xl bg-[#F6F1EC] border border-[#EFE8E1] overflow-hidden shrink-0 flex items-center justify-center shadow-2xs">
+                                      {w.cover_photo_url ? (
+                                        <img
+                                          src={w.cover_photo_url}
+                                          alt={w.name}
+                                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                          style={{ objectPosition: w.cover_photo_position || 'center 35%' }}
+                                        />
+                                      ) : (
+                                        <span className="font-editorial text-lg tracking-[0.08em] text-[#7D6A63]/85 select-none">
+                                          {monogram}
+                                        </span>
+                                      )}
+                                    </div>
 
-                                {/* Subtle Edit / Delete Controls */}
-                                <div className="absolute top-2.5 left-2.5 flex items-center gap-1">
-                                  {(user?.role === 'ADMINISTRADOR' || user?.role === 'COORDINADOR') && (
-                                    <button
-                                      type="button"
-                                      onClick={(e) => handleOpenEditModal(e, w)}
-                                      className="p-1.5 rounded-full bg-white/85 backdrop-blur-xs text-[#6E605C] hover:text-[#2B2826] hover:bg-white border border-[#EFE8E1]/80 transition shadow-2xs cursor-pointer"
-                                      title="Editar evento"
-                                    >
-                                      <Edit3 className="w-3.5 h-3.5" />
-                                    </button>
-                                  )}
-                                  {user?.role === 'ADMINISTRADOR' && (
-                                    <button
-                                      type="button"
-                                      onClick={(e) => handleDeleteWedding(e, w)}
-                                      className="p-1.5 rounded-full bg-white/85 backdrop-blur-xs text-[#8C7A74] hover:text-[#944B43] hover:bg-white border border-[#EFE8E1]/80 transition opacity-0 group-hover:opacity-100 shadow-2xs cursor-pointer"
-                                      title="Eliminar este evento"
-                                    >
-                                      <Trash2 className="w-3.5 h-3.5" />
-                                    </button>
-                                  )}
+                                    <div className="min-w-0 flex-1">
+                                      <span className="block text-[10px] uppercase font-medium tracking-[0.16em] text-[#A86B60] mb-1 truncate">
+                                        {w.package_type || w.event_type || 'Integral'}
+                                      </span>
+                                      <div className="font-editorial text-2xl font-normal leading-[1.14] text-[#2B2826]">
+                                        {renderCoupleNames(w)}
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <div className="flex items-center gap-0.5 shrink-0">
+                                    {(user?.role === 'ADMINISTRADOR' || user?.role === 'COORDINADOR') && (
+                                      <button
+                                        type="button"
+                                        onClick={(e) => handleOpenEditModal(e, w)}
+                                        className="p-1.5 rounded-full text-stone-400 hover:text-[#2B2826] hover:bg-[#FAF8F5] transition cursor-pointer"
+                                        title="Editar evento"
+                                      >
+                                        <Edit3 className="w-3.5 h-3.5" />
+                                      </button>
+                                    )}
+                                    {user?.role === 'ADMINISTRADOR' && (
+                                      <button
+                                        type="button"
+                                        onClick={(e) => handleDeleteWedding(e, w)}
+                                        className="p-1.5 rounded-full text-stone-300 hover:text-[#944B43] hover:bg-[#FAF0EE] transition opacity-0 group-hover:opacity-100 cursor-pointer"
+                                        title="Eliminar este evento"
+                                      >
+                                        <Trash2 className="w-3.5 h-3.5" />
+                                      </button>
+                                    )}
+                                  </div>
                                 </div>
 
-                                {/* Single Refined Package Tag */}
-                                <div className="absolute top-2.5 right-2.5">
-                                  <span className="inline-flex items-center text-[10px] uppercase font-medium tracking-[0.12em] text-[#2B2826] bg-white/90 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-[#EFE8E1]/80 shadow-2xs">
-                                    {w.package_type || w.event_type || 'Integral'}
-                                  </span>
+                                <p className="text-xs text-[#5E524E] font-medium tabular-nums">
+                                  {countdownText}
+                                </p>
+
+                                <div className="flex items-center space-x-1.5 text-xs text-[#7D6F6B] mt-1.5 mb-5 truncate">
+                                  <MapPin className="w-3.5 h-3.5 text-[#C48B81] shrink-0" />
+                                  <span className="truncate">{venueName}</span>
+                                </div>
+
+                                <div className="w-full h-1 bg-[#F3EAE5] rounded-full overflow-hidden mb-4">
+                                  <div
+                                    className="h-full bg-gradient-to-r from-[#C48B81] to-[#D8A69E] rounded-full transition-all duration-500"
+                                    style={{ width: `${Math.max(confirmedPct > 0 ? confirmedPct : 10, 4)}%` }}
+                                  />
                                 </div>
                               </div>
 
-                              {/* Clean Editorial Body */}
-                              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                                <div>
-                                  <div className="font-editorial text-2xl sm:text-[26px] font-normal leading-[1.18] text-[#2B2826]">
-                                    {renderCoupleNames(w)}
-                                  </div>
+                              <div className="flex items-center justify-between gap-2 pt-1">
+                                <span className="text-[11px] text-[#7D6F6B] font-normal truncate tabular-nums">
+                                  {featureParts.length > 0 ? featureParts.join(' · ') : 'En planeación'}
+                                </span>
 
-                                  <p className="text-xs text-[#5E524E] font-medium mt-2 tabular-nums">
-                                    {countdownText}
-                                  </p>
-
-                                  <div className="flex items-center space-x-1.5 text-xs text-[#7D6F6B] mt-1.5 mb-5 truncate">
-                                    <MapPin className="w-3.5 h-3.5 text-[#C48B81] shrink-0" />
-                                    <span className="truncate">{venueName}</span>
-                                  </div>
-
-                                  <div className="w-full h-1 bg-[#F3EAE5] rounded-full overflow-hidden mb-4">
-                                    <div
-                                      className="h-full bg-gradient-to-r from-[#C48B81] to-[#D8A69E] rounded-full transition-all duration-500"
-                                      style={{ width: `${Math.max(confirmedPct > 0 ? confirmedPct : 10, 4)}%` }}
-                                    />
-                                  </div>
-                                </div>
-
-                                <div className="flex items-center justify-between gap-2 pt-1">
-                                  <span className="text-[11px] text-[#7D6F6B] font-normal truncate tabular-nums">
-                                    {featureParts.length > 0 ? featureParts.join(' · ') : 'En planeación'}
-                                  </span>
-
-                                  <button
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setCurrentWedding(w);
-                                    }}
-                                    className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#2B2826] bg-[#FFFFFF] hover:bg-[#FAF8F5] border border-[#E8DED6] transition group-hover:border-[#C48B81] group-hover:text-[#A86B60] cursor-pointer shrink-0"
-                                  >
-                                    <span>{isNonWedding ? 'Abrir Evento' : 'Abrir Boda'}</span>
-                                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                                  </button>
-                                </div>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setCurrentWedding(w);
+                                  }}
+                                  className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#2B2826] bg-[#FFFFFF] hover:bg-[#FAF8F5] border border-[#E8DED6] transition group-hover:border-[#C48B81] group-hover:text-[#A86B60] cursor-pointer shrink-0"
+                                >
+                                  <span>{isNonWedding ? 'Abrir Evento' : 'Abrir Boda'}</span>
+                                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                                </button>
                               </div>
                             </div>
                           );
@@ -2399,98 +2346,96 @@ export const GeneralDashboard: React.FC = () => {
                             <div
                               key={w.id}
                               onClick={() => setCurrentWedding(w)}
-                              className="luxury-card bg-[#FFFFFF] rounded-3xl border border-[#EFE8E1] overflow-hidden transition-all duration-300 flex flex-col justify-between group cursor-pointer hover:border-[#D5C9C1] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(43,40,38,0.06)]"
+                              className="luxury-card bg-[#FFFFFF] rounded-3xl p-5 sm:p-6 border border-[#EFE8E1] transition-all duration-300 flex flex-col justify-between group cursor-pointer hover:border-[#D5C9C1] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(43,40,38,0.06)]"
                             >
-                              {/* Editorial Cover Strip or Monogram */}
-                              <div className="relative h-40 w-full bg-[#F6F1EC] overflow-hidden border-b border-[#F2EAE3]">
-                                {w.cover_photo_url ? (
-                                  <CardCoverMedia
-                                    src={w.cover_photo_url}
-                                    alt={w.name}
-                                    objectPosition={w.cover_photo_position}
-                                  />
-                                ) : (
-                                  <div className="w-full h-full flex items-center justify-center select-none">
-                                    <span className="font-editorial text-3xl tracking-[0.14em] text-[#7D6A63]/80">
-                                      {monogram}
-                                    </span>
-                                  </div>
-                                )}
+                              <div>
+                                {/* Header: Square 1:1 Editorial Photo/Monogram + Couple Name + Actions */}
+                                <div className="flex items-start justify-between gap-3 mb-4">
+                                  <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                                    <div className="w-16 h-16 rounded-2xl bg-[#F6F1EC] border border-[#EFE8E1] overflow-hidden shrink-0 flex items-center justify-center shadow-2xs">
+                                      {w.cover_photo_url ? (
+                                        <img
+                                          src={w.cover_photo_url}
+                                          alt={w.name}
+                                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                          style={{ objectPosition: w.cover_photo_position || 'center 35%' }}
+                                        />
+                                      ) : (
+                                        <span className="font-editorial text-lg tracking-[0.08em] text-[#7D6A63]/85 select-none">
+                                          {monogram}
+                                        </span>
+                                      )}
+                                    </div>
 
-                                <div className="absolute top-2.5 left-2.5 flex items-center gap-1">
-                                  {(user?.role === 'ADMINISTRADOR' || user?.role === 'COORDINADOR') && (
-                                    <button
-                                      type="button"
-                                      onClick={(e) => handleOpenEditModal(e, w)}
-                                      className="p-1.5 rounded-full bg-white/85 backdrop-blur-xs text-[#6E605C] hover:text-[#2B2826] hover:bg-white border border-[#EFE8E1]/80 transition shadow-2xs cursor-pointer"
-                                      title="Editar evento"
-                                    >
-                                      <Edit3 className="w-3.5 h-3.5" />
-                                    </button>
-                                  )}
-                                  {user?.role === 'ADMINISTRADOR' && (
-                                    <button
-                                      type="button"
-                                      onClick={(e) => handleDeleteWedding(e, w)}
-                                      className="p-1.5 rounded-full bg-white/85 backdrop-blur-xs text-[#8C7A74] hover:text-[#944B43] hover:bg-white border border-[#EFE8E1]/80 transition opacity-0 group-hover:opacity-100 shadow-2xs cursor-pointer"
-                                      title="Eliminar este evento"
-                                    >
-                                      <Trash2 className="w-3.5 h-3.5" />
-                                    </button>
-                                  )}
+                                    <div className="min-w-0 flex-1">
+                                      <span className={`block text-[10px] uppercase font-medium tracking-[0.16em] mb-1 truncate ${
+                                        isPro ? 'text-[#2B2826]' : 'text-[#7D6F6B]'
+                                      }`}>
+                                        {isPro ? 'Lazo Pro' : 'Plan Esencial'}
+                                      </span>
+                                      <div className="font-editorial text-2xl font-normal leading-[1.14] text-[#2B2826]">
+                                        {renderCoupleNames(w)}
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <div className="flex items-center gap-0.5 shrink-0">
+                                    {(user?.role === 'ADMINISTRADOR' || user?.role === 'COORDINADOR') && (
+                                      <button
+                                        type="button"
+                                        onClick={(e) => handleOpenEditModal(e, w)}
+                                        className="p-1.5 rounded-full text-stone-400 hover:text-[#2B2826] hover:bg-[#FAF8F5] transition cursor-pointer"
+                                        title="Editar evento"
+                                      >
+                                        <Edit3 className="w-3.5 h-3.5" />
+                                      </button>
+                                    )}
+                                    {user?.role === 'ADMINISTRADOR' && (
+                                      <button
+                                        type="button"
+                                        onClick={(e) => handleDeleteWedding(e, w)}
+                                        className="p-1.5 rounded-full text-stone-300 hover:text-[#944B43] hover:bg-[#FAF0EE] transition opacity-0 group-hover:opacity-100 cursor-pointer"
+                                        title="Eliminar este evento"
+                                      >
+                                        <Trash2 className="w-3.5 h-3.5" />
+                                      </button>
+                                    )}
+                                  </div>
                                 </div>
 
-                                <div className="absolute top-2.5 right-2.5">
-                                  <span className={`inline-flex items-center text-[10px] uppercase font-medium tracking-[0.12em] px-2.5 py-0.5 rounded-full shadow-2xs ${
-                                    isPro
-                                      ? 'text-white bg-[#2B2826]/90 backdrop-blur-xs'
-                                      : 'text-[#2B2826] bg-white/90 backdrop-blur-xs border border-[#EFE8E1]/80'
-                                  }`}>
-                                    {isPro ? 'Lazo Pro' : 'Plan Esencial'}
-                                  </span>
+                                <p className="text-xs text-[#5E524E] font-medium tabular-nums">
+                                  {countdownText}
+                                </p>
+
+                                <div className="flex items-center space-x-1.5 text-xs text-[#7D6F6B] mt-1.5 mb-5 truncate">
+                                  <MapPin className="w-3.5 h-3.5 text-[#C48B81] shrink-0" />
+                                  <span className="truncate">{venueName}</span>
+                                </div>
+
+                                <div className="w-full h-1 bg-[#EFE8E1] rounded-full overflow-hidden mb-4">
+                                  <div
+                                    className="h-full bg-[#7D6F6B] rounded-full transition-all duration-500"
+                                    style={{ width: `${Math.max(confirmedPct > 0 ? confirmedPct : 10, 4)}%` }}
+                                  />
                                 </div>
                               </div>
 
-                              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                                <div>
-                                  <div className="font-editorial text-2xl sm:text-[26px] font-normal leading-[1.18] text-[#2B2826]">
-                                    {renderCoupleNames(w)}
-                                  </div>
+                              <div className="flex items-center justify-between gap-2 pt-1">
+                                <span className="text-[11px] text-[#7D6F6B] font-normal truncate tabular-nums">
+                                  {featureParts.length > 0 ? featureParts.join(' · ') : 'Lazo Suite'}
+                                </span>
 
-                                  <p className="text-xs text-[#5E524E] font-medium mt-2 tabular-nums">
-                                    {countdownText}
-                                  </p>
-
-                                  <div className="flex items-center space-x-1.5 text-xs text-[#7D6F6B] mt-1.5 mb-5 truncate">
-                                    <MapPin className="w-3.5 h-3.5 text-[#C48B81] shrink-0" />
-                                    <span className="truncate">{venueName}</span>
-                                  </div>
-
-                                  <div className="w-full h-1 bg-[#EFE8E1] rounded-full overflow-hidden mb-4">
-                                    <div
-                                      className="h-full bg-[#7D6F6B] rounded-full transition-all duration-500"
-                                      style={{ width: `${Math.max(confirmedPct > 0 ? confirmedPct : 10, 4)}%` }}
-                                    />
-                                  </div>
-                                </div>
-
-                                <div className="flex items-center justify-between gap-2 pt-1">
-                                  <span className="text-[11px] text-[#7D6F6B] font-normal truncate tabular-nums">
-                                    {featureParts.length > 0 ? featureParts.join(' · ') : 'Lazo Suite'}
-                                  </span>
-
-                                  <button
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setCurrentWedding(w);
-                                    }}
-                                    className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#2B2826] bg-[#FFFFFF] hover:bg-[#FAF8F5] border border-[#E8DED6] transition group-hover:border-[#7D6F6B] cursor-pointer shrink-0"
-                                  >
-                                    <span>{isNonWedding ? 'Abrir Evento' : 'Abrir Boda'}</span>
-                                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                                  </button>
-                                </div>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setCurrentWedding(w);
+                                  }}
+                                  className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#2B2826] bg-[#FFFFFF] hover:bg-[#FAF8F5] border border-[#E8DED6] transition group-hover:border-[#7D6F6B] cursor-pointer shrink-0"
+                                >
+                                  <span>{isNonWedding ? 'Abrir Evento' : 'Abrir Boda'}</span>
+                                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                                </button>
                               </div>
                             </div>
                           );
