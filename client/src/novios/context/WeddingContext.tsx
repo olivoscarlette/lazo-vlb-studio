@@ -35,6 +35,7 @@ export interface WeddingFlags {
   hasLayout2d: boolean;
   isLockedForNovios: boolean;
   finalSnapshotAt: string | null;
+  whatsappGroupUrl: string | null;
   packageType: string;
 }
 
@@ -425,6 +426,7 @@ export const WeddingProvider: React.FC<{ children: React.ReactNode; weddingDayMo
       hasLayout2d: Boolean((currentWedding as any)?.has_layout_2d),
       isLockedForNovios: Boolean((currentWedding as any)?.is_locked_for_novios),
       finalSnapshotAt: (currentWedding as any)?.final_snapshot_at || null,
+      whatsappGroupUrl: (currentWedding as any)?.whatsapp_group_url || null,
       packageType: pkg
     };
   });
@@ -464,6 +466,7 @@ export const WeddingProvider: React.FC<{ children: React.ReactNode; weddingDayMo
           hasLayout2d: Boolean(data.wedding?.has_layout_2d),
           isLockedForNovios: Boolean(data.wedding?.is_locked_for_novios),
           finalSnapshotAt: data.wedding?.final_snapshot_at || null,
+          whatsappGroupUrl: data.wedding?.whatsapp_group_url || null,
           packageType: pkg
         });
         // ALWAYS hydrate operational tables live from SQLite so Admin <-> Novios stay 100% in sync!

@@ -595,6 +595,9 @@ export function initDatabase() {
     db.exec("ALTER TABLE weddings ADD COLUMN final_snapshot_at TEXT;");
   } catch {}
   try {
+    db.exec("ALTER TABLE weddings ADD COLUMN whatsapp_group_url TEXT;");
+  } catch {}
+  try {
     db.exec("ALTER TABLE guests ADD COLUMN pass_token TEXT;");
   } catch {}
   try {

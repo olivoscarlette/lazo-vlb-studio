@@ -286,6 +286,7 @@ export const GeneralDashboard: React.FC = () => {
     has_whatsapp_rsvp: false,
     has_layout_2d: false,
     allow_novios_rsvp: null as boolean | null,
+    whatsapp_group_url: '',
     status: 'PLANNING',
     notes: ''
   });
@@ -331,6 +332,7 @@ export const GeneralDashboard: React.FC = () => {
       has_whatsapp_rsvp: Boolean(w.has_whatsapp_rsvp),
       has_layout_2d: Boolean(w.has_layout_2d),
       allow_novios_rsvp: w.allow_novios_rsvp !== undefined && w.allow_novios_rsvp !== null ? Boolean(w.allow_novios_rsvp) : null,
+      whatsapp_group_url: w.whatsapp_group_url || '',
       status: w.status || 'PLANNING',
       notes: w.notes || ''
     });
@@ -5253,6 +5255,22 @@ export const GeneralDashboard: React.FC = () => {
                     <option value="ARCHIVED">Archivado</option>
                   </select>
                 </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-stone-700 mb-1">
+                  Link del Grupo de WhatsApp (botón directo en Portal de Novios)
+                </label>
+                <input
+                  type="url"
+                  value={editFormData.whatsapp_group_url}
+                  onChange={e => setEditFormData({ ...editFormData, whatsapp_group_url: e.target.value })}
+                  placeholder="https://chat.whatsapp.com/..."
+                  className="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-xs focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
+                />
+                <p className="text-[10px] text-stone-500 mt-1">
+                  En WhatsApp abre el grupo → Info del grupo → Invitar vía enlace → Copiar enlace y pégalo aquí.
+                </p>
               </div>
 
               <div>

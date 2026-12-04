@@ -67,6 +67,7 @@ export interface Wedding {
   has_layout_2d?: number | boolean;
   whatsapp_sending_blocked?: number | boolean;
   allow_novios_rsvp?: number | boolean | null;
+  whatsapp_group_url?: string | null;
   updated_at?: string;
   team?: WeddingTeamMember[];
   stats?: WeddingStats;

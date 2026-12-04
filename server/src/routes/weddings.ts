@@ -187,6 +187,19 @@ router.post('/novios-create', authenticateToken, requireRole(['NOVIOS']), (req, 
   const existingIds = new Set<string>(assignedRows.map(r => r.wedding_id));
   if (userRow?.wedding_id) existingIds.add(userRow.wedding_id);
 
+  // Only Planner Virtual accounts can self-create up to 3 events; Coordinación VLB is 1 contracted event
+  const primaryId = userRow?.wedding_id || assignedRows[0]?.wedding_id;
+  if (primaryId) {
+    const primaryWed = db.prepare('SELECT package_type FROM weddings WHERE id = ?').get(primaryId) as any;
+    const pkg = String(primaryWed?.package_type || '').toLowerCase();
+    const isVirtualAccount = !pkg || pkg.includes('virtual') || pkg.includes('autónomo');
+    if (!isVirtualAccount) {
+      return res.status(403).json({
+        error: 'La creación de hasta 3 eventos está incluida únicamente en el plan Planner Virtual.'
+      });
+    }
+  }
+
   if (existingIds.size >= 3) {
     return res.status(403).json({
       error: 'Tu cuenta incluye hasta 3 eventos sin costo adicional.'
@@ -500,7 +513,7 @@ router.put('/:weddingId', authenticateToken, requireWeddingAccess, (req, res) =>
     invitation_type, invitation_url, invitation_pdf_url, invitation_pdf_filename,
     dress_code, no_children, event_type,
     has_whatsapp_rsvp, has_layout_2d, whatsapp_sending_blocked,
-    allow_novios_rsvp,
+    allow_novios_rsvp, whatsapp_group_url,
     expected_updated_at
   } = req.body;
 
@@ -525,7 +538,7 @@ router.put('/:weddingId', authenticateToken, requireWeddingAccess, (req, res) =>
       estimated_guests = ?, status = ?, notes = ?, package_type = ?, floor_plan_url = ?,
       invitation_type = ?, invitation_url = ?, invitation_pdf_url = ?, invitation_pdf_filename = ?,
       dress_code = ?, no_children = ?, event_type = ?,
-      has_whatsapp_rsvp = ?, has_layout_2d = ?, whatsapp_sending_blocked = ?, allow_novios_rsvp = ?, updated_at = ?
+      has_whatsapp_rsvp = ?, has_layout_2d = ?, whatsapp_sending_blocked = ?, allow_novios_rsvp = ?, whatsapp_group_url = ?, updated_at = ?
     WHERE id = ?
   `).run(
     name || wedding.name,
@@ -554,6 +567,7 @@ router.put('/:weddingId', authenticateToken, requireWeddingAccess, (req, res) =>
     allow_novios_rsvp !== undefined
       ? (allow_novios_rsvp === null ? null : (allow_novios_rsvp ? 1 : 0))
       : (wedding.allow_novios_rsvp ?? null),
+    whatsapp_group_url !== undefined ? (String(whatsapp_group_url || '').trim() || null) : (wedding.whatsapp_group_url || null),
     now,
     weddingId
   );
@@ -1064,7 +1078,8 @@ router.get('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
       has_whatsapp_rsvp: Boolean(wedding.has_whatsapp_rsvp),
       has_layout_2d: Boolean(wedding.has_layout_2d),
       is_locked_for_novios: Boolean(wedding.is_locked_for_novios),
-      final_snapshot_at: wedding.final_snapshot_at || null
+      final_snapshot_at: wedding.final_snapshot_at || null,
+      whatsapp_group_url: wedding.whatsapp_group_url || null
     },
     seedFromDb: {
       guests,

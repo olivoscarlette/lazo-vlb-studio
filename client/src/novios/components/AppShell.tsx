@@ -1,10 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Heart, Wallet, Users, CalendarCheck2, Clock, LogOut, CalendarDays, ChevronDown, Check, Sparkles, Plus, Smartphone } from 'lucide-react';
+import { Heart, Wallet, Users, CalendarCheck2, Clock, LogOut, CalendarDays, ChevronDown, Check, Sparkles, Plus, Smartphone, MessageCircle, UserCircle2 } from 'lucide-react';
 import { LazoTab } from '../types/lazo';
 import { useWedding } from '../context/WeddingContext';
 import { useAuth } from '../../context/AuthContext';
 import { Modal } from './Modal';
 import { InstallAppModal } from './InstallAppModal';
+import { UserProfileModal } from '../../components/UserProfileModal';
 
 interface AppShellProps {
   activeTab: LazoTab;
@@ -33,6 +34,7 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
   const [eventsOpen, setEventsOpen] = useState(false);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showInstallModal, setShowInstallModal] = useState(false);
+  const [showProfileModal, setShowProfileModal] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isStandalone, setIsStandalone] = useState(false);
   const [creatingEvent, setCreatingEvent] = useState(false);
@@ -203,11 +205,13 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                   <div className="absolute right-0 mt-2 w-72 bg-white rounded-2xl border border-[#EFE8E1] shadow-xl py-2 z-50">
                     <div className="px-3.5 py-1.5 border-b border-[#F5EFEB] flex items-center justify-between">
                       <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7D6F6B]">
-                        Mis Eventos
+                        {flags.isVirtualNovios ? 'Mis Eventos' : 'Mi Evento'}
                       </span>
-                      <span className="text-[10px] font-medium text-[#C48B81]">
-                        {assignedWeddings.length} de {MAX_NOVIOS_EVENTS}
-                      </span>
+                      {flags.isVirtualNovios && (
+                        <span className="text-[10px] font-medium text-[#C48B81]">
+                          {assignedWeddings.length} de {MAX_NOVIOS_EVENTS}
+                        </span>
+                      )}
                     </div>
                     <div className="py-1 max-h-64 overflow-y-auto">
                       {assignedWeddings.map(ev => {
@@ -239,31 +243,51 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                       })}
                     </div>
 
-                    <div className="pt-1.5 px-2.5 border-t border-[#F5EFEB]">
-                      {remainingEvents > 0 ? (
-                        <button
-                          type="button"
-                          onClick={openCreateEventModal}
-                          className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#F3ECE6] text-left flex items-center gap-2 transition cursor-pointer"
-                        >
-                          <span className="w-6 h-6 rounded-full bg-[#C48B81]/15 text-[#C48B81] flex items-center justify-center shrink-0">
-                            <Plus className="w-3.5 h-3.5" />
-                          </span>
-                          <div className="min-w-0">
-                            <div className="text-xs font-semibold text-[#2B2826]">Crear otro evento</div>
-                            <div className="text-[10px] text-[#7D6F6B]">
-                              Te {remainingEvents === 1 ? 'queda 1 evento incluido' : `quedan ${remainingEvents} eventos incluidos`}
+                    {flags.isVirtualNovios && (
+                      <div className="pt-1.5 px-2.5 border-t border-[#F5EFEB]">
+                        {remainingEvents > 0 ? (
+                          <button
+                            type="button"
+                            onClick={openCreateEventModal}
+                            className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#F3ECE6] text-left flex items-center gap-2 transition cursor-pointer"
+                          >
+                            <span className="w-6 h-6 rounded-full bg-[#C48B81]/15 text-[#C48B81] flex items-center justify-center shrink-0">
+                              <Plus className="w-3.5 h-3.5" />
+                            </span>
+                            <div className="min-w-0">
+                              <div className="text-xs font-semibold text-[#2B2826]">Crear otro evento</div>
+                              <div className="text-[10px] text-[#7D6F6B]">
+                                Te {remainingEvents === 1 ? 'queda 1 evento incluido' : `quedan ${remainingEvents} eventos incluidos`}
+                              </div>
                             </div>
+                          </button>
+                        ) : (
+                          <div className="px-2 py-1.5 text-[11px] text-[#7D6F6B] text-center">
+                            Has utilizado tus {MAX_NOVIOS_EVENTS} eventos incluidos.
                           </div>
-                        </button>
-                      ) : (
-                        <div className="px-2 py-1.5 text-[11px] text-[#7D6F6B] text-center">
-                          Has utilizado tus {MAX_NOVIOS_EVENTS} eventos incluidos.
+                        )}
+                      </div>
+                    )}
+
+                    <div className="pt-1.5 mt-1.5 px-2.5 border-t border-[#F5EFEB] space-y-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEventsOpen(false);
+                          setShowProfileModal(true);
+                        }}
+                        className="w-full px-3 py-2 rounded-xl hover:bg-[#FAF8F5] text-left flex items-center gap-2 transition cursor-pointer"
+                      >
+                        <span className="w-6 h-6 rounded-full bg-[#EFE8E1] text-[#5A524C] flex items-center justify-center shrink-0">
+                          <UserCircle2 className="w-3.5 h-3.5" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-xs font-medium text-[#2B2826]">Mi cuenta y contraseña</div>
+                          <div className="text-[10px] text-[#7D6F6B]">Actualiza tu contraseña o datos</div>
                         </div>
-                      )}
-                    </div>
-                    {!isStandalone && (
-                      <div className="pt-1.5 mt-1.5 px-2.5 border-t border-[#F5EFEB]">
+                      </button>
+
+                      {!isStandalone && (
                         <button
                           type="button"
                           onClick={() => {
@@ -280,12 +304,32 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                             <div className="text-[10px] text-[#7D6F6B]">Mini guía para iPhone y Android</div>
                           </div>
                         </button>
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </div>
                 )}
               </div>
             )}
+            {!flags.isVirtualNovios && flags.whatsappGroupUrl && (
+              <a
+                href={flags.whatsappGroupUrl}
+                target="_blank"
+                rel="noreferrer"
+                title="Abrir nuestro grupo de WhatsApp con tu coordinadora"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#E8F1E9] hover:bg-[#D8E7DA] text-[#354B38] border border-[#D3E3D5] text-xs font-semibold transition shrink-0"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Grupo WhatsApp</span>
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={() => setShowProfileModal(true)}
+              title="Mi cuenta y cambiar contraseña"
+              className="p-2 rounded-full text-[#7D6F6B] hover:text-[#2B2826] hover:bg-white border border-transparent hover:border-[#EFE8E1] transition cursor-pointer"
+            >
+              <UserCircle2 className="w-4 h-4" />
+            </button>
             {!isStandalone && (
               <button
                 type="button"
@@ -462,6 +506,12 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
         onClose={() => setShowInstallModal(false)}
         deferredPrompt={deferredPrompt}
         onTriggerNativeInstall={handleTriggerNativeInstall}
+      />
+
+      {/* Mi Cuenta y Cambio de Contraseña para Novios */}
+      <UserProfileModal
+        isOpen={showProfileModal}
+        onClose={() => setShowProfileModal(false)}
       />
     </div>
   );
