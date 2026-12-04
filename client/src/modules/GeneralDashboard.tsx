@@ -8,7 +8,7 @@ import {
   Database, History, Download, Upload, Trash2, CheckCircle2, Edit3,
   FileSpreadsheet, RefreshCw, Save, X, MessageSquare, Bell, BellRing, LogOut,
   FileText, LayoutGrid, PanelLeftClose, PanelLeft, ChevronDown,
-  Users, Phone, Mail, ExternalLink, Laptop, Heart, ArrowUpRight, UserCheck, Archive
+  Users, Phone, Mail, ExternalLink, Laptop, Heart, ArrowUpRight, UserCheck, Archive, Copy, Check
 } from 'lucide-react';
 import { WhatsAppHubModule } from './WhatsAppHubModule';
 import { CalendarioModule } from './CalendarioModule';
@@ -92,6 +92,88 @@ export const GeneralDashboard: React.FC = () => {
   });
   const [userError, setUserError] = useState('');
   const [sendingWelcomeId, setSendingWelcomeId] = useState<string | null>(null);
+  const [shareAccessData, setShareAccessData] = useState<{
+    name: string;
+    email: string;
+    phone?: string;
+    role: User['role'];
+    password?: string;
+    weddingName?: string;
+  } | null>(null);
+  const [copiedAccessMsg, setCopiedAccessMsg] = useState(false);
+
+  const buildWelcomeAccessMessage = (info: {
+    name: string;
+    email: string;
+    role: User['role'];
+    password?: string;
+    weddingName?: string;
+  }) => {
+    const appUrl = typeof window !== 'undefined' ? window.location.origin : 'https://lazostudio.mx';
+    const firstName = (info.name || '').trim().split(/\s+/)[0] || 'Hola';
+    const pwdLine = info.password
+      ? `🔑 Contraseña temporal: ${info.password}`
+      : `🔑 Usa tu contraseña actual (si no la recuerdas, da clic en "¿Olvidaste tu contraseña?")`;
+
+    if (info.role === 'NOVIOS') {
+      const eventLine = info.weddingName ? ` para *${info.weddingName}*` : '';
+      return (
+        `¡Hola ${firstName}! ✨\n\n` +
+        `Ya está listo tu acceso privado a *LAZO by Viva la Bride*${eventLine}.\n\n` +
+        `Desde aquí podrás ver tu checklist, lista de invitados, acomodo de mesas, minuto a minuto y presupuesto en tiempo real:\n\n` +
+        `🌐 Entra aquí: ${appUrl}\n` +
+        `📧 Correo: ${info.email}\n` +
+        `${pwdLine}\n\n` +
+        `Cualquier duda, aquí estoy para apoyarte.`
+      );
+    }
+
+    const roleLabel = info.role === 'COORDINADOR' ? 'Coordinación' : info.role === 'STAFF' ? 'Staff' : 'Equipo';
+    return (
+      `¡Hola ${firstName}! ✨\n\n` +
+      `Ya tienes activo tu acceso de *${roleLabel}* en *LAZO — Viva la Bride*.\n\n` +
+      `🌐 Entra aquí: ${appUrl}\n` +
+      `📧 Correo: ${info.email}\n` +
+      `${pwdLine}\n\n` +
+      `Ya tienes asignados tus eventos listos para operar (incluyendo Modo Día de la Boda y Escáner QR).`
+    );
+  };
+
+  const buildWhatsAppAccessUrl = (info: {
+    name: string;
+    email: string;
+    phone?: string;
+    role: User['role'];
+    password?: string;
+    weddingName?: string;
+  }) => {
+    let cleaned = (info.phone || '').replace(/\D/g, '');
+    if (cleaned.length === 10) cleaned = '52' + cleaned;
+    if (cleaned.length === 13 && cleaned.startsWith('521')) cleaned = '52' + cleaned.slice(3);
+    const text = buildWelcomeAccessMessage(info);
+    return cleaned
+      ? `https://wa.me/${cleaned}?text=${encodeURIComponent(text)}`
+      : `https://wa.me/?text=${encodeURIComponent(text)}`;
+  };
+
+  const handleCopyAccessMessage = async (text: string) => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      setCopiedAccessMsg(true);
+      setTimeout(() => setCopiedAccessMsg(false), 2000);
+    } catch {}
+  };
 
   // Segmentación y filtros de Usuarios & Accesos
   const [userFilterSegment, setUserFilterSegment] = useState<'ALL' | 'EQUIPO' | 'NOVIOS_VLB' | 'NOVIOS_VIRTUAL'>('ALL');
@@ -531,9 +613,25 @@ export const GeneralDashboard: React.FC = () => {
       if (!res.ok) {
         throw new Error(data.error || 'Error al guardar usuario.');
       }
+      const savedSnapshot = {
+        name: userForm.name,
+        email: userForm.email,
+        phone: userForm.phone,
+        role: userForm.role,
+        password: userForm.password ? userForm.password : undefined,
+        weddingName:
+          userForm.role === 'NOVIOS'
+            ? weddings.find(w => w.id === userForm.wedding_id)?.name
+            : undefined
+      };
+      const shouldOfferShare = !editingUser || Boolean(userForm.password);
       setShowUserModal(false);
       await fetchUsers();
       await fetchWeddings();
+      if (shouldOfferShare) {
+        setCopiedAccessMsg(false);
+        setShareAccessData(savedSnapshot);
+      }
     } catch (err: any) {
       setUserError(err.message);
     }
@@ -2984,6 +3082,25 @@ export const GeneralDashboard: React.FC = () => {
 
                                   <button
                                     type="button"
+                                    onClick={() => {
+                                      setCopiedAccessMsg(false);
+                                      setShareAccessData({
+                                        name: u.name,
+                                        email: u.email,
+                                        phone: u.phone,
+                                        role: u.role,
+                                        weddingName: linkedWedding?.name
+                                      });
+                                    }}
+                                    title="Copiar o enviar mensaje de acceso por WhatsApp"
+                                    className="inline-flex items-center space-x-1 text-[#354B38] hover:text-[#243526] bg-[#E8F1E9] hover:bg-[#D7E6D9] font-semibold px-2.5 py-1 rounded-lg border border-[#D3E3D5] transition cursor-pointer"
+                                  >
+                                    <MessageSquare className="w-3.5 h-3.5" />
+                                    <span>WhatsApp</span>
+                                  </button>
+
+                                  <button
+                                    type="button"
                                     onClick={() => handleResendWelcome(u)}
                                     disabled={sendingWelcomeId === u.id}
                                     title="Enviar o reenviar correo de bienvenida y accesos (con copia de respaldo a Lazo Studio Monterrey)"
@@ -5165,6 +5282,60 @@ export const GeneralDashboard: React.FC = () => {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal: Compartir Acceso Privado por WhatsApp o Copiar */}
+      {shareAccessData && (
+        <div className="fixed inset-0 z-50 bg-[#2B2826]/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="w-full max-w-lg bg-white rounded-3xl border border-[#EFE8E1] shadow-2xl overflow-hidden">
+            <div className="px-6 py-4 bg-[#FAF8F5] border-b border-[#EFE8E1] flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-2xl bg-[#E8F1E9] border border-[#D3E3D5] flex items-center justify-center">
+                  <MessageSquare className="w-4 h-4 text-[#354B38]" />
+                </div>
+                <div>
+                  <h3 className="font-novios text-xl text-[#2B2826]">Acceso listo para enviar</h3>
+                  <p className="text-xs text-[#7D6F6B]">
+                    {shareAccessData.name} · {shareAccessData.email}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShareAccessData(null)}
+                className="w-8 h-8 rounded-full hover:bg-[#EFE8E1] flex items-center justify-center text-[#6B5D59] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-4">
+              <div className="rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] p-4 text-xs text-[#2B2826] whitespace-pre-line leading-relaxed font-sans">
+                {buildWelcomeAccessMessage(shareAccessData)}
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                <a
+                  href={buildWhatsAppAccessUrl(shareAccessData)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex-1 py-2.5 px-4 rounded-xl bg-[#354B38] hover:bg-[#2A3D2C] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition shadow-xs"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  <span>Enviar por WhatsApp</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopyAccessMessage(buildWelcomeAccessMessage(shareAccessData))}
+                  className="flex-1 py-2.5 px-4 rounded-xl bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border border-[#E8DED6] text-xs font-semibold inline-flex items-center justify-center gap-2 transition cursor-pointer"
+                >
+                  {copiedAccessMsg ? <Check className="w-4 h-4 text-emerald-700" /> : <Copy className="w-4 h-4 text-[#C48B81]" />}
+                  <span>{copiedAccessMsg ? 'Mensaje copiado' : 'Copiar mensaje'}</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}
