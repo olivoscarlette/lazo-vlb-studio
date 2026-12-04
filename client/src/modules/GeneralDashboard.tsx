@@ -2210,8 +2210,8 @@ export const GeneralDashboard: React.FC = () => {
                               <div>
                                 {/* Header: Square 1:1 Editorial Photo/Monogram + Couple Name + Actions */}
                                 <div className="flex items-start justify-between gap-3 mb-4">
-                                  <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                                    <div className="w-16 h-16 rounded-2xl bg-[#F6F1EC] border border-[#EFE8E1] overflow-hidden shrink-0 flex items-center justify-center shadow-2xs">
+                                  <div className="flex items-center gap-4 min-w-0 flex-1">
+                                    <div className="w-24 h-24 rounded-2xl bg-[#F6F1EC] border border-[#EFE8E1] overflow-hidden shrink-0 flex items-center justify-center shadow-2xs">
                                       {w.cover_photo_url ? (
                                         <img
                                           src={w.cover_photo_url}
@@ -2220,7 +2220,7 @@ export const GeneralDashboard: React.FC = () => {
                                           style={{ objectPosition: w.cover_photo_position || 'center 35%' }}
                                         />
                                       ) : (
-                                        <span className="font-editorial text-lg tracking-[0.08em] text-[#7D6A63]/85 select-none">
+                                        <span className="font-editorial text-xl tracking-[0.08em] text-[#7D6A63]/85 select-none">
                                           {monogram}
                                         </span>
                                       )}
@@ -2351,8 +2351,8 @@ export const GeneralDashboard: React.FC = () => {
                               <div>
                                 {/* Header: Square 1:1 Editorial Photo/Monogram + Couple Name + Actions */}
                                 <div className="flex items-start justify-between gap-3 mb-4">
-                                  <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                                    <div className="w-16 h-16 rounded-2xl bg-[#F6F1EC] border border-[#EFE8E1] overflow-hidden shrink-0 flex items-center justify-center shadow-2xs">
+                                  <div className="flex items-center gap-4 min-w-0 flex-1">
+                                    <div className="w-24 h-24 rounded-2xl bg-[#F6F1EC] border border-[#EFE8E1] overflow-hidden shrink-0 flex items-center justify-center shadow-2xs">
                                       {w.cover_photo_url ? (
                                         <img
                                           src={w.cover_photo_url}
@@ -2361,7 +2361,7 @@ export const GeneralDashboard: React.FC = () => {
                                           style={{ objectPosition: w.cover_photo_position || 'center 35%' }}
                                         />
                                       ) : (
-                                        <span className="font-editorial text-lg tracking-[0.08em] text-[#7D6A63]/85 select-none">
+                                        <span className="font-editorial text-xl tracking-[0.08em] text-[#7D6A63]/85 select-none">
                                           {monogram}
                                         </span>
                                       )}
