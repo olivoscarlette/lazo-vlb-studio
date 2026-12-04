@@ -25,8 +25,14 @@ async function sendFinalEventCardAndInvitation(guest: any, weddingId: string, ph
   const formattedDate = formatWeddingDateHuman(wedding.wedding_date);
   const places = guest.confirmed_places || (1 + (guest.companion_count || 0));
 
+  const rawEventType = (wedding.event_type || '').trim();
+  const isNonWeddingEvent = Boolean(rawEventType && !rawEventType.toLowerCase().includes('boda'));
+  const eventHeading = isNonWeddingEvent
+    ? `${rawEventType} · *${coupleNames}*`
+    : `Boda *${coupleNames}*`;
+
   let summary = `ASISTENCIA CONFIRMADA\n\n` +
-    `Boda *${coupleNames}*\n` +
+    `${eventHeading}\n` +
     `${formattedDate}\n\n`;
 
   const formatVenueTime = (venue?: string, time?: string) => {

@@ -1281,8 +1281,20 @@ export const GeneralDashboard: React.FC = () => {
       (w.package_type.toLowerCase().includes('virtual') || w.package_type.toLowerCase().includes('autónomo'))
     );
 
+  const isPastGracePeriod = (w: Wedding) => {
+    if (!w.wedding_date) return false;
+    const match = String(w.wedding_date).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!match) return false;
+    const eventDate = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    if (isNaN(eventDate.getTime())) return false;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const diffDays = Math.floor((today.getTime() - eventDate.getTime()) / (1000 * 60 * 60 * 24));
+    return diffDays > 7;
+  };
+
   const isArchivedWedding = (w: Wedding) =>
-    w.status === 'ARCHIVED' || w.status === 'CANCELLED';
+    w.status === 'ARCHIVED' || w.status === 'CANCELLED' || w.status === 'COMPLETED' || isPastGracePeriod(w);
 
   const activeWeddings = weddings.filter(w => !isArchivedWedding(w));
   const archivedWeddings = weddings.filter(w => isArchivedWedding(w));

@@ -232,6 +232,10 @@ Al llegar a la recepción, el equipo de coordinación de Viva la Bride estará l
 
     let reminderTemplate = (wedding.reminder_template_text || this.DEFAULT_REMINDER_TEMPLATE)
       .replace(/Viva la Bride Studio/gi, 'Viva la Bride');
+    const rawEvtType = (wedding.event_type || '').trim();
+    if (rawEvtType && !rawEvtType.toLowerCase().includes('boda') && !wedding.reminder_template_text) {
+      reminderTemplate = reminderTemplate.replace(/Boda \*\{\{Novios\}\}\*/gi, `${rawEvtType} · *{{Novios}}*`);
+    }
     if (reminderTemplate && !reminderTemplate.includes('*{{Novios}}*')) {
       reminderTemplate = reminderTemplate.replace(/Boda\s+(?!\*)\{\{Novios\}\}(?!\*)/gi, 'Boda *{{Novios}}*');
       reminderTemplate = reminderTemplate.replace(/Ceremonia:\s*(?!\*)\{\{Ceremonia\}\}(?!\*)/gi, 'Ceremonia: *{{Ceremonia}}*');

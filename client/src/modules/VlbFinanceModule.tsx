@@ -638,12 +638,8 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
     }));
 
     try {
-      const res = await fetch(`/api/vlb/finance/settlements/${settlementId}/payout-toggle`, {
+      const res = await apiFetch(`/api/vlb/finance/settlements/${settlementId}/payout-toggle`, {
         method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${localStorage.getItem('token') || ''}`
-        },
         body: JSON.stringify({ target, paid: newStatus, personName })
       });
       if (res.ok) {
@@ -655,10 +651,10 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
           }
         }
       } else {
-        fetchSettlements();
+        loadData();
       }
     } catch {
-      fetchSettlements();
+      loadData();
     }
   };
 

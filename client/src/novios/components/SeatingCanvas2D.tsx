@@ -1637,7 +1637,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                 {clipboard && (
                   <button
                     type="button"
-                    onClick={handlePasteClipboard}
+                    onClick={() => handlePasteClipboard()}
                     className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#2B2826] text-white text-[11px] font-medium cursor-pointer"
                   >
                     <ClipboardPaste className="w-3 h-3 text-[#C48B81]" />

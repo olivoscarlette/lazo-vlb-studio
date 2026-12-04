@@ -1069,7 +1069,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
       if (!res.ok) throw new Error('Error al eliminar el pago.');
       showToast('Pago eliminado y saldos recalculados.');
       if (selectedOrder) {
-        handleOpenOrderDrawer(selectedOrder);
+        handleOpenOrderDetail(selectedOrder);
       }
       loadData();
     } catch (err: any) {
@@ -1084,7 +1084,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
       if (!res.ok) throw new Error('Error al eliminar el documento.');
       showToast('Documento eliminado.');
       if (selectedOrder) {
-        handleOpenOrderDrawer(selectedOrder);
+        handleOpenOrderDetail(selectedOrder);
       }
     } catch (err: any) {
       showToast(err.message, 'error');
