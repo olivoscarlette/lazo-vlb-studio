@@ -144,7 +144,7 @@ export const ProveedoresPagosModule: React.FC = () => {
       return {
         status: 'SIN_FECHA',
         label: 'Sin fecha límite',
-        badgeClass: 'text-[#8E807A] bg-[#F9F6F2] border-[#EFE8E1]'
+        badgeClass: 'text-[#8E807A] bg-[#F9F6F2] border-[#ECE2E4]'
       };
     }
     try {
@@ -175,14 +175,14 @@ export const ProveedoresPagosModule: React.FC = () => {
         return {
           status: 'PROXIMO',
           label: `⏳ Vence en ${diffDays} ${diffDays === 1 ? 'día' : 'días'}`,
-          badgeClass: 'bg-[#F5EFEB] text-[#7D6F6B] border-[#EFE8E1] font-semibold',
+          badgeClass: 'bg-[#F5EFEB] text-[#8C767E] border-[#ECE2E4] font-semibold',
           isAlert: true
         };
       }
       return {
         status: 'EN_TIEMPO',
         label: dueDate,
-        badgeClass: 'bg-[#EFE8DE] text-[#4A3F3C] border-[#EFE8E1]'
+        badgeClass: 'bg-[#EFE8DE] text-[#4A3F3C] border-[#ECE2E4]'
       };
     } catch {
       return {
@@ -335,7 +335,7 @@ export const ProveedoresPagosModule: React.FC = () => {
           <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#8A7E72]">
             Equipo Creativo & Finanzas
           </span>
-          <h2 className="font-novios text-3xl sm:text-4xl text-[#2B2826] mt-1 tracking-tight">
+          <h2 className="font-novios text-3xl sm:text-4xl text-[#4E3841] mt-1 tracking-tight">
             Proveedores & Presupuesto
           </h2>
           <p className="text-xs sm:text-sm text-[#8A7E72] mt-1.5 leading-relaxed font-light">
@@ -346,7 +346,7 @@ export const ProveedoresPagosModule: React.FC = () => {
         <div className="flex items-center space-x-2.5">
           <button
             onClick={handleOpenAddPayment}
-            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-[#FAF8F5] text-[#2B2826] text-xs font-medium rounded-full border border-[#EFE8E1] transition shadow-2xs cursor-pointer"
+            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-[#FAF7F6] text-[#4E3841] text-xs font-medium rounded-full border border-[#ECE2E4] transition shadow-2xs cursor-pointer"
           >
             <DollarSign className="w-3.5 h-3.5 text-[#6E8C70]" />
             <span>Registrar Pago</span>
@@ -364,16 +364,16 @@ export const ProveedoresPagosModule: React.FC = () => {
       {/* Financial Summary: 3 tarjetas de métricas editoriales */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
         {/* Card 01: Inversión Total */}
-        <div className="bg-[#FAF8F5] rounded-2xl p-6 border border-[#EFE8E1] shadow-2xs flex flex-col justify-between">
+        <div className="bg-[#FAF7F6] rounded-2xl p-6 border border-[#ECE2E4] shadow-2xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#8A7E72]">
               01 / Inversión Estimada
             </span>
-            <div className="w-7 h-7 rounded-full bg-white border border-[#EFE8E1] flex items-center justify-center text-[#8A7E72]">
+            <div className="w-7 h-7 rounded-full bg-white border border-[#ECE2E4] flex items-center justify-center text-[#8A7E72]">
               <DollarSign className="w-3.5 h-3.5 text-[#C48B81]" />
             </div>
           </div>
-          <div className="font-novios text-3xl sm:text-4xl text-[#2B2826] tracking-tight">
+          <div className="font-novios text-3xl sm:text-4xl text-[#4E3841] tracking-tight">
             ${financialSummary.costo_real.toLocaleString()}
           </div>
           <div className="text-xs text-[#8A7E72] mt-3 font-light">
@@ -382,12 +382,12 @@ export const ProveedoresPagosModule: React.FC = () => {
         </div>
 
         {/* Card 02: Total Liquidado */}
-        <div className="bg-[#FAF8F5] rounded-2xl p-6 border border-[#EFE8E1] shadow-2xs flex flex-col justify-between">
+        <div className="bg-[#FAF7F6] rounded-2xl p-6 border border-[#ECE2E4] shadow-2xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#577355]">
               02 / Total Liquidado
             </span>
-            <div className="w-7 h-7 rounded-full bg-white border border-[#EFE8E1] flex items-center justify-center text-[#577355]">
+            <div className="w-7 h-7 rounded-full bg-white border border-[#ECE2E4] flex items-center justify-center text-[#577355]">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#6E8C70]" />
             </div>
           </div>
@@ -400,12 +400,12 @@ export const ProveedoresPagosModule: React.FC = () => {
         </div>
 
         {/* Card 03: Saldo Pendiente */}
-        <div className="bg-[#FAF8F5] rounded-2xl p-6 border border-[#EFE8E1] shadow-2xs flex flex-col justify-between">
+        <div className="bg-[#FAF7F6] rounded-2xl p-6 border border-[#ECE2E4] shadow-2xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#A86B60]">
               03 / Compromisos Pendientes
             </span>
-            <div className="w-7 h-7 rounded-full bg-white border border-[#EFE8E1] flex items-center justify-center text-[#A86B60]">
+            <div className="w-7 h-7 rounded-full bg-white border border-[#ECE2E4] flex items-center justify-center text-[#A86B60]">
               <Clock className="w-3.5 h-3.5 text-[#C48B81]" />
             </div>
           </div>
@@ -446,7 +446,7 @@ export const ProveedoresPagosModule: React.FC = () => {
                       key={v.id}
                       className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-[#EAD2D0] shadow-2xs"
                     >
-                      <span className="font-bold text-[#2B2826]">{v.name}:</span>
+                      <span className="font-bold text-[#4E3841]">{v.name}:</span>
                       <span className="text-[#A86B60]">${(v.saldo_restante || 0).toLocaleString()}</span>
                       <span className={`text-[10px] px-2 py-0.5 rounded-full ${status.badgeClass}`}>
                         {status.label}
@@ -478,11 +478,11 @@ export const ProveedoresPagosModule: React.FC = () => {
       })()}
 
       {/* Vendors List Section */}
-      <div className="bg-[#FFFFFF] rounded-2xl p-6 border border-[#EFE8E1] shadow-xs space-y-5">
+      <div className="bg-[#FFFFFF] rounded-2xl p-6 border border-[#ECE2E4] shadow-xs space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#8A7E72]">Directorio de Artistas & Aliados</span>
-            <h3 className="font-novios text-2xl text-[#2B2826] mt-0.5">Lista de Proveedores</h3>
+            <h3 className="font-novios text-2xl text-[#4E3841] mt-0.5">Lista de Proveedores</h3>
           </div>
 
           {/* Filtro de Ubicación */}
@@ -491,8 +491,8 @@ export const ProveedoresPagosModule: React.FC = () => {
               onClick={() => setLocationFilter('TODAS')}
               className={`px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                 locationFilter === 'TODAS'
-                  ? 'bg-[#2B2826] text-white shadow-2xs'
-                  : 'bg-[#FAF8F5] text-[#8A7E72] hover:bg-[#EFE8E1] hover:text-[#2B2826] border border-[#EFE8E1]'
+                  ? 'bg-[#8F606A] text-white shadow-2xs'
+                  : 'bg-[#FAF7F6] text-[#8A7E72] hover:bg-[#F2E8EA] hover:text-[#4E3841] border border-[#ECE2E4]'
               }`}
             >
               Todas ({vendors.length})
@@ -501,8 +501,8 @@ export const ProveedoresPagosModule: React.FC = () => {
               onClick={() => setLocationFilter('CIVIL')}
               className={`px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                 locationFilter === 'CIVIL'
-                  ? 'bg-[#2B2826] text-white shadow-2xs'
-                  : 'bg-[#FAF8F5] text-[#8A7E72] hover:bg-[#EFE8E1] hover:text-[#2B2826] border border-[#EFE8E1]'
+                  ? 'bg-[#8F606A] text-white shadow-2xs'
+                  : 'bg-[#FAF7F6] text-[#8A7E72] hover:bg-[#F2E8EA] hover:text-[#4E3841] border border-[#ECE2E4]'
               }`}
             >
               Civil ({vendors.filter(v => v.locations?.some(l => l.toUpperCase().includes('CIVIL'))).length})
@@ -511,8 +511,8 @@ export const ProveedoresPagosModule: React.FC = () => {
               onClick={() => setLocationFilter('RECEPCIÓN')}
               className={`px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                 locationFilter === 'RECEPCIÓN'
-                  ? 'bg-[#2B2826] text-white shadow-2xs'
-                  : 'bg-[#FAF8F5] text-[#8A7E72] hover:bg-[#EFE8E1] hover:text-[#2B2826] border border-[#EFE8E1]'
+                  ? 'bg-[#8F606A] text-white shadow-2xs'
+                  : 'bg-[#FAF7F6] text-[#8A7E72] hover:bg-[#F2E8EA] hover:text-[#4E3841] border border-[#ECE2E4]'
               }`}
             >
               Recepción ({vendors.filter(v => v.locations?.some(l => l.toUpperCase().includes('RECEPCI') || l.toUpperCase().includes('BODA'))).length})
@@ -521,8 +521,8 @@ export const ProveedoresPagosModule: React.FC = () => {
               onClick={() => setLocationFilter('GENERAL')}
               className={`px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                 locationFilter === 'GENERAL'
-                  ? 'bg-[#2B2826] text-white shadow-2xs'
-                  : 'bg-[#FAF8F5] text-[#8A7E72] hover:bg-[#EFE8E1] hover:text-[#2B2826] border border-[#EFE8E1]'
+                  ? 'bg-[#8F606A] text-white shadow-2xs'
+                  : 'bg-[#FAF7F6] text-[#8A7E72] hover:bg-[#F2E8EA] hover:text-[#4E3841] border border-[#ECE2E4]'
               }`}
             >
               General ({vendors.filter(v => !v.locations?.length || v.locations?.some(l => l.toUpperCase().includes('GENERAL'))).length})
@@ -536,11 +536,11 @@ export const ProveedoresPagosModule: React.FC = () => {
           </div>
         ) : vendors.length === 0 ? (
           /* Empty State estilo Concierge de Lujo */
-          <div className="py-12 sm:py-16 px-4 text-center flex flex-col items-center justify-center bg-[#FAF8F5] rounded-xl border border-[#EFE8E1]/80 my-2">
-            <div className="w-14 h-14 rounded-full bg-white border border-[#EFE8E1] shadow-2xs flex items-center justify-center mb-4 text-[#C48B81]">
+          <div className="py-12 sm:py-16 px-4 text-center flex flex-col items-center justify-center bg-[#FAF7F6] rounded-xl border border-[#ECE2E4]/80 my-2">
+            <div className="w-14 h-14 rounded-full bg-white border border-[#ECE2E4] shadow-2xs flex items-center justify-center mb-4 text-[#C48B81]">
               <Sparkles className="w-6 h-6" />
             </div>
-            <h4 className="font-novios text-2xl text-[#2B2826] font-normal">
+            <h4 className="font-novios text-2xl text-[#4E3841] font-normal">
               Tu equipo de ensueño comienza aquí
             </h4>
             <p className="text-xs sm:text-sm text-[#8A7E72] max-w-md mt-2 font-light leading-relaxed">
@@ -555,7 +555,7 @@ export const ProveedoresPagosModule: React.FC = () => {
             </button>
 
             {/* Sugerencias de Inicio Rápido */}
-            <div className="mt-8 pt-6 border-t border-[#EFE8E1]/60 w-full max-w-lg">
+            <div className="mt-8 pt-6 border-t border-[#ECE2E4]/60 w-full max-w-lg">
               <span className="text-[10px] uppercase tracking-[0.16em] font-medium text-[#8A7E72] block mb-3">
                 Sugerencias de inicio rápido
               </span>
@@ -585,7 +585,7 @@ export const ProveedoresPagosModule: React.FC = () => {
                       setVendorError('');
                       setShowVendorModal(true);
                     }}
-                    className="px-3.5 py-1.5 rounded-full text-xs bg-white hover:bg-[#F4EFEA] text-[#5A524C] border border-[#EFE8E1] transition shadow-2xs cursor-pointer font-light"
+                    className="px-3.5 py-1.5 rounded-full text-xs bg-white hover:bg-[#F4EFEA] text-[#5A524C] border border-[#ECE2E4] transition shadow-2xs cursor-pointer font-light"
                   >
                     {chip.label}
                   </button>
@@ -601,7 +601,7 @@ export const ProveedoresPagosModule: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#FAF8F5] border-b border-[#EFE8E1] text-[11px] font-semibold uppercase tracking-wider text-[#8A7E72]">
+                <tr className="bg-[#FAF7F6] border-b border-[#ECE2E4] text-[11px] font-semibold uppercase tracking-wider text-[#8A7E72]">
                   <th className="py-2.5 px-3 whitespace-nowrap">PROVEEDOR</th>
                   <th className="py-2.5 px-3 whitespace-nowrap">CATEGORÍA</th>
                   <th className="py-2.5 px-3 whitespace-nowrap">TELÉFONO</th>
@@ -621,7 +621,7 @@ export const ProveedoresPagosModule: React.FC = () => {
                       <td className="py-2.5 px-3 whitespace-nowrap">
                         <div
                           onClick={() => handleOpenEditVendor(v)}
-                          className="cursor-pointer font-bold text-[#2B2826] hover:text-[#C48B81] inline-flex items-center space-x-1 whitespace-nowrap transition"
+                          className="cursor-pointer font-bold text-[#4E3841] hover:text-[#C48B81] inline-flex items-center space-x-1 whitespace-nowrap transition"
                           title="Clic para editar información"
                         >
                           <span className="underline decoration-[#EFE8E1] decoration-1 underline-offset-4">{v.name}</span>
@@ -641,7 +641,7 @@ export const ProveedoresPagosModule: React.FC = () => {
                         )}
                       </td>
                       <td className="py-2.5 px-3 whitespace-nowrap">
-                        <span className="inline-flex items-center bg-[#FAF8F5] text-[#5A524C] px-2 py-0.5 rounded-md text-[11px] font-medium border border-[#EFE8E1] whitespace-nowrap shrink-0">
+                        <span className="inline-flex items-center bg-[#FAF7F6] text-[#5A524C] px-2 py-0.5 rounded-md text-[11px] font-medium border border-[#ECE2E4] whitespace-nowrap shrink-0">
                           {v.type}
                         </span>
                       </td>
@@ -667,7 +667,7 @@ export const ProveedoresPagosModule: React.FC = () => {
                                   ? 'bg-[#F7EDEB] text-[#C48B81] border border-[#ECD9D5]'
                                   : loc === 'IGLESIA'
                                   ? 'bg-[#FAF3E8] text-[#7C5824] border border-[#E8D7B8]'
-                                  : 'bg-[#FAF8F5] text-[#5A524C] border border-[#EFE8E1]'
+                                  : 'bg-[#FAF7F6] text-[#5A524C] border border-[#ECE2E4]'
                               }`}
                             >
                               {loc}
@@ -684,7 +684,7 @@ export const ProveedoresPagosModule: React.FC = () => {
                           <span className="text-xs text-[#8A7E72] italic">Sin definir</span>
                         )}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-semibold text-[#2B2826] whitespace-nowrap">
+                      <td className="py-2.5 px-3 text-right font-semibold text-[#4E3841] whitespace-nowrap">
                         ${v.costo_real.toLocaleString()}
                       </td>
                       <td className="py-2.5 px-3 text-right font-semibold text-[#2B5235] whitespace-nowrap">
@@ -712,11 +712,11 @@ export const ProveedoresPagosModule: React.FC = () => {
       </div>
 
       {/* Payments Ledger Section */}
-      <div className="bg-white rounded-2xl p-6 border border-[#EFE8E1] shadow-xs space-y-4">
+      <div className="bg-white rounded-2xl p-6 border border-[#ECE2E4] shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div>
             <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#8A7E72]">Cronograma de Liquidación</span>
-            <h3 className="font-novios text-2xl text-[#2B2826] mt-0.5">Historial de Liquidaciones & Anticipos</h3>
+            <h3 className="font-novios text-2xl text-[#4E3841] mt-0.5">Historial de Liquidaciones & Anticipos</h3>
           </div>
           <span className="text-xs text-[#8A7E72] font-light">
             {payments.length === 0 ? 'Sin registros' : `${payments.length} ${payments.length === 1 ? 'pago registrado' : 'pagos registrados'}`}
@@ -724,11 +724,11 @@ export const ProveedoresPagosModule: React.FC = () => {
         </div>
 
         {payments.length === 0 ? (
-          <div className="py-10 px-4 text-center flex flex-col items-center justify-center bg-[#FAF8F5] rounded-xl border border-[#EFE8E1]/80 my-2">
-            <div className="w-10 h-10 rounded-full bg-white border border-[#EFE8E1] flex items-center justify-center mb-3 text-[#6E8C70]">
+          <div className="py-10 px-4 text-center flex flex-col items-center justify-center bg-[#FAF7F6] rounded-xl border border-[#ECE2E4]/80 my-2">
+            <div className="w-10 h-10 rounded-full bg-white border border-[#ECE2E4] flex items-center justify-center mb-3 text-[#6E8C70]">
               <DollarSign className="w-5 h-5" />
             </div>
-            <h4 className="font-novios text-lg text-[#2B2826] font-normal">
+            <h4 className="font-novios text-lg text-[#4E3841] font-normal">
               Bitácora contable automática
             </h4>
             <p className="text-xs text-[#8A7E72] max-w-md mt-1.5 font-light leading-relaxed">
@@ -736,7 +736,7 @@ export const ProveedoresPagosModule: React.FC = () => {
             </p>
             <button
               onClick={handleOpenAddPayment}
-              className="mt-4 inline-flex items-center space-x-1.5 px-4 py-2 bg-white hover:bg-[#F4EFEA] text-[#2B2826] text-xs font-medium rounded-full border border-[#EFE8E1] transition shadow-2xs cursor-pointer"
+              className="mt-4 inline-flex items-center space-x-1.5 px-4 py-2 bg-white hover:bg-[#F4EFEA] text-[#4E3841] text-xs font-medium rounded-full border border-[#ECE2E4] transition shadow-2xs cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5 text-[#6E8C70]" />
               <span>Registrar Primer Pago</span>
@@ -746,7 +746,7 @@ export const ProveedoresPagosModule: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#FAF8F5] border-b border-[#EFE8E1] text-[11px] font-semibold uppercase tracking-wider text-[#8A7E72]">
+                <tr className="bg-[#FAF7F6] border-b border-[#ECE2E4] text-[11px] font-semibold uppercase tracking-wider text-[#8A7E72]">
                   <th className="py-3 px-4 whitespace-nowrap">FECHA</th>
                   <th className="py-3 px-4 whitespace-nowrap">CONCEPTO</th>
                   <th className="py-3 px-4 whitespace-nowrap">PROVEEDOR ASOCIADO</th>
@@ -759,11 +759,11 @@ export const ProveedoresPagosModule: React.FC = () => {
               <tbody className="divide-y divide-[#FAF8F5] text-sm">
                 {payments.map(p => (
                   <tr key={p.id} className="hover:bg-[#FCFAF7] transition">
-                    <td className="py-3 px-4 font-medium text-[#2B2826] whitespace-nowrap">{p.payment_date}</td>
-                    <td className="py-3 px-4 font-semibold text-[#2B2826] whitespace-nowrap">{p.concept}</td>
+                    <td className="py-3 px-4 font-medium text-[#4E3841] whitespace-nowrap">{p.payment_date}</td>
+                    <td className="py-3 px-4 font-semibold text-[#4E3841] whitespace-nowrap">{p.concept}</td>
                     <td className="py-3 px-4 text-[#5A524C] whitespace-nowrap">{p.vendor_name || 'General / Boda'}</td>
                     <td className="py-3 px-4 whitespace-nowrap">
-                      <span className="inline-block bg-[#FAF8F5] text-[#5A524C] px-2.5 py-0.5 rounded-md text-xs border border-[#EFE8E1] whitespace-nowrap">
+                      <span className="inline-block bg-[#FAF7F6] text-[#5A524C] px-2.5 py-0.5 rounded-md text-xs border border-[#ECE2E4] whitespace-nowrap">
                         {p.payment_method}
                       </span>
                     </td>
@@ -790,13 +790,13 @@ export const ProveedoresPagosModule: React.FC = () => {
 
       {/* Modal: Registrar o Editar Proveedor */}
       {showVendorModal && (
-        <div className="fixed inset-0 bg-[#2B2826]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#EFE8E1] max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-[#8F606A]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#ECE2E4] max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-[#FAF8F5]">
-              <h3 className="font-serif text-2xl font-bold text-[#2B2826]">
+              <h3 className="font-serif text-2xl font-bold text-[#4E3841]">
                 {editingVendor ? 'Editar Proveedor' : 'Registrar Proveedor'}
               </h3>
-              <button onClick={() => setShowVendorModal(false)} className="text-[#8A7E72] hover:text-[#2B2826] p-1 rounded-lg">✕</button>
+              <button onClick={() => setShowVendorModal(false)} className="text-[#8A7E72] hover:text-[#4E3841] p-1 rounded-lg">✕</button>
             </div>
 
             {vendorError && (
@@ -808,36 +808,36 @@ export const ProveedoresPagosModule: React.FC = () => {
 
             <form onSubmit={handleSaveVendor} className="mt-4 space-y-3.5">
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">Nombre del Proveedor *</label>
+                <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">Nombre del Proveedor *</label>
                 <input
                   type="text"
                   required
                   placeholder="Ej. Magnolia Floral Studio"
                   value={vendorForm.name}
                   onChange={e => setVendorForm({ ...vendorForm, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">Teléfono de Contacto (con lada) *</label>
+                <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">Teléfono de Contacto (con lada) *</label>
                 <input
                   type="text"
                   required
                   placeholder="+52 55 1234 5678"
                   value={vendorForm.phone}
                   onChange={e => setVendorForm({ ...vendorForm, phone: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm font-mono text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm font-mono text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">Tipo de Servicio</label>
+                  <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">Tipo de Servicio</label>
                   <select
                     value={vendorForm.type}
                     onChange={e => setVendorForm({ ...vendorForm, type: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm bg-white text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                    className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                   >
                     {catalogTypes.map(t => (
                       <option key={t} value={t}>{t}</option>
@@ -845,7 +845,7 @@ export const ProveedoresPagosModule: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">Costo ($)</label>
+                  <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">Costo ($)</label>
                   <input
                     type="text"
                     inputMode="decimal"
@@ -857,18 +857,18 @@ export const ProveedoresPagosModule: React.FC = () => {
                       const sanitized = val.length > 1 && val.startsWith('0') && !val.startsWith('0.') ? val.replace(/^0+/, '') : val;
                       setVendorForm({ ...vendorForm, costo_real: sanitized });
                     }}
-                    className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                    className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">Fecha Límite de Pago / Liquidación</label>
+                <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">Fecha Límite de Pago / Liquidación</label>
                 <input
                   type="date"
                   value={vendorForm.payment_due_date || ''}
                   onChange={e => setVendorForm({ ...vendorForm, payment_due_date: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
                 <p className="text-xs text-[#8A7E72] mt-1">
                   Se generarán alertas automáticas si faltan 15 días o menos y aún existe saldo pendiente.
@@ -877,7 +877,7 @@ export const ProveedoresPagosModule: React.FC = () => {
 
               {/* Multi-select Location / Stage */}
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">
                   Etapas de Participación
                 </label>
                 <div className="grid grid-cols-2 gap-2 mt-1.5">
@@ -891,7 +891,7 @@ export const ProveedoresPagosModule: React.FC = () => {
                         className={`py-2 px-3 rounded-xl text-xs font-semibold border flex items-center justify-between transition cursor-pointer ${
                           checked
                             ? 'bg-[#C48B81] text-white border-[#C48B81] shadow-xs'
-                            : 'bg-white text-[#5A524C] border-[#EFE8E1] hover:bg-[#FAF8F5]'
+                            : 'bg-white text-[#5A524C] border-[#ECE2E4] hover:bg-[#FAF7F6]'
                         }`}
                       >
                         <span>{loc}</span>
@@ -903,19 +903,19 @@ export const ProveedoresPagosModule: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">Persona de Contacto</label>
+                <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">Persona de Contacto</label>
                 <input
                   type="text"
                   placeholder="Nombre del asesor o director"
                   value={vendorForm.contact_person}
                   onChange={e => setVendorForm({ ...vendorForm, contact_person: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
 
               {!isNovios && (
                 <div>
-                  <label className="flex items-center gap-1.5 text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">
+                  <label className="flex items-center gap-1.5 text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">
                     <span>Responsable del Equipo (quién habla con este proveedor)</span>
                     <span className="text-[10px] font-medium normal-case tracking-normal px-2 py-0.5 rounded-full bg-[#F7EDEB] text-[#8A4D43]">
                       Nota interna
@@ -926,27 +926,27 @@ export const ProveedoresPagosModule: React.FC = () => {
                     placeholder="Ej. Scarlette — confirmar horarios de montaje y accesos"
                     value={vendorForm.team_responsible}
                     onChange={e => setVendorForm({ ...vendorForm, team_responsible: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                    className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                   />
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">Notas del Contrato / Servicios</label>
+                <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">Notas del Contrato / Servicios</label>
                 <textarea
                   rows={2}
                   placeholder="Detalles de entregables, horarios y condiciones..."
                   value={vendorForm.notes}
                   onChange={e => setVendorForm({ ...vendorForm, notes: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
 
-              <div className="flex justify-end space-x-2 pt-4 border-t border-[#EFE8E1]">
+              <div className="flex justify-end space-x-2 pt-4 border-t border-[#ECE2E4]">
                 <button
                   type="button"
                   onClick={() => setShowVendorModal(false)}
-                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF8F5] rounded-xl transition"
+                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF7F6] rounded-xl transition"
                 >
                   Cancelar
                 </button>
@@ -964,11 +964,11 @@ export const ProveedoresPagosModule: React.FC = () => {
 
       {/* Modal: Registrar Pago */}
       {showPaymentModal && (
-        <div className="fixed inset-0 bg-[#2B2826]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#EFE8E1]">
+        <div className="fixed inset-0 bg-[#8F606A]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#ECE2E4]">
             <div className="flex items-center justify-between pb-3 border-b border-[#FAF8F5]">
-              <h3 className="font-serif text-2xl font-bold text-[#2B2826]">Registrar Pago Realizado</h3>
-              <button onClick={() => setShowPaymentModal(false)} className="text-[#8A7E72] hover:text-[#2B2826] p-1 rounded-lg">✕</button>
+              <h3 className="font-serif text-2xl font-bold text-[#4E3841]">Registrar Pago Realizado</h3>
+              <button onClick={() => setShowPaymentModal(false)} className="text-[#8A7E72] hover:text-[#4E3841] p-1 rounded-lg">✕</button>
             </div>
 
             {paymentError && (
@@ -980,11 +980,11 @@ export const ProveedoresPagosModule: React.FC = () => {
 
             <form onSubmit={handleSavePayment} className="mt-4 space-y-3.5">
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">Proveedor Asociado (Opcional)</label>
+                <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">Proveedor Asociado (Opcional)</label>
                 <select
                   value={paymentForm.vendor_id}
                   onChange={e => setPaymentForm({ ...paymentForm, vendor_id: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm bg-white text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 >
                   <option value="">Gasto general de la boda</option>
                   {vendors.map(v => (
@@ -994,20 +994,20 @@ export const ProveedoresPagosModule: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">Concepto del Pago *</label>
+                <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">Concepto del Pago *</label>
                 <input
                   type="text"
                   required
                   placeholder="Ej. Anticipo 50% de banquete"
                   value={paymentForm.concept}
                   onChange={e => setPaymentForm({ ...paymentForm, concept: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">Monto Pagado ($) *</label>
+                  <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">Monto Pagado ($) *</label>
                   <input
                     type="text"
                     inputMode="decimal"
@@ -1020,27 +1020,27 @@ export const ProveedoresPagosModule: React.FC = () => {
                       const sanitized = val.length > 1 && val.startsWith('0') && !val.startsWith('0.') ? val.replace(/^0+/, '') : val;
                       setPaymentForm({ ...paymentForm, amount: sanitized });
                     }}
-                    className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                    className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">Fecha de Pago *</label>
+                  <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">Fecha de Pago *</label>
                   <input
                     type="date"
                     required
                     value={paymentForm.payment_date}
                     onChange={e => setPaymentForm({ ...paymentForm, payment_date: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                    className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">Método de Pago</label>
+                <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">Método de Pago</label>
                 <select
                   value={paymentForm.payment_method}
                   onChange={e => setPaymentForm({ ...paymentForm, payment_method: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm bg-white text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 >
                   <option value="Transferencia SPEI">Transferencia SPEI</option>
                   <option value="Tarjeta de Crédito">Tarjeta de Crédito</option>
@@ -1050,21 +1050,21 @@ export const ProveedoresPagosModule: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider mb-1">Notas / Referencia de Pago</label>
+                <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider mb-1">Notas / Referencia de Pago</label>
                 <textarea
                   rows={2}
                   placeholder="Número de folio, comprobante o condiciones del abono..."
                   value={paymentForm.notes}
                   onChange={e => setPaymentForm({ ...paymentForm, notes: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
 
-              <div className="flex justify-end space-x-2 pt-4 border-t border-[#EFE8E1]">
+              <div className="flex justify-end space-x-2 pt-4 border-t border-[#ECE2E4]">
                 <button
                   type="button"
                   onClick={() => setShowPaymentModal(false)}
-                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF8F5] rounded-xl transition"
+                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF7F6] rounded-xl transition"
                 >
                   Cancelar
                 </button>

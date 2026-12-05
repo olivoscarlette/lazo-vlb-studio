@@ -308,16 +308,16 @@ export const DoorQrScannerModal: React.FC<DoorQrScannerModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-[#1B1716]/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-      <div className="w-full max-w-md bg-[#FAF8F5] rounded-[28px] border border-[#E8DED6] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="w-full max-w-md bg-[#FAF7F6] rounded-[28px] border border-[#E3D1D5] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="px-5 py-4 bg-white border-b border-[#EFE8E1] flex items-center justify-between">
+        <div className="px-5 py-4 bg-white border-b border-[#ECE2E4] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-2xl bg-[#FDF6F4] border border-[#EBD6D0] flex items-center justify-center">
               <Camera className="w-4 h-4 text-[#C48B81]" />
             </div>
             <div>
-              <h3 className="font-editorial text-lg text-[#2B2826] leading-tight">Escáner de Recepción</h3>
-              <p className="text-[11px] text-[#7D6F6B]">Apunta al código QR del invitado</p>
+              <h3 className="font-editorial text-lg text-[#4E3841] leading-tight">Escáner de Recepción</h3>
+              <p className="text-[11px] text-[#8C767E]">Apunta al código QR del invitado</p>
             </div>
           </div>
           <button
@@ -326,7 +326,7 @@ export const DoorQrScannerModal: React.FC<DoorQrScannerModalProps> = ({
               stopCamera();
               onClose();
             }}
-            className="w-8 h-8 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] flex items-center justify-center text-[#6B5D59] transition cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] flex items-center justify-center text-[#6B5D59] transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -336,7 +336,7 @@ export const DoorQrScannerModal: React.FC<DoorQrScannerModalProps> = ({
         <div className="p-4 sm:p-5 overflow-y-auto space-y-4">
           {!scanResult ? (
             <>
-              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#1D1918] border border-[#E8DED6]">
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#1D1918] border border-[#E3D1D5]">
                 <video
                   ref={videoRef}
                   playsInline
@@ -383,7 +383,7 @@ export const DoorQrScannerModal: React.FC<DoorQrScannerModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setManualOpen(v => !v)}
-                  className="text-xs text-[#7D6F6B] hover:text-[#2B2826] inline-flex items-center gap-1.5 cursor-pointer"
+                  className="text-xs text-[#8C767E] hover:text-[#4E3841] inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Keyboard className="w-3.5 h-3.5" />
                   <span>{manualOpen ? 'Ocultar ingreso manual' : 'Ingresar enlace o código manualmente'}</span>
@@ -396,11 +396,11 @@ export const DoorQrScannerModal: React.FC<DoorQrScannerModalProps> = ({
                       value={manualCode}
                       onChange={e => setManualCode(e.target.value)}
                       placeholder="Pega enlace /pase/... o código"
-                      className="flex-1 px-3.5 py-2 rounded-xl bg-white border border-[#E8DED6] text-xs text-[#2B2826] focus:outline-none focus:border-[#C48B81]"
+                      className="flex-1 px-3.5 py-2 rounded-xl bg-white border border-[#E3D1D5] text-xs text-[#4E3841] focus:outline-none focus:border-[#C48B81]"
                     />
                     <button
                       type="submit"
-                      className="px-3.5 py-2 rounded-xl bg-[#2B2826] text-white text-xs font-medium cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl bg-[#8F606A] text-white text-xs font-medium cursor-pointer"
                     >
                       Validar
                     </button>
@@ -413,12 +413,12 @@ export const DoorQrScannerModal: React.FC<DoorQrScannerModalProps> = ({
               <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center mx-auto">
                 <XCircle className="w-7 h-7 text-red-600" />
               </div>
-              <h4 className="font-editorial text-xl text-[#2B2826]">QR no válido</h4>
+              <h4 className="font-editorial text-xl text-[#4E3841]">QR no válido</h4>
               <p className="text-sm text-[#6B5D59]">{scanResult.message}</p>
               <button
                 type="button"
                 onClick={handleResumeScan}
-                className="mt-2 w-full py-3 rounded-2xl bg-[#2B2826] text-white text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="mt-2 w-full py-3 rounded-2xl bg-[#8F606A] text-white text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <ScanLine className="w-4 h-4" />
                 <span>Escanear de nuevo</span>
@@ -462,7 +462,7 @@ export const DoorQrScannerModal: React.FC<DoorQrScannerModalProps> = ({
 
                   {/* Guest Name */}
                   <div className="text-center">
-                    <h4 className="font-editorial text-2xl sm:text-3xl text-[#2B2826] leading-tight">
+                    <h4 className="font-editorial text-2xl sm:text-3xl text-[#4E3841] leading-tight">
                       {g.full_name}
                     </h4>
                     {g.status !== 'Confirmado' && (
@@ -479,17 +479,17 @@ export const DoorQrScannerModal: React.FC<DoorQrScannerModalProps> = ({
                         <Utensils className="w-3 h-3" />
                         <span>Mesa</span>
                       </div>
-                      <p className="text-lg font-bold text-[#2B2826] mt-0.5 truncate">
+                      <p className="text-lg font-bold text-[#4E3841] mt-0.5 truncate">
                         {g.table_name || 'Sin mesa'}
                       </p>
                     </div>
 
-                    <div className="rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] p-3 text-center">
+                    <div className="rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] p-3 text-center">
                       <div className="flex items-center justify-center gap-1 text-[10px] uppercase tracking-wider font-semibold text-[#8C7A74]">
                         <Users className="w-3 h-3 text-[#C48B81]" />
                         <span>Entraron</span>
                       </div>
-                      <p className="text-lg font-bold text-[#2B2826] mt-0.5">
+                      <p className="text-lg font-bold text-[#4E3841] mt-0.5">
                         {g.checked_in_count} / {g.total_passes}
                       </p>
                     </div>
@@ -497,33 +497,33 @@ export const DoorQrScannerModal: React.FC<DoorQrScannerModalProps> = ({
 
                   {/* Observations */}
                   {g.observations && (
-                    <div className="rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] px-3.5 py-2.5 text-xs text-[#5C4440]">
-                      <span className="font-semibold text-[#2B2826]">Notas: </span>
+                    <div className="rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] px-3.5 py-2.5 text-xs text-[#5C4440]">
+                      <span className="font-semibold text-[#4E3841]">Notas: </span>
                       {g.observations}
                     </div>
                   )}
 
                   {/* Adjust partial arrivals (e.g. 2 of 4 arrived) */}
                   {g.total_passes > 1 && (
-                    <div className="flex items-center justify-between rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] px-3.5 py-2">
+                    <div className="flex items-center justify-between rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] px-3.5 py-2">
                       <span className="text-xs text-[#6B5D59] font-medium">Ajustar pases recibidos</span>
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           disabled={adjusting || g.checked_in_count <= 1}
                           onClick={() => handleUpdateCount(true, Math.max(1, g.checked_in_count - 1))}
-                          className="w-7 h-7 rounded-full bg-white border border-[#E8DED6] flex items-center justify-center text-[#2B2826] disabled:opacity-40 cursor-pointer"
+                          className="w-7 h-7 rounded-full bg-white border border-[#E3D1D5] flex items-center justify-center text-[#4E3841] disabled:opacity-40 cursor-pointer"
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
-                        <span className="text-sm font-semibold text-[#2B2826] min-w-[2.2rem] text-center">
+                        <span className="text-sm font-semibold text-[#4E3841] min-w-[2.2rem] text-center">
                           {g.checked_in_count}/{g.total_passes}
                         </span>
                         <button
                           type="button"
                           disabled={adjusting || g.checked_in_count >= g.total_passes}
                           onClick={() => handleUpdateCount(true, Math.min(g.total_passes, g.checked_in_count + 1))}
-                          className="w-7 h-7 rounded-full bg-white border border-[#E8DED6] flex items-center justify-center text-[#2B2826] disabled:opacity-40 cursor-pointer"
+                          className="w-7 h-7 rounded-full bg-white border border-[#E3D1D5] flex items-center justify-center text-[#4E3841] disabled:opacity-40 cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>
@@ -538,7 +538,7 @@ export const DoorQrScannerModal: React.FC<DoorQrScannerModalProps> = ({
                         type="button"
                         disabled={adjusting}
                         onClick={() => handleUpdateCount(false, 0)}
-                        className="px-3.5 py-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#6B5D59] border border-[#E8DED6] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3.5 py-3 rounded-2xl bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#6B5D59] border border-[#E3D1D5] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
                         title="Deshacer registro de entrada"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
@@ -549,7 +549,7 @@ export const DoorQrScannerModal: React.FC<DoorQrScannerModalProps> = ({
                     <button
                       type="button"
                       onClick={handleResumeScan}
-                      className="flex-1 py-3 px-4 rounded-2xl bg-[#2B2826] hover:bg-[#3E3936] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer shadow-sm"
+                      className="flex-1 py-3 px-4 rounded-2xl bg-[#8F606A] hover:bg-[#7B505A] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer shadow-sm"
                     >
                       <ScanLine className="w-4 h-4" />
                       <span>Escanear siguiente</span>
@@ -597,8 +597,8 @@ export const DoorQrScannerModal: React.FC<DoorQrScannerModalProps> = ({
                     };
 
                     return (
-                      <div className="rounded-2xl border border-[#EFE8E1] bg-[#FAF8F5] overflow-hidden">
-                        <div className="px-3 py-1.5 bg-white/80 border-b border-[#EFE8E1] flex items-center justify-between text-[11px]">
+                      <div className="rounded-2xl border border-[#ECE2E4] bg-[#FAF7F6] overflow-hidden">
+                        <div className="px-3 py-1.5 bg-white/80 border-b border-[#ECE2E4] flex items-center justify-between text-[11px]">
                           <span className="inline-flex items-center gap-1 font-semibold text-[#6B5D59]">
                             <MapPin className="w-3 h-3 text-[#C48B81]" />
                             <span>Ubicación en el salón</span>

@@ -170,7 +170,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div className="min-h-screen bg-[#FAF7F6] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Subtle Warm Editorial Blush Accents */}
       <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#EFE2DF]/70 blur-3xl pointer-events-none" />
       <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-[#F7F3EE]/80 blur-3xl pointer-events-none" />
@@ -179,7 +179,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
         <button
           type="button"
           onClick={onBack}
-          className="absolute top-6 left-6 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-white border border-[#EFE8E1] text-xs text-[#7D6F6B] hover:text-[#2B2826] transition cursor-pointer"
+          className="absolute top-6 left-6 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-white border border-[#ECE2E4] text-xs text-[#8C767E] hover:text-[#4E3841] transition cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Inicio</span>
@@ -193,13 +193,13 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
           alt="Lazo — Studio Planning"
           className="h-20 sm:h-24 w-auto mx-auto object-contain select-none"
         />
-        <p className="text-xs sm:text-sm text-[#7D6F6B] mt-3 max-w-sm mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#8C767E] mt-3 max-w-sm mx-auto leading-relaxed">
           Acceso privado exclusivo para clientes y equipo autorizado.
         </p>
       </div>
 
       <div className="mt-7 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-        <div className="bg-[#FFFFFF] py-8 px-6 sm:px-10 rounded-3xl border border-[#EFE8E1] shadow-xs">
+        <div className="bg-[#FFFFFF] py-8 px-6 sm:px-10 rounded-3xl border border-[#ECE2E4] shadow-xs">
           
           {/* MODO 1: LOGIN HABITUAL */}
           {viewMode === 'login' && (
@@ -217,7 +217,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                     Correo Electrónico
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7D6F6B]" />
+                    <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8C767E]" />
                     <input
                       type="email"
                       required
@@ -227,7 +227,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                       placeholder="nombre@ejemplo.com"
                       value={email}
                       onChange={e => setEmail(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#EFE8E1] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
                     />
                   </div>
                 </div>
@@ -250,7 +250,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                     </button>
                   </div>
                   <div className="relative">
-                    <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7D6F6B]" />
+                    <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8C767E]" />
                     <input
                       type={showPassword ? 'text' : 'password'}
                       required
@@ -260,12 +260,12 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                       placeholder="••••••••"
                       value={password}
                       onChange={e => setPassword(e.target.value)}
-                      className="w-full pl-10 pr-10 py-2.5 text-sm bg-[#FFFFFF] border border-[#EFE8E1] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+                      className="w-full pl-10 pr-10 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7D6F6B] hover:text-[#332A28] p-1 cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8C767E] hover:text-[#332A28] p-1 cursor-pointer"
                       title={showPassword ? 'Ocultar contraseña' : 'Ver contraseña'}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -292,7 +292,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                 <button
                   type="button"
                   onClick={() => setViewMode('login')}
-                  className="p-1.5 -ml-1.5 text-[#7D6F6B] hover:text-[#332A28] rounded-lg hover:bg-[#FAF8F5] transition cursor-pointer"
+                  className="p-1.5 -ml-1.5 text-[#8C767E] hover:text-[#332A28] rounded-lg hover:bg-[#FAF7F6] transition cursor-pointer"
                   title="Volver al inicio de sesión"
                 >
                   <ArrowLeft className="w-4 h-4" />
@@ -305,7 +305,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                 </div>
               </div>
 
-              <p className="text-xs text-[#7D6F6B] leading-relaxed">
+              <p className="text-xs text-[#8C767E] leading-relaxed">
                 Ingresa tu correo electrónico registrado para enviarte las instrucciones y restablecer tu contraseña.
               </p>
 
@@ -332,14 +332,14 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                     Correo Electrónico Registrado
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7D6F6B]" />
+                    <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8C767E]" />
                     <input
                       type="email"
                       required
                       placeholder="nombre@ejemplo.com"
                       value={forgotEmail}
                       onChange={e => setForgotEmail(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#EFE8E1] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
                     />
                   </div>
                 </div>
@@ -358,7 +358,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                 <button
                   type="button"
                   onClick={() => setViewMode('login')}
-                  className="text-xs text-[#7D6F6B] hover:text-[#332A28] hover:underline font-medium cursor-pointer"
+                  className="text-xs text-[#8C767E] hover:text-[#332A28] hover:underline font-medium cursor-pointer"
                 >
                   Recordé mi contraseña, volver al inicio
                 </button>
@@ -376,7 +376,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                 </h2>
               </div>
 
-              <p className="text-xs text-[#7D6F6B] leading-relaxed">
+              <p className="text-xs text-[#8C767E] leading-relaxed">
                 Ingresa y confirma tu nueva contraseña para acceder a Lazo Studio.
               </p>
 
@@ -403,14 +403,14 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                     Nueva Contraseña
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7D6F6B]" />
+                    <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8C767E]" />
                     <input
                       type="password"
                       required
                       placeholder="Mínimo 6 caracteres"
                       value={newPassword}
                       onChange={e => setNewPassword(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#EFE8E1] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
                     />
                   </div>
                 </div>
@@ -420,14 +420,14 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                     Confirmar Nueva Contraseña
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7D6F6B]" />
+                    <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8C767E]" />
                     <input
                       type="password"
                       required
                       placeholder="Repite tu nueva contraseña"
                       value={confirmPassword}
                       onChange={e => setConfirmPassword(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#EFE8E1] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
                     />
                   </div>
                 </div>
@@ -446,7 +446,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
 
           {/* Footer oficial Lazo Studio */}
           <div className="mt-6 pt-5 border-t border-[#F7F3EE] text-center">
-            <span className="text-xs text-[#7D6F6B]">
+            <span className="text-xs text-[#8C767E]">
               Acceso exclusivo para clientes y equipo autorizado de Lazo Studio.
             </span>
           </div>
@@ -605,7 +605,7 @@ const MainWorkspace: React.FC<MainWorkspaceProps> = ({ sidebarOpen, setSidebarOp
   // If in Viva la Bride Studio mode
   if (hasVlbAccess && activeModule === 'vlb') {
     return (
-      <div className="min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-4.5rem)] bg-[#FAF8F5] p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+      <div className="min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-4.5rem)] bg-[#FAF7F6] p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
         <VivaLaBrideModule
           user={user}
           onBackToLazo={() => {
@@ -693,7 +693,7 @@ const MainWorkspace: React.FC<MainWorkspaceProps> = ({ sidebarOpen, setSidebarOp
   };
 
   return (
-    <div className="flex flex-col min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-4.5rem)] bg-[#FAF8F5] relative max-w-full">
+    <div className="flex flex-col min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-4.5rem)] bg-[#FAF7F6] relative max-w-full">
       {/* Barra de navegación superior exclusiva para Novios (idéntica a la propuesta visual 3) */}
       {isNovios && (
         <NoviosTopNav currentTab={activeTab} onSelectTab={setActiveTab} />
@@ -715,7 +715,7 @@ const MainWorkspace: React.FC<MainWorkspaceProps> = ({ sidebarOpen, setSidebarOp
 
         {/* Main Workspace Area: Expands smoothly to full width when sidebar is collapsed or for Novios */}
         <main
-          className={`flex-1 min-w-0 w-full max-w-full transition-all duration-300 ease-in-out p-3 sm:p-6 lg:p-8 overflow-y-auto bg-[#FAF8F5] ${
+          className={`flex-1 min-w-0 w-full max-w-full transition-all duration-300 ease-in-out p-3 sm:p-6 lg:p-8 overflow-y-auto bg-[#FAF7F6] ${
             isNovios
               ? 'max-w-7xl mx-auto'
               : sidebarOpen
@@ -725,7 +725,7 @@ const MainWorkspace: React.FC<MainWorkspaceProps> = ({ sidebarOpen, setSidebarOp
         >
           {/* Banner exclusivo de Modo Día de la Boda (compacto 1 línea en celular) */}
           {weddingDayMode && (
-            <div className="mb-4 sm:mb-6 bg-gradient-to-r from-[#C48B81] via-[#85534A] to-[#6E433D] text-white px-3.5 py-2.5 sm:p-5 rounded-2xl shadow-sm space-y-2.5">
+            <div className="mb-4 sm:mb-6 bg-gradient-to-r from-[#8F606A] via-[#A67474] to-[#C48B81] text-white px-3.5 py-2.5 sm:p-5 rounded-2xl shadow-sm space-y-2.5">
               <div className="flex items-center justify-between gap-2 sm:gap-4">
                 <div className="flex items-center space-x-2.5 sm:space-x-3.5 min-w-0">
                   <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
@@ -808,12 +808,12 @@ const MainWorkspace: React.FC<MainWorkspaceProps> = ({ sidebarOpen, setSidebarOp
 
           {/* Barra discreta de Protección de Evento (visible para Admin/Coord en Invitados y Mesas antes del evento) */}
           {!weddingDayMode && canManageProtection && (activeTab === 'invitados' || activeTab === 'mesas') && (
-            <div className="mb-4 rounded-2xl border border-[#EFE8E1] bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-[0_1px_2px_rgba(43,40,38,0.03)]">
+            <div className="mb-4 rounded-2xl border border-[#ECE2E4] bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-[0_1px_2px_rgba(43,40,38,0.03)]">
               <div className="flex items-center gap-2 text-xs text-[#6B5D59]">
                 <ShieldCheck className="w-4 h-4 text-[#C48B81] shrink-0" />
-                <span className="font-medium text-[#2B2826]">Protección del Evento</span>
+                <span className="font-medium text-[#4E3841]">Protección del Evento</span>
                 {finalSnapshotAt && (
-                  <span className="hidden sm:inline text-[11px] text-[#7D6F6B]">
+                  <span className="hidden sm:inline text-[11px] text-[#8C767E]">
                     · Versión Final: {new Date(finalSnapshotAt).toLocaleString('es-MX', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
                   </span>
                 )}
@@ -825,8 +825,8 @@ const MainWorkspace: React.FC<MainWorkspaceProps> = ({ sidebarOpen, setSidebarOp
                   onClick={handleToggleNoviosLock}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium border transition cursor-pointer disabled:opacity-60 ${
                     isLockedForNovios
-                      ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                      : 'bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border-[#E8DED6]'
+                      ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                      : 'bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#4E3841] border-[#E3D1D5]'
                   }`}
                 >
                   {isLockedForNovios ? <Lock className="w-3 h-3" /> : <Unlock className="w-3 h-3" />}
@@ -836,7 +836,7 @@ const MainWorkspace: React.FC<MainWorkspaceProps> = ({ sidebarOpen, setSidebarOp
                   type="button"
                   disabled={protectionBusy !== null}
                   onClick={handleSaveFinalSnapshot}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border border-[#E8DED6] transition cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#4E3841] border border-[#E3D1D5] transition cursor-pointer disabled:opacity-60"
                 >
                   <Camera className="w-3 h-3 text-[#C48B81]" />
                   <span>{protectionBusy === 'snapshot' ? 'Guardando...' : 'Guardar Versión Final'}</span>
@@ -885,7 +885,7 @@ const MainWorkspace: React.FC<MainWorkspaceProps> = ({ sidebarOpen, setSidebarOp
       {weddingDayMode && (
         <nav
           aria-label="Navegación Modo Día de la Boda"
-          className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EFE8E1] px-2 py-1.5 shadow-[0_-4px_20px_rgba(43,40,38,0.06)]"
+          className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#ECE2E4] px-2 py-1.5 shadow-[0_-4px_20px_rgba(43,40,38,0.06)]"
           style={{ paddingBottom: 'max(0.45rem, env(safe-area-inset-bottom))' }}
         >
           <div className="grid grid-cols-4 gap-1">
@@ -905,7 +905,7 @@ const MainWorkspace: React.FC<MainWorkspaceProps> = ({ sidebarOpen, setSidebarOp
                   className={`flex flex-col items-center justify-center py-1.5 rounded-2xl transition cursor-pointer ${
                     isActive
                       ? 'bg-[#FAF4F0] text-[#A86B60] font-semibold'
-                      : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                      : 'text-[#8C767E] hover:text-[#4E3841]'
                   }`}
                 >
                   <Icon className={`w-4 h-4 mb-0.5 ${isActive ? 'text-[#C48B81]' : ''}`} />
@@ -1034,10 +1034,10 @@ const AppContent: React.FC = () => {
 
   if (loading || checkoutVerifying) {
     return (
-      <div className="min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center text-[#332A28] px-5 text-center">
-        <div className="w-11 h-11 rounded-full border-2 border-[#EFE8E1] border-t-[#C48B81] animate-spin mb-4" />
+      <div className="min-h-screen bg-[#FAF7F6] flex flex-col items-center justify-center text-[#332A28] px-5 text-center">
+        <div className="w-11 h-11 rounded-full border-2 border-[#ECE2E4] border-t-[#C48B81] animate-spin mb-4" />
         <img src="/lazo-logo.png" alt="LAZO" className="h-10 w-auto object-contain mb-2" />
-        <span className="text-xs text-[#7D6F6B] uppercase tracking-[0.22em] mt-1">
+        <span className="text-xs text-[#8C767E] uppercase tracking-[0.22em] mt-1">
           {checkoutVerifying ? 'Confirmando tu pago y preparando tu boda...' : 'LAZO STUDIO · PLANNING'}
         </span>
       </div>
@@ -1057,7 +1057,7 @@ const AppContent: React.FC = () => {
   if (isAdminPreviewLanding) {
     return (
       <>
-        <div className="bg-[#2B2826] text-white text-xs px-4 py-2.5 flex items-center justify-between gap-3 sticky top-0 z-50">
+        <div className="bg-[#8F606A] text-white text-xs px-4 py-2.5 flex items-center justify-between gap-3 sticky top-0 z-50">
           <span className="truncate">
             Vista previa privada de tu portada pública (el sitio sigue bloqueado para los demás)
           </span>
@@ -1081,9 +1081,9 @@ const AppContent: React.FC = () => {
       {user.role === 'NOVIOS' ? (
         <NoviosStudioRoot />
       ) : user?.role === 'ADMINISTRADOR' && activeModule === 'vlb' ? (
-        <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#332A28]">
+        <div className="min-h-screen flex flex-col bg-[#FAF7F6] text-[#332A28]">
           <Navbar onToggleSidebar={handleToggleSidebar} sidebarOpen={sidebarOpen} />
-          <div className="flex-1 bg-[#FAF8F5] p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+          <div className="flex-1 bg-[#FAF7F6] p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
             <VivaLaBrideModule
               user={user}
               onBackToLazo={() => {
@@ -1097,7 +1097,7 @@ const AppContent: React.FC = () => {
       ) : user.role !== 'NOVIOS' && !currentWedding ? (
         <GeneralDashboard />
       ) : (
-        <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#332A28]">
+        <div className="min-h-screen flex flex-col bg-[#FAF7F6] text-[#332A28]">
           <Navbar onToggleSidebar={handleToggleSidebar} sidebarOpen={sidebarOpen} />
           <MainWorkspace sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
         </div>
@@ -1122,7 +1122,7 @@ const AppContent: React.FC = () => {
               <div className="font-serif text-sm font-bold text-[#332A28]">
                 {activeToast.title}
               </div>
-              <div className="text-xs text-[#7D6F6B] mt-1 leading-snug line-clamp-3">
+              <div className="text-xs text-[#8C767E] mt-1 leading-snug line-clamp-3">
                 {activeToast.body}
               </div>
               {activeToast.link && (
@@ -1133,7 +1133,7 @@ const AppContent: React.FC = () => {
             </div>
             <button
               onClick={() => setActiveToast(null)}
-              className="text-[#7D6F6B] hover:text-[#332A28] p-1 rounded-full cursor-pointer shrink-0"
+              className="text-[#8C767E] hover:text-[#332A28] p-1 rounded-full cursor-pointer shrink-0"
               title="Cerrar"
             >
               <X className="w-4 h-4" />

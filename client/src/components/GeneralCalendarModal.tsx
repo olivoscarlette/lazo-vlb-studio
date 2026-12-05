@@ -280,7 +280,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
       case 'SERVICIO':
         return 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]';
       default:
-        return 'bg-[#FAF8F5] text-[#5A524C] border-[#EFE8E1]';
+        return 'bg-[#FAF7F6] text-[#5A524C] border-[#ECE2E4]';
     }
   };
 
@@ -333,19 +333,19 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
           onClose();
         }
       }}
-      className="fixed inset-0 z-50 bg-[#2B2826]/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 bg-[#8F606A]/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-150"
     >
-      <div className="bg-[#FFFFFF] w-full max-w-6xl h-[92vh] max-h-[880px] rounded-3xl border border-[#EFE8E1] shadow-2xl flex flex-col overflow-hidden">
+      <div className="bg-[#FFFFFF] w-full max-w-6xl h-[92vh] max-h-[880px] rounded-3xl border border-[#ECE2E4] shadow-2xl flex flex-col overflow-hidden">
         
         {/* Top Header */}
-        <div className="px-6 py-4 border-b border-[#EFE8E1] bg-[#FAF8F5] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="px-6 py-4 border-b border-[#ECE2E4] bg-[#FAF7F6] flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center space-x-3.5">
             <div className="w-11 h-11 rounded-2xl bg-[#C48B81] text-white flex items-center justify-center shadow-xs">
               <CalendarIcon className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center space-x-2.5">
-                <h2 className="font-serif text-2xl font-bold text-[#2B2826]">
+                <h2 className="font-serif text-2xl font-bold text-[#4E3841]">
                   Calendario General Lazo Studio
                 </h2>
                 <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#E4ECE5] text-[#2B5235] font-semibold border border-[#BDD4C1]">
@@ -361,7 +361,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
           <div className="flex items-center space-x-2 self-end md:self-auto">
             <button
               onClick={() => setShowGoogleSyncModal(true)}
-              className="px-2.5 py-1.5 bg-white hover:bg-[#FAF8F5] text-[#2B2826] border border-[#EFE8E1] hover:border-[#4285F4]/40 text-xs font-semibold rounded-lg transition shadow-2xs cursor-pointer inline-flex items-center space-x-1.5"
+              className="px-2.5 py-1.5 bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4] hover:border-[#4285F4]/40 text-xs font-semibold rounded-lg transition shadow-2xs cursor-pointer inline-flex items-center space-x-1.5"
               title="Vincular y sincronizar con Google Calendar"
             >
               <CalendarIcon className="w-3.5 h-3.5 text-[#4285F4]" />
@@ -377,7 +377,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 text-[#8A7E72] hover:text-[#2B2826] hover:bg-[#FAF8F5] rounded-lg transition cursor-pointer"
+              className="p-1.5 text-[#8A7E72] hover:text-[#4E3841] hover:bg-[#FAF7F6] rounded-lg transition cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -385,7 +385,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
         </div>
 
         {/* Filters and Month Switcher */}
-        <div className="px-6 py-2.5 border-b border-[#EFE8E1] bg-[#FFFFFF] flex flex-wrap items-center justify-between gap-2.5">
+        <div className="px-6 py-2.5 border-b border-[#ECE2E4] bg-[#FFFFFF] flex flex-wrap items-center justify-between gap-2.5">
           {/* Categories */}
           <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0">
             {[
@@ -401,8 +401,8 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                 onClick={() => setFilterType(tab.id)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                   filterType === tab.id
-                    ? 'bg-[#2B2826] text-white shadow-2xs'
-                    : 'bg-[#FAF8F5] text-[#5A524C] hover:bg-[#F3ECE2] border border-[#EFE8E1]'
+                    ? 'bg-[#8F606A] text-white shadow-2xs'
+                    : 'bg-[#FAF7F6] text-[#5A524C] hover:bg-[#F3ECE2] border border-[#ECE2E4]'
                 }`}
               >
                 {tab.label}
@@ -414,16 +414,16 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
           <div className="flex items-center space-x-1.5">
             <button
               onClick={prevMonth}
-              className="p-1 rounded-lg border border-[#EFE8E1] hover:bg-[#FAF8F5] text-[#2B2826] transition"
+              className="p-1 rounded-lg border border-[#ECE2E4] hover:bg-[#FAF7F6] text-[#4E3841] transition"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
-            <span className="font-serif text-sm font-bold text-[#2B2826] capitalize min-w-[130px] text-center">
+            <span className="font-serif text-sm font-bold text-[#4E3841] capitalize min-w-[130px] text-center">
               {monthName}
             </span>
             <button
               onClick={nextMonth}
-              className="p-1 rounded-lg border border-[#EFE8E1] hover:bg-[#FAF8F5] text-[#2B2826] transition"
+              className="p-1 rounded-lg border border-[#ECE2E4] hover:bg-[#FAF7F6] text-[#4E3841] transition"
             >
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
@@ -433,7 +433,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
         {/* Calendar Grid & Side Details View */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6 bg-[#FCFAF7]">
           {/* Main Month Grid (2 cols) */}
-          <div className="lg:col-span-2 bg-white rounded-3xl p-5 border border-[#EFE8E1] shadow-xs flex flex-col">
+          <div className="lg:col-span-2 bg-white rounded-3xl p-5 border border-[#ECE2E4] shadow-xs flex flex-col">
             {/* Days of week */}
             <div className="grid grid-cols-7 gap-1 text-center font-bold text-[11px] text-[#8A7E72] uppercase tracking-wider mb-2">
               <span>Dom</span>
@@ -449,7 +449,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
             <div className="grid grid-cols-7 gap-1.5 flex-1 auto-rows-fr">
               {/* Empty leading slots */}
               {Array.from({ length: firstDayOfWeek }).map((_, i) => (
-                <div key={`empty-${i}`} className="min-h-[75px] rounded-2xl bg-[#FAF8F5]/40 border border-transparent" />
+                <div key={`empty-${i}`} className="min-h-[75px] rounded-2xl bg-[#FAF7F6]/40 border border-transparent" />
               ))}
 
               {/* Day slots */}
@@ -472,12 +472,12 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                         ? 'border-[#C48B81] bg-[#F7EDEB] ring-2 ring-[#C48B81]/30'
                         : isToday
                         ? 'border-[#C48B81] bg-[#FFFBFB]'
-                        : 'border-[#EFE8E1] bg-white hover:border-[#C48B81]/50 hover:bg-[#FCFAF7]'
+                        : 'border-[#ECE2E4] bg-white hover:border-[#C48B81]/50 hover:bg-[#FCFAF7]'
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <span className={`text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center ${
-                        isToday ? 'bg-[#C48B81] text-white shadow-xs' : 'text-[#2B2826]'
+                        isToday ? 'bg-[#C48B81] text-white shadow-xs' : 'text-[#4E3841]'
                       }`}>
                         {dayNum}
                       </span>
@@ -512,10 +512,10 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
           </div>
 
           {/* Side Panel: Selected Day Agenda / Global Agenda */}
-          <div className="bg-white rounded-3xl p-5 border border-[#EFE8E1] shadow-xs flex flex-col h-full overflow-hidden">
-            <div className="flex items-center justify-between pb-3 border-b border-[#EFE8E1] mb-3">
+          <div className="bg-white rounded-3xl p-5 border border-[#ECE2E4] shadow-xs flex flex-col h-full overflow-hidden">
+            <div className="flex items-center justify-between pb-3 border-b border-[#ECE2E4] mb-3">
               <div>
-                <h3 className="font-serif text-lg font-bold text-[#2B2826]">
+                <h3 className="font-serif text-lg font-bold text-[#4E3841]">
                   {selectedDateStr ? `Agenda del ${selectedDateStr}` : 'Próximos Eventos'}
                 </h3>
                 <span className="text-xs text-[#8A7E72]">
@@ -527,7 +527,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
               {selectedDateStr && (
                 <button
                   onClick={() => handleOpenAdd(selectedDateStr)}
-                  className="px-2.5 py-1 bg-[#FAF8F5] hover:bg-[#F3ECE2] text-[#C48B81] text-xs font-bold rounded-lg border border-[#EFE8E1] transition inline-flex items-center space-x-1"
+                  className="px-2.5 py-1 bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#C48B81] text-xs font-bold rounded-lg border border-[#ECE2E4] transition inline-flex items-center space-x-1"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Añadir</span>
@@ -539,7 +539,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
               {((selectedDayEvents || filteredEvents).length === 0) ? (
                 <div className="py-12 text-center text-[#8A7E72] space-y-2">
                   <CalendarIcon className="w-8 h-8 text-[#EFE8E1] mx-auto" />
-                  <p className="text-sm font-semibold text-[#2B2826]">Sin eventos programados</p>
+                  <p className="text-sm font-semibold text-[#4E3841]">Sin eventos programados</p>
                   <p className="text-xs text-[#8A7E72]">
                     Selecciona un día en el calendario o haz clic en "Agendar Cita / Evento".
                   </p>
@@ -548,18 +548,18 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                 (selectedDayEvents || filteredEvents).map(evt => (
                   <div
                     key={evt.id}
-                    className="p-3.5 rounded-2xl border border-[#EFE8E1] bg-[#FAF8F5] hover:bg-white hover:border-[#C48B81]/40 transition space-y-2 shadow-2xs"
+                    className="p-3.5 rounded-2xl border border-[#ECE2E4] bg-[#FAF7F6] hover:bg-white hover:border-[#C48B81]/40 transition space-y-2 shadow-2xs"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${getBadgeStyle(evt.event_type)}`}>
                         {getTypeLabel(evt.event_type)}
                       </span>
-                      <span className="font-mono text-xs font-bold text-[#2B2826] bg-white px-2 py-0.5 rounded-md border border-[#EFE8E1]">
+                      <span className="font-mono text-xs font-bold text-[#4E3841] bg-white px-2 py-0.5 rounded-md border border-[#ECE2E4]">
                         {evt.time} {evt.end_time ? `- ${evt.end_time}` : ''}
                       </span>
                     </div>
 
-                    <div className="font-serif text-base font-bold text-[#2B2826]">
+                    <div className="font-serif text-base font-bold text-[#4E3841]">
                       {evt.title}
                     </div>
 
@@ -586,13 +586,13 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                     </div>
 
                     {evt.notes && (
-                      <p className="text-xs text-[#7D6F6B] italic bg-white p-2 rounded-xl border border-[#EFE8E1]">
+                      <p className="text-xs text-[#8C767E] italic bg-white p-2 rounded-xl border border-[#ECE2E4]">
                         "{evt.notes}"
                       </p>
                     )}
 
                     {/* Quick action buttons */}
-                    <div className="flex flex-wrap items-center justify-end gap-1.5 pt-1 border-t border-[#EFE8E1]/60">
+                    <div className="flex flex-wrap items-center justify-end gap-1.5 pt-1 border-t border-[#ECE2E4]/60">
                       {/* 1-Click Google Calendar */}
                       <a
                         href={createGoogleCalendarUrl(evt)}
@@ -620,7 +620,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                         <>
                           <button
                             onClick={() => handleOpenEdit(evt)}
-                            className="p-1.5 text-[#7D6F6B] hover:text-[#2B2826] hover:bg-white rounded-lg transition"
+                            className="p-1.5 text-[#8C767E] hover:text-[#4E3841] hover:bg-white rounded-lg transition"
                             title="Editar"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -650,25 +650,25 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                 setShowAddModal(false);
               }
             }}
-            className="fixed inset-0 z-60 bg-[#2B2826]/50 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
+            className="fixed inset-0 z-60 bg-[#8F606A]/50 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
           >
-            <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#EFE8E1] space-y-4">
-              <div className="flex items-center justify-between pb-2 border-b border-[#EFE8E1]">
-                <h3 className="font-serif text-2xl font-bold text-[#2B2826]">
+            <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#ECE2E4] space-y-4">
+              <div className="flex items-center justify-between pb-2 border-b border-[#ECE2E4]">
+                <h3 className="font-serif text-2xl font-bold text-[#4E3841]">
                   {editingEventId ? 'Editar Evento General' : 'Agendar Cita o Evento en Calendario'}
                 </h3>
-                <button onClick={() => setShowAddModal(false)} className="text-[#8A7E72] hover:text-[#2B2826] p-1">
+                <button onClick={() => setShowAddModal(false)} className="text-[#8A7E72] hover:text-[#4E3841] p-1">
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Conflict Warning Alert Box */}
               {conflictWarning && (
-                <div className="p-3.5 rounded-2xl bg-[#FAF4F0] border border-[#EFE8E1] text-[#8A6D5E] text-xs flex items-start space-x-2.5">
+                <div className="p-3.5 rounded-2xl bg-[#FAF4F0] border border-[#ECE2E4] text-[#8A6D5E] text-xs flex items-start space-x-2.5">
                   <AlertTriangle className="w-4 h-4 text-[#C48B81] shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <div className="font-bold text-[#2B2826]">{conflictWarning}</div>
-                    <p className="text-[#7D6F6B]">
+                    <div className="font-bold text-[#4E3841]">{conflictWarning}</div>
+                    <p className="text-[#8C767E]">
                       Revisa si deseas ajustar el horario para evitar sobreponer citas del equipo.
                     </p>
                   </div>
@@ -683,7 +683,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
 
               <form onSubmit={handleSaveEvent} className="space-y-3.5">
                 <div>
-                  <label className="block text-xs font-bold text-[#2B2826] mb-1 uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1 uppercase tracking-wider">
                     Título del Evento / Cita *
                   </label>
                   <input
@@ -692,19 +692,19 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                     placeholder="Ej. Visita Técnica Hacienda / Open House Novias"
                     value={formData.title}
                     onChange={e => setFormData({ ...formData, title: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] bg-[#FAF8F5] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                    className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] bg-[#FAF7F6] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#2B2826] mb-1 uppercase tracking-wider">
+                    <label className="block text-xs font-bold text-[#4E3841] mb-1 uppercase tracking-wider">
                       Tipo de Evento *
                     </label>
                     <select
                       value={formData.event_type}
                       onChange={e => setFormData({ ...formData, event_type: e.target.value as any })}
-                      className="w-full px-3 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] bg-[#FAF8F5] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                      className="w-full px-3 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] bg-[#FAF7F6] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                     >
                       <option value="CITA_EXTERNA">📍 Cita Externa (Proveedor / Locación)</option>
                       <option value="OPEN_HOUSE">✨ Open House / Showroom</option>
@@ -716,13 +716,13 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#2B2826] mb-1 uppercase tracking-wider">
+                    <label className="block text-xs font-bold text-[#4E3841] mb-1 uppercase tracking-wider">
                       Boda Relacionada (Opcional)
                     </label>
                     <select
                       value={formData.wedding_id}
                       onChange={e => setFormData({ ...formData, wedding_id: e.target.value })}
-                      className="w-full px-3 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] bg-[#FAF8F5] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                      className="w-full px-3 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] bg-[#FAF7F6] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                     >
                       <option value="">General (Todo el Estudio)</option>
                       {assignedWeddings.map(w => (
@@ -734,7 +734,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="col-span-1">
-                    <label className="block text-xs font-bold text-[#2B2826] mb-1 uppercase tracking-wider">
+                    <label className="block text-xs font-bold text-[#4E3841] mb-1 uppercase tracking-wider">
                       Fecha *
                     </label>
                     <input
@@ -746,12 +746,12 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                         setFormData({ ...formData, date: val });
                         checkClientConflict(val, formData.time, editingEventId);
                       }}
-                      className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs text-[#2B2826] bg-[#FAF8F5]"
+                      className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs text-[#4E3841] bg-[#FAF7F6]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#2B2826] mb-1 uppercase tracking-wider">
+                    <label className="block text-xs font-bold text-[#4E3841] mb-1 uppercase tracking-wider">
                       Hora Inicio *
                     </label>
                     <input
@@ -763,26 +763,26 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                         setFormData({ ...formData, time: val });
                         checkClientConflict(formData.date, val, editingEventId);
                       }}
-                      className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs text-[#2B2826] bg-[#FAF8F5]"
+                      className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs text-[#4E3841] bg-[#FAF7F6]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#2B2826] mb-1 uppercase tracking-wider">
+                    <label className="block text-xs font-bold text-[#4E3841] mb-1 uppercase tracking-wider">
                       Hora Fin
                     </label>
                     <input
                       type="time"
                       value={formData.end_time}
                       onChange={e => setFormData({ ...formData, end_time: e.target.value })}
-                      className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs text-[#2B2826] bg-[#FAF8F5]"
+                      className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs text-[#4E3841] bg-[#FAF7F6]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#2B2826] mb-1 uppercase tracking-wider">
+                    <label className="block text-xs font-bold text-[#4E3841] mb-1 uppercase tracking-wider">
                       Ubicación / Lugar
                     </label>
                     <input
@@ -790,12 +790,12 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                       placeholder="Ej. Showroom San Pedro / Zoom"
                       value={formData.location}
                       onChange={e => setFormData({ ...formData, location: e.target.value })}
-                      className="w-full px-3.5 py-2 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] bg-[#FAF8F5]"
+                      className="w-full px-3.5 py-2 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] bg-[#FAF7F6]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#2B2826] mb-1 uppercase tracking-wider">
+                    <label className="block text-xs font-bold text-[#4E3841] mb-1 uppercase tracking-wider">
                       Responsable
                     </label>
                     <input
@@ -803,13 +803,13 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                       placeholder="Coordinador o Staff"
                       value={formData.responsible}
                       onChange={e => setFormData({ ...formData, responsible: e.target.value })}
-                      className="w-full px-3.5 py-2 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] bg-[#FAF8F5]"
+                      className="w-full px-3.5 py-2 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] bg-[#FAF7F6]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#2B2826] mb-1 uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1 uppercase tracking-wider">
                     Notas u Observaciones
                   </label>
                   <textarea
@@ -817,12 +817,12 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                     placeholder="Detalles, proveedores involucrados o recordatorios..."
                     value={formData.notes}
                     onChange={e => setFormData({ ...formData, notes: e.target.value })}
-                    className="w-full px-3.5 py-2 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] bg-[#FAF8F5] resize-none"
+                    className="w-full px-3.5 py-2 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] bg-[#FAF7F6] resize-none"
                   />
                 </div>
 
                 {conflictWarning && (
-                  <label className="flex items-center space-x-2 p-2.5 rounded-xl bg-[#FAF4F0] border border-[#EFE8E1] cursor-pointer">
+                  <label className="flex items-center space-x-2 p-2.5 rounded-xl bg-[#FAF4F0] border border-[#ECE2E4] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={formData.force_conflict}
@@ -835,11 +835,11 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                   </label>
                 )}
 
-                <div className="flex items-center justify-end space-x-2.5 pt-3 border-t border-[#EFE8E1]">
+                <div className="flex items-center justify-end space-x-2.5 pt-3 border-t border-[#ECE2E4]">
                   <button
                     type="button"
                     onClick={() => setShowAddModal(false)}
-                    className="px-4 py-2 text-xs font-semibold text-[#5A524C] hover:bg-[#FAF8F5] rounded-xl"
+                    className="px-4 py-2 text-xs font-semibold text-[#5A524C] hover:bg-[#FAF7F6] rounded-xl"
                   >
                     Cancelar
                   </button>
@@ -863,16 +863,16 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                 setShowGoogleSyncModal(false);
               }
             }}
-            className="fixed inset-0 z-60 bg-[#2B2826]/55 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
+            className="fixed inset-0 z-60 bg-[#8F606A]/55 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
           >
-            <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#EFE8E1] space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-[#EFE8E1]">
+            <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#ECE2E4] space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-[#ECE2E4]">
                 <div className="flex items-center space-x-2.5">
                   <div className="w-9 h-9 rounded-xl bg-[#4285F4]/10 text-[#1967D2] flex items-center justify-center">
                     <CalendarIcon className="w-5 h-5 text-[#1967D2]" />
                   </div>
                   <div>
-                    <h3 className="font-serif text-xl font-bold text-[#2B2826]">
+                    <h3 className="font-serif text-xl font-bold text-[#4E3841]">
                       Vincular con Google Calendar
                     </h3>
                     <p className="text-xs text-[#8A7E72]">
@@ -882,18 +882,18 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                 </div>
                 <button
                   onClick={() => setShowGoogleSyncModal(false)}
-                  className="p-1.5 text-[#8A7E72] hover:text-[#2B2826] hover:bg-[#FAF8F5] rounded-xl"
+                  className="p-1.5 text-[#8A7E72] hover:text-[#4E3841] hover:bg-[#FAF7F6] rounded-xl"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Opción A: Suscripción en Vivo Automática */}
-              <div className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1] space-y-3">
+              <div className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4] space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <span className="w-2 h-2 rounded-full bg-[#C48B81]" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#2B2826]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#4E3841]">
                       Suscripción Automática en Vivo (Recomendada)
                     </span>
                   </div>
@@ -915,7 +915,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                       type="text"
                       readOnly
                       value={typeof window !== 'undefined' ? `${window.location.origin}/api/calendar/feed.ics` : '/api/calendar/feed.ics'}
-                      className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs font-mono bg-white text-[#2B2826] select-all focus:outline-none"
+                      className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs font-mono bg-white text-[#4E3841] select-all focus:outline-none"
                     />
                     <button
                       onClick={() => {
@@ -924,7 +924,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                         setCopiedIcsLink(true);
                         setTimeout(() => setCopiedIcsLink(false), 2500);
                       }}
-                      className="px-3 py-2 bg-white hover:bg-[#FAF8F5] text-[#2B2826] border border-[#EFE8E1] rounded-xl text-xs font-semibold shrink-0 transition flex items-center space-x-1 cursor-pointer"
+                      className="px-3 py-2 bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4] rounded-xl text-xs font-semibold shrink-0 transition flex items-center space-x-1 cursor-pointer"
                     >
                       {copiedIcsLink ? (
                         <>
@@ -958,8 +958,8 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
               </div>
 
               {/* Guía Rápida de Configuración */}
-              <div className="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] space-y-2">
-                <div className="text-xs font-bold text-[#2B2826] uppercase tracking-wider flex items-center space-x-1.5">
+              <div className="p-3.5 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] space-y-2">
+                <div className="text-xs font-bold text-[#4E3841] uppercase tracking-wider flex items-center space-x-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#C48B81]" />
                   <span>¿Cómo activarlo en Google Calendar?</span>
                 </div>

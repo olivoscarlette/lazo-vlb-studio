@@ -327,24 +327,24 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[120] bg-[#2B2826]/45 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5"
+      className="fixed inset-0 z-[120] bg-[#8F606A]/45 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5"
       onClick={onClose}
     >
       <div
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-4xl max-h-[90vh] bg-white rounded-3xl border border-[#EFE8E1] shadow-2xl flex flex-col overflow-hidden"
+        className="w-full max-w-4xl max-h-[90vh] bg-white rounded-3xl border border-[#ECE2E4] shadow-2xl flex flex-col overflow-hidden"
       >
         {/* Top Modal Header */}
         <div className="px-5 sm:px-6 py-4 border-b border-[#FAF8F5] flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] uppercase tracking-[0.16em] text-[#7D6F6B] font-semibold">
+            <div className="text-[11px] uppercase tracking-[0.16em] text-[#8C767E] font-semibold">
               {table.shape} · {usedSeats}/{cap} lugares
             </div>
             <input
               type="text"
               value={table.name}
               onChange={e => onUpdateTable(table.id, { name: e.target.value })}
-              className="font-editorial text-2xl text-[#2B2826] bg-transparent border-b border-transparent hover:border-[#EFE8E1] focus:border-[#C48B81] focus:outline-none w-full max-w-sm py-0.5"
+              className="font-editorial text-2xl text-[#4E3841] bg-transparent border-b border-transparent hover:border-[#ECE2E4] focus:border-[#C48B81] focus:outline-none w-full max-w-sm py-0.5"
               placeholder="Nombre de la mesa..."
             />
           </div>
@@ -352,7 +352,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             {/* Seating sides toggle for Rectangular / Imperial */}
             {isRectLike && (
-              <div className="inline-flex items-center bg-[#FAF8F5] p-0.5 rounded-full border border-[#EFE8E1]">
+              <div className="inline-flex items-center bg-[#FAF7F6] p-0.5 rounded-full border border-[#ECE2E4]">
                 {([
                   { id: 'both', label: 'Ambos lados' },
                   { id: 'top', label: 'Arriba' },
@@ -364,8 +364,8 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
                     onClick={() => onUpdateTable(table.id, { seatSides: opt.id })}
                     className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
                       sidesMode === opt.id
-                        ? 'bg-[#2B2826] text-white'
-                        : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                        ? 'bg-[#8F606A] text-white'
+                        : 'text-[#8C767E] hover:text-[#4E3841]'
                     }`}
                   >
                     {opt.label}
@@ -376,10 +376,10 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
 
             {/* Cabeceras count per side (Izq: 0-2, Der: 0-2) */}
             {isRectLike && cap >= 3 && (
-              <div className="inline-flex items-center gap-2 bg-[#FAF8F5] px-2.5 py-1 rounded-full border border-[#EFE8E1] text-[11px]">
-                <span className="text-[#7D6F6B] font-medium">Cabeceras:</span>
+              <div className="inline-flex items-center gap-2 bg-[#FAF7F6] px-2.5 py-1 rounded-full border border-[#ECE2E4] text-[11px]">
+                <span className="text-[#8C767E] font-medium">Cabeceras:</span>
                 <div className="inline-flex items-center gap-1">
-                  <span className="text-[10px] text-[#7D6F6B]">Izq</span>
+                  <span className="text-[10px] text-[#8C767E]">Izq</span>
                   {[0, 1, 2].map(n => (
                     <button
                       key={`hl_${n}`}
@@ -392,15 +392,15 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
                         })
                       }
                       className={`w-5 h-5 rounded-full text-[10px] font-semibold transition cursor-pointer ${
-                        headLeft === n ? 'bg-[#2B2826] text-white' : 'bg-white text-[#5A524C] border border-[#EFE8E1]'
+                        headLeft === n ? 'bg-[#8F606A] text-white' : 'bg-white text-[#5A524C] border border-[#ECE2E4]'
                       }`}
                     >
                       {n}
                     </button>
                   ))}
                 </div>
-                <div className="inline-flex items-center gap-1 border-l border-[#EFE8E1] pl-2">
-                  <span className="text-[10px] text-[#7D6F6B]">Der</span>
+                <div className="inline-flex items-center gap-1 border-l border-[#ECE2E4] pl-2">
+                  <span className="text-[10px] text-[#8C767E]">Der</span>
                   {[0, 1, 2].map(n => (
                     <button
                       key={`hr_${n}`}
@@ -413,7 +413,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
                         })
                       }
                       className={`w-5 h-5 rounded-full text-[10px] font-semibold transition cursor-pointer ${
-                        headRight === n ? 'bg-[#2B2826] text-white' : 'bg-white text-[#5A524C] border border-[#EFE8E1]'
+                        headRight === n ? 'bg-[#8F606A] text-white' : 'bg-white text-[#5A524C] border border-[#ECE2E4]'
                       }`}
                     >
                       {n}
@@ -429,8 +429,8 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
               onClick={() => onUpdateTable(table.id, { locked: !table.locked })}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
                 table.locked
-                  ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                  : 'bg-[#FAF8F5] text-[#5A524C] border-[#EFE8E1] hover:border-[#C48B81]'
+                  ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                  : 'bg-[#FAF7F6] text-[#5A524C] border-[#ECE2E4] hover:border-[#C48B81]'
               }`}
               title={table.locked ? 'Desbloquear mesa en el plano' : 'Bloquear posición en el plano'}
             >
@@ -441,7 +441,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#5A524C] flex items-center justify-center transition cursor-pointer"
+              className="w-8 h-8 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#5A524C] flex items-center justify-center transition cursor-pointer"
               title="Cerrar"
             >
               <X className="w-4 h-4" />
@@ -452,24 +452,24 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
         {/* Main 2-Column Body */}
         <div className="flex-1 min-h-0 overflow-y-auto p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
           {/* Left: Enlarged Interactive Table Preview */}
-          <div className="lg:col-span-6 bg-[#FAF8F5] rounded-3xl border border-[#EFE8E1] p-4 flex flex-col justify-between min-h-[360px]">
+          <div className="lg:col-span-6 bg-[#FAF7F6] rounded-3xl border border-[#ECE2E4] p-4 flex flex-col justify-between min-h-[360px]">
             {/* Top capacity stepper */}
             <div className="flex items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-[#EFE8E1] shadow-2xs">
+              <div className="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-[#ECE2E4] shadow-2xs">
                 <button
                   type="button"
                   onClick={() => onUpdateTable(table.id, { capacity: Math.max(2, cap - 1) })}
-                  className="w-6 h-6 rounded-full hover:bg-[#FAF8F5] flex items-center justify-center text-[#5A524C] cursor-pointer"
+                  className="w-6 h-6 rounded-full hover:bg-[#FAF7F6] flex items-center justify-center text-[#5A524C] cursor-pointer"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
-                <span className="text-xs font-semibold text-[#2B2826] px-1">
+                <span className="text-xs font-semibold text-[#4E3841] px-1">
                   {cap} sillas
                 </span>
                 <button
                   type="button"
                   onClick={() => onUpdateTable(table.id, { capacity: Math.min(30, cap + 1) })}
-                  className="w-6 h-6 rounded-full hover:bg-[#FAF8F5] flex items-center justify-center text-[#5A524C] cursor-pointer"
+                  className="w-6 h-6 rounded-full hover:bg-[#FAF7F6] flex items-center justify-center text-[#5A524C] cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -598,7 +598,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
 
             {/* Bottom Shape + Rotation Controls */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-              <div className="inline-flex items-center gap-1 bg-white p-1 rounded-full border border-[#EFE8E1]">
+              <div className="inline-flex items-center gap-1 bg-white p-1 rounded-full border border-[#ECE2E4]">
                 {(['Redonda', 'Cuadrada', 'Rectangular', 'Imperial'] as TableItem['shape'][]).map(sh => {
                   const active = table.shape === sh;
                   return (
@@ -607,7 +607,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
                       type="button"
                       onClick={() => onUpdateTable(table.id, { shape: sh })}
                       className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
-                        active ? 'bg-[#2B2826] text-white' : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                        active ? 'bg-[#8F606A] text-white' : 'text-[#8C767E] hover:text-[#4E3841]'
                       }`}
                     >
                       {sh}
@@ -617,24 +617,24 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
               </div>
 
               {table.shape !== 'Redonda' && (
-                <div className="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-[#EFE8E1]">
+                <div className="inline-flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-full border border-[#ECE2E4]">
                   <button
                     type="button"
                     onClick={() =>
                       onUpdateTable(table.id, { rotation: (((rot - 45) % 360) + 360) % 360 })
                     }
-                    className="p-1 text-[#5A524C] hover:text-[#2B2826] cursor-pointer"
+                    className="p-1 text-[#5A524C] hover:text-[#4E3841] cursor-pointer"
                     title="Rotar -45°"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                   </button>
-                  <span className="text-[11px] font-semibold text-[#2B2826] w-8 text-center">
+                  <span className="text-[11px] font-semibold text-[#4E3841] w-8 text-center">
                     {rot}°
                   </span>
                   <button
                     type="button"
                     onClick={() => onUpdateTable(table.id, { rotation: (rot + 45) % 360 })}
-                    className="p-1 text-[#5A524C] hover:text-[#2B2826] cursor-pointer"
+                    className="p-1 text-[#5A524C] hover:text-[#4E3841] cursor-pointer"
                     title="Rotar +45°"
                   >
                     <RotateCw className="w-3.5 h-3.5" />
@@ -647,7 +647,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
           {/* Right: Seat-by-Seat List (1 .. capacity) */}
           <div className="lg:col-span-6 flex flex-col min-h-0">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B]">
+              <span className="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#8C767E]">
                 Asiento por asiento ({usedSeats}/{cap})
               </span>
               {swapFromIdx !== null && (
@@ -676,8 +676,8 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
                       isSwapSource
                         ? 'bg-[#F7EDEB] border-[#C48B81]'
                         : isSelectedSeat
-                        ? 'bg-[#FAF8F5] border-[#C48B81]'
-                        : 'bg-white border-[#EFE8E1] hover:border-[#D8CFC8]'
+                        ? 'bg-[#FAF7F6] border-[#C48B81]'
+                        : 'bg-white border-[#ECE2E4] hover:border-[#D8CFC8]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2.5">
@@ -686,7 +686,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
                           className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 ${
                             occupied
                               ? 'bg-[#E5EDE6] text-[#2E4630] border border-[#C6D9C8]'
-                              : 'bg-[#FAF8F5] text-[#8A7E72] border border-[#EFE8E1]'
+                              : 'bg-[#FAF7F6] text-[#8A7E72] border border-[#ECE2E4]'
                           }`}
                         >
                           {idx + 1}
@@ -694,13 +694,13 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
                         <div className="min-w-0">
                           <div
                             className={`text-xs font-medium truncate ${
-                              occupied ? 'text-[#2B2826]' : 'text-[#8A7E72] italic font-light'
+                              occupied ? 'text-[#4E3841]' : 'text-[#8A7E72] italic font-light'
                             }`}
                           >
                             {slot.displayName}
                           </div>
                           {slot.subtitle && (
-                            <div className="text-[10px] text-[#7D6F6B] truncate">{slot.subtitle}</div>
+                            <div className="text-[10px] text-[#8C767E] truncate">{slot.subtitle}</div>
                           )}
                         </div>
                       </div>
@@ -723,7 +723,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
                               className={`p-1.5 rounded-full transition cursor-pointer ${
                                 isSwapSource
                                   ? 'bg-[#C48B81] text-white'
-                                  : 'text-[#7D6F6B] hover:text-[#2B2826] hover:bg-[#FAF8F5]'
+                                  : 'text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF7F6]'
                               }`}
                               title="Intercambiar de asiento"
                             >
@@ -732,7 +732,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
                             <button
                               type="button"
                               onClick={() => handleRemoveFromSeat(slot)}
-                              className="p-1.5 rounded-full text-[#7D6F6B]/60 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                              className="p-1.5 rounded-full text-[#8C767E]/60 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
                               title="Quitar de la mesa"
                             >
                               <X className="w-3.5 h-3.5" />
@@ -742,7 +742,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
                           <button
                             type="button"
                             onClick={() => setAssigningSeatIdx(isAssigningHere ? null : idx)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#5A524C] border border-[#EFE8E1] text-[11px] font-medium transition cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#5A524C] border border-[#ECE2E4] text-[11px] font-medium transition cursor-pointer"
                           >
                             <UserPlus className="w-3 h-3 text-[#C48B81]" />
                             <span>Asignar</span>
@@ -753,7 +753,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
 
                     {/* Inline guest picker for this exact seat */}
                     {isAssigningHere && !occupied && (
-                      <div className="mt-2.5 pt-2 border-t border-[#EFE8E1]" onClick={e => e.stopPropagation()}>
+                      <div className="mt-2.5 pt-2 border-t border-[#ECE2E4]" onClick={e => e.stopPropagation()}>
                         {unassignedGuests.length > 0 ? (
                           <select
                             defaultValue=""
@@ -762,7 +762,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
                                 handleAssignGuestToSpecificSeat(e.target.value, idx);
                               }
                             }}
-                            className="w-full px-3 py-2 rounded-xl bg-white border border-[#C48B81] text-xs text-[#2B2826] focus:outline-none cursor-pointer"
+                            className="w-full px-3 py-2 rounded-xl bg-white border border-[#C48B81] text-xs text-[#4E3841] focus:outline-none cursor-pointer"
                           >
                             <option value="">Selecciona un invitado para el asiento #{idx + 1}...</option>
                             {unassignedGuests.map(g => (
@@ -786,17 +786,17 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-5 sm:px-6 py-3.5 border-t border-[#FAF8F5] bg-[#FAF8F5]/60 flex items-center justify-between gap-3">
+        <div className="px-5 sm:px-6 py-3.5 border-t border-[#FAF8F5] bg-[#FAF7F6]/60 flex items-center justify-between gap-3">
           <div className="flex items-center gap-4 text-xs">
             <button
               type="button"
               onClick={handleClearTable}
               disabled={seatedGuests.length === 0}
-              className="text-[#7D6F6B] hover:text-[#2B2826] font-medium transition cursor-pointer disabled:opacity-40"
+              className="text-[#8C767E] hover:text-[#4E3841] font-medium transition cursor-pointer disabled:opacity-40"
             >
               Vaciar mesa
             </button>
-            <div className="hidden sm:flex items-center gap-3 text-[11px] text-[#7D6F6B] font-light">
+            <div className="hidden sm:flex items-center gap-3 text-[11px] text-[#8C767E] font-light">
               <span className="inline-flex items-center gap-1">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#E5EDE6] border border-[#577355]" /> Lugar ocupado
               </span>

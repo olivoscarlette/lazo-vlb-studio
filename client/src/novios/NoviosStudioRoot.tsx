@@ -52,14 +52,14 @@ const NoviosStudioInner: React.FC<NoviosStudioRootProps> = ({
 
   if (loading || !wedding) {
     return (
-      <div className="min-h-[60vh] bg-[#FAF8F5] flex flex-col items-center justify-center text-[#2B2826]">
-        <div className="w-10 h-10 rounded-full border-2 border-[#EFE8E1] border-t-[#C48B81] animate-spin mb-4" />
+      <div className="min-h-[60vh] bg-[#FAF7F6] flex flex-col items-center justify-center text-[#4E3841]">
+        <div className="w-10 h-10 rounded-full border-2 border-[#ECE2E4] border-t-[#C48B81] animate-spin mb-4" />
         <img
           src="/lazo-logo.png"
           alt="Lazo"
           className="h-9 w-auto object-contain mb-1"
         />
-        <span className="text-[11px] text-[#7D6F6B] uppercase tracking-[0.22em] mt-1">
+        <span className="text-[11px] text-[#8C767E] uppercase tracking-[0.22em] mt-1">
           Cargando información de la boda...
         </span>
       </div>
@@ -87,7 +87,7 @@ const NoviosStudioInner: React.FC<NoviosStudioRootProps> = ({
     return (
       <div className="max-w-[1440px] mx-auto space-y-2 pb-10">
         <div className="flex justify-end">
-          <span className="text-[11px] text-[#7D6F6B] font-light">
+          <span className="text-[11px] text-[#8C767E] font-light">
             {saving ? 'Guardando cambios...' : '✓ Sincronizado en tiempo real con Novios'}
           </span>
         </div>
@@ -140,7 +140,7 @@ const NoviosStudioInner: React.FC<NoviosStudioRootProps> = ({
         <div className="mb-4 rounded-2xl border border-[#C48B81]/35 bg-[#FDF8F6] px-4 py-3 flex items-center gap-3 text-[13px] text-[#5C4440]">
           <span className="shrink-0 text-base">🔒</span>
           <span>
-            <strong className="font-semibold text-[#2B2826]">Modo Producción Final activo</strong> — tu boda está cerrada para el evento en modo solo lectura. Si necesitas un cambio de último minuto, avísale a tu coordinadora.
+            <strong className="font-semibold text-[#4E3841]">Modo Producción Final activo</strong> — tu boda está cerrada para el evento en modo solo lectura. Si necesitas un cambio de último minuto, avísale a tu coordinadora.
           </span>
         </div>
       )}

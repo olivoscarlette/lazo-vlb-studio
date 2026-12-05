@@ -150,9 +150,9 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#2B2826] flex flex-col">
+    <div className="min-h-screen bg-[#FAF7F6] text-[#4E3841] flex flex-col">
       {/* Top Minimalist Header */}
-      <header className="sticky top-0 z-40 bg-[#FAF8F5] pt-[env(safe-area-inset-top)] border-b border-[#EFE8E1]">
+      <header className="sticky top-0 z-40 bg-[#FAF7F6] pt-[env(safe-area-inset-top)] border-b border-[#ECE2E4]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[68px] flex items-center justify-between gap-4">
           <button
             type="button"
@@ -177,8 +177,8 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                   onClick={() => onSelectTab(tab.id)}
                   className={`h-full inline-flex items-center px-1 text-[14.5px] tracking-[0.01em] border-b-2 transition cursor-pointer ${
                     active
-                      ? 'border-[#C48B81] text-[#C48B81] font-medium'
-                      : 'border-transparent text-[#6E605C] hover:text-[#2B2826]'
+                      ? 'border-[#8F606A] text-[#8F606A] font-medium'
+                      : 'border-transparent text-[#8C767E] hover:text-[#4E3841]'
                   }`}
                 >
                   {tab.label}
@@ -193,18 +193,18 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                 <button
                   type="button"
                   onClick={() => setEventsOpen(prev => !prev)}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF8F5] border border-[#EFE8E1] text-[13px] text-[#2B2826] shadow-2xs transition cursor-pointer max-w-[200px]"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF7F6] border border-[#ECE2E4] text-[13px] text-[#4E3841] shadow-2xs transition cursor-pointer max-w-[200px]"
                   title="Mis Eventos"
                 >
                   <Sparkles className="w-3 h-3 text-[#C48B81] shrink-0" />
                   <span className="truncate font-medium">{currentTitle}</span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-[#7D6F6B] shrink-0 transition-transform ${eventsOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-3.5 h-3.5 text-[#8C767E] shrink-0 transition-transform ${eventsOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 {eventsOpen && (
-                  <div className="absolute right-0 mt-2 w-72 bg-white rounded-2xl border border-[#EFE8E1] shadow-xl py-2 z-50">
+                  <div className="absolute right-0 mt-2 w-72 bg-white rounded-2xl border border-[#ECE2E4] shadow-xl py-2 z-50">
                     <div className="px-3.5 py-1.5 border-b border-[#F5EFEB] flex items-center justify-between">
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7D6F6B]">
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8C767E]">
                         {flags.isVirtualNovios ? 'Mis Eventos' : 'Mi Evento'}
                       </span>
                       {flags.isVirtualNovios && (
@@ -226,14 +226,14 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                               setEventsOpen(false);
                             }}
                             className={`w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-2 transition cursor-pointer ${
-                              isActive ? 'bg-[#F7EDEB]/70' : 'hover:bg-[#FAF8F5]'
+                              isActive ? 'bg-[#F7EDEB]/70' : 'hover:bg-[#FAF7F6]'
                             }`}
                           >
                             <div className="min-w-0">
-                              <div className="text-xs font-semibold text-[#2B2826] truncate">
+                              <div className="text-xs font-semibold text-[#4E3841] truncate">
                                 {ev.name}
                               </div>
-                              <div className="text-[11px] text-[#7D6F6B] truncate">
+                              <div className="text-[11px] text-[#8C767E] truncate">
                                 {ev.event_type || 'Boda'} {ev.wedding_date ? `· ${ev.wedding_date}` : ''}
                               </div>
                             </div>
@@ -249,20 +249,20 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                           <button
                             type="button"
                             onClick={openCreateEventModal}
-                            className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#F3ECE6] text-left flex items-center gap-2 transition cursor-pointer"
+                            className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] hover:bg-[#F3ECE6] text-left flex items-center gap-2 transition cursor-pointer"
                           >
                             <span className="w-6 h-6 rounded-full bg-[#C48B81]/15 text-[#C48B81] flex items-center justify-center shrink-0">
                               <Plus className="w-3.5 h-3.5" />
                             </span>
                             <div className="min-w-0">
-                              <div className="text-xs font-semibold text-[#2B2826]">Crear otro evento</div>
-                              <div className="text-[10px] text-[#7D6F6B]">
+                              <div className="text-xs font-semibold text-[#4E3841]">Crear otro evento</div>
+                              <div className="text-[10px] text-[#8C767E]">
                                 Te {remainingEvents === 1 ? 'queda 1 evento incluido' : `quedan ${remainingEvents} eventos incluidos`}
                               </div>
                             </div>
                           </button>
                         ) : (
-                          <div className="px-2 py-1.5 text-[11px] text-[#7D6F6B] text-center">
+                          <div className="px-2 py-1.5 text-[11px] text-[#8C767E] text-center">
                             Has utilizado tus {MAX_NOVIOS_EVENTS} eventos incluidos.
                           </div>
                         )}
@@ -276,14 +276,14 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                           setEventsOpen(false);
                           setShowProfileModal(true);
                         }}
-                        className="w-full px-3 py-2 rounded-xl hover:bg-[#FAF8F5] text-left flex items-center gap-2 transition cursor-pointer"
+                        className="w-full px-3 py-2 rounded-xl hover:bg-[#FAF7F6] text-left flex items-center gap-2 transition cursor-pointer"
                       >
-                        <span className="w-6 h-6 rounded-full bg-[#EFE8E1] text-[#5A524C] flex items-center justify-center shrink-0">
+                        <span className="w-6 h-6 rounded-full bg-[#F2E8EA] text-[#5A524C] flex items-center justify-center shrink-0">
                           <UserCircle2 className="w-3.5 h-3.5" />
                         </span>
                         <div className="min-w-0">
-                          <div className="text-xs font-medium text-[#2B2826]">Mi cuenta y contraseña</div>
-                          <div className="text-[10px] text-[#7D6F6B]">Actualiza tu contraseña o datos</div>
+                          <div className="text-xs font-medium text-[#4E3841]">Mi cuenta y contraseña</div>
+                          <div className="text-[10px] text-[#8C767E]">Actualiza tu contraseña o datos</div>
                         </div>
                       </button>
 
@@ -294,14 +294,14 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                             setEventsOpen(false);
                             setShowInstallModal(true);
                           }}
-                          className="w-full px-3 py-2 rounded-xl hover:bg-[#FAF8F5] text-left flex items-center gap-2 transition cursor-pointer"
+                          className="w-full px-3 py-2 rounded-xl hover:bg-[#FAF7F6] text-left flex items-center gap-2 transition cursor-pointer"
                         >
-                          <span className="w-6 h-6 rounded-full bg-[#EFE8E1] text-[#5A524C] flex items-center justify-center shrink-0">
+                          <span className="w-6 h-6 rounded-full bg-[#F2E8EA] text-[#5A524C] flex items-center justify-center shrink-0">
                             <Smartphone className="w-3.5 h-3.5" />
                           </span>
                           <div className="min-w-0">
-                            <div className="text-xs font-medium text-[#2B2826]">Agregar app al celular</div>
-                            <div className="text-[10px] text-[#7D6F6B]">Mini guía para iPhone y Android</div>
+                            <div className="text-xs font-medium text-[#4E3841]">Agregar app al celular</div>
+                            <div className="text-[10px] text-[#8C767E]">Mini guía para iPhone y Android</div>
                           </div>
                         </button>
                       )}
@@ -326,7 +326,7 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
               type="button"
               onClick={() => setShowProfileModal(true)}
               title="Mi cuenta y cambiar contraseña"
-              className="p-2 rounded-full text-[#7D6F6B] hover:text-[#2B2826] hover:bg-white border border-transparent hover:border-[#EFE8E1] transition cursor-pointer"
+              className="p-2 rounded-full text-[#8C767E] hover:text-[#4E3841] hover:bg-white border border-transparent hover:border-[#ECE2E4] transition cursor-pointer"
             >
               <UserCircle2 className="w-4 h-4" />
             </button>
@@ -335,7 +335,7 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                 type="button"
                 onClick={() => setShowInstallModal(true)}
                 title="Agregar Lazo como app en tu celular"
-                className="p-2 rounded-full text-[#7D6F6B] hover:text-[#C48B81] hover:bg-white border border-transparent hover:border-[#EFE8E1] transition cursor-pointer"
+                className="p-2 rounded-full text-[#8C767E] hover:text-[#C48B81] hover:bg-white border border-transparent hover:border-[#ECE2E4] transition cursor-pointer"
               >
                 <Smartphone className="w-4 h-4" />
               </button>
@@ -343,7 +343,7 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
             <button
               onClick={exitToLanding}
               title="Salir a la portada"
-              className="p-2 rounded-full text-[#7D6F6B] hover:text-[#2B2826] hover:bg-white border border-transparent hover:border-[#EFE8E1] transition cursor-pointer"
+              className="p-2 rounded-full text-[#8C767E] hover:text-[#4E3841] hover:bg-white border border-transparent hover:border-[#ECE2E4] transition cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -357,7 +357,7 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
       </main>
 
       {/* Mobile Native-Style Bottom Tab Bar */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#EFE8E1] pb-safe">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#ECE2E4] pb-safe">
         <div className={`grid ${showReuniones ? 'grid-cols-6' : 'grid-cols-5'} h-16 w-full max-w-lg mx-auto`}>
           {TABS.map(tab => {
             const Icon = tab.icon;
@@ -367,7 +367,7 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                 key={tab.id}
                 onClick={() => onSelectTab(tab.id)}
                 className={`flex flex-col items-center justify-center gap-1 transition cursor-pointer ${
-                  active ? 'text-[#C48B81]' : 'text-[#7D6F6B]'
+                  active ? 'text-[#C48B81]' : 'text-[#8C767E]'
                 }`}
               >
                 <Icon className={`w-5 h-5 ${active ? 'stroke-[2.2]' : 'stroke-[1.7]'}`} />
@@ -394,13 +394,13 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
           )}
 
           <div>
-            <label className="text-[11px] uppercase tracking-wider text-[#7D6F6B] block mb-1">
+            <label className="text-[11px] uppercase tracking-wider text-[#8C767E] block mb-1">
               Tipo de evento *
             </label>
             <select
               value={newEventForm.event_type}
               onChange={e => setNewEventForm({ ...newEventForm, event_type: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:border-[#C48B81]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:border-[#C48B81]"
             >
               <option value="Boda Completa">Boda Completa</option>
               <option value="Boda Civil">Boda Civil</option>
@@ -417,7 +417,7 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
 
           {newEventIsNonWedding ? (
             <div>
-              <label className="text-[11px] uppercase tracking-wider text-[#7D6F6B] block mb-1">
+              <label className="text-[11px] uppercase tracking-wider text-[#8C767E] block mb-1">
                 Nombre del festejado / evento *
               </label>
               <input
@@ -426,13 +426,13 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                 placeholder="Ej. Andrea"
                 value={newEventForm.partner_1_name}
                 onChange={e => setNewEventForm({ ...newEventForm, partner_1_name: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:border-[#C48B81]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:border-[#C48B81]"
               />
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] uppercase tracking-wider text-[#7D6F6B] block mb-1">
+                <label className="text-[11px] uppercase tracking-wider text-[#8C767E] block mb-1">
                   Novia / Pareja 1 *
                 </label>
                 <input
@@ -441,11 +441,11 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                   placeholder="Ej. Andrea"
                   value={newEventForm.partner_1_name}
                   onChange={e => setNewEventForm({ ...newEventForm, partner_1_name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:border-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:border-[#C48B81]"
                 />
               </div>
               <div>
-                <label className="text-[11px] uppercase tracking-wider text-[#7D6F6B] block mb-1">
+                <label className="text-[11px] uppercase tracking-wider text-[#8C767E] block mb-1">
                   Novio / Pareja 2 (opcional)
                 </label>
                 <input
@@ -453,7 +453,7 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                   placeholder="Ej. Mateo"
                   value={newEventForm.partner_2_name}
                   onChange={e => setNewEventForm({ ...newEventForm, partner_2_name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:border-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:border-[#C48B81]"
                 />
               </div>
             </div>
@@ -461,7 +461,7 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-[11px] uppercase tracking-wider text-[#7D6F6B] block mb-1">
+              <label className="text-[11px] uppercase tracking-wider text-[#8C767E] block mb-1">
                 Fecha del evento *
               </label>
               <input
@@ -469,11 +469,11 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                 required
                 value={newEventForm.wedding_date}
                 onChange={e => setNewEventForm({ ...newEventForm, wedding_date: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:border-[#C48B81]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:border-[#C48B81]"
               />
             </div>
             <div>
-              <label className="text-[11px] uppercase tracking-wider text-[#7D6F6B] block mb-1">
+              <label className="text-[11px] uppercase tracking-wider text-[#8C767E] block mb-1">
                 Ciudad / Sede (opcional)
               </label>
               <input
@@ -481,12 +481,12 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                 placeholder="Ej. Monterrey"
                 value={newEventForm.reception_venue}
                 onChange={e => setNewEventForm({ ...newEventForm, reception_venue: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:border-[#C48B81]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:border-[#C48B81]"
               />
             </div>
           </div>
 
-          <p className="text-[11px] text-[#7D6F6B] leading-relaxed">
+          <p className="text-[11px] text-[#8C767E] leading-relaxed">
             Los eventos creados quedan guardados de forma permanente en tu cuenta (no se pueden eliminar) y heredan tu plan actual.
           </p>
 

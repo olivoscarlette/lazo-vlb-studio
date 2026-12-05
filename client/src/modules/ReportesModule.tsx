@@ -49,7 +49,7 @@ export const ReportesModule: React.FC = () => {
           <span className="text-[11px] uppercase font-bold tracking-widest text-[#8A7E72]">
             Analítica y Resumen Ejecutivo
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2B2826] mt-0.5">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4E3841] mt-0.5">
             Reportes Consolidados
           </h2>
           <p className="text-sm text-[#8A7E72] mt-1 leading-relaxed">
@@ -67,24 +67,24 @@ export const ReportesModule: React.FC = () => {
       </div>
 
       {/* Printable Header */}
-      <div className="hidden print:block border-b-2 border-[#2B2826] pb-4 mb-6">
-        <h1 className="font-serif text-3xl font-bold text-[#2B2826]">LAZO STUDIO · PLANNING</h1>
-        <h2 className="text-xl font-bold mt-1 text-[#2B2826]">Reporte Ejecutivo: {wedding.name}</h2>
+      <div className="hidden print:block border-b-2 border-[#8F606A] pb-4 mb-6">
+        <h1 className="font-serif text-3xl font-bold text-[#4E3841]">LAZO STUDIO · PLANNING</h1>
+        <h2 className="text-xl font-bold mt-1 text-[#4E3841]">Reporte Ejecutivo: {wedding.name}</h2>
         <div className="text-xs text-[#5A524C] mt-1">
           Fecha de Boda: {wedding.wedding_date} · Generado el: {new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}
         </div>
       </div>
 
       {/* 1. Sección Invitados y Confirmaciones */}
-      <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#EFE8E1] shadow-xs">
-        <div className="flex items-center justify-between mb-5 border-b border-[#EFE8E1] pb-4">
+      <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#ECE2E4] shadow-xs">
+        <div className="flex items-center justify-between mb-5 border-b border-[#ECE2E4] pb-4">
           <div className="flex items-center space-x-2.5">
             <Users className="w-5 h-5 text-[#C48B81]" />
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2B2826]">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#4E3841]">
               1. Resumen de Invitados y RSVP
             </h3>
           </div>
-          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FAF8F5] text-[#8A7E72] border border-[#EFE8E1]">
+          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FAF7F6] text-[#8A7E72] border border-[#ECE2E4]">
             {guests.total} invitados registrados
           </span>
         </div>
@@ -114,9 +114,9 @@ export const ReportesModule: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1]">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4]">
             <div className="text-[11px] font-bold text-[#8A7E72] uppercase tracking-wider">Total Acompañantes</div>
-            <div className="text-3xl font-serif font-bold text-[#2B2826] mt-1">{guests.acompanantes_totales}</div>
+            <div className="text-3xl font-serif font-bold text-[#4E3841] mt-1">{guests.acompanantes_totales}</div>
             <div className="text-xs text-[#8A7E72] mt-1">
               {guests.lugares_potenciales} lugares potenciales
             </div>
@@ -125,23 +125,23 @@ export const ReportesModule: React.FC = () => {
       </div>
 
       {/* 2. Sección Mesas y Capacidad */}
-      <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#EFE8E1] shadow-xs">
-        <div className="flex items-center justify-between mb-5 border-b border-[#EFE8E1] pb-4">
+      <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#ECE2E4] shadow-xs">
+        <div className="flex items-center justify-between mb-5 border-b border-[#ECE2E4] pb-4">
           <div className="flex items-center space-x-2.5">
             <Grid2x2Check className="w-5 h-5 text-[#C48B81]" />
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2B2826]">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#4E3841]">
               2. Ocupación y Capacidad de Mesas
             </h3>
           </div>
-          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FAF8F5] text-[#8A7E72] border border-[#EFE8E1]">
+          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FAF7F6] text-[#8A7E72] border border-[#ECE2E4]">
             {tables.total_mesas} mesas configuradas
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1]">
+          <div className="p-5 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4]">
             <div className="text-[11px] font-bold text-[#8A7E72] uppercase tracking-wider">Capacidad Total del Salón</div>
-            <div className="text-3xl font-serif font-bold text-[#2B2826] mt-1">{tables.capacidad_total} lugares</div>
+            <div className="text-3xl font-serif font-bold text-[#4E3841] mt-1">{tables.capacidad_total} lugares</div>
             <div className="text-xs text-[#8A7E72] mt-1">Suma de aforo de todas las mesas</div>
           </div>
 
@@ -160,23 +160,23 @@ export const ReportesModule: React.FC = () => {
       </div>
 
       {/* 3. Sección Finanzas (COSTO REAL, MONTO PAGADO, RESTANTE) */}
-      <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#EFE8E1] shadow-xs">
-        <div className="flex items-center justify-between mb-5 border-b border-[#EFE8E1] pb-4">
+      <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#ECE2E4] shadow-xs">
+        <div className="flex items-center justify-between mb-5 border-b border-[#ECE2E4] pb-4">
           <div className="flex items-center space-x-2.5">
             <DollarSign className="w-5 h-5 text-[#C48B81]" />
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2B2826]">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#4E3841]">
               3. Estado Financiero de Proveedores
             </h3>
           </div>
-          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FAF8F5] text-[#8A7E72] border border-[#EFE8E1]">
+          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FAF7F6] text-[#8A7E72] border border-[#ECE2E4]">
             {finance.total_proveedores} contratos
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1]">
+          <div className="p-5 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4]">
             <div className="text-[11px] font-bold text-[#8A7E72] uppercase tracking-wider">COSTO REAL CONTRATADO</div>
-            <div className="text-3xl font-serif font-bold text-[#2B2826] mt-1">
+            <div className="text-3xl font-serif font-bold text-[#4E3841] mt-1">
               ${finance.costo_real.toLocaleString()}
             </div>
             <div className="text-xs text-[#8A7E72] mt-1">Monto total de proveedores</div>
@@ -205,23 +205,23 @@ export const ReportesModule: React.FC = () => {
       </div>
 
       {/* 4. Sección Checklist y Operación */}
-      <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#EFE8E1] shadow-xs">
-        <div className="flex items-center justify-between mb-5 border-b border-[#EFE8E1] pb-4">
+      <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#ECE2E4] shadow-xs">
+        <div className="flex items-center justify-between mb-5 border-b border-[#ECE2E4] pb-4">
           <div className="flex items-center space-x-2.5">
             <CheckSquare className="w-5 h-5 text-[#C48B81]" />
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2B2826]">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#4E3841]">
               4. Estado del Checklist Nupcial
             </h3>
           </div>
-          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FAF8F5] text-[#8A7E72] border border-[#EFE8E1]">
+          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FAF7F6] text-[#8A7E72] border border-[#ECE2E4]">
             {tasks.avance_porcentaje}% avance global
           </span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1]">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4]">
             <div className="text-[11px] font-bold text-[#8A7E72] uppercase tracking-wider">Total Tareas</div>
-            <div className="text-3xl font-serif font-bold text-[#2B2826] mt-1">{tasks.total}</div>
+            <div className="text-3xl font-serif font-bold text-[#4E3841] mt-1">{tasks.total}</div>
           </div>
           <div className="p-4 sm:p-5 rounded-2xl bg-[#E4ECE5]/50 border border-[#BDD4C1]">
             <div className="text-[11px] font-bold text-[#2B5235] uppercase tracking-wider">Completadas</div>
@@ -231,7 +231,7 @@ export const ReportesModule: React.FC = () => {
             <div className="text-[11px] font-bold text-[#7C5824] uppercase tracking-wider">En Proceso</div>
             <div className="text-3xl font-serif font-bold text-[#7C5824] mt-1">{tasks.en_proceso}</div>
           </div>
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1]">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4]">
             <div className="text-[11px] font-bold text-[#8A7E72] uppercase tracking-wider">Pendientes</div>
             <div className="text-3xl font-serif font-bold text-[#5A524C] mt-1">{tasks.pendientes}</div>
           </div>

@@ -54,24 +54,24 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onBa
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center px-4 py-10">
-      <div className="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-9 border border-[#EFE8E1] shadow-sm space-y-6">
+    <div className="min-h-screen bg-[#FAF7F6] flex flex-col items-center justify-center px-4 py-10">
+      <div className="w-full max-w-lg bg-white rounded-3xl p-6 sm:p-9 border border-[#ECE2E4] shadow-sm space-y-6">
         {/* Progress Header */}
         <div className="flex items-center justify-between">
           <button
             type="button"
             onClick={() => (step === 1 ? onBack() : setStep((step - 1) as 1 | 2))}
-            className="inline-flex items-center gap-1 text-xs text-[#7D6F6B] hover:text-[#2B2826] transition cursor-pointer"
+            className="inline-flex items-center gap-1 text-xs text-[#8C767E] hover:text-[#4E3841] transition cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Atrás</span>
           </button>
-          <span className="font-editorial text-base tracking-[0.25em] text-[#2B2826]">LAZO</span>
-          <span className="text-[11px] font-medium text-[#7D6F6B]">Paso {step} de 3</span>
+          <span className="font-editorial text-base tracking-[0.25em] text-[#4E3841]">LAZO</span>
+          <span className="text-[11px] font-medium text-[#8C767E]">Paso {step} de 3</span>
         </div>
 
         {/* Hairline progress bar */}
-        <div className="h-1 w-full bg-[#FAF8F5] rounded-full overflow-hidden">
+        <div className="h-1 w-full bg-[#FAF7F6] rounded-full overflow-hidden">
           <div
             className="h-full bg-[#C48B81] transition-all duration-300"
             style={{ width: `${(step / 3) * 100}%` }}
@@ -84,17 +84,17 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onBa
               <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#C48B81]">
                 ¡Felicidades por su compromiso!
               </span>
-              <h2 className="font-editorial text-2xl sm:text-3xl text-[#2B2826] mt-1">
+              <h2 className="font-editorial text-2xl sm:text-3xl text-[#4E3841] mt-1">
                 Empecemos por lo más bonito
               </h2>
-              <p className="text-xs text-[#7D6F6B] mt-1 font-light">
+              <p className="text-xs text-[#8C767E] mt-1 font-light">
                 Con tu fecha calcularemos automáticamente todo tu checklist.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-[11px] uppercase tracking-wider font-medium text-[#7D6F6B] mb-1.5">
+                <label className="block text-[11px] uppercase tracking-wider font-medium text-[#8C767E] mb-1.5">
                   Tu nombre
                 </label>
                 <input
@@ -102,11 +102,11 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onBa
                   placeholder="Ej. Sofía"
                   value={partner1}
                   onChange={e => setPartner1(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:outline-none focus:border-[#C48B81]"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:outline-none focus:border-[#C48B81]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] uppercase tracking-wider font-medium text-[#7D6F6B] mb-1.5">
+                <label className="block text-[11px] uppercase tracking-wider font-medium text-[#8C767E] mb-1.5">
                   Nombre de tu pareja
                 </label>
                 <input
@@ -114,25 +114,25 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onBa
                   placeholder="Ej. Mateo"
                   value={partner2}
                   onChange={e => setPartner2(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:outline-none focus:border-[#C48B81]"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:outline-none focus:border-[#C48B81]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-[11px] uppercase tracking-wider font-medium text-[#7D6F6B] mb-1.5">
+                <label className="block text-[11px] uppercase tracking-wider font-medium text-[#8C767E] mb-1.5">
                   Fecha estimada de la boda
                 </label>
                 <input
                   type="date"
                   value={weddingDate}
                   onChange={e => setWeddingDate(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:outline-none focus:border-[#C48B81]"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:outline-none focus:border-[#C48B81]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] uppercase tracking-wider font-medium text-[#7D6F6B] mb-1.5">
+                <label className="block text-[11px] uppercase tracking-wider font-medium text-[#8C767E] mb-1.5">
                   Ciudad o destino
                 </label>
                 <input
@@ -140,7 +140,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onBa
                   placeholder="Ej. Monterrey / CDMX"
                   value={city}
                   onChange={e => setCity(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:outline-none focus:border-[#C48B81]"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:outline-none focus:border-[#C48B81]"
                 />
               </div>
             </div>
@@ -148,7 +148,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onBa
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="w-full py-3 rounded-full bg-[#2B2826] hover:bg-[#181514] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer"
+              className="w-full py-3 rounded-full bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer"
             >
               <span>Continuar</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -162,23 +162,23 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onBa
               <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#C48B81]">
                 Tu panorama inicial
               </span>
-              <h2 className="font-editorial text-2xl sm:text-3xl text-[#2B2826] mt-1">
+              <h2 className="font-editorial text-2xl sm:text-3xl text-[#4E3841] mt-1">
                 Presupuesto e invitados
               </h2>
-              <p className="text-xs text-[#7D6F6B] mt-1 font-light">
+              <p className="text-xs text-[#8C767E] mt-1 font-light">
                 No tiene que ser exacto, podrás ajustarlo cuando quieras.
               </p>
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-wider font-medium text-[#7D6F6B] mb-1.5">
+              <label className="block text-[11px] uppercase tracking-wider font-medium text-[#8C767E] mb-1.5">
                 Presupuesto meta (MXN)
               </label>
               <input
                 type="number"
                 value={budgetGoal}
                 onChange={e => setBudgetGoal(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:outline-none focus:border-[#C48B81]"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:outline-none focus:border-[#C48B81]"
               />
               <div className="flex flex-wrap gap-1.5 mt-2">
                 {['150000', '250000', '400000', '600000'].map(preset => (
@@ -188,8 +188,8 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onBa
                     onClick={() => setBudgetGoal(preset)}
                     className={`px-3 py-1 rounded-full text-[11px] border transition cursor-pointer ${
                       budgetGoal === preset
-                        ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                        : 'bg-white text-[#7D6F6B] border-[#EFE8E1] hover:bg-[#FAF8F5]'
+                        ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                        : 'bg-white text-[#8C767E] border-[#ECE2E4] hover:bg-[#FAF7F6]'
                     }`}
                   >
                     ${Number(preset).toLocaleString('es-MX')}
@@ -199,21 +199,21 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onBa
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-wider font-medium text-[#7D6F6B] mb-1.5">
+              <label className="block text-[11px] uppercase tracking-wider font-medium text-[#8C767E] mb-1.5">
                 Invitados aproximados
               </label>
               <input
                 type="number"
                 value={estimatedGuests}
                 onChange={e => setEstimatedGuests(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:outline-none focus:border-[#C48B81]"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:outline-none focus:border-[#C48B81]"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setStep(3)}
-              className="w-full py-3 rounded-full bg-[#2B2826] hover:bg-[#181514] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer"
+              className="w-full py-3 rounded-full bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer"
             >
               <span>Siguiente paso</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -227,16 +227,16 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onBa
               <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#C48B81]">
                 El toque personal
               </span>
-              <h2 className="font-editorial text-2xl sm:text-3xl text-[#2B2826] mt-1">
+              <h2 className="font-editorial text-2xl sm:text-3xl text-[#4E3841] mt-1">
                 Elige tu foto de portada
               </h2>
-              <p className="text-xs text-[#7D6F6B] mt-1 font-light">
+              <p className="text-xs text-[#8C767E] mt-1 font-light">
                 Sube una foto de ustedes o elige una portada editorial para empezar.
               </p>
             </div>
 
             {/* Preview */}
-            <div className="relative h-44 rounded-2xl overflow-hidden border border-[#EFE8E1]">
+            <div className="relative h-44 rounded-2xl overflow-hidden border border-[#ECE2E4]">
               <img src={coverPhoto} alt="Portada" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent flex flex-col items-center justify-center text-white">
                 <div className="font-editorial text-2xl tracking-wide">
@@ -265,7 +265,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onBa
               ))}
             </div>
 
-            <label className="w-full py-2.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] border border-[#EFE8E1] text-xs font-medium text-[#2B2826] inline-flex items-center justify-center gap-2 cursor-pointer transition">
+            <label className="w-full py-2.5 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] border border-[#ECE2E4] text-xs font-medium text-[#4E3841] inline-flex items-center justify-center gap-2 cursor-pointer transition">
               <Camera className="w-3.5 h-3.5 text-[#C48B81]" />
               <span>Subir foto desde mi celular o computadora</span>
               <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />

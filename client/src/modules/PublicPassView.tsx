@@ -316,20 +316,20 @@ export const PublicPassView: React.FC<{ token: string }> = ({ token }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center p-6 text-[#2B2826]">
-        <div className="w-10 h-10 rounded-full border-2 border-[#EFE8E1] border-t-[#C48B81] animate-spin mb-4" />
-        <p className="text-xs uppercase tracking-[0.22em] text-[#7D6F6B]">Cargando tu pase digital...</p>
+      <div className="min-h-screen bg-[#FAF7F6] flex flex-col items-center justify-center p-6 text-[#4E3841]">
+        <div className="w-10 h-10 rounded-full border-2 border-[#ECE2E4] border-t-[#C48B81] animate-spin mb-4" />
+        <p className="text-xs uppercase tracking-[0.22em] text-[#8C767E]">Cargando tu pase digital...</p>
       </div>
     );
   }
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-white border border-[#EFE8E1] rounded-3xl p-8 text-center shadow-sm">
+      <div className="min-h-screen bg-[#FAF7F6] flex items-center justify-center p-6">
+        <div className="max-w-md w-full bg-white border border-[#ECE2E4] rounded-3xl p-8 text-center shadow-sm">
           <Sparkles className="w-8 h-8 text-[#C48B81] mx-auto mb-3" />
-          <h1 className="font-editorial text-2xl text-[#2B2826]">Pase no encontrado</h1>
-          <p className="text-sm text-[#7D6F6B] mt-2">{error || 'Verifica que el enlace esté completo.'}</p>
+          <h1 className="font-editorial text-2xl text-[#4E3841]">Pase no encontrado</h1>
+          <p className="text-sm text-[#8C767E] mt-2">{error || 'Verifica que el enlace esté completo.'}</p>
         </div>
       </div>
     );
@@ -345,8 +345,8 @@ export const PublicPassView: React.FC<{ token: string }> = ({ token }) => {
   const time = data.wedding.receptionTime || data.wedding.ceremonyTime;
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] py-6 px-4 sm:py-10 flex flex-col items-center justify-center text-[#2B2826]">
-      <div className="w-full max-w-md bg-white border border-[#EFE8E1] rounded-[28px] shadow-[0_14px_42px_rgba(43,40,38,0.06)] overflow-hidden">
+    <div className="min-h-screen bg-[#FAF7F6] py-6 px-4 sm:py-10 flex flex-col items-center justify-center text-[#4E3841]">
+      <div className="w-full max-w-md bg-white border border-[#ECE2E4] rounded-[28px] shadow-[0_14px_42px_rgba(43,40,38,0.06)] overflow-hidden">
         {/* Top subtle accent */}
         <div className="h-1.5 bg-gradient-to-r from-[#D6A69D] via-[#C48B81] to-[#A66B61]" />
 
@@ -355,7 +355,7 @@ export const PublicPassView: React.FC<{ token: string }> = ({ token }) => {
           <span className="inline-block text-[10px] uppercase tracking-[0.26em] font-semibold text-[#A66B61]">
             Pase Digital de Acceso
           </span>
-          <h1 className="font-editorial text-3xl sm:text-4xl text-[#2B2826] mt-2 leading-tight">
+          <h1 className="font-editorial text-3xl sm:text-4xl text-[#4E3841] mt-2 leading-tight">
             {coupleTitle}
           </h1>
 
@@ -364,7 +364,7 @@ export const PublicPassView: React.FC<{ token: string }> = ({ token }) => {
           )}
 
           {(venue || time) && (
-            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-[#7D6F6B]">
+            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-[#8C767E]">
               {venue && (
                 <span className="inline-flex items-center gap-1">
                   <MapPin className="w-3.5 h-3.5 text-[#C48B81]" />
@@ -383,12 +383,12 @@ export const PublicPassView: React.FC<{ token: string }> = ({ token }) => {
           {(data.wedding.dressCode || data.wedding.noChildren) && (
             <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
               {data.wedding.dressCode && (
-                <span className="px-2.5 py-0.5 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] text-[11px] text-[#6B5D59]">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] text-[11px] text-[#6B5D59]">
                   Dress code: {data.wedding.dressCode}
                 </span>
               )}
               {data.wedding.noChildren && (
-                <span className="px-2.5 py-0.5 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] text-[11px] text-[#6B5D59]">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] text-[11px] text-[#6B5D59]">
                   Solo adultos
                 </span>
               )}
@@ -398,9 +398,9 @@ export const PublicPassView: React.FC<{ token: string }> = ({ token }) => {
 
         {/* Ticket Perforation Divider */}
         <div className="relative flex items-center px-4">
-          <div className="w-5 h-5 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] -ml-6 shrink-0" />
+          <div className="w-5 h-5 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] -ml-6 shrink-0" />
           <div className="flex-1 border-t border-dashed border-[#E2D6CE] mx-2" />
-          <div className="w-5 h-5 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] -mr-6 shrink-0" />
+          <div className="w-5 h-5 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] -mr-6 shrink-0" />
         </div>
 
         {/* Guest Details & QR */}
@@ -408,7 +408,7 @@ export const PublicPassView: React.FC<{ token: string }> = ({ token }) => {
           <span className="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#8C7A74]">
             Invitado
           </span>
-          <h2 className="font-editorial text-2xl sm:text-[28px] text-[#2B2826] mt-1 leading-snug">
+          <h2 className="font-editorial text-2xl sm:text-[28px] text-[#4E3841] mt-1 leading-snug">
             {data.pass.guestName}
           </h2>
 
@@ -421,12 +421,12 @@ export const PublicPassView: React.FC<{ token: string }> = ({ token }) => {
 
           {/* Passes & Table Cards */}
           <div className="mt-5 grid grid-cols-2 gap-3">
-            <div className="rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] py-3.5 px-3">
+            <div className="rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] py-3.5 px-3">
               <div className="flex items-center justify-center gap-1 text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C7A74]">
                 <Users className="w-3 h-3 text-[#C48B81]" />
                 <span>Pases</span>
               </div>
-              <p className="text-lg font-semibold text-[#2B2826] mt-1">
+              <p className="text-lg font-semibold text-[#4E3841] mt-1">
                 {data.pass.passes} {data.pass.passes === 1 ? 'lugar' : 'lugares'}
               </p>
             </div>
@@ -436,7 +436,7 @@ export const PublicPassView: React.FC<{ token: string }> = ({ token }) => {
                 <Utensils className="w-3 h-3" />
                 <span>Tu Mesa</span>
               </div>
-              <p className="text-lg font-semibold text-[#2B2826] mt-1 truncate">
+              <p className="text-lg font-semibold text-[#4E3841] mt-1 truncate">
                 {data.pass.tableName || 'Por asignar'}
               </p>
             </div>
@@ -444,7 +444,7 @@ export const PublicPassView: React.FC<{ token: string }> = ({ token }) => {
 
           {/* QR Code */}
           <div className="mt-6 flex flex-col items-center">
-            <div className="p-3.5 bg-white rounded-3xl border border-[#EFE8E1] shadow-2xs inline-block">
+            <div className="p-3.5 bg-white rounded-3xl border border-[#ECE2E4] shadow-2xs inline-block">
               {qrDataUrl ? (
                 <img
                   src={qrDataUrl}
@@ -452,12 +452,12 @@ export const PublicPassView: React.FC<{ token: string }> = ({ token }) => {
                   className="w-52 h-52 sm:w-56 sm:h-56 object-contain"
                 />
               ) : (
-                <div className="w-52 h-52 flex items-center justify-center text-xs text-[#7D6F6B]">
+                <div className="w-52 h-52 flex items-center justify-center text-xs text-[#8C767E]">
                   Generando QR...
                 </div>
               )}
             </div>
-            <p className="text-xs text-[#7D6F6B] mt-3 max-w-[260px]">
+            <p className="text-xs text-[#8C767E] mt-3 max-w-[260px]">
               Presenta este código QR en la entrada para agilizar tu recepción.
             </p>
           </div>
@@ -468,7 +468,7 @@ export const PublicPassView: React.FC<{ token: string }> = ({ token }) => {
               type="button"
               onClick={handleDownloadImage}
               disabled={downloading || !qrDataUrl}
-              className="w-full py-3 px-4 rounded-2xl bg-[#2B2826] hover:bg-[#3E3936] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-60 shadow-sm"
+              className="w-full py-3 px-4 rounded-2xl bg-[#8F606A] hover:bg-[#7B505A] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-60 shadow-sm"
             >
               <Download className="w-4 h-4" />
               <span>{downloading ? 'Generando imagen...' : 'Guardar Pase como Imagen'}</span>
@@ -478,7 +478,7 @@ export const PublicPassView: React.FC<{ token: string }> = ({ token }) => {
               <button
                 type="button"
                 onClick={handleDownloadIcs}
-                className="w-full py-2.5 px-4 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border border-[#E8DED6] text-xs font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-2xl bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#4E3841] border border-[#E3D1D5] text-xs font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <CalendarPlus className="w-4 h-4 text-[#C48B81]" />
                 <span>Agregar fecha a mi Calendario</span>

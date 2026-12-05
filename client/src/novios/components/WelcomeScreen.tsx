@@ -35,7 +35,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
   return (
     <div
-      className={`relative min-h-screen w-full overflow-hidden bg-[#FAF8F5] flex flex-col justify-between transition-all duration-400 ease-out ${
+      className={`relative min-h-screen w-full overflow-hidden bg-[#FAF7F6] flex flex-col justify-between transition-all duration-400 ease-out ${
         exiting ? 'opacity-0 scale-[1.015]' : 'opacity-100 scale-100'
       }`}
     >
@@ -120,7 +120,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
       {/* Center Sculptural Editorial Composition */}
       <main className="relative z-10 px-6 sm:px-10 py-10 flex flex-col items-center text-center max-w-3xl mx-auto">
         {profile.weddingDate && (
-          <div className="lazo-cv-1 flex items-center justify-center gap-3.5 text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#7D6F6B] mb-6">
+          <div className="lazo-cv-1 flex items-center justify-center gap-3.5 text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#8C767E] mb-6">
             <span>{formatShortDate(profile.weddingDate)}</span>
             <span className="h-3 w-px bg-[#D7C6BE]" />
             <span className="text-[#A86B60] font-medium">
@@ -135,7 +135,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
         <div className="lazo-cv-2 w-14 h-px bg-[#C48B81]/70 mb-7" />
 
-        <h1 className="lazo-cv-3 font-editorial text-[2.75rem] sm:text-[3.85rem] lg:text-[4.6rem] text-[#2B2826] leading-[1.06] tracking-[-0.015em]">
+        <h1 className="lazo-cv-3 font-editorial text-[2.75rem] sm:text-[3.85rem] lg:text-[4.6rem] text-[#4E3841] leading-[1.06] tracking-[-0.015em]">
           {hasPartner2 && !isNonWedding ? (
             <>
               Bienvenidos, {profile.partner1}{' '}
@@ -156,7 +156,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           <button
             type="button"
             onClick={handleEnter}
-            className="group inline-flex items-center justify-center gap-3 px-10 py-3.5 rounded-full bg-white/60 hover:bg-[#C48B81] text-[#2B2826] hover:text-white backdrop-blur-md border border-[#C48B81]/75 text-[11.5px] sm:text-xs font-medium uppercase tracking-[0.22em] transition-all duration-300 cursor-pointer shadow-[0_12px_30px_-14px_rgba(43,40,38,0.18)]"
+            className="group inline-flex items-center justify-center gap-3 px-10 py-3.5 rounded-full bg-white/60 hover:bg-[#C48B81] text-[#4E3841] hover:text-white backdrop-blur-md border border-[#C48B81]/75 text-[11.5px] sm:text-xs font-medium uppercase tracking-[0.22em] transition-all duration-300 cursor-pointer shadow-[0_12px_30px_-14px_rgba(43,40,38,0.18)]"
           >
             <span>{isNonWedding ? 'Entrar a mi evento' : 'Entrar a mi boda'}</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#C48B81] group-hover:text-white transition-all duration-300 group-hover:translate-x-1" />

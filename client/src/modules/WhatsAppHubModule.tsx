@@ -532,9 +532,9 @@ export const WhatsAppHubModule: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#FFFFFF] rounded-2xl border border-[#EFE8E1] shadow-xs overflow-hidden h-[calc(100vh-8.5rem)] min-h-[640px] flex flex-col">
+    <div className="bg-[#FFFFFF] rounded-2xl border border-[#ECE2E4] shadow-xs overflow-hidden h-[calc(100vh-8.5rem)] min-h-[640px] flex flex-col">
       {/* Sleek Minimal Header */}
-      <div className="px-5 py-3 border-b border-[#EFE8E1] bg-[#FCFAF7] flex items-center justify-between">
+      <div className="px-5 py-3 border-b border-[#ECE2E4] bg-[#FCFAF7] flex items-center justify-between">
         <div className="flex items-center space-x-3">
           <div className="w-9 h-9 rounded-xl bg-[#25D366]/10 text-[#25D366] flex items-center justify-center font-bold">
             <MessageSquare className="w-4 h-4 text-[#25D366]" />
@@ -549,14 +549,14 @@ export const WhatsAppHubModule: React.FC = () => {
                 <span>Meta API Conectada</span>
               </span>
             </div>
-            <p className="text-[11px] text-[#7D6F6B]">
+            <p className="text-[11px] text-[#8C767E]">
               Línea Oficial: <span className="font-mono font-semibold text-[#332A28]">+52 81 2866 3440</span> (Viva la Bride)
             </p>
           </div>
         </div>
 
         {/* Real-Time Live Status Indicator */}
-        <div className="hidden sm:flex items-center space-x-2 text-[11px] text-[#7D6F6B]">
+        <div className="hidden sm:flex items-center space-x-2 text-[11px] text-[#8C767E]">
           <span className="w-2 h-2 rounded-full bg-[#C48B81] animate-pulse" />
           <span>Sincronizado en tiempo real</span>
         </div>
@@ -565,17 +565,17 @@ export const WhatsAppHubModule: React.FC = () => {
       {/* Main 2-Column Split: Conversations List (Left) + Chat Stream & Composer (Right) */}
       <div className="flex-1 flex overflow-hidden">
         {/* LEFT COLUMN: Search, Filters & Contact Avatars List */}
-        <div className="w-full sm:w-88 md:w-[360px] lg:w-[390px] border-r border-[#EFE8E1] flex flex-col bg-[#FFFFFF]">
+        <div className="w-full sm:w-88 md:w-[360px] lg:w-[390px] border-r border-[#ECE2E4] flex flex-col bg-[#FFFFFF]">
           {/* Search Bar & Wedding Filter */}
-          <div className="p-3 border-b border-[#EFE8E1] space-y-2 bg-[#FAF8F5]">
+          <div className="p-3 border-b border-[#ECE2E4] space-y-2 bg-[#FAF7F6]">
             <div className="relative">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#7D6F6B]" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8C767E]" />
               <input
                 type="text"
                 placeholder="Buscar por nombre, boda o teléfono..."
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-xs bg-[#FFFFFF] border border-[#EFE8E1] rounded-xl text-[#332A28] placeholder:text-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+                className="w-full pl-9 pr-3 py-2 text-xs bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#332A28] placeholder:text-[#8C767E]/60 focus:outline-none focus:border-[#C48B81]"
               />
             </div>
 
@@ -583,7 +583,7 @@ export const WhatsAppHubModule: React.FC = () => {
             <select
               value={selectedWeddingId}
               onChange={e => setSelectedWeddingId(e.target.value)}
-              className="w-full px-3 py-1.5 text-xs font-semibold bg-[#FFFFFF] border border-[#EFE8E1] rounded-xl text-[#332A28] focus:outline-none focus:border-[#C48B81] cursor-pointer truncate"
+              className="w-full px-3 py-1.5 text-xs font-semibold bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#332A28] focus:outline-none focus:border-[#C48B81] cursor-pointer truncate"
             >
               <option value="all">Todos los Eventos</option>
               {weddings.map(w => (
@@ -608,7 +608,7 @@ export const WhatsAppHubModule: React.FC = () => {
                   className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg transition whitespace-nowrap cursor-pointer ${
                     filterType === f.id
                       ? 'bg-[#C48B81] text-white shadow-2xs'
-                      : 'bg-[#FFFFFF] text-[#7D6F6B] hover:bg-[#F3ECE2] border border-[#EFE8E1]'
+                      : 'bg-[#FFFFFF] text-[#8C767E] hover:bg-[#F3ECE2] border border-[#ECE2E4]'
                   }`}
                 >
                   {f.label}
@@ -620,11 +620,11 @@ export const WhatsAppHubModule: React.FC = () => {
           {/* Conversations List */}
           <div className="flex-1 overflow-y-auto divide-y divide-[#F7F3EE]">
             {loading && conversations.length === 0 ? (
-              <div className="p-8 text-center text-xs text-[#7D6F6B]">
+              <div className="p-8 text-center text-xs text-[#8C767E]">
                 Cargando conversaciones...
               </div>
             ) : conversations.length === 0 ? (
-              <div className="p-8 text-center text-xs text-[#7D6F6B]">
+              <div className="p-8 text-center text-xs text-[#8C767E]">
                 No se encontraron conversaciones.
               </div>
             ) : (
@@ -662,13 +662,13 @@ export const WhatsAppHubModule: React.FC = () => {
                           {conv.guest_name}
                         </h4>
                         <span className={`text-[10px] shrink-0 ml-1.5 font-medium ${
-                          (conv.unread_count || 0) > 0 ? 'text-[#25D366] font-bold' : 'text-[#7D6F6B]'
+                          (conv.unread_count || 0) > 0 ? 'text-[#25D366] font-bold' : 'text-[#8C767E]'
                         }`}>
                           {formatWhatsAppTime(conv.last_message_at)}
                         </span>
                       </div>
 
-                      <div className="flex items-center space-x-1 text-[11px] text-[#7D6F6B] truncate mt-0.5">
+                      <div className="flex items-center space-x-1 text-[11px] text-[#8C767E] truncate mt-0.5">
                         {conv.last_message_direction === 'OUTBOUND' && (
                           <CheckCheck className="w-3.5 h-3.5 shrink-0 text-[#C48B81]" />
                         )}
@@ -732,11 +732,11 @@ export const WhatsAppHubModule: React.FC = () => {
         </div>
 
         {/* RIGHT COLUMN: Active Chat Messages + Guest Context + Composer */}
-        <div className="flex-1 flex flex-col bg-[#FAF8F5]">
+        <div className="flex-1 flex flex-col bg-[#FAF7F6]">
           {activeConversation ? (
             <>
               {/* Active Chat Header */}
-              <div className="px-5 py-3 border-b border-[#EFE8E1] bg-[#FFFFFF] flex items-center justify-between">
+              <div className="px-5 py-3 border-b border-[#ECE2E4] bg-[#FFFFFF] flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                   <div className="relative shrink-0">
                     {(() => {
@@ -776,7 +776,7 @@ export const WhatsAppHubModule: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center space-x-2 text-[11px] text-[#7D6F6B] mt-0.5">
+                    <div className="flex items-center space-x-2 text-[11px] text-[#8C767E] mt-0.5">
                       <span className="text-[#25D366] font-medium flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#25D366]" /> En línea
                       </span>
@@ -796,11 +796,11 @@ export const WhatsAppHubModule: React.FC = () => {
                 <div className="flex items-center space-x-2 text-xs">
                   {(!activeConversation.contact_type || activeConversation.contact_type === 'INVITADO') ? (
                     <>
-                      <span className="bg-[#FAF8F5] text-[#332A28] px-2.5 py-1 rounded-lg border border-[#EFE8E1] font-medium text-[11px] flex items-center gap-1">
+                      <span className="bg-[#FAF7F6] text-[#332A28] px-2.5 py-1 rounded-lg border border-[#ECE2E4] font-medium text-[11px] flex items-center gap-1">
                         <Utensils className="w-3 h-3 text-[#C48B81]" />
                         <span>Mesa: {activeConversation.table_name || 'Sin mesa'}</span>
                       </span>
-                      <span className="bg-[#FAF8F5] text-[#332A28] px-2.5 py-1 rounded-lg border border-[#EFE8E1] font-medium text-[11px] flex items-center gap-1">
+                      <span className="bg-[#FAF7F6] text-[#332A28] px-2.5 py-1 rounded-lg border border-[#ECE2E4] font-medium text-[11px] flex items-center gap-1">
                         <Users className="w-3 h-3 text-[#C48B81]" />
                         <span>Pases: {1 + (activeConversation.companion_count || 0)}</span>
                       </span>
@@ -828,7 +828,7 @@ export const WhatsAppHubModule: React.FC = () => {
                   )}
 
                   {/* Actions: Archive & Delete Chat */}
-                  <div className="flex items-center space-x-1 pl-2 border-l border-[#EFE8E1]">
+                  <div className="flex items-center space-x-1 pl-2 border-l border-[#ECE2E4]">
                     <button
                       type="button"
                       onClick={() => handleToggleArchive(activeConversation)}
@@ -836,7 +836,7 @@ export const WhatsAppHubModule: React.FC = () => {
                       className={`p-1.5 rounded-lg transition border cursor-pointer ${
                         activeConversation.is_archived
                           ? 'bg-[#F9F3F1] text-[#C48B81] border-[#ECD9D5] hover:bg-[#F3ECE2]'
-                          : 'bg-[#FFFFFF] text-[#7D6F6B] border-[#EFE8E1] hover:bg-[#F3ECE2] hover:text-[#332A28]'
+                          : 'bg-[#FFFFFF] text-[#8C767E] border-[#ECE2E4] hover:bg-[#F3ECE2] hover:text-[#332A28]'
                       }`}
                     >
                       {activeConversation.is_archived ? (
@@ -849,7 +849,7 @@ export const WhatsAppHubModule: React.FC = () => {
                       type="button"
                       onClick={() => setShowDeleteModal(true)}
                       title="Eliminar conversación completa"
-                      className="p-1.5 rounded-lg bg-[#FFFFFF] text-[#7D6F6B] border border-[#EFE8E1] hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition cursor-pointer"
+                      className="p-1.5 rounded-lg bg-[#FFFFFF] text-[#8C767E] border border-[#ECE2E4] hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -858,13 +858,13 @@ export const WhatsAppHubModule: React.FC = () => {
               </div>
 
               {/* Chat Messages Body with Luxury Background */}
-              <div className="flex-1 p-5 overflow-y-auto space-y-3 bg-[#FAF8F5]">
+              <div className="flex-1 p-5 overflow-y-auto space-y-3 bg-[#FAF7F6]">
                 {loadingMessages ? (
-                  <div className="py-12 text-center text-xs text-[#7D6F6B]">
+                  <div className="py-12 text-center text-xs text-[#8C767E]">
                     Cargando historial de mensajes...
                   </div>
                 ) : messages.length === 0 ? (
-                  <div className="py-12 text-center text-xs text-[#7D6F6B]">
+                  <div className="py-12 text-center text-xs text-[#8C767E]">
                     No hay mensajes previos en este chat. Escribe un mensaje abajo para iniciar la conversación oficial.
                   </div>
                 ) : (
@@ -879,7 +879,7 @@ export const WhatsAppHubModule: React.FC = () => {
                           className={`relative group max-w-md px-4 py-3 rounded-2xl shadow-xs text-xs leading-relaxed ${
                             isOutbound
                               ? 'bg-[#C48B81] text-white rounded-br-xs'
-                              : 'bg-[#FFFFFF] text-[#332A28] border border-[#EFE8E1] rounded-bl-xs'
+                              : 'bg-[#FFFFFF] text-[#332A28] border border-[#ECE2E4] rounded-bl-xs'
                           }`}
                         >
                           {/* Hover action: Delete single message */}
@@ -890,7 +890,7 @@ export const WhatsAppHubModule: React.FC = () => {
                             className={`absolute top-1.5 ${isOutbound ? 'left-1.5' : 'right-1.5'} opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-md cursor-pointer ${
                               isOutbound
                                 ? 'text-white/70 hover:text-white hover:bg-white/20'
-                                : 'text-[#7D6F6B]/60 hover:text-rose-600 hover:bg-rose-50'
+                                : 'text-[#8C767E]/60 hover:text-rose-600 hover:bg-rose-50'
                             }`}
                           >
                             <Trash2 className="w-3 h-3" />
@@ -922,7 +922,7 @@ export const WhatsAppHubModule: React.FC = () => {
 
                           <div
                             className={`flex items-center justify-end space-x-1 text-[10px] mt-1.5 ${
-                              isOutbound ? 'text-white/80' : 'text-[#7D6F6B]'
+                              isOutbound ? 'text-white/80' : 'text-[#8C767E]'
                             }`}
                           >
                             <span>
@@ -969,8 +969,8 @@ export const WhatsAppHubModule: React.FC = () => {
               )}
 
               {/* Quick Template Buttons Bar */}
-              <div className="px-4 py-2 bg-[#FFFFFF] border-t border-[#EFE8E1] flex items-center gap-2 overflow-x-auto">
-                <span className="text-[11px] font-bold text-[#7D6F6B] uppercase tracking-wider whitespace-nowrap flex items-center gap-1">
+              <div className="px-4 py-2 bg-[#FFFFFF] border-t border-[#ECE2E4] flex items-center gap-2 overflow-x-auto">
+                <span className="text-[11px] font-bold text-[#8C767E] uppercase tracking-wider whitespace-nowrap flex items-center gap-1">
                   <Sparkles className="w-3 h-3 text-[#C48B81]" />
                   <span>Plantillas:</span>
                 </span>
@@ -980,7 +980,7 @@ export const WhatsAppHubModule: React.FC = () => {
                   className={`px-2.5 py-1 rounded-lg border text-xs font-semibold whitespace-nowrap transition cursor-pointer shadow-2xs ${
                     selectedTemplate === 1
                       ? 'bg-[#C48B81] text-white border-[#C48B81]'
-                      : 'bg-[#FAF8F5] hover:bg-[#F3ECE2] text-[#332A28] border-[#EFE8E1]'
+                      : 'bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#332A28] border-[#ECE2E4]'
                   }`}
                   title="Cargar invitación interactiva oficial RSVP aprobada por Meta (Viva La Bride)"
                 >
@@ -992,7 +992,7 @@ export const WhatsAppHubModule: React.FC = () => {
                   className={`px-2.5 py-1 rounded-lg border text-xs font-semibold whitespace-nowrap transition cursor-pointer shadow-2xs ${
                     selectedTemplate === 2
                       ? 'bg-[#C48B81] text-white border-[#C48B81]'
-                      : 'bg-[#FAF8F5] hover:bg-[#F3ECE2] text-[#332A28] border-[#EFE8E1]'
+                      : 'bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#332A28] border-[#ECE2E4]'
                   }`}
                   title="Cargar recordatorio editorial de 7 días antes (Ubicación, Dress Code y Horarios)"
                 >
@@ -1004,7 +1004,7 @@ export const WhatsAppHubModule: React.FC = () => {
                   className={`px-2.5 py-1 rounded-lg border text-xs font-semibold whitespace-nowrap transition cursor-pointer shadow-2xs ${
                     selectedTemplate === 3
                       ? 'bg-[#C48B81] text-white border-[#C48B81]'
-                      : 'bg-[#FAF8F5] hover:bg-[#F3ECE2] text-[#332A28] border-[#EFE8E1]'
+                      : 'bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#332A28] border-[#ECE2E4]'
                   }`}
                   title="Cargar asignación de mesa para el Día del Evento"
                 >
@@ -1013,7 +1013,7 @@ export const WhatsAppHubModule: React.FC = () => {
               </div>
 
               {/* Floating-style Message Composer */}
-              <div className="p-3.5 bg-[#FFFFFF] border-t border-[#EFE8E1]">
+              <div className="p-3.5 bg-[#FFFFFF] border-t border-[#ECE2E4]">
                 <div className="flex items-end space-x-2">
                   <textarea
                     rows={2}
@@ -1029,7 +1029,7 @@ export const WhatsAppHubModule: React.FC = () => {
                         handleSendMessageMeta();
                       }
                     }}
-                    className="flex-1 px-3.5 py-2 text-xs bg-[#FAF8F5] border border-[#EFE8E1] rounded-xl text-[#332A28] placeholder:text-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81] leading-relaxed resize-none"
+                    className="flex-1 px-3.5 py-2 text-xs bg-[#FAF7F6] border border-[#ECE2E4] rounded-xl text-[#332A28] placeholder:text-[#8C767E]/60 focus:outline-none focus:border-[#C48B81] leading-relaxed resize-none"
                   />
 
                   {/* Send Button: Luxury Editorial Concierge Style */}
@@ -1045,7 +1045,7 @@ export const WhatsAppHubModule: React.FC = () => {
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] text-[#7D6F6B] mt-1.5 px-1">
+                <div className="flex items-center justify-between text-[11px] text-[#8C767E] mt-1.5 px-1">
                   <span>Presiona <strong>Enter</strong> para enviar, <strong>Shift + Enter</strong> para salto de línea</span>
                   <div className="flex items-center space-x-3">
                     <button
@@ -1072,14 +1072,14 @@ export const WhatsAppHubModule: React.FC = () => {
             </>
           ) : (
             /* Empty State */
-            <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-[#7D6F6B]">
-              <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] flex items-center justify-center mb-3 text-[#C48B81] border border-[#EFE8E1]">
+            <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-[#8C767E]">
+              <div className="w-14 h-14 rounded-2xl bg-[#FAF7F6] flex items-center justify-center mb-3 text-[#C48B81] border border-[#ECE2E4]">
                 <MessageSquare className="w-7 h-7" />
               </div>
               <h3 className="font-serif text-xl font-bold text-[#332A28] mb-1">
                 Selecciona una conversación
               </h3>
-              <p className="text-xs text-[#7D6F6B] max-w-xs leading-relaxed">
+              <p className="text-xs text-[#8C767E] max-w-xs leading-relaxed">
                 Mensajería oficial en tiempo real de Lazo Studio conectada directamente con WhatsApp Cloud API.
               </p>
             </div>
@@ -1090,18 +1090,18 @@ export const WhatsAppHubModule: React.FC = () => {
       {/* Delete Chat Confirmation Modal */}
       {showDeleteModal && activeConversation && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#FFFFFF] rounded-2xl max-w-md w-full p-6 shadow-xl border border-[#EFE8E1] space-y-4 animate-in fade-in duration-200">
+          <div className="bg-[#FFFFFF] rounded-2xl max-w-md w-full p-6 shadow-xl border border-[#ECE2E4] space-y-4 animate-in fade-in duration-200">
             <div className="flex items-center space-x-3 text-rose-600">
               <div className="p-2.5 bg-rose-50 rounded-xl">
                 <Trash2 className="w-5 h-5 text-rose-600" />
               </div>
               <div>
                 <h4 className="font-semibold text-sm text-[#332A28]">¿Eliminar esta conversación?</h4>
-                <p className="text-xs text-[#7D6F6B]">Esta acción no se puede deshacer.</p>
+                <p className="text-xs text-[#8C767E]">Esta acción no se puede deshacer.</p>
               </div>
             </div>
 
-            <p className="text-xs text-[#7D6F6B] leading-relaxed">
+            <p className="text-xs text-[#8C767E] leading-relaxed">
               Se eliminará permanentemente todo el historial de mensajes con <strong className="text-[#332A28]">{activeConversation.guest_name}</strong> ({activeConversation.phone}) en Lazo Studio.
             </p>
 
@@ -1110,7 +1110,7 @@ export const WhatsAppHubModule: React.FC = () => {
                 type="button"
                 onClick={() => setShowDeleteModal(false)}
                 disabled={deletingChat}
-                className="px-4 py-2 text-xs font-semibold rounded-xl border border-[#EFE8E1] text-[#7D6F6B] hover:bg-[#F3ECE2] transition cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold rounded-xl border border-[#ECE2E4] text-[#8C767E] hover:bg-[#F3ECE2] transition cursor-pointer"
               >
                 Cancelar
               </button>

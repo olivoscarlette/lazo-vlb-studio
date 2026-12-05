@@ -35,7 +35,7 @@ export const BitacoraModule: React.FC = () => {
     if (action.includes('CREAR') || action.includes('AGREGAR')) return 'bg-[#E4ECE5] text-[#2B5235] border border-[#BDD4C1]';
     if (action.includes('ELIMINAR')) return 'bg-[#F7EDEB] text-[#C48B81] border border-[#F0D5D1]';
     if (action.includes('PAGO')) return 'bg-[#FAF3E8] text-[#7C5824] border border-[#EFE3CF]';
-    return 'bg-[#FAF8F5] text-[#5A524C] border border-[#EFE8E1]';
+    return 'bg-[#FAF7F6] text-[#5A524C] border border-[#ECE2E4]';
   };
 
   const filteredLogs = logs.filter(log => {
@@ -63,7 +63,7 @@ export const BitacoraModule: React.FC = () => {
           <span className="text-[11px] uppercase font-bold tracking-widest text-[#8A7E72]">
             Trazabilidad y Seguridad
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2B2826] mt-0.5">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4E3841] mt-0.5">
             Bitácora de Movimientos
           </h2>
           <p className="text-sm text-[#8A7E72] mt-1 leading-relaxed">
@@ -71,7 +71,7 @@ export const BitacoraModule: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center space-x-2 text-xs text-[#8A7E72] bg-[#FAF8F5] px-3.5 py-1.5 rounded-full border border-[#EFE8E1]">
+        <div className="flex items-center space-x-2 text-xs text-[#8A7E72] bg-[#FAF7F6] px-3.5 py-1.5 rounded-full border border-[#ECE2E4]">
           <Shield className="w-3.5 h-3.5 text-[#C48B81]" />
           <span>Auditoría Certificada Lazo</span>
         </div>
@@ -85,7 +85,7 @@ export const BitacoraModule: React.FC = () => {
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
               actionFilter === 'ALL'
                 ? 'bg-[#C48B81] text-white shadow-xs'
-                : 'bg-white text-[#5A524C] hover:bg-[#FAF8F5] border border-[#EFE8E1]'
+                : 'bg-white text-[#5A524C] hover:bg-[#FAF7F6] border border-[#ECE2E4]'
             }`}
           >
             Todos ({logs.length})
@@ -95,7 +95,7 @@ export const BitacoraModule: React.FC = () => {
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
               actionFilter === 'CREAR'
                 ? 'bg-[#C48B81] text-white shadow-xs'
-                : 'bg-white text-[#5A524C] hover:bg-[#FAF8F5] border border-[#EFE8E1]'
+                : 'bg-white text-[#5A524C] hover:bg-[#FAF7F6] border border-[#ECE2E4]'
             }`}
           >
             Creaciones
@@ -105,7 +105,7 @@ export const BitacoraModule: React.FC = () => {
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
               actionFilter === 'PAGO'
                 ? 'bg-[#C48B81] text-white shadow-xs'
-                : 'bg-white text-[#5A524C] hover:bg-[#FAF8F5] border border-[#EFE8E1]'
+                : 'bg-white text-[#5A524C] hover:bg-[#FAF7F6] border border-[#ECE2E4]'
             }`}
           >
             Pagos
@@ -115,7 +115,7 @@ export const BitacoraModule: React.FC = () => {
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
               actionFilter === 'ELIMINAR'
                 ? 'bg-[#C48B81] text-white shadow-xs'
-                : 'bg-white text-[#5A524C] hover:bg-[#FAF8F5] border border-[#EFE8E1]'
+                : 'bg-white text-[#5A524C] hover:bg-[#FAF7F6] border border-[#ECE2E4]'
             }`}
           >
             Eliminaciones
@@ -129,17 +129,17 @@ export const BitacoraModule: React.FC = () => {
             placeholder="Buscar en bitácora..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3.5 py-2 text-xs bg-white border border-[#EFE8E1] rounded-xl text-[#2B2826] placeholder-[#8A7E72]/60 focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
+            className="w-full pl-9 pr-3.5 py-2 text-xs bg-white border border-[#ECE2E4] rounded-xl text-[#4E3841] placeholder-[#8A7E72]/60 focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
           />
         </div>
       </div>
 
       {/* Table Card */}
-      <div className="bg-white rounded-3xl overflow-hidden border border-[#EFE8E1] shadow-xs">
+      <div className="bg-white rounded-3xl overflow-hidden border border-[#ECE2E4] shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm border-collapse">
             <thead>
-              <tr className="bg-[#FAF8F5] border-b border-[#EFE8E1] text-[11px] font-bold uppercase tracking-wider text-[#8A7E72]">
+              <tr className="bg-[#FAF7F6] border-b border-[#ECE2E4] text-[11px] font-bold uppercase tracking-wider text-[#8A7E72]">
                 <th className="py-3.5 px-5">FECHA Y HORA</th>
                 <th className="py-3.5 px-4">USUARIO RESPONSABLE</th>
                 <th className="py-3.5 px-4">ACCIÓN</th>
@@ -147,14 +147,14 @@ export const BitacoraModule: React.FC = () => {
                 <th className="py-3.5 px-5">DETALLES DEL CAMBIO</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFE8E1]">
+            <tbody className="divide-y divide-[#ECE2E4]">
               {loading ? (
                 <tr><td colSpan={5} className="py-12 text-center text-[#8A7E72]">Cargando bitácora...</td></tr>
               ) : filteredLogs.length === 0 ? (
                 <tr><td colSpan={5} className="py-12 text-center text-[#8A7E72]">No hay movimientos registrados que coincidan con la búsqueda.</td></tr>
               ) : (
                 filteredLogs.map(log => (
-                  <tr key={log.id} className="hover:bg-[#FAF8F5]/70 transition">
+                  <tr key={log.id} className="hover:bg-[#FAF7F6]/70 transition">
                     <td className="py-3.5 px-5 font-mono text-[#8A7E72] text-xs whitespace-nowrap">
                       {new Date(log.created_at).toLocaleString('es-MX', {
                         day: '2-digit',
@@ -163,7 +163,7 @@ export const BitacoraModule: React.FC = () => {
                         minute: '2-digit'
                       })}
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-[#2B2826]">
+                    <td className="py-3.5 px-4 font-semibold text-[#4E3841]">
                       <div className="flex items-center space-x-2">
                         <User className="w-3.5 h-3.5 text-[#C48B81] shrink-0" />
                         <span>{log.user_name}</span>

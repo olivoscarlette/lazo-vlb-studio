@@ -239,7 +239,7 @@ export const DirectorioModule: React.FC = () => {
           <span className="text-xs uppercase font-bold tracking-widest text-[#8A7E72]">
             Contactos Rápidos y Asignación
           </span>
-          <h2 className="font-serif text-3xl font-bold text-[#2B2826] mt-1">
+          <h2 className="font-serif text-3xl font-bold text-[#4E3841] mt-1">
             Directorio y Equipo {teamBrand}
           </h2>
           <p className="text-sm text-[#8A7E72] mt-1 leading-relaxed">
@@ -255,7 +255,7 @@ export const DirectorioModule: React.FC = () => {
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
                 filterType === t
                   ? 'bg-[#C48B81] text-white shadow-xs'
-                  : 'bg-white text-[#5A524C] hover:bg-[#FAF8F5] border border-[#EFE8E1]'
+                  : 'bg-white text-[#5A524C] hover:bg-[#FAF7F6] border border-[#ECE2E4]'
               }`}
             >
               {t === 'ALL' ? 'Todos los Contactos' : t === 'TEAM' ? `Equipo ${teamBrand} (${directory.team.length})` : `Proveedores (${directory.vendors.length})`}
@@ -282,7 +282,7 @@ export const DirectorioModule: React.FC = () => {
           placeholder="Buscar por nombre, cargo, proveedor o teléfono..."
           value={search}
           onChange={e => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] placeholder:text-[#8A7E72]/60 focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+          className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] placeholder:text-[#8A7E72]/60 focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
         />
       </div>
 
@@ -290,7 +290,7 @@ export const DirectorioModule: React.FC = () => {
       {loading ? (
         <div className="py-12 text-center text-[#8A7E72] text-sm">Cargando directorio...</div>
       ) : filteredContacts.length === 0 ? (
-        <div className="bg-white rounded-3xl p-12 text-center text-[#8A7E72] text-sm border border-dashed border-[#EFE8E1]">
+        <div className="bg-white rounded-3xl p-12 text-center text-[#8A7E72] text-sm border border-dashed border-[#ECE2E4]">
           No se encontraron contactos en el directorio para los filtros seleccionados.
         </div>
       ) : (
@@ -298,14 +298,14 @@ export const DirectorioModule: React.FC = () => {
           {filteredContacts.map((contact, i) => (
             <div
               key={i}
-              className="bg-white rounded-3xl p-6 border border-[#EFE8E1] shadow-xs hover:border-[#EFE8E1] flex flex-col justify-between transition-all"
+              className="bg-white rounded-3xl p-6 border border-[#ECE2E4] shadow-xs hover:border-[#ECE2E4] flex flex-col justify-between transition-all"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
                     contact.kind === 'TEAM'
                       ? 'bg-[#F7EDEB] text-[#C48B81] border border-[#ECD9D5]'
-                      : 'bg-[#FAF8F5] text-[#5A524C] border border-[#EFE8E1]'
+                      : 'bg-[#FAF7F6] text-[#5A524C] border border-[#ECE2E4]'
                   }`}>
                     {contact.kind === 'TEAM' ? `Equipo ${teamBrand}` : contact.type || 'Proveedor'}
                   </span>
@@ -315,7 +315,7 @@ export const DirectorioModule: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleOpenEditMember(contact)}
-                        className="p-1.5 text-[#8A7E72] hover:text-[#2B2826] hover:bg-[#FAF8F5] rounded-lg transition"
+                        className="p-1.5 text-[#8A7E72] hover:text-[#4E3841] hover:bg-[#FAF7F6] rounded-lg transition"
                         title="Editar datos o cargo del miembro del equipo"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -343,13 +343,13 @@ export const DirectorioModule: React.FC = () => {
                         className="w-11 h-11 rounded-full object-cover border border-[#CCDACC] shadow-2xs shrink-0"
                       />
                     ) : (
-                      <div className="w-11 h-11 rounded-full bg-[#EFE2DF] text-[#A86B60] font-serif font-bold text-base flex items-center justify-center shrink-0 border border-[#EFE8E1]">
+                      <div className="w-11 h-11 rounded-full bg-[#EFE2DF] text-[#A86B60] font-serif font-bold text-base flex items-center justify-center shrink-0 border border-[#ECE2E4]">
                         {contact.name?.charAt(0)?.toUpperCase() || 'V'}
                       </div>
                     )
                   )}
                   <div className="min-w-0">
-                    <h4 className="font-serif text-xl font-bold text-[#2B2826] truncate">{contact.name}</h4>
+                    <h4 className="font-serif text-xl font-bold text-[#4E3841] truncate">{contact.name}</h4>
                     <div className="text-xs text-[#8A7E72] font-medium">
                       {contact.role || contact.category}
                     </div>
@@ -379,7 +379,7 @@ export const DirectorioModule: React.FC = () => {
                     </a>
                     <a
                       href={`tel:${contact.phone}`}
-                      className="inline-flex items-center justify-center p-2.5 bg-[#FAF8F5] hover:bg-[#F3ECE2] text-[#2B2826] rounded-xl border border-[#EFE8E1] transition"
+                      className="inline-flex items-center justify-center p-2.5 bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#4E3841] rounded-xl border border-[#ECE2E4] transition"
                       title="Llamar"
                     >
                       <Phone className="w-4 h-4" />
@@ -396,16 +396,16 @@ export const DirectorioModule: React.FC = () => {
 
       {/* Modal: Asignar o Crear Miembro de Equipo */}
       {showAddModal && (
-        <div className="fixed inset-0 bg-[#2B2826]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#EFE8E1]">
+        <div className="fixed inset-0 bg-[#8F606A]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#ECE2E4]">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-serif text-2xl font-bold text-[#2B2826]">Equipo {teamBrand} en esta Boda</h3>
-              <button onClick={() => setShowAddModal(false)} className="text-[#8A7E72] hover:text-[#2B2826] p-1 rounded-lg">
+              <h3 className="font-serif text-2xl font-bold text-[#4E3841]">Equipo {teamBrand} en esta Boda</h3>
+              <button onClick={() => setShowAddModal(false)} className="text-[#8A7E72] hover:text-[#4E3841] p-1 rounded-lg">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="flex space-x-2 mb-4 bg-[#FAF8F5] p-1 rounded-xl border border-[#EFE8E1]">
+            <div className="flex space-x-2 mb-4 bg-[#FAF7F6] p-1 rounded-xl border border-[#ECE2E4]">
               <button
                 type="button"
                 onClick={() => setAddMode('EXISTING')}
@@ -435,18 +435,18 @@ export const DirectorioModule: React.FC = () => {
             <form onSubmit={handleSaveTeamMember} className="space-y-4">
               {addMode === 'EXISTING' ? (
                 unassignedUsers.length === 0 ? (
-                  <div className="p-4 text-center text-sm text-[#8A7E72] bg-[#FAF8F5] rounded-2xl border border-[#EFE8E1]">
+                  <div className="p-4 text-center text-sm text-[#8A7E72] bg-[#FAF7F6] rounded-2xl border border-[#ECE2E4]">
                     Todos los miembros actuales del equipo {teamBrand} ya están asignados a esta boda. Usa la pestaña <strong>"+ Crear Nuevo Miembro"</strong> arriba.
                   </div>
                 ) : (
                   <>
                     <div>
-                      <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Seleccionar Miembro {teamBrand} *</label>
+                      <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Seleccionar Miembro {teamBrand} *</label>
                       <select
                         required
                         value={assignForm.user_id}
                         onChange={e => setAssignForm({ ...assignForm, user_id: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm bg-white text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                        className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                       >
                         <option value="">Selecciona un miembro...</option>
                         {unassignedUsers.map(u => (
@@ -457,14 +457,14 @@ export const DirectorioModule: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Cargo / Función en esta Boda *</label>
+                      <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Cargo / Función en esta Boda *</label>
                       <input
                         type="text"
                         required
                         placeholder="Ej. Coordinadora Principal, Staff Día Boda..."
                         value={assignForm.assigned_role}
                         onChange={e => setAssignForm({ ...assignForm, assigned_role: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                        className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                       />
                     </div>
                   </>
@@ -472,47 +472,47 @@ export const DirectorioModule: React.FC = () => {
               ) : (
                 <>
                   <div>
-                    <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Nombre Completo *</label>
+                    <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Nombre Completo *</label>
                     <input
                       type="text"
                       required
                       placeholder="Ej. Valeria Lozano"
                       value={newMemberForm.name}
                       onChange={e => setNewMemberForm({ ...newMemberForm, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                      className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Email de Acceso *</label>
+                      <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Email de Acceso *</label>
                       <input
                         type="email"
                         required
                         placeholder="nombre@vlb.studio"
                         value={newMemberForm.email}
                         onChange={e => setNewMemberForm({ ...newMemberForm, email: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                        className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Contraseña *</label>
+                      <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Contraseña *</label>
                       <input
                         type="password"
                         required
                         placeholder="Contraseña"
                         value={newMemberForm.password}
                         onChange={e => setNewMemberForm({ ...newMemberForm, password: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                        className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                       />
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Nivel de Permiso *</label>
+                      <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Nivel de Permiso *</label>
                       <select
                         value={newMemberForm.role}
                         onChange={e => setNewMemberForm({ ...newMemberForm, role: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm bg-white text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                        className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                       >
                         <option value="COORDINADOR">COORDINADOR (Planner)</option>
                         <option value="STAFF">STAFF (Operativo)</option>
@@ -520,35 +520,35 @@ export const DirectorioModule: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">WhatsApp / Teléfono</label>
+                      <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">WhatsApp / Teléfono</label>
                       <input
                         type="text"
                         placeholder="+52 55..."
                         value={newMemberForm.phone}
                         onChange={e => setNewMemberForm({ ...newMemberForm, phone: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                        className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Cargo en esta Boda *</label>
+                    <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Cargo en esta Boda *</label>
                     <input
                       type="text"
                       required
                       placeholder="Ej. Coordinadora Senior, Staff Recepción..."
                       value={newMemberForm.assigned_role}
                       onChange={e => setNewMemberForm({ ...newMemberForm, assigned_role: e.target.value })}
-                      className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                      className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                     />
                   </div>
                 </>
               )}
 
-              <div className="flex justify-end space-x-2 pt-4 border-t border-[#EFE8E1]">
+              <div className="flex justify-end space-x-2 pt-4 border-t border-[#ECE2E4]">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF8F5] rounded-xl transition"
+                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF7F6] rounded-xl transition"
                 >
                   Cancelar
                 </button>
@@ -569,11 +569,11 @@ export const DirectorioModule: React.FC = () => {
 
       {/* Modal: Editar Miembro del Equipo VLB */}
       {editingMember && (
-        <div className="fixed inset-0 bg-[#2B2826]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#EFE8E1]">
+        <div className="fixed inset-0 bg-[#8F606A]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#ECE2E4]">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-serif text-2xl font-bold text-[#2B2826]">Editar Miembro del Equipo</h3>
-              <button onClick={() => setEditingMember(null)} className="text-[#8A7E72] hover:text-[#2B2826] p-1 rounded-lg">
+              <h3 className="font-serif text-2xl font-bold text-[#4E3841]">Editar Miembro del Equipo</h3>
+              <button onClick={() => setEditingMember(null)} className="text-[#8A7E72] hover:text-[#4E3841] p-1 rounded-lg">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -586,62 +586,62 @@ export const DirectorioModule: React.FC = () => {
 
             <form onSubmit={handleSaveEditMember} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Nombre Completo *</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Nombre Completo *</label>
                 <input
                   type="text"
                   required
                   value={editMemberForm.name}
                   onChange={e => setEditMemberForm({ ...editMemberForm, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Cargo en esta Boda *</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Cargo en esta Boda *</label>
                 <input
                   type="text"
                   required
                   value={editMemberForm.assigned_role}
                   onChange={e => setEditMemberForm({ ...editMemberForm, assigned_role: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Email *</label>
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Email *</label>
                   <input
                     type="email"
                     required
                     value={editMemberForm.email}
                     onChange={e => setEditMemberForm({ ...editMemberForm, email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                    className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">WhatsApp / Teléfono</label>
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">WhatsApp / Teléfono</label>
                   <input
                     type="text"
                     value={editMemberForm.phone}
                     onChange={e => setEditMemberForm({ ...editMemberForm, phone: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                    className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Nueva Contraseña (Opcional)</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Nueva Contraseña (Opcional)</label>
                 <input
                   type="password"
                   placeholder="Dejar en blanco para conservar la actual"
                   value={editMemberForm.password}
                   onChange={e => setEditMemberForm({ ...editMemberForm, password: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
 
-              <div className="flex justify-end space-x-2 pt-4 border-t border-[#EFE8E1]">
+              <div className="flex justify-end space-x-2 pt-4 border-t border-[#ECE2E4]">
                 <button
                   type="button"
                   onClick={() => setEditingMember(null)}
-                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF8F5] rounded-xl transition"
+                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF7F6] rounded-xl transition"
                 >
                   Cancelar
                 </button>

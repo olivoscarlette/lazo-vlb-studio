@@ -48,7 +48,7 @@ export const NoviosTopNav: React.FC<NoviosTopNavProps> = ({ currentTab, onSelect
   }, [isVirtual, currentTab, onSelectTab]);
 
   return (
-    <div className="w-full bg-[#FAF7F5]/95 backdrop-blur-md border-b border-[#EFE8E1] sticky top-16 sm:top-[72px] z-40 transition-all">
+    <div className="w-full bg-[#FAF7F5]/95 backdrop-blur-md border-b border-[#ECE2E4] sticky top-16 sm:top-[72px] z-40 transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
         <nav
           className="flex items-center space-x-1.5 sm:space-x-2 overflow-x-auto no-scrollbar scroll-smooth"
@@ -63,8 +63,8 @@ export const NoviosTopNav: React.FC<NoviosTopNavProps> = ({ currentTab, onSelect
                 onClick={() => onSelectTab(tab.id)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer shrink-0 select-none outline-none focus:outline-none ${
                   isActive
-                    ? 'bg-white text-[#2B2826] shadow-xs border border-[#EFE8E1]'
-                    : 'text-[#7D6F6B] hover:text-[#2B2826] hover:bg-white/50'
+                    ? 'bg-white text-[#4E3841] shadow-xs border border-[#ECE2E4]'
+                    : 'text-[#8C767E] hover:text-[#4E3841] hover:bg-white/50'
                 }`}
               >
                 <span>{tab.label}</span>

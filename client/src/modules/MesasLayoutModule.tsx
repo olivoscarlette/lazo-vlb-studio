@@ -938,7 +938,7 @@ export const MesasLayoutModule: React.FC = () => {
           <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#8A7E72]">
             Diseño de Recepción & Asignación
           </span>
-          <h2 className="font-novios text-3xl sm:text-4xl text-[#2B2826] mt-1 tracking-tight">
+          <h2 className="font-novios text-3xl sm:text-4xl text-[#4E3841] mt-1 tracking-tight">
             Mesas y Layout
           </h2>
         </div>
@@ -946,7 +946,7 @@ export const MesasLayoutModule: React.FC = () => {
         <button
           type="button"
           onClick={() => setShowHelpModal(true)}
-          className="w-9 h-9 rounded-full bg-white hover:bg-[#FAF8F5] border border-[#EFE8E1] text-[#7D6F6B] hover:text-[#2B2826] flex items-center justify-center transition shadow-2xs cursor-pointer shrink-0"
+          className="w-9 h-9 rounded-full bg-white hover:bg-[#FAF7F6] border border-[#ECE2E4] text-[#8C767E] hover:text-[#4E3841] flex items-center justify-center transition shadow-2xs cursor-pointer shrink-0"
           title="Ayuda y guía de uso"
         >
           <HelpCircle className="w-4 h-4" />
@@ -956,13 +956,13 @@ export const MesasLayoutModule: React.FC = () => {
       {/* 2. Discreet Compact Status Chips (Solo salen en caso necesario) */}
       {(totalConfirmedPlaces > 0 || tables.length > 0) && (
         <div className="flex flex-wrap items-center justify-between gap-2.5 text-xs">
-          <div className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] text-[#7D6F6B] shadow-2xs">
-            <span className="font-medium text-[#2B2826]">
+          <div className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] text-[#8C767E] shadow-2xs">
+            <span className="font-medium text-[#4E3841]">
               {totalAssigned} de {totalConfirmedPlaces} sentados
             </span>
             <span className="text-[#D2C4B4]">·</span>
             <span className="font-light">{unassignedPlaces} sin mesa</span>
-            <div className="w-16 bg-white h-1.5 rounded-full overflow-hidden border border-[#EFE8E1]">
+            <div className="w-16 bg-white h-1.5 rounded-full overflow-hidden border border-[#ECE2E4]">
               <div
                 className="bg-[#C48B81] h-full rounded-full transition-all duration-300"
                 style={{ width: `${progressPercent}%` }}
@@ -1005,7 +1005,7 @@ export const MesasLayoutModule: React.FC = () => {
       */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Tab switch: Lista de mesas first, Mapa second */}
-        <div className="inline-flex p-1 bg-white rounded-2xl border border-[#EFE8E1] shadow-2xs">
+        <div className="inline-flex p-1 bg-white rounded-2xl border border-[#ECE2E4] shadow-2xs">
           <button
             type="button"
             onClick={() => {
@@ -1014,8 +1014,8 @@ export const MesasLayoutModule: React.FC = () => {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
               viewMode === 'lista'
-                ? 'bg-[#2B2826] text-white shadow-2xs'
-                : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                ? 'bg-[#8F606A] text-white shadow-2xs'
+                : 'text-[#8C767E] hover:text-[#4E3841]'
             }`}
           >
             Lista de mesas
@@ -1025,8 +1025,8 @@ export const MesasLayoutModule: React.FC = () => {
             onClick={() => setViewMode('mapa')}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer flex items-center space-x-1.5 ${
               viewMode === 'mapa'
-                ? 'bg-[#2B2826] text-white shadow-2xs'
-                : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                ? 'bg-[#8F606A] text-white shadow-2xs'
+                : 'text-[#8C767E] hover:text-[#4E3841]'
             }`}
           >
             {isLockedForVirtualNovios && <Lock className="w-3 h-3 text-[#C48B81]" />}
@@ -1040,7 +1040,7 @@ export const MesasLayoutModule: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowNewTableModal(true)}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#2B2826] hover:bg-black text-white text-xs font-semibold rounded-xl shadow-2xs transition cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-[#8F606A] hover:bg-black text-white text-xs font-semibold rounded-xl shadow-2xs transition cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Agregar mesa</span>
@@ -1052,7 +1052,7 @@ export const MesasLayoutModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowFloorPlanModal(true)}
-                className="inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-white hover:bg-[#FAF7F5] text-[#2B2826] border border-[#EFE8E1] shadow-2xs transition cursor-pointer"
+                className="inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-white hover:bg-[#FAF7F5] text-[#4E3841] border border-[#ECE2E4] shadow-2xs transition cursor-pointer"
                 title="Cargar o cambiar plano base del venue"
               >
                 <ImageIcon className="w-3.5 h-3.5 text-[#C48B81]" />
@@ -1062,7 +1062,7 @@ export const MesasLayoutModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowNewElementModal(true)}
-                className="inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-white hover:bg-[#FAF7F5] text-[#2B2826] border border-[#EFE8E1] shadow-2xs transition cursor-pointer"
+                className="inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-white hover:bg-[#FAF7F5] text-[#4E3841] border border-[#ECE2E4] shadow-2xs transition cursor-pointer"
                 title="Agregar pista de baile, escenario o barra"
               >
                 <Layers className="w-3.5 h-3.5 text-[#C48B81]" />
@@ -1072,7 +1072,7 @@ export const MesasLayoutModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowSaveVersionModal(true)}
-                className="inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-white hover:bg-[#FAF7F5] text-[#2B2826] border border-[#EFE8E1] shadow-2xs transition cursor-pointer"
+                className="inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-white hover:bg-[#FAF7F5] text-[#4E3841] border border-[#ECE2E4] shadow-2xs transition cursor-pointer"
                 title="Guardar versión de respaldo"
               >
                 <Save className="w-3.5 h-3.5 text-[#C48B81]" />
@@ -1084,7 +1084,7 @@ export const MesasLayoutModule: React.FC = () => {
           <button
             type="button"
             onClick={handleDownloadPDF}
-            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-[#F7F3EE] text-[#332A28] text-xs font-semibold rounded-xl border border-[#EFE8E1] transition shadow-2xs cursor-pointer"
+            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-[#F7F3EE] text-[#332A28] text-xs font-semibold rounded-xl border border-[#ECE2E4] transition shadow-2xs cursor-pointer"
             title="Descargar distribución en PDF"
           >
             <FileDown className="w-3.5 h-3.5 text-[#C48B81]" />
@@ -1098,10 +1098,10 @@ export const MesasLayoutModule: React.FC = () => {
         /* Lista de Mesas Tab */
         <div className="space-y-6">
           {tables.length === 0 ? (
-            <div className="bg-white rounded-3xl p-10 border border-[#EFE8E1] text-center space-y-3">
+            <div className="bg-white rounded-3xl p-10 border border-[#ECE2E4] text-center space-y-3">
               <Users className="w-10 h-10 text-[#C48B81] mx-auto opacity-80" />
-              <h3 className="font-serif text-xl font-bold text-[#2B2826]">Aún no has creado mesas</h3>
-              <p className="text-xs text-[#7D6F6B] max-w-md mx-auto leading-relaxed">
+              <h3 className="font-serif text-xl font-bold text-[#4E3841]">Aún no has creado mesas</h3>
+              <p className="text-xs text-[#8C767E] max-w-md mx-auto leading-relaxed">
                 Empieza agregando tu primera mesa (circular, cuadrada, rectangular o imperial) y sienta a tus invitados confirmados.
               </p>
               {!isLocked && (
@@ -1126,20 +1126,20 @@ export const MesasLayoutModule: React.FC = () => {
                 return (
                   <div
                     key={table.id}
-                    className="bg-white rounded-3xl p-5 border border-[#EFE8E1] shadow-2xs space-y-4 hover:border-[#C48B81] transition flex flex-col justify-between"
+                    className="bg-white rounded-3xl p-5 border border-[#ECE2E4] shadow-2xs space-y-4 hover:border-[#C48B81] transition flex flex-col justify-between"
                   >
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="flex items-center space-x-2">
-                            <span className="font-serif text-lg font-bold text-[#2B2826]">
+                            <span className="font-serif text-lg font-bold text-[#4E3841]">
                               {table.name}
                             </span>
                             <span className="text-[10px] font-bold uppercase tracking-wider text-[#A86B60] bg-[#F7EDEB] px-2 py-0.5 rounded-full">
                               {table.type}
                             </span>
                           </div>
-                          <span className="text-xs text-[#7D6F6B]">
+                          <span className="text-xs text-[#8C767E]">
                             {table.capacity} lugares totales
                           </span>
                         </div>
@@ -1148,7 +1148,7 @@ export const MesasLayoutModule: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleDeleteTable(table.id)}
-                            className="text-[#7D6F6B] hover:text-[#A86B60] p-1 rounded-lg hover:bg-[#FAF7F5] transition cursor-pointer"
+                            className="text-[#8C767E] hover:text-[#A86B60] p-1 rounded-lg hover:bg-[#FAF7F5] transition cursor-pointer"
                             title="Eliminar mesa"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -1158,12 +1158,12 @@ export const MesasLayoutModule: React.FC = () => {
 
                       <div className="space-y-1">
                         <div className="flex items-center justify-between text-xs font-medium">
-                          <span className="text-[#7D6F6B]">Ocupación</span>
-                          <span className={`font-mono font-bold ${isOver ? 'text-[#A86B60]' : isFull ? 'text-[#384C3A]' : 'text-[#2B2826]'}`}>
+                          <span className="text-[#8C767E]">Ocupación</span>
+                          <span className={`font-mono font-bold ${isOver ? 'text-[#A86B60]' : isFull ? 'text-[#384C3A]' : 'text-[#4E3841]'}`}>
                             {used} / {table.capacity}
                           </span>
                         </div>
-                        <div className="w-full bg-[#FAF7F5] h-2 rounded-full overflow-hidden border border-[#EFE8E1]">
+                        <div className="w-full bg-[#FAF7F5] h-2 rounded-full overflow-hidden border border-[#ECE2E4]">
                           <div
                             className={`h-full rounded-full transition-all duration-300 ${
                               isOver ? 'bg-[#A86B60]' : isFull ? 'bg-[#384C3A]' : 'bg-[#C48B81]'
@@ -1188,14 +1188,14 @@ export const MesasLayoutModule: React.FC = () => {
                             {assignedGuests.map(g => (
                               <div
                                 key={g.id}
-                                className="flex items-center justify-between p-2 rounded-xl bg-[#FAF7F5] border border-[#EFE8E1] text-xs"
+                                className="flex items-center justify-between p-2 rounded-xl bg-[#FAF7F5] border border-[#ECE2E4] text-xs"
                               >
                                 <div className="min-w-0 pr-2">
-                                  <span className="font-semibold text-[#2B2826] block truncate">
+                                  <span className="font-semibold text-[#4E3841] block truncate">
                                     {g.first_name} {g.last_name || ''}
                                   </span>
                                   {Boolean(g.companion_count) && (
-                                    <span className="text-[10px] text-[#7D6F6B]">
+                                    <span className="text-[10px] text-[#8C767E]">
                                       +{g.companion_count} comp. ({1 + g.companion_count} lugares)
                                     </span>
                                   )}
@@ -1204,7 +1204,7 @@ export const MesasLayoutModule: React.FC = () => {
                                   <button
                                     type="button"
                                     onClick={() => handleUnassignGuest(g.id)}
-                                    className="text-[#7D6F6B] hover:text-[#A86B60] p-1 rounded-md cursor-pointer"
+                                    className="text-[#8C767E] hover:text-[#A86B60] p-1 rounded-md cursor-pointer"
                                     title="Quitar de la mesa"
                                   >
                                     ✕
@@ -1227,7 +1227,7 @@ export const MesasLayoutModule: React.FC = () => {
                               handleAssignGuest(val, table.id);
                             }
                           }}
-                          className="w-full px-2.5 py-1.5 text-xs border border-[#EFE8E1] rounded-xl bg-[#FAF7F5] text-[#2B2826] focus:outline-none focus:ring-1 focus:ring-[#C48B81] cursor-pointer"
+                          className="w-full px-2.5 py-1.5 text-xs border border-[#ECE2E4] rounded-xl bg-[#FAF7F5] text-[#4E3841] focus:outline-none focus:ring-1 focus:ring-[#C48B81] cursor-pointer"
                         >
                           <option value="">+ Sentar invitado aquí...</option>
                           {unassignedGuests.map(g => (
@@ -1263,10 +1263,10 @@ export const MesasLayoutModule: React.FC = () => {
                 </div>
 
                 <div className="max-w-2xl space-y-2">
-                  <h3 className="font-serif text-2xl sm:text-3xl text-[#2B2826] leading-tight">
+                  <h3 className="font-serif text-2xl sm:text-3xl text-[#4E3841] leading-tight">
                     Plano Arquitectónico y Asignación 2D
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#7D6F6B] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#8C767E] leading-relaxed">
                     Tu paquete actual incluye la gestión completa de la <strong>Lista de Mesas</strong> y descarga oficial en PDF. La vista interactiva en 2D con plano a escala real y colocación milimétrica de pista de baile y mesas imperiales está reservada para paquetes completos o como add-on exclusivo.
                   </p>
                 </div>
@@ -1274,22 +1274,22 @@ export const MesasLayoutModule: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                   <div className="bg-[#FFFFFF]/90 p-5 rounded-2xl border border-[#ECD9D5]/80 shadow-2xs space-y-2">
                     <span className="font-serif text-2xl text-[#C48B81]">01</span>
-                    <h4 className="font-serif text-base font-bold text-[#2B2826]">Plano a Escala Real</h4>
-                    <p className="text-xs text-[#7D6F6B] leading-relaxed">
+                    <h4 className="font-serif text-base font-bold text-[#4E3841]">Plano a Escala Real</h4>
+                    <p className="text-xs text-[#8C767E] leading-relaxed">
                       Carga y calibración visual del plano arquitectónico de tu hacienda o salón para asegurar que cada mesa quepa con precisión.
                     </p>
                   </div>
                   <div className="bg-[#FFFFFF]/90 p-5 rounded-2xl border border-[#ECD9D5]/80 shadow-2xs space-y-2">
                     <span className="font-serif text-2xl text-[#C48B81]">02</span>
-                    <h4 className="font-serif text-base font-bold text-[#2B2826]">Flujo de Pista de Baile</h4>
-                    <p className="text-xs text-[#7D6F6B] leading-relaxed">
+                    <h4 className="font-serif text-base font-bold text-[#4E3841]">Flujo de Pista de Baile</h4>
+                    <p className="text-xs text-[#8C767E] leading-relaxed">
                       Optimización de pasillos de meseros, visibilidad total hacia la mesa de novios y acústica perfecta respecto al DJ o grupo.
                     </p>
                   </div>
                   <div className="bg-[#FFFFFF]/90 p-5 rounded-2xl border border-[#ECD9D5]/80 shadow-2xs space-y-2">
                     <span className="font-serif text-2xl text-[#C48B81]">03</span>
-                    <h4 className="font-serif text-base font-bold text-[#2B2826]">Dirección en Sitio</h4>
-                    <p className="text-xs text-[#7D6F6B] leading-relaxed">
+                    <h4 className="font-serif text-base font-bold text-[#4E3841]">Dirección en Sitio</h4>
+                    <p className="text-xs text-[#8C767E] leading-relaxed">
                       Supervisión de montaje durante el Día B para verificar la colocación exacta de cada mesa y elemento decorativo.
                     </p>
                   </div>
@@ -1318,7 +1318,7 @@ export const MesasLayoutModule: React.FC = () => {
                 onMouseDown={handleCanvasMouseDown}
                 onMouseMove={handleMouseMove}
                 onMouseUp={handleMouseUp}
-                className={`w-full h-[650px] bg-[#FDFBF9] rounded-3xl border border-[#EFE8E1] relative overflow-hidden select-none shadow-xs ${
+                className={`w-full h-[650px] bg-[#FDFBF9] rounded-3xl border border-[#ECE2E4] relative overflow-hidden select-none shadow-xs ${
                   handToolActive ? 'cursor-grab active:cursor-grabbing' : 'cursor-default'
                 }`}
                 style={{
@@ -1371,7 +1371,7 @@ export const MesasLayoutModule: React.FC = () => {
                         height: `${el.height}px`,
                         transform: `rotate(${el.rotation || 0}deg)`
                       }}
-                      className="absolute rounded-3xl border-2 border-dashed border-[#D2C4B4] bg-white/40 flex flex-col items-center justify-center p-3 font-serif font-bold text-xs uppercase tracking-widest text-[#7D6F6B] shadow-xs cursor-move hover:border-[#C48B81] group select-none"
+                      className="absolute rounded-3xl border-2 border-dashed border-[#D2C4B4] bg-white/40 flex flex-col items-center justify-center p-3 font-serif font-bold text-xs uppercase tracking-widest text-[#8C767E] shadow-xs cursor-move hover:border-[#C48B81] group select-none"
                     >
                       <span>{el.name}</span>
                       <span className="text-[9px] font-sans font-normal opacity-60 mt-0.5 lowercase">
@@ -1474,10 +1474,10 @@ export const MesasLayoutModule: React.FC = () => {
                                   : 'border-[#E8DFD5] hover:border-[#C48B81]'
                               }`}
                             >
-                              <span className="font-serif font-bold text-xs text-[#2B2826] leading-none">
+                              <span className="font-serif font-bold text-xs text-[#4E3841] leading-none">
                                 #{idx + 1}
                               </span>
-                              <span className="text-[9px] text-[#7D6F6B] truncate max-w-[85%] mt-0.5 leading-tight">
+                              <span className="text-[9px] text-[#8C767E] truncate max-w-[85%] mt-0.5 leading-tight">
                                 {table.name || 'Sin nombre'}
                               </span>
                               <span className="text-[8.5px] font-semibold text-[#8A7E72] mt-0.5">
@@ -1577,10 +1577,10 @@ export const MesasLayoutModule: React.FC = () => {
                                       : 'border-[#E8DFD5] hover:border-[#C48B81]'
                                   }`}
                                 >
-                                  <span className="font-serif font-bold text-xs text-[#2B2826] leading-none">
+                                  <span className="font-serif font-bold text-xs text-[#4E3841] leading-none">
                                     #{idx + 1}
                                   </span>
-                                  <span className="text-[9px] text-[#7D6F6B] truncate max-w-[85%] mt-0.5 leading-tight">
+                                  <span className="text-[9px] text-[#8C767E] truncate max-w-[85%] mt-0.5 leading-tight">
                                     {table.name || 'Sin nombre'}
                                   </span>
                                   <span className="text-[8.5px] font-semibold text-[#8A7E72] mt-0.5">
@@ -1606,13 +1606,13 @@ export const MesasLayoutModule: React.FC = () => {
                                       </button>
                                     ) : (
                                       <div
-                                        className="absolute -left-6 top-1/2 -translate-y-1/2 flex flex-col items-center gap-0.5 bg-white/95 border border-[#EFE8E1] rounded-full p-0.5 shadow-2xs z-30"
+                                        className="absolute -left-6 top-1/2 -translate-y-1/2 flex flex-col items-center gap-0.5 bg-white/95 border border-[#ECE2E4] rounded-full p-0.5 shadow-2xs z-30"
                                         onClick={e => e.stopPropagation()}
                                       >
                                         <button
                                           type="button"
                                           onClick={() => handleUpdateSeatsDistribution(table.id, { ...dist, left: dist.left + 1 })}
-                                          className="w-3.5 h-3.5 rounded-full hover:bg-[#FAF7F5] text-[9px] font-bold text-[#2B2826] flex items-center justify-center cursor-pointer"
+                                          className="w-3.5 h-3.5 rounded-full hover:bg-[#FAF7F5] text-[9px] font-bold text-[#4E3841] flex items-center justify-center cursor-pointer"
                                           title="Agregar silla a cabecera izq"
                                         >
                                           +
@@ -1643,13 +1643,13 @@ export const MesasLayoutModule: React.FC = () => {
                                       </button>
                                     ) : (
                                       <div
-                                        className="absolute -right-6 top-1/2 -translate-y-1/2 flex flex-col items-center gap-0.5 bg-white/95 border border-[#EFE8E1] rounded-full p-0.5 shadow-2xs z-30"
+                                        className="absolute -right-6 top-1/2 -translate-y-1/2 flex flex-col items-center gap-0.5 bg-white/95 border border-[#ECE2E4] rounded-full p-0.5 shadow-2xs z-30"
                                         onClick={e => e.stopPropagation()}
                                       >
                                         <button
                                           type="button"
                                           onClick={() => handleUpdateSeatsDistribution(table.id, { ...dist, right: dist.right + 1 })}
-                                          className="w-3.5 h-3.5 rounded-full hover:bg-[#FAF7F5] text-[9px] font-bold text-[#2B2826] flex items-center justify-center cursor-pointer"
+                                          className="w-3.5 h-3.5 rounded-full hover:bg-[#FAF7F5] text-[9px] font-bold text-[#4E3841] flex items-center justify-center cursor-pointer"
                                           title="Agregar silla a cabecera der"
                                         >
                                           +
@@ -1686,11 +1686,11 @@ export const MesasLayoutModule: React.FC = () => {
 
                 {/* Floating Discreet Venue Plan Pill (Top Left) */}
                 {floorPlanUrl && (
-                  <div className="absolute top-4 left-4 z-20 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-[#EFE8E1] text-[11px] font-medium text-[#7D6F6B] flex items-center space-x-2.5 shadow-2xs">
+                  <div className="absolute top-4 left-4 z-20 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-[#ECE2E4] text-[11px] font-medium text-[#8C767E] flex items-center space-x-2.5 shadow-2xs">
                     <button
                       type="button"
                       onClick={() => setFloorPlanVisible(!floorPlanVisible)}
-                      className="flex items-center space-x-1 hover:text-[#2B2826] cursor-pointer"
+                      className="flex items-center space-x-1 hover:text-[#4E3841] cursor-pointer"
                       title={floorPlanVisible ? 'Ocultar plano' : 'Mostrar plano'}
                     >
                       {floorPlanVisible ? <Eye className="w-3.5 h-3.5 text-[#C48B81]" /> : <EyeOff className="w-3.5 h-3.5 text-stone-400" />}
@@ -1700,13 +1700,13 @@ export const MesasLayoutModule: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setFloorPlanFitMode(floorPlanFitMode === 'contain' ? 'cover' : 'contain')}
-                      className="text-[9.5px] font-bold uppercase bg-[#FAF8F5] border border-[#EFE8E1] px-1.5 py-0.5 rounded-md hover:bg-[#F2ECE7] cursor-pointer"
+                      className="text-[9.5px] font-bold uppercase bg-[#FAF7F6] border border-[#ECE2E4] px-1.5 py-0.5 rounded-md hover:bg-[#F2ECE7] cursor-pointer"
                     >
                       {floorPlanFitMode === 'contain' ? 'Ajustar' : 'Llenar'}
                     </button>
 
                     {floorPlanVisible && (
-                      <div className="flex items-center space-x-1.5 border-l border-[#EFE8E1] pl-2">
+                      <div className="flex items-center space-x-1.5 border-l border-[#ECE2E4] pl-2">
                         <span className="text-[9.5px]">Opac:</span>
                         <input
                           type="range"
@@ -1723,11 +1723,11 @@ export const MesasLayoutModule: React.FC = () => {
                 )}
 
                 {/* Floating Clean Zoom Controls (Top Right) */}
-                <div className="absolute top-4 right-4 z-20 bg-white/95 backdrop-blur-md rounded-2xl border border-[#EFE8E1] shadow-2xs p-1 flex flex-col items-center space-y-1">
+                <div className="absolute top-4 right-4 z-20 bg-white/95 backdrop-blur-md rounded-2xl border border-[#ECE2E4] shadow-2xs p-1 flex flex-col items-center space-y-1">
                   <button
                     type="button"
                     onClick={() => setZoomLevel(prev => Math.min(1.6, prev + 0.1))}
-                    className="p-1.5 rounded-xl text-[#7D6F6B] hover:text-[#2B2826] hover:bg-[#FAF8F5] transition cursor-pointer"
+                    className="p-1.5 rounded-xl text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF7F6] transition cursor-pointer"
                     title="Acercar"
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -1736,7 +1736,7 @@ export const MesasLayoutModule: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setZoomLevel(prev => Math.max(0.6, prev - 0.1))}
-                    className="p-1.5 rounded-xl text-[#7D6F6B] hover:text-[#2B2826] hover:bg-[#FAF8F5] transition cursor-pointer"
+                    className="p-1.5 rounded-xl text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF7F6] transition cursor-pointer"
                     title="Alejar"
                   >
                     <span className="font-bold text-xs leading-none">−</span>
@@ -1746,7 +1746,7 @@ export const MesasLayoutModule: React.FC = () => {
                     type="button"
                     onClick={() => setHandToolActive(!handToolActive)}
                     className={`p-1.5 rounded-xl transition cursor-pointer ${
-                      handToolActive ? 'bg-[#2B2826] text-white' : 'text-[#7D6F6B] hover:text-[#2B2826] hover:bg-[#FAF8F5]'
+                      handToolActive ? 'bg-[#8F606A] text-white' : 'text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF7F6]'
                     }`}
                     title="Herramienta Mano para mover plano"
                   >
@@ -1756,7 +1756,7 @@ export const MesasLayoutModule: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCenterCanvas}
-                    className="p-1.5 rounded-xl text-[#7D6F6B] hover:text-[#2B2826] hover:bg-[#FAF8F5] transition cursor-pointer"
+                    className="p-1.5 rounded-xl text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF7F6] transition cursor-pointer"
                     title="Restablecer centro"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -1764,7 +1764,7 @@ export const MesasLayoutModule: React.FC = () => {
                 </div>
 
                 {/* Minimalist Legend (Bottom Left) */}
-                <div className="absolute bottom-4 left-4 z-20 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-[#EFE8E1] text-[10.5px] font-medium text-[#7D6F6B] flex items-center space-x-3 shadow-2xs">
+                <div className="absolute bottom-4 left-4 z-20 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-[#ECE2E4] text-[10.5px] font-medium text-[#8C767E] flex items-center space-x-3 shadow-2xs">
                   <div className="flex items-center space-x-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#C48B81]" />
                     <span>Ocupado</span>
@@ -1778,21 +1778,21 @@ export const MesasLayoutModule: React.FC = () => {
             </div>
 
             {/* Right Dynamic Sidebar: Table Inspector OR Guests List (4 cols) */}
-            <div className="lg:col-span-4 bg-white rounded-3xl p-5 border border-[#EFE8E1] shadow-2xs space-y-4">
+            <div className="lg:col-span-4 bg-white rounded-3xl p-5 border border-[#ECE2E4] shadow-2xs space-y-4">
               {selectedTable ? (
                 /* Table Inspector & Custom Sizing Controls */
                 <div className="space-y-4 animate-in fade-in duration-150">
                   <div className="flex items-start justify-between pb-3 border-b border-[#FAF7F5]">
                     <div>
                       <div className="flex items-center space-x-2">
-                        <h3 className="font-serif text-lg font-bold text-[#2B2826]">
+                        <h3 className="font-serif text-lg font-bold text-[#4E3841]">
                           {selectedTable.name}
                         </h3>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#A86B60] bg-[#F7EDEB] px-2 py-0.5 rounded-full">
                           {selectedTable.type}
                         </span>
                       </div>
-                      <span className="text-xs text-[#7D6F6B]">
+                      <span className="text-xs text-[#8C767E]">
                         Capacidad: {selectedTable.capacity} personas
                       </span>
                     </div>
@@ -1800,7 +1800,7 @@ export const MesasLayoutModule: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setSelectedTable(null)}
-                      className="p-1 text-[#7D6F6B] hover:text-[#2B2826] rounded-lg hover:bg-[#FAF8F5] transition cursor-pointer"
+                      className="p-1 text-[#8C767E] hover:text-[#4E3841] rounded-lg hover:bg-[#FAF7F6] transition cursor-pointer"
                       title="Volver a lista de invitados"
                     >
                       <X className="w-4 h-4" />
@@ -1808,8 +1808,8 @@ export const MesasLayoutModule: React.FC = () => {
                   </div>
 
                   {/* Size Adjustment Controls for this Table */}
-                  <div className="bg-[#FAF8F5] p-3.5 rounded-2xl border border-[#EFE8E1] space-y-2.5">
-                    <div className="flex items-center justify-between text-xs font-bold text-[#2B2826]">
+                  <div className="bg-[#FAF7F6] p-3.5 rounded-2xl border border-[#ECE2E4] space-y-2.5">
+                    <div className="flex items-center justify-between text-xs font-bold text-[#4E3841]">
                       <div className="flex items-center space-x-1.5">
                         <Sliders className="w-3.5 h-3.5 text-[#C48B81]" />
                         <span>Modificar Tamaño de Mesa</span>
@@ -1838,7 +1838,7 @@ export const MesasLayoutModule: React.FC = () => {
                           }}
                           className="w-full accent-[#C48B81] cursor-pointer"
                         />
-                        <div className="flex items-center justify-between text-[10px] text-[#7D6F6B]">
+                        <div className="flex items-center justify-between text-[10px] text-[#8C767E]">
                           <span>{selectedTable.type === 'cuadrada' ? '80px (chica)' : '60px (chica)'}</span>
                           <span>{selectedTable.type === 'cuadrada' ? '130px (estándar)' : '120px (estándar)'}</span>
                           <span>{selectedTable.type === 'cuadrada' ? '200px (grande)' : '240px (grande)'}</span>
@@ -1848,7 +1848,7 @@ export const MesasLayoutModule: React.FC = () => {
                       /* Rectangular / Imperial Width & Height Sliders */
                       <div className="space-y-2">
                         <div>
-                          <div className="flex justify-between text-[10px] text-[#7D6F6B] mb-0.5">
+                          <div className="flex justify-between text-[10px] text-[#8C767E] mb-0.5">
                             <span>Ancho</span>
                             <span className="font-mono">{selectedTable.width || 160}px</span>
                           </div>
@@ -1867,7 +1867,7 @@ export const MesasLayoutModule: React.FC = () => {
                         </div>
 
                         <div>
-                          <div className="flex justify-between text-[10px] text-[#7D6F6B] mb-0.5">
+                          <div className="flex justify-between text-[10px] text-[#8C767E] mb-0.5">
                             <span>Alto</span>
                             <span className="font-mono">{selectedTable.height || 95}px</span>
                           </div>
@@ -1888,8 +1888,8 @@ export const MesasLayoutModule: React.FC = () => {
                     )}
 
                     {/* Quick Presets */}
-                    <div className="pt-1 flex items-center justify-between gap-1.5 border-t border-[#EFE8E1]">
-                      <span className="text-[10px] font-semibold text-[#7D6F6B]">Presets:</span>
+                    <div className="pt-1 flex items-center justify-between gap-1.5 border-t border-[#ECE2E4]">
+                      <span className="text-[10px] font-semibold text-[#8C767E]">Presets:</span>
                       <div className="flex items-center space-x-1">
                         <button
                           type="button"
@@ -1898,7 +1898,7 @@ export const MesasLayoutModule: React.FC = () => {
                             else if (selectedTable.type === 'cuadrada') handleUpdateTableSize(selectedTable.id, 100, 100);
                             else handleUpdateTableSize(selectedTable.id, 120, 75);
                           }}
-                          className="px-2 py-0.5 text-[10px] font-semibold bg-white rounded-md border border-[#EFE8E1] hover:border-[#C48B81] cursor-pointer"
+                          className="px-2 py-0.5 text-[10px] font-semibold bg-white rounded-md border border-[#ECE2E4] hover:border-[#C48B81] cursor-pointer"
                         >
                           Chica
                         </button>
@@ -1909,7 +1909,7 @@ export const MesasLayoutModule: React.FC = () => {
                             else if (selectedTable.type === 'cuadrada') handleUpdateTableSize(selectedTable.id, 130, 130);
                             else handleUpdateTableSize(selectedTable.id, 160, 95);
                           }}
-                          className="px-2 py-0.5 text-[10px] font-semibold bg-white rounded-md border border-[#EFE8E1] hover:border-[#C48B81] cursor-pointer"
+                          className="px-2 py-0.5 text-[10px] font-semibold bg-white rounded-md border border-[#ECE2E4] hover:border-[#C48B81] cursor-pointer"
                         >
                           Media
                         </button>
@@ -1920,7 +1920,7 @@ export const MesasLayoutModule: React.FC = () => {
                             else if (selectedTable.type === 'cuadrada') handleUpdateTableSize(selectedTable.id, 160, 160);
                             else handleUpdateTableSize(selectedTable.id, 220, 115);
                           }}
-                          className="px-2 py-0.5 text-[10px] font-semibold bg-white rounded-md border border-[#EFE8E1] hover:border-[#C48B81] cursor-pointer"
+                          className="px-2 py-0.5 text-[10px] font-semibold bg-white rounded-md border border-[#ECE2E4] hover:border-[#C48B81] cursor-pointer"
                         >
                           Grande
                         </button>
@@ -1929,8 +1929,8 @@ export const MesasLayoutModule: React.FC = () => {
                   </div>
 
                   {/* Sillas y Distribución de Cabeceras */}
-                  <div className="bg-[#FAF8F5] p-3.5 rounded-2xl border border-[#EFE8E1] space-y-3">
-                    <div className="flex items-center justify-between text-xs font-bold text-[#2B2826]">
+                  <div className="bg-[#FAF7F6] p-3.5 rounded-2xl border border-[#ECE2E4] space-y-3">
+                    <div className="flex items-center justify-between text-xs font-bold text-[#4E3841]">
                       <div className="flex items-center space-x-1.5">
                         <Users className="w-3.5 h-3.5 text-[#C48B81]" />
                         <span>Sillas y Cabeceras</span>
@@ -1942,8 +1942,8 @@ export const MesasLayoutModule: React.FC = () => {
 
                     {selectedTable.type === 'circular' ? (
                       /* Circular: Adjust Capacity */
-                      <div className="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#EFE8E1]">
-                        <span className="text-xs text-[#7D6F6B]">Número de asientos:</span>
+                      <div className="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#ECE2E4]">
+                        <span className="text-xs text-[#8C767E]">Número de asientos:</span>
                         <div className="flex items-center space-x-2">
                           <button
                             type="button"
@@ -1951,11 +1951,11 @@ export const MesasLayoutModule: React.FC = () => {
                               const newCap = Math.max(2, (selectedTable.capacity || 10) - 1);
                               handleUpdateSeatsDistribution(selectedTable.id, { top: newCap, bottom: 0, left: 0, right: 0 });
                             }}
-                            className="w-6 h-6 rounded-lg bg-[#FAF8F5] border border-[#EFE8E1] text-xs font-bold hover:bg-[#F2ECE7] flex items-center justify-center cursor-pointer"
+                            className="w-6 h-6 rounded-lg bg-[#FAF7F6] border border-[#ECE2E4] text-xs font-bold hover:bg-[#F2ECE7] flex items-center justify-center cursor-pointer"
                           >
                             −
                           </button>
-                          <span className="font-mono text-sm font-bold text-[#2B2826] w-6 text-center">
+                          <span className="font-mono text-sm font-bold text-[#4E3841] w-6 text-center">
                             {selectedTable.capacity}
                           </span>
                           <button
@@ -1964,7 +1964,7 @@ export const MesasLayoutModule: React.FC = () => {
                               const newCap = (selectedTable.capacity || 10) + 1;
                               handleUpdateSeatsDistribution(selectedTable.id, { top: newCap, bottom: 0, left: 0, right: 0 });
                             }}
-                            className="w-6 h-6 rounded-lg bg-[#FAF8F5] border border-[#EFE8E1] text-xs font-bold hover:bg-[#F2ECE7] flex items-center justify-center cursor-pointer"
+                            className="w-6 h-6 rounded-lg bg-[#FAF7F6] border border-[#ECE2E4] text-xs font-bold hover:bg-[#F2ECE7] flex items-center justify-center cursor-pointer"
                           >
                             +
                           </button>
@@ -1988,8 +1988,8 @@ export const MesasLayoutModule: React.FC = () => {
                                     }}
                                     className={`py-1.5 px-1 rounded-xl border text-center font-medium transition cursor-pointer leading-tight ${
                                       dist.top === 2 && dist.bottom === 2 && dist.left === 2 && dist.right === 2
-                                        ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                                        : 'bg-white text-[#7D6F6B] border-[#EFE8E1] hover:border-[#C48B81]'
+                                        ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                                        : 'bg-white text-[#8C767E] border-[#ECE2E4] hover:border-[#C48B81]'
                                     }`}
                                     title="8 personas (2 por lado)"
                                   >
@@ -2003,8 +2003,8 @@ export const MesasLayoutModule: React.FC = () => {
                                     }}
                                     className={`py-1.5 px-1 rounded-xl border text-center font-medium transition cursor-pointer leading-tight ${
                                       dist.top === 3 && dist.bottom === 3 && dist.left === 2 && dist.right === 2
-                                        ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                                        : 'bg-white text-[#7D6F6B] border-[#EFE8E1] hover:border-[#C48B81]'
+                                        ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                                        : 'bg-white text-[#8C767E] border-[#ECE2E4] hover:border-[#C48B81]'
                                     }`}
                                     title="10 personas (3 y 2 por lado)"
                                   >
@@ -2018,8 +2018,8 @@ export const MesasLayoutModule: React.FC = () => {
                                     }}
                                     className={`py-1.5 px-1 rounded-xl border text-center font-medium transition cursor-pointer leading-tight ${
                                       dist.top === 3 && dist.bottom === 3 && dist.left === 3 && dist.right === 3
-                                        ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                                        : 'bg-white text-[#7D6F6B] border-[#EFE8E1] hover:border-[#C48B81]'
+                                        ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                                        : 'bg-white text-[#8C767E] border-[#ECE2E4] hover:border-[#C48B81]'
                                     }`}
                                     title="12 personas (3 por lado)"
                                   >
@@ -2039,8 +2039,8 @@ export const MesasLayoutModule: React.FC = () => {
                                     }}
                                     className={`py-1.5 px-1 rounded-xl border text-center font-medium transition cursor-pointer leading-tight ${
                                       dist.left === 1 && dist.right === 1
-                                        ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                                        : 'bg-white text-[#7D6F6B] border-[#EFE8E1] hover:border-[#C48B81]'
+                                        ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                                        : 'bg-white text-[#8C767E] border-[#ECE2E4] hover:border-[#C48B81]'
                                     }`}
                                     title="1 en cada cabecera"
                                   >
@@ -2058,8 +2058,8 @@ export const MesasLayoutModule: React.FC = () => {
                                     }}
                                     className={`py-1.5 px-1 rounded-xl border text-center font-medium transition cursor-pointer leading-tight ${
                                       dist.left === 2 && dist.right === 2
-                                        ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                                        : 'bg-white text-[#7D6F6B] border-[#EFE8E1] hover:border-[#C48B81]'
+                                        ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                                        : 'bg-white text-[#8C767E] border-[#ECE2E4] hover:border-[#C48B81]'
                                     }`}
                                     title="2 en cada cabecera (imperiales)"
                                   >
@@ -2076,8 +2076,8 @@ export const MesasLayoutModule: React.FC = () => {
                                     }}
                                     className={`py-1.5 px-1 rounded-xl border text-center font-medium transition cursor-pointer leading-tight ${
                                       dist.left === 0 && dist.right === 0
-                                        ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                                        : 'bg-white text-[#7D6F6B] border-[#EFE8E1] hover:border-[#C48B81]'
+                                        ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                                        : 'bg-white text-[#8C767E] border-[#ECE2E4] hover:border-[#C48B81]'
                                     }`}
                                     title="Sin sillas en cabeceras"
                                   >
@@ -2088,23 +2088,23 @@ export const MesasLayoutModule: React.FC = () => {
                             </div>
 
                             {/* Steppers for each edge */}
-                            <div className="bg-white p-2.5 rounded-xl border border-[#EFE8E1] space-y-2">
+                            <div className="bg-white p-2.5 rounded-xl border border-[#ECE2E4] space-y-2">
                               {/* Top Stepper */}
                               <div className="flex items-center justify-between text-xs px-1">
-                                <span className="text-[#7D6F6B]">Lado superior:</span>
+                                <span className="text-[#8C767E]">Lado superior:</span>
                                 <div className="flex items-center space-x-1.5">
                                   <button
                                     type="button"
                                     onClick={() => handleUpdateSeatsDistribution(selectedTable.id, { ...dist, top: Math.max(0, dist.top - 1) })}
-                                    className="w-5 h-5 rounded bg-[#FAF8F5] border border-[#EFE8E1] text-xs font-bold hover:bg-[#F2ECE7] flex items-center justify-center cursor-pointer"
+                                    className="w-5 h-5 rounded bg-[#FAF7F6] border border-[#ECE2E4] text-xs font-bold hover:bg-[#F2ECE7] flex items-center justify-center cursor-pointer"
                                   >
                                     −
                                   </button>
-                                  <span className="font-mono text-xs font-bold text-[#2B2826] w-5 text-center">{dist.top}</span>
+                                  <span className="font-mono text-xs font-bold text-[#4E3841] w-5 text-center">{dist.top}</span>
                                   <button
                                     type="button"
                                     onClick={() => handleUpdateSeatsDistribution(selectedTable.id, { ...dist, top: dist.top + 1 })}
-                                    className="w-5 h-5 rounded bg-[#FAF8F5] border border-[#EFE8E1] text-xs font-bold hover:bg-[#F2ECE7] flex items-center justify-center cursor-pointer"
+                                    className="w-5 h-5 rounded bg-[#FAF7F6] border border-[#ECE2E4] text-xs font-bold hover:bg-[#F2ECE7] flex items-center justify-center cursor-pointer"
                                   >
                                     +
                                   </button>
@@ -2115,11 +2115,11 @@ export const MesasLayoutModule: React.FC = () => {
                               <div className="flex items-center justify-between px-2 py-1.5 bg-[#FAF7F5] rounded-xl text-xs">
                                 {/* Cabecera Izq */}
                                 <div className="flex items-center space-x-1.5">
-                                  <span className="font-semibold text-[#2B2826]">Cabecera Izq:</span>
+                                  <span className="font-semibold text-[#4E3841]">Cabecera Izq:</span>
                                   <button
                                     type="button"
                                     onClick={() => handleUpdateSeatsDistribution(selectedTable.id, { ...dist, left: Math.max(0, dist.left - 1) })}
-                                    className="w-5 h-5 rounded bg-white border border-[#EFE8E1] text-xs font-bold hover:bg-[#FAF8F5] flex items-center justify-center cursor-pointer"
+                                    className="w-5 h-5 rounded bg-white border border-[#ECE2E4] text-xs font-bold hover:bg-[#FAF7F6] flex items-center justify-center cursor-pointer"
                                   >
                                     −
                                   </button>
@@ -2127,7 +2127,7 @@ export const MesasLayoutModule: React.FC = () => {
                                   <button
                                     type="button"
                                     onClick={() => handleUpdateSeatsDistribution(selectedTable.id, { ...dist, left: dist.left + 1 })}
-                                    className="w-5 h-5 rounded bg-white border border-[#EFE8E1] text-xs font-bold hover:bg-[#FAF8F5] flex items-center justify-center cursor-pointer"
+                                    className="w-5 h-5 rounded bg-white border border-[#ECE2E4] text-xs font-bold hover:bg-[#FAF7F6] flex items-center justify-center cursor-pointer"
                                   >
                                     +
                                   </button>
@@ -2137,11 +2137,11 @@ export const MesasLayoutModule: React.FC = () => {
 
                                 {/* Cabecera Der */}
                                 <div className="flex items-center space-x-1.5">
-                                  <span className="font-semibold text-[#2B2826]">Cabecera Der:</span>
+                                  <span className="font-semibold text-[#4E3841]">Cabecera Der:</span>
                                   <button
                                     type="button"
                                     onClick={() => handleUpdateSeatsDistribution(selectedTable.id, { ...dist, right: Math.max(0, dist.right - 1) })}
-                                    className="w-5 h-5 rounded bg-white border border-[#EFE8E1] text-xs font-bold hover:bg-[#FAF8F5] flex items-center justify-center cursor-pointer"
+                                    className="w-5 h-5 rounded bg-white border border-[#ECE2E4] text-xs font-bold hover:bg-[#FAF7F6] flex items-center justify-center cursor-pointer"
                                   >
                                     −
                                   </button>
@@ -2149,7 +2149,7 @@ export const MesasLayoutModule: React.FC = () => {
                                   <button
                                     type="button"
                                     onClick={() => handleUpdateSeatsDistribution(selectedTable.id, { ...dist, right: dist.right + 1 })}
-                                    className="w-5 h-5 rounded bg-white border border-[#EFE8E1] text-xs font-bold hover:bg-[#FAF8F5] flex items-center justify-center cursor-pointer"
+                                    className="w-5 h-5 rounded bg-white border border-[#ECE2E4] text-xs font-bold hover:bg-[#FAF7F6] flex items-center justify-center cursor-pointer"
                                   >
                                     +
                                   </button>
@@ -2158,20 +2158,20 @@ export const MesasLayoutModule: React.FC = () => {
 
                               {/* Bottom Stepper */}
                               <div className="flex items-center justify-between text-xs px-1">
-                                <span className="text-[#7D6F6B]">Lado inferior:</span>
+                                <span className="text-[#8C767E]">Lado inferior:</span>
                                 <div className="flex items-center space-x-1.5">
                                   <button
                                     type="button"
                                     onClick={() => handleUpdateSeatsDistribution(selectedTable.id, { ...dist, bottom: Math.max(0, dist.bottom - 1) })}
-                                    className="w-5 h-5 rounded bg-[#FAF8F5] border border-[#EFE8E1] text-xs font-bold hover:bg-[#F2ECE7] flex items-center justify-center cursor-pointer"
+                                    className="w-5 h-5 rounded bg-[#FAF7F6] border border-[#ECE2E4] text-xs font-bold hover:bg-[#F2ECE7] flex items-center justify-center cursor-pointer"
                                   >
                                     −
                                   </button>
-                                  <span className="font-mono text-xs font-bold text-[#2B2826] w-5 text-center">{dist.bottom}</span>
+                                  <span className="font-mono text-xs font-bold text-[#4E3841] w-5 text-center">{dist.bottom}</span>
                                   <button
                                     type="button"
                                     onClick={() => handleUpdateSeatsDistribution(selectedTable.id, { ...dist, bottom: dist.bottom + 1 })}
-                                    className="w-5 h-5 rounded bg-[#FAF8F5] border border-[#EFE8E1] text-xs font-bold hover:bg-[#F2ECE7] flex items-center justify-center cursor-pointer"
+                                    className="w-5 h-5 rounded bg-[#FAF7F6] border border-[#ECE2E4] text-xs font-bold hover:bg-[#F2ECE7] flex items-center justify-center cursor-pointer"
                                   >
                                     +
                                   </button>
@@ -2214,7 +2214,7 @@ export const MesasLayoutModule: React.FC = () => {
                                   }
                                 }}
                                 disabled={dist.left === 0 && dist.right === 0}
-                                className="text-[#7D6F6B] hover:text-[#2B2826] font-semibold underline disabled:opacity-40 disabled:no-underline cursor-pointer"
+                                className="text-[#8C767E] hover:text-[#4E3841] font-semibold underline disabled:opacity-40 disabled:no-underline cursor-pointer"
                               >
                                 ⇄ Mover a lado largo
                               </button>
@@ -2230,7 +2230,7 @@ export const MesasLayoutModule: React.FC = () => {
                     <button
                       type="button"
                       onClick={e => handleRotate(e, selectedTable)}
-                      className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-[#FAF7F5] border border-[#EFE8E1] text-[#2B2826] cursor-pointer shadow-2xs"
+                      className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-[#FAF7F5] border border-[#ECE2E4] text-[#4E3841] cursor-pointer shadow-2xs"
                     >
                       <RotateCw className="w-3.5 h-3.5 text-[#C48B81]" />
                       <span>Girar 45°</span>
@@ -2252,7 +2252,7 @@ export const MesasLayoutModule: React.FC = () => {
                       <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#8A7E72]">
                         Sentados en esta mesa ({selectedTable.guests?.length || 0})
                       </span>
-                      <span className="font-mono text-xs font-bold text-[#2B2826]">
+                      <span className="font-mono text-xs font-bold text-[#4E3841]">
                         {selectedTable.used_seats || 0}/{selectedTable.capacity}
                       </span>
                     </div>
@@ -2266,15 +2266,15 @@ export const MesasLayoutModule: React.FC = () => {
                         {selectedTable.guests.map(g => (
                           <div
                             key={g.id}
-                            className="flex items-center justify-between p-2 rounded-xl bg-[#FAF7F5] border border-[#EFE8E1] text-xs"
+                            className="flex items-center justify-between p-2 rounded-xl bg-[#FAF7F5] border border-[#ECE2E4] text-xs"
                           >
-                            <span className="font-semibold text-[#2B2826] truncate">
+                            <span className="font-semibold text-[#4E3841] truncate">
                               {g.first_name} {g.last_name || ''}
                             </span>
                             <button
                               type="button"
                               onClick={() => handleUnassignGuest(g.id)}
-                              className="text-[#7D6F6B] hover:text-[#A86B60] p-1 cursor-pointer"
+                              className="text-[#8C767E] hover:text-[#A86B60] p-1 cursor-pointer"
                               title="Quitar de la mesa"
                             >
                               ✕
@@ -2290,7 +2290,7 @@ export const MesasLayoutModule: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setSelectedTable(null)}
-                      className="w-full py-2 text-xs font-semibold text-[#7D6F6B] hover:text-[#2B2826] bg-[#FAF7F5] hover:bg-[#F2ECE7] rounded-xl transition cursor-pointer"
+                      className="w-full py-2 text-xs font-semibold text-[#8C767E] hover:text-[#4E3841] bg-[#FAF7F5] hover:bg-[#F2ECE7] rounded-xl transition cursor-pointer"
                     >
                       ← Volver a lista de invitados
                     </button>
@@ -2301,14 +2301,14 @@ export const MesasLayoutModule: React.FC = () => {
                 <div className="space-y-4">
                   <div className="flex items-start justify-between">
                     <div>
-                      <h3 className="font-bold text-sm text-[#2B2826]">
+                      <h3 className="font-bold text-sm text-[#4E3841]">
                         Invitados confirmados
                       </h3>
-                      <p className="text-[11px] text-[#7D6F6B] mt-0.5">
+                      <p className="text-[11px] text-[#8C767E] mt-0.5">
                         {unassignedCount} sin mesa · {assignedCount} sentados · {distinctGroupsCount} grupos
                       </p>
                     </div>
-                    <span className="font-serif text-3xl font-bold text-[#2B2826] leading-none">
+                    <span className="font-serif text-3xl font-bold text-[#4E3841] leading-none">
                       {totalConfirmedPlaces}
                     </span>
                   </div>
@@ -2320,7 +2320,7 @@ export const MesasLayoutModule: React.FC = () => {
                       placeholder="Buscar invitado..."
                       value={guestSearch}
                       onChange={e => setGuestSearch(e.target.value)}
-                      className="w-full pl-8 pr-3 py-2 bg-[#FAF7F5] border border-[#EFE8E1] rounded-xl text-xs text-[#2B2826] placeholder-[#8A7E72] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
+                      className="w-full pl-8 pr-3 py-2 bg-[#FAF7F5] border border-[#ECE2E4] rounded-xl text-xs text-[#4E3841] placeholder-[#8A7E72] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
                     />
                   </div>
 
@@ -2330,8 +2330,8 @@ export const MesasLayoutModule: React.FC = () => {
                       onClick={() => setColorGroups(!colorGroups)}
                       className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                         colorGroups
-                          ? 'bg-[#2B2826] text-white shadow-2xs'
-                          : 'bg-[#FAF7F5] text-[#7D6F6B] border border-[#EFE8E1] hover:text-[#2B2826]'
+                          ? 'bg-[#8F606A] text-white shadow-2xs'
+                          : 'bg-[#FAF7F5] text-[#8C767E] border border-[#ECE2E4] hover:text-[#4E3841]'
                       }`}
                     >
                       Colorear grupos
@@ -2341,8 +2341,8 @@ export const MesasLayoutModule: React.FC = () => {
                       onClick={() => setFilterOnlyUnassigned(!filterOnlyUnassigned)}
                       className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                         filterOnlyUnassigned
-                          ? 'bg-[#2B2826] text-white shadow-2xs'
-                          : 'bg-[#FAF7F5] text-[#7D6F6B] border border-[#EFE8E1] hover:text-[#2B2826]'
+                          ? 'bg-[#8F606A] text-white shadow-2xs'
+                          : 'bg-[#FAF7F5] text-[#8C767E] border border-[#ECE2E4] hover:text-[#4E3841]'
                       }`}
                     >
                       Sin mesa · {unassignedCount}
@@ -2351,7 +2351,7 @@ export const MesasLayoutModule: React.FC = () => {
 
                   <div className="space-y-2 max-h-[500px] overflow-y-auto pr-1">
                     {displayGuests.length === 0 ? (
-                      <div className="text-center py-8 text-xs text-[#7D6F6B]">
+                      <div className="text-center py-8 text-xs text-[#8C767E]">
                         No se encontraron invitados con los filtros seleccionados.
                       </div>
                     ) : (
@@ -2374,7 +2374,7 @@ export const MesasLayoutModule: React.FC = () => {
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0">
                                 <div className="flex items-center space-x-2">
-                                  <span className="font-bold text-xs uppercase tracking-wide text-[#2B2826] truncate">
+                                  <span className="font-bold text-xs uppercase tracking-wide text-[#4E3841] truncate">
                                     {g.first_name} {g.last_name || ''}
                                   </span>
                                   {hasCompanions ? (
@@ -2385,7 +2385,7 @@ export const MesasLayoutModule: React.FC = () => {
                                       grupo de {1 + g.companion_count}
                                     </span>
                                   ) : (
-                                    <span className="text-[9.5px] font-medium text-[#7D6F6B] shrink-0">
+                                    <span className="text-[9.5px] font-medium text-[#8C767E] shrink-0">
                                       sin acompañantes
                                     </span>
                                   )}
@@ -2397,7 +2397,7 @@ export const MesasLayoutModule: React.FC = () => {
                                   <button
                                     type="button"
                                     onClick={() => setAssigningGuest(g)}
-                                    className="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-[#2B2826] text-white hover:bg-black transition cursor-pointer"
+                                    className="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-[#8F606A] text-white hover:bg-black transition cursor-pointer"
                                     title="Cambiar mesa asignada"
                                   >
                                     {assignedTable?.name || 'Mesa'}
@@ -2406,7 +2406,7 @@ export const MesasLayoutModule: React.FC = () => {
                                   <button
                                     type="button"
                                     onClick={() => setAssigningGuest(g)}
-                                    className="px-3 py-1 rounded-xl text-[11px] font-semibold bg-[#E8DEF8] hover:bg-[#DCD0F0] text-[#2B2826] transition cursor-pointer shadow-2xs"
+                                    className="px-3 py-1 rounded-xl text-[11px] font-semibold bg-[#E8DEF8] hover:bg-[#DCD0F0] text-[#4E3841] transition cursor-pointer shadow-2xs"
                                   >
                                     Asignar
                                   </button>
@@ -2415,7 +2415,7 @@ export const MesasLayoutModule: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => setInfoGuestId(isInfoOpen ? null : g.id)}
-                                  className="w-6 h-6 rounded-full border border-[#D2C4B4] bg-white text-[#7D6F6B] hover:text-[#2B2826] text-[11px] font-bold flex items-center justify-center transition cursor-pointer"
+                                  className="w-6 h-6 rounded-full border border-[#D2C4B4] bg-white text-[#8C767E] hover:text-[#4E3841] text-[11px] font-bold flex items-center justify-center transition cursor-pointer"
                                   title="Ver detalles"
                                 >
                                   ?
@@ -2424,7 +2424,7 @@ export const MesasLayoutModule: React.FC = () => {
                             </div>
 
                             {hasCompanions && (
-                              <p className="text-[10.5px] text-[#7D6F6B] leading-tight">
+                              <p className="text-[10.5px] text-[#8C767E] leading-tight">
                                 {g.observations && g.observations.toLowerCase().includes('acompañ')
                                   ? g.observations
                                   : `Acompaña a ${g.first_name} ${g.last_name || ''} (+${g.companion_count} persona${g.companion_count > 1 ? 's' : ''})`}
@@ -2433,13 +2433,13 @@ export const MesasLayoutModule: React.FC = () => {
 
                             {isInfoOpen && (
                               <div className="pt-2 border-t border-black/5 text-[11px] space-y-1 text-[#5E524E] bg-white/70 p-2.5 rounded-xl">
-                                <div><strong className="text-[#2B2826]">Teléfono:</strong> {g.phone || 'No registrado'}</div>
-                                <div><strong className="text-[#2B2826]">Estado:</strong> {g.status || 'Confirmado'}</div>
+                                <div><strong className="text-[#4E3841]">Teléfono:</strong> {g.phone || 'No registrado'}</div>
+                                <div><strong className="text-[#4E3841]">Estado:</strong> {g.status || 'Confirmado'}</div>
                                 {g.dietary_requirements && (
-                                  <div><strong className="text-[#2B2826]">Dieta:</strong> {g.dietary_requirements}</div>
+                                  <div><strong className="text-[#4E3841]">Dieta:</strong> {g.dietary_requirements}</div>
                                 )}
                                 {g.observations && (
-                                  <div><strong className="text-[#2B2826]">Observaciones:</strong> {g.observations}</div>
+                                  <div><strong className="text-[#4E3841]">Observaciones:</strong> {g.observations}</div>
                                 )}
                               </div>
                             )}
@@ -2458,16 +2458,16 @@ export const MesasLayoutModule: React.FC = () => {
       {/* Quick Assignment Popover Modal */}
       {assigningGuest && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-[#EFE8E1] space-y-4">
+          <div className="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-[#ECE2E4] space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#C48B81]">
                   Asignar Mesa
                 </span>
-                <h3 className="font-serif text-lg font-bold text-[#2B2826] leading-tight">
+                <h3 className="font-serif text-lg font-bold text-[#4E3841] leading-tight">
                   {assigningGuest.first_name} {assigningGuest.last_name || ''}
                 </h3>
-                <span className="text-[11px] text-[#7D6F6B]">
+                <span className="text-[11px] text-[#8C767E]">
                   {1 + (assigningGuest.companion_count || 0)} {(1 + (assigningGuest.companion_count || 0)) === 1 ? 'lugar requerido' : 'lugares requeridos'}
                 </span>
               </div>
@@ -2477,7 +2477,7 @@ export const MesasLayoutModule: React.FC = () => {
                   setAssigningGuest(null);
                   setTableSearchInPopover('');
                 }}
-                className="p-1.5 text-[#7D6F6B] hover:text-[#2B2826] rounded-xl hover:bg-[#FAF8F5] transition cursor-pointer"
+                className="p-1.5 text-[#8C767E] hover:text-[#4E3841] rounded-xl hover:bg-[#FAF7F6] transition cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2490,12 +2490,12 @@ export const MesasLayoutModule: React.FC = () => {
                 placeholder="Buscar mesa..."
                 value={tableSearchInPopover}
                 onChange={e => setTableSearchInPopover(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 bg-[#FAF7F5] border border-[#EFE8E1] rounded-xl text-xs text-[#2B2826] placeholder-[#8A7E72] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
+                className="w-full pl-8 pr-3 py-2 bg-[#FAF7F5] border border-[#ECE2E4] rounded-xl text-xs text-[#4E3841] placeholder-[#8A7E72] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
               />
             </div>
 
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#2B2826] text-white">
+              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#8F606A] text-white">
                 Con espacio · {tables.filter(t => (t.capacity - (t.used_seats || 0)) >= (1 + (assigningGuest.companion_count || 0))).length}
               </span>
             </div>
@@ -2525,19 +2525,19 @@ export const MesasLayoutModule: React.FC = () => {
                         isCurrentTable
                           ? 'bg-[#EBF3EC] border-[#D6E6D8] opacity-80'
                           : canFit
-                          ? 'bg-white hover:bg-[#FAF7F5] border-[#EFE8E1] hover:border-[#C48B81]'
+                          ? 'bg-white hover:bg-[#FAF7F5] border-[#ECE2E4] hover:border-[#C48B81]'
                           : 'bg-stone-50 border-stone-200 opacity-40 cursor-not-allowed'
                       }`}
                     >
                       <div className="flex items-center space-x-2.5 min-w-0">
-                        <span className="w-7 h-7 rounded-lg bg-[#FAF7F5] border border-[#EFE8E1] text-[#2B2826] font-bold text-xs flex items-center justify-center shrink-0">
+                        <span className="w-7 h-7 rounded-lg bg-[#FAF7F5] border border-[#ECE2E4] text-[#4E3841] font-bold text-xs flex items-center justify-center shrink-0">
                           #{idx + 1}
                         </span>
                         <div className="truncate">
-                          <span className="font-semibold text-xs text-[#2B2826] block truncate">
+                          <span className="font-semibold text-xs text-[#4E3841] block truncate">
                             {t.name || 'Sin nombre'}
                           </span>
-                          <span className="text-[10px] text-[#7D6F6B]">
+                          <span className="text-[10px] text-[#8C767E]">
                             {t.type} · cap. {t.capacity}
                           </span>
                         </div>
@@ -2550,7 +2550,7 @@ export const MesasLayoutModule: React.FC = () => {
                           </span>
                         ) : (
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                            canFit ? 'bg-[#FAF7F5] text-[#7D6F6B] border border-[#EFE8E1]' : 'bg-stone-100 text-stone-400'
+                            canFit ? 'bg-[#FAF7F5] text-[#8C767E] border border-[#ECE2E4]' : 'bg-stone-100 text-stone-400'
                           }`}>
                             {freeSeats} libres
                           </span>
@@ -2561,7 +2561,7 @@ export const MesasLayoutModule: React.FC = () => {
                 })}
             </div>
 
-            <p className="text-[10.5px] text-[#7D6F6B] leading-tight border-t border-[#FAF7F5] pt-3">
+            <p className="text-[10.5px] text-[#8C767E] leading-tight border-t border-[#FAF7F5] pt-3">
               Las mesas completas y las bloqueadas aparecen en gris: no se puede soltar a nadie ahí.
             </p>
           </div>
@@ -2571,22 +2571,22 @@ export const MesasLayoutModule: React.FC = () => {
       {/* Modal: Nueva Mesa */}
       {showNewTableModal && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[#EFE8E1]">
-            <h3 className="font-serif text-xl font-bold text-[#2B2826] mb-4">Nueva Mesa</h3>
+          <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[#ECE2E4]">
+            <h3 className="font-serif text-xl font-bold text-[#4E3841] mb-4">Nueva Mesa</h3>
             <form onSubmit={handleCreateTable} className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] mb-1">Nombre o Número de Mesa</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1">Nombre o Número de Mesa</label>
                 <input
                   type="text"
                   required
                   placeholder="Ej. Mesa 1, Mesa Novios, Familia..."
                   value={newTableData.name}
                   onChange={e => setNewTableData({ ...newTableData, name: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF7F5] text-[#2B2826] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F5] text-[#4E3841] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] mb-1">Tipo de Mesa</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1">Tipo de Mesa</label>
                 <select
                   value={newTableData.type}
                   onChange={e => {
@@ -2597,7 +2597,7 @@ export const MesasLayoutModule: React.FC = () => {
                       capacity: t === 'imperial' ? 14 : t === 'cuadrada' ? 10 : 10
                     });
                   }}
-                  className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF7F5] text-[#2B2826] focus:ring-2 focus:ring-[#C48B81] focus:outline-none cursor-pointer"
+                  className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F5] text-[#4E3841] focus:ring-2 focus:ring-[#C48B81] focus:outline-none cursor-pointer"
                 >
                   <option value="circular">Circular (8-12 personas)</option>
                   <option value="cuadrada">Cuadrada (8-10 personas)</option>
@@ -2606,14 +2606,14 @@ export const MesasLayoutModule: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] mb-1">Capacidad Total de Lugares</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1">Capacidad Total de Lugares</label>
                 <input
                   type="number"
                   min="1"
                   required
                   value={newTableData.capacity}
                   onChange={e => setNewTableData({ ...newTableData, capacity: parseInt(e.target.value, 10) || 10 })}
-                  className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF7F5] text-[#2B2826] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F5] text-[#4E3841] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
                 />
                 {newTableData.type === 'cuadrada' && (
                   <p className="text-[10px] text-[#8A7E72] mt-1 italic">
@@ -2625,7 +2625,7 @@ export const MesasLayoutModule: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowNewTableModal(false)}
-                  className="px-4 py-2 text-xs text-[#7D6F6B] hover:bg-[#FAF7F5] rounded-xl cursor-pointer"
+                  className="px-4 py-2 text-xs text-[#8C767E] hover:bg-[#FAF7F5] rounded-xl cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -2644,25 +2644,25 @@ export const MesasLayoutModule: React.FC = () => {
       {/* Modal: Nuevo Elemento (Pista de Baile / Escenario) */}
       {showNewElementModal && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[#EFE8E1]">
-            <h3 className="font-serif text-xl font-bold text-[#2B2826] mb-4">Agregar Elemento al Plano</h3>
+          <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[#ECE2E4]">
+            <h3 className="font-serif text-xl font-bold text-[#4E3841] mb-4">Agregar Elemento al Plano</h3>
             <form onSubmit={handleCreateElement} className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] mb-1">Nombre</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1">Nombre</label>
                 <input
                   type="text"
                   required
                   value={newElementData.name}
                   onChange={e => setNewElementData({ ...newElementData, name: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF7F5] text-[#2B2826] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F5] text-[#4E3841] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] mb-1">Tipo de Elemento</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1">Tipo de Elemento</label>
                 <select
                   value={newElementData.type}
                   onChange={e => setNewElementData({ ...newElementData, type: e.target.value as any })}
-                  className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF7F5] text-[#2B2826] focus:ring-2 focus:ring-[#C48B81] focus:outline-none cursor-pointer"
+                  className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F5] text-[#4E3841] focus:ring-2 focus:ring-[#C48B81] focus:outline-none cursor-pointer"
                 >
                   <option value="pista_baile">Pista de Baile</option>
                   <option value="escenario">Escenario / DJ</option>
@@ -2673,21 +2673,21 @@ export const MesasLayoutModule: React.FC = () => {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#2B2826] mb-1">Ancho (px)</label>
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1">Ancho (px)</label>
                   <input
                     type="number"
                     value={newElementData.width}
                     onChange={e => setNewElementData({ ...newElementData, width: parseInt(e.target.value, 10) || 160 })}
-                    className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF7F5] text-[#2B2826] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F5] text-[#4E3841] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#2B2826] mb-1">Alto (px)</label>
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1">Alto (px)</label>
                   <input
                     type="number"
                     value={newElementData.height}
                     onChange={e => setNewElementData({ ...newElementData, height: parseInt(e.target.value, 10) || 160 })}
-                    className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF7F5] text-[#2B2826] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
+                    className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F5] text-[#4E3841] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
                   />
                 </div>
               </div>
@@ -2695,13 +2695,13 @@ export const MesasLayoutModule: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowNewElementModal(false)}
-                  className="px-4 py-2 text-xs text-[#7D6F6B] hover:bg-[#FAF7F5] rounded-xl cursor-pointer"
+                  className="px-4 py-2 text-xs text-[#8C767E] hover:bg-[#FAF7F5] rounded-xl cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-bold uppercase tracking-wider bg-[#2B2826] text-white rounded-xl hover:bg-black shadow-xs cursor-pointer"
+                  className="px-5 py-2 text-xs font-bold uppercase tracking-wider bg-[#8F606A] text-white rounded-xl hover:bg-black shadow-xs cursor-pointer"
                 >
                   Agregar Elemento
                 </button>
@@ -2714,34 +2714,34 @@ export const MesasLayoutModule: React.FC = () => {
       {/* Modal: Guardar Versión */}
       {showSaveVersionModal && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[#EFE8E1]">
-            <h3 className="font-serif text-xl font-bold text-[#2B2826] mb-2">Guardar Versión de Layout</h3>
-            <p className="text-xs text-[#7D6F6B] mb-4">
+          <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[#ECE2E4]">
+            <h3 className="font-serif text-xl font-bold text-[#4E3841] mb-2">Guardar Versión de Layout</h3>
+            <p className="text-xs text-[#8C767E] mb-4">
               Crea un respaldo de la distribución actual para comparar o recuperar en cualquier momento.
             </p>
             <form onSubmit={handleSaveVersion} className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] mb-1">Nombre de la Versión</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1">Nombre de la Versión</label>
                 <input
                   type="text"
                   required
                   placeholder="Ej. Opción 2 - Pista Central Ampliada"
                   value={versionName}
                   onChange={e => setVersionName(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF7F5] text-[#2B2826] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F5] text-[#4E3841] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
                 />
               </div>
               <div className="flex justify-end space-x-2 pt-4 border-t border-[#FAF7F5]">
                 <button
                   type="button"
                   onClick={() => setShowSaveVersionModal(false)}
-                  className="px-4 py-2 text-xs text-[#7D6F6B] hover:bg-[#FAF7F5] rounded-xl cursor-pointer"
+                  className="px-4 py-2 text-xs text-[#8C767E] hover:bg-[#FAF7F5] rounded-xl cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-bold uppercase tracking-wider bg-[#2B2826] text-white rounded-xl hover:bg-black shadow-xs cursor-pointer"
+                  className="px-5 py-2 text-xs font-bold uppercase tracking-wider bg-[#8F606A] text-white rounded-xl hover:bg-black shadow-xs cursor-pointer"
                 >
                   Guardar
                 </button>
@@ -2754,26 +2754,26 @@ export const MesasLayoutModule: React.FC = () => {
       {/* Modal: Plano Base del Venue (PDF & Imágenes) */}
       {showFloorPlanModal && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#EFE8E1] space-y-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#ECE2E4] space-y-4">
             <div className="flex items-start justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#C48B81]">
                   Plantilla de Fondo · Layout 2D
                 </span>
-                <h3 className="font-serif text-2xl text-[#2B2826] mt-0.5">
+                <h3 className="font-serif text-2xl text-[#4E3841] mt-0.5">
                   Plano Base del Venue
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowFloorPlanModal(false)}
-                className="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-[#FAF8F5] transition cursor-pointer"
+                className="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-[#FAF7F6] transition cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <p className="text-xs text-[#7D6F6B] leading-relaxed">
+            <p className="text-xs text-[#8C767E] leading-relaxed">
               Carga el plano arquitectónico en <strong>PDF</strong> o imagen (PNG/JPG) que te entregó la hacienda o salón para utilizarlo como referencia visual exacta debajo de tus mesas.
             </p>
 
@@ -2785,7 +2785,7 @@ export const MesasLayoutModule: React.FC = () => {
             )}
 
             <form onSubmit={handleSaveFloorPlan} className="space-y-4">
-              <div className="relative border-2 border-dashed border-[#EFE8E1] hover:border-[#C48B81] bg-[#FAF8F5] hover:bg-[#F7EDEB]/40 rounded-2xl p-6 text-center transition cursor-pointer group">
+              <div className="relative border-2 border-dashed border-[#ECE2E4] hover:border-[#C48B81] bg-[#FAF7F6] hover:bg-[#F7EDEB]/40 rounded-2xl p-6 text-center transition cursor-pointer group">
                 <input
                   type="file"
                   accept=".pdf,application/pdf,image/png,image/jpeg,image/jpg,image/webp"
@@ -2803,14 +2803,14 @@ export const MesasLayoutModule: React.FC = () => {
                   </div>
                 ) : (
                   <div className="flex flex-col items-center justify-center space-y-2">
-                    <div className="w-11 h-11 rounded-2xl bg-white flex items-center justify-center border border-[#EFE8E1] group-hover:scale-105 transition shadow-2xs">
+                    <div className="w-11 h-11 rounded-2xl bg-white flex items-center justify-center border border-[#ECE2E4] group-hover:scale-105 transition shadow-2xs">
                       <FileUp className="w-5 h-5 text-[#C48B81]" />
                     </div>
                     <div>
-                      <span className="text-xs font-semibold text-[#2B2826] block">
+                      <span className="text-xs font-semibold text-[#4E3841] block">
                         Haz clic o arrastra aquí tu plano en <span className="text-[#A86B60] font-bold">PDF</span> o Imagen
                       </span>
-                      <span className="text-[11px] text-[#7D6F6B] mt-0.5 block">
+                      <span className="text-[11px] text-[#8C767E] mt-0.5 block">
                         Soporta archivos arquitectónicos PDF, PNG, JPG y WebP (hasta 30 MB)
                       </span>
                     </div>
@@ -2819,25 +2819,25 @@ export const MesasLayoutModule: React.FC = () => {
               </div>
 
               {floorPlanPageCount > 1 && (
-                <div className="p-3 bg-[#FAF8F5] border border-[#EFE8E1] rounded-2xl flex items-center justify-between text-xs">
-                  <span className="font-semibold text-[#2B2826]">Plano multipágina:</span>
+                <div className="p-3 bg-[#FAF7F6] border border-[#ECE2E4] rounded-2xl flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[#4E3841]">Plano multipágina:</span>
                   <div className="flex items-center space-x-2">
                     <button
                       type="button"
                       disabled={floorPlanSelectedPage <= 1 || floorPlanProcessing}
                       onClick={() => handleSelectPdfPage(floorPlanSelectedPage - 1)}
-                      className="p-1 rounded-lg border border-[#EFE8E1] bg-white disabled:opacity-40 cursor-pointer"
+                      className="p-1 rounded-lg border border-[#ECE2E4] bg-white disabled:opacity-40 cursor-pointer"
                     >
                       <ChevronLeft className="w-3.5 h-3.5" />
                     </button>
-                    <span className="font-mono font-semibold text-xs text-[#2B2826]">
+                    <span className="font-mono font-semibold text-xs text-[#4E3841]">
                       {floorPlanSelectedPage} / {floorPlanPageCount}
                     </span>
                     <button
                       type="button"
                       disabled={floorPlanSelectedPage >= floorPlanPageCount || floorPlanProcessing}
                       onClick={() => handleSelectPdfPage(floorPlanSelectedPage + 1)}
-                      className="p-1 rounded-lg border border-[#EFE8E1] bg-white disabled:opacity-40 cursor-pointer"
+                      className="p-1 rounded-lg border border-[#ECE2E4] bg-white disabled:opacity-40 cursor-pointer"
                     >
                       <ChevronRight className="w-3.5 h-3.5" />
                     </button>
@@ -2845,12 +2845,12 @@ export const MesasLayoutModule: React.FC = () => {
                 </div>
               )}
 
-              <div className="flex items-center justify-between pt-4 border-t border-[#EFE8E1]">
+              <div className="flex items-center justify-between pt-4 border-t border-[#ECE2E4]">
                 {floorPlanUrl ? (
                   <button
                     type="button"
                     onClick={handleRemoveFloorPlan}
-                    className="text-xs text-[#A86B60] hover:text-[#2B2826] font-semibold transition cursor-pointer"
+                    className="text-xs text-[#A86B60] hover:text-[#4E3841] font-semibold transition cursor-pointer"
                   >
                     Quitar Plano
                   </button>
@@ -2860,14 +2860,14 @@ export const MesasLayoutModule: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowFloorPlanModal(false)}
-                    className="px-4 py-2 text-xs font-medium text-[#7D6F6B] hover:text-[#2B2826] rounded-xl transition cursor-pointer"
+                    className="px-4 py-2 text-xs font-medium text-[#8C767E] hover:text-[#4E3841] rounded-xl transition cursor-pointer"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
                     disabled={uploadingFloorPlan || floorPlanProcessing || !floorPlanUrl}
-                    className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider bg-[#2B2826] hover:bg-black disabled:opacity-50 text-white rounded-full transition shadow-xs cursor-pointer flex items-center space-x-1.5"
+                    className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider bg-[#8F606A] hover:bg-black disabled:opacity-50 text-white rounded-full transition shadow-xs cursor-pointer flex items-center space-x-1.5"
                   >
                     {uploadingFloorPlan && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>{uploadingFloorPlan ? 'Guardando...' : 'Aplicar Plano Base'}</span>
@@ -2882,33 +2882,33 @@ export const MesasLayoutModule: React.FC = () => {
       {/* Modal: Ayuda */}
       {showHelpModal && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#EFE8E1] space-y-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#ECE2E4] space-y-4">
             <div className="flex items-start justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#C48B81]">
                   Guía Rápida
                 </span>
-                <h3 className="font-serif text-xl font-bold text-[#2B2826]">
+                <h3 className="font-serif text-xl font-bold text-[#4E3841]">
                   Mesas y Layout
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowHelpModal(false)}
-                className="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-[#FAF8F5] transition cursor-pointer"
+                className="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-[#FAF7F6] transition cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-3 text-xs text-[#7D6F6B] leading-relaxed">
-              <div className="p-3 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] space-y-1">
-                <strong className="text-[#2B2826] block">1. Modificar el tamaño de las mesas:</strong>
+            <div className="space-y-3 text-xs text-[#8C767E] leading-relaxed">
+              <div className="p-3 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] space-y-1">
+                <strong className="text-[#4E3841] block">1. Modificar el tamaño de las mesas:</strong>
                 Haz clic sobre cualquier mesa en el mapa. Aparecerá un punto de ajuste en la esquina inferior derecha para redimensionarla arrastrando con el mouse. También verás los sliders de tamaño en el panel derecho con opciones de tamaño predefinidas (Chica, Media, Grande).
               </div>
-              <div className="p-3 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] space-y-1">
-                <strong className="text-[#2B2826] block">2. Plano del Venue:</strong>
-                Sube el plano arquitectónico en PDF o imagen mediante el botón <span className="font-semibold text-[#2B2826]">Plano del Venue</span> para alinear con exactitud tus mesas reales sobre el croquis del lugar.
+              <div className="p-3 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] space-y-1">
+                <strong className="text-[#4E3841] block">2. Plano del Venue:</strong>
+                Sube el plano arquitectónico en PDF o imagen mediante el botón <span className="font-semibold text-[#4E3841]">Plano del Venue</span> para alinear con exactitud tus mesas reales sobre el croquis del lugar.
               </div>
             </div>
 
@@ -2916,7 +2916,7 @@ export const MesasLayoutModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowHelpModal(false)}
-                className="px-5 py-2 text-xs font-bold uppercase tracking-wider bg-[#2B2826] text-white rounded-xl hover:bg-black shadow-xs cursor-pointer"
+                className="px-5 py-2 text-xs font-bold uppercase tracking-wider bg-[#8F606A] text-white rounded-xl hover:bg-black shadow-xs cursor-pointer"
               >
                 Entendido
               </button>

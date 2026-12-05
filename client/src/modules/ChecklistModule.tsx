@@ -502,7 +502,7 @@ export const ChecklistModule: React.FC = () => {
           <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#8A7E72]">
             Organización & Tiempos
           </span>
-          <h2 className="font-novios text-3xl sm:text-4xl text-[#2B2826] mt-1 tracking-tight">
+          <h2 className="font-novios text-3xl sm:text-4xl text-[#4E3841] mt-1 tracking-tight">
             Checklist de la Boda
           </h2>
           <p className="text-xs sm:text-sm text-[#8A7E72] mt-1.5 leading-relaxed font-light">
@@ -517,14 +517,14 @@ export const ChecklistModule: React.FC = () => {
                 type="button"
                 onClick={handleOpenMasterModal}
                 disabled={importingTemplate}
-                className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-[#FAF8F5] text-[#2B2826] border border-[#EFE8E1] text-xs font-medium rounded-full transition shadow-2xs cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium rounded-full transition shadow-2xs cursor-pointer disabled:opacity-50"
                 title="Elegir y asignar actividades desde la Base de Datos Maestra de VLB Studio"
               >
                 <Layers className="w-3.5 h-3.5 text-[#C48B81]" />
                 <span>Asignar desde Plantilla</span>
               </button>
 
-              <label className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-[#FAF8F5] text-[#2B2826] border border-[#EFE8E1] text-xs font-medium rounded-full cursor-pointer transition shadow-2xs">
+              <label className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium rounded-full cursor-pointer transition shadow-2xs">
                 <Upload className="w-3.5 h-3.5 text-[#C48B81]" />
                 <span>Subir Excel</span>
                 <input
@@ -549,30 +549,30 @@ export const ChecklistModule: React.FC = () => {
       </div>
 
       {/* Progress Metric Card: Diseño Editorial Cálido */}
-      <div className="bg-[#FAF8F5] rounded-3xl p-6 border border-[#EFE8E1] shadow-2xs space-y-4">
+      <div className="bg-[#FAF7F6] rounded-3xl p-6 border border-[#ECE2E4] shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#8A7E72]">
               Progreso de Planeación
             </span>
-            <div className="font-novios text-3xl sm:text-4xl text-[#2B2826] mt-0.5 tracking-tight">
+            <div className="font-novios text-3xl sm:text-4xl text-[#4E3841] mt-0.5 tracking-tight">
               {stats.progressPercent}% <span className="text-base sm:text-lg font-light text-[#8A7E72]">Completado</span>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[#2B2826] bg-white border border-[#EFE8E1] px-3 py-1 rounded-full font-medium shadow-2xs">
+            <span className="text-[#4E3841] bg-white border border-[#ECE2E4] px-3 py-1 rounded-full font-medium shadow-2xs">
               En esta vista: <strong>{tabCompleted}</strong> de {tabTotal}
             </span>
             <span className="text-[#384C3A] bg-[#E5EDE6] px-3 py-1 rounded-full font-medium border border-[#D5E2D7]">
               {stats.completed} listas
             </span>
-            <span className="text-[#8A7E72] bg-white px-3 py-1 rounded-full font-light border border-[#EFE8E1]">
+            <span className="text-[#8A7E72] bg-white px-3 py-1 rounded-full font-light border border-[#ECE2E4]">
               {stats.pending} pendientes
             </span>
           </div>
         </div>
 
-        <div className="h-2 w-full bg-white border border-[#EFE8E1] rounded-full overflow-hidden p-0.5">
+        <div className="h-2 w-full bg-white border border-[#ECE2E4] rounded-full overflow-hidden p-0.5">
           <div
             className="h-full bg-gradient-to-r from-[#C48B81] to-[#B3796F] rounded-full transition-all duration-500"
             style={{ width: `${stats.progressPercent}%` }}
@@ -582,19 +582,19 @@ export const ChecklistModule: React.FC = () => {
 
       {/* Main Two-Fold View Navigation */}
       <div className="space-y-3">
-        <div className="flex items-center p-1 bg-[#FAF8F5] rounded-full border border-[#EFE8E1] w-fit shadow-2xs">
+        <div className="flex items-center p-1 bg-[#FAF7F6] rounded-full border border-[#ECE2E4] w-fit shadow-2xs">
           <button
             type="button"
             onClick={() => setMainView('GENERAL')}
             className={`px-4 py-2 rounded-full text-xs font-medium transition cursor-pointer flex items-center space-x-2 ${
               mainView === 'GENERAL'
-                ? 'bg-white text-[#2B2826] shadow-2xs border border-[#EFE8E1]'
-                : 'text-[#8A7E72] hover:text-[#2B2826]'
+                ? 'bg-white text-[#4E3841] shadow-2xs border border-[#ECE2E4]'
+                : 'text-[#8A7E72] hover:text-[#4E3841]'
             }`}
           >
             <span>Por Categorías</span>
             <span className={`text-[10px] px-2 py-0.5 rounded-full ${
-              mainView === 'GENERAL' ? 'bg-[#2B2826] text-white' : 'bg-[#EFE8E1] text-[#5A524C]'
+              mainView === 'GENERAL' ? 'bg-[#8F606A] text-white' : 'bg-[#F2E8EA] text-[#5A524C]'
             }`}>
               {generalTasks.length}
             </span>
@@ -605,13 +605,13 @@ export const ChecklistModule: React.FC = () => {
             onClick={() => setMainView('MESES')}
             className={`px-4 py-2 rounded-full text-xs font-medium transition cursor-pointer flex items-center space-x-2 ${
               mainView === 'MESES'
-                ? 'bg-white text-[#2B2826] shadow-2xs border border-[#EFE8E1]'
-                : 'text-[#8A7E72] hover:text-[#2B2826]'
+                ? 'bg-white text-[#4E3841] shadow-2xs border border-[#ECE2E4]'
+                : 'text-[#8A7E72] hover:text-[#4E3841]'
             }`}
           >
             <span>Cronograma por Meses</span>
             <span className={`text-[10px] px-2 py-0.5 rounded-full ${
-              mainView === 'MESES' ? 'bg-[#2B2826] text-white' : 'bg-[#EFE8E1] text-[#5A524C]'
+              mainView === 'MESES' ? 'bg-[#8F606A] text-white' : 'bg-[#F2E8EA] text-[#5A524C]'
             }`}>
               {monthTasks.length}
             </span>
@@ -626,8 +626,8 @@ export const ChecklistModule: React.FC = () => {
               onClick={() => setMonthFilter('ALL')}
               className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition cursor-pointer ${
                 monthFilter === 'ALL'
-                  ? 'bg-[#2B2826] text-white shadow-2xs'
-                  : 'bg-white text-[#5A524C] hover:bg-[#FAF8F5] border border-[#EFE8E1]'
+                  ? 'bg-[#8F606A] text-white shadow-2xs'
+                  : 'bg-white text-[#5A524C] hover:bg-[#FAF7F6] border border-[#ECE2E4]'
               }`}
             >
               Todos ({monthTasks.length})
@@ -641,13 +641,13 @@ export const ChecklistModule: React.FC = () => {
                   onClick={() => setMonthFilter(stage)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition cursor-pointer flex items-center space-x-1.5 ${
                     monthFilter === stage
-                      ? 'bg-[#2B2826] text-white shadow-2xs'
-                      : 'bg-white text-[#5A524C] hover:bg-[#FAF8F5] border border-[#EFE8E1]'
+                      ? 'bg-[#8F606A] text-white shadow-2xs'
+                      : 'bg-white text-[#5A524C] hover:bg-[#FAF7F6] border border-[#ECE2E4]'
                   }`}
                 >
                   <span>{stage}</span>
                   <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                    monthFilter === stage ? 'bg-white/20 text-white' : 'bg-[#FAF8F5] text-[#8A7E72]'
+                    monthFilter === stage ? 'bg-white/20 text-white' : 'bg-[#FAF7F6] text-[#8A7E72]'
                   }`}>
                     {countInStage}
                   </span>
@@ -662,12 +662,12 @@ export const ChecklistModule: React.FC = () => {
       {loading ? (
         <div className="py-12 text-center text-[#8A7E72] text-xs font-light">Cargando checklist...</div>
       ) : currentViewTasks.length === 0 ? (
-        <div className="bg-white rounded-3xl p-10 sm:p-14 text-center border border-[#EFE8E1] max-w-xl mx-auto space-y-4 shadow-2xs">
-          <div className="w-12 h-12 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] flex items-center justify-center mx-auto text-[#C48B81]">
+        <div className="bg-white rounded-3xl p-10 sm:p-14 text-center border border-[#ECE2E4] max-w-xl mx-auto space-y-4 shadow-2xs">
+          <div className="w-12 h-12 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] flex items-center justify-center mx-auto text-[#C48B81]">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="font-novios text-xl font-normal text-[#2B2826]">
+            <h3 className="font-novios text-xl font-normal text-[#4E3841]">
               {mainView === 'GENERAL'
                 ? 'No hay actividades en el Checklist General'
                 : monthFilter === 'ALL'
@@ -694,7 +694,7 @@ export const ChecklistModule: React.FC = () => {
               <button
                 type="button"
                 onClick={handleOpenNewModal}
-                className="inline-flex items-center space-x-1.5 px-4 py-2 bg-white hover:bg-[#FAF8F5] text-[#2B2826] border border-[#EFE8E1] text-xs font-medium rounded-full transition cursor-pointer"
+                className="inline-flex items-center space-x-1.5 px-4 py-2 bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium rounded-full transition cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Nueva Actividad</span>
@@ -708,11 +708,11 @@ export const ChecklistModule: React.FC = () => {
           {generalSections.map(([sectionName, sectionTasks]) => {
             const doneCount = sectionTasks.filter(t => t.status === 'Completada').length;
             return (
-              <div key={sectionName} className="bg-white rounded-2xl p-5 sm:p-6 border border-[#EFE8E1] shadow-2xs flex flex-col justify-between">
+              <div key={sectionName} className="bg-white rounded-2xl p-5 sm:p-6 border border-[#ECE2E4] shadow-2xs flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between pb-3.5 mb-2 border-b border-[#FAF8F5]">
-                    <h3 className="font-novios text-xl text-[#2B2826] font-normal">{sectionName}</h3>
-                    <span className="text-xs font-light px-3 py-0.5 rounded-full bg-[#FAF8F5] text-[#7D6F6B] border border-[#EFE8E1]">
+                    <h3 className="font-novios text-xl text-[#4E3841] font-normal">{sectionName}</h3>
+                    <span className="text-xs font-light px-3 py-0.5 rounded-full bg-[#FAF7F6] text-[#8C767E] border border-[#ECE2E4]">
                       {doneCount} de {sectionTasks.length} listas
                     </span>
                   </div>
@@ -721,7 +721,7 @@ export const ChecklistModule: React.FC = () => {
                     {sectionTasks.map(task => (
                       <div
                         key={task.id}
-                        className="py-2.5 flex items-center justify-between gap-3 group hover:bg-[#FAF8F5]/50 px-2 rounded-xl transition"
+                        className="py-2.5 flex items-center justify-between gap-3 group hover:bg-[#FAF7F6]/50 px-2 rounded-xl transition"
                       >
                         <div
                           onClick={() => handleToggleCheckbox(task)}
@@ -732,7 +732,7 @@ export const ChecklistModule: React.FC = () => {
                             className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition ${
                               task.status === 'Completada'
                                 ? 'bg-[#577355] border-[#577355] text-white shadow-2xs'
-                                : 'border-[#EFE8E1] bg-white hover:border-[#C48B81]'
+                                : 'border-[#ECE2E4] bg-white hover:border-[#C48B81]'
                             }`}
                           >
                             {task.status === 'Completada' && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -740,7 +740,7 @@ export const ChecklistModule: React.FC = () => {
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
                               <span className={`text-xs sm:text-sm font-light block ${
-                                task.status === 'Completada' ? 'line-through text-[#8A7E72] opacity-60' : 'text-[#2B2826]'
+                                task.status === 'Completada' ? 'line-through text-[#8A7E72] opacity-60' : 'text-[#4E3841]'
                               }`}>
                                 {task.title}
                               </span>
@@ -760,7 +760,7 @@ export const ChecklistModule: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleOpenEditModal(task)}
-                            className="text-[#8A7E72] hover:text-[#2B2826] p-1.5 rounded-lg hover:bg-white transition cursor-pointer"
+                            className="text-[#8A7E72] hover:text-[#4E3841] p-1.5 rounded-lg hover:bg-white transition cursor-pointer"
                             title={isNovios ? 'Agregar o editar nota' : 'Editar o agregar comentario'}
                           >
                             <Edit3 className="w-3.5 h-3.5" />
@@ -784,17 +784,17 @@ export const ChecklistModule: React.FC = () => {
         </div>
       ) : (
         /* Stage List View for 'MESES' */
-        <div className="bg-white rounded-2xl p-6 border border-[#EFE8E1] shadow-2xs space-y-4">
+        <div className="bg-white rounded-2xl p-6 border border-[#ECE2E4] shadow-2xs space-y-4">
           <div className="flex items-center justify-between pb-3.5 border-b border-[#FAF8F5]">
             <div>
               <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#8A7E72]">
                 Cronograma por Etapa
               </span>
-              <h3 className="font-novios text-2xl text-[#2B2826] font-normal mt-0.5">
+              <h3 className="font-novios text-2xl text-[#4E3841] font-normal mt-0.5">
                 {monthFilter === 'ALL' ? 'Todas las Etapas Mensuales' : `Etapa: ${monthFilter}`}
               </h3>
             </div>
-            <span className="text-xs font-light px-3 py-1 rounded-full bg-[#FAF8F5] text-[#7D6F6B] border border-[#EFE8E1]">
+            <span className="text-xs font-light px-3 py-1 rounded-full bg-[#FAF7F6] text-[#8C767E] border border-[#ECE2E4]">
               {tabCompleted} de {tabTotal} realizadas
             </span>
           </div>
@@ -803,7 +803,7 @@ export const ChecklistModule: React.FC = () => {
             {currentViewTasks.map(task => (
               <div
                 key={task.id}
-                className={`py-3 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group hover:bg-[#FAF8F5]/50 rounded-xl transition ${
+                className={`py-3 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group hover:bg-[#FAF7F6]/50 rounded-xl transition ${
                   task.status === 'Completada' ? 'opacity-70' : ''
                 }`}
               >
@@ -817,8 +817,8 @@ export const ChecklistModule: React.FC = () => {
                       task.status === 'Completada'
                         ? 'bg-[#577355] border-[#577355] text-white shadow-2xs'
                         : task.status === 'En proceso'
-                        ? 'bg-[#F5EFEB] border-[#EFE8E1] text-[#7D6F6B]'
-                        : 'border-[#EFE8E1] bg-white hover:border-[#C48B81]'
+                        ? 'bg-[#F5EFEB] border-[#ECE2E4] text-[#8C767E]'
+                        : 'border-[#ECE2E4] bg-white hover:border-[#C48B81]'
                     }`}
                   >
                     {task.status === 'Completada' && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -828,7 +828,7 @@ export const ChecklistModule: React.FC = () => {
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
                       <h4 className={`text-xs sm:text-sm font-light leading-relaxed ${
-                        task.status === 'Completada' ? 'line-through text-[#8A7E72] opacity-60' : 'text-[#2B2826]'
+                        task.status === 'Completada' ? 'line-through text-[#8A7E72] opacity-60' : 'text-[#4E3841]'
                       }`}>
                         {task.title}
                       </h4>
@@ -841,7 +841,7 @@ export const ChecklistModule: React.FC = () => {
 
                     <div className="flex flex-wrap items-center gap-2 text-xs text-[#8A7E72] mt-1 font-light">
                       {task.category && (
-                        <span className="bg-[#FAF8F5] text-[#5A524C] px-2 py-0.5 rounded-md text-[11px] border border-[#EFE8E1]">
+                        <span className="bg-[#FAF7F6] text-[#5A524C] px-2 py-0.5 rounded-md text-[11px] border border-[#ECE2E4]">
                           {task.category}
                         </span>
                       )}
@@ -854,7 +854,7 @@ export const ChecklistModule: React.FC = () => {
                     </div>
 
                     {task.notes && (
-                      <p className="text-xs text-[#A86B60] bg-[#FAF8F5] px-2.5 py-1 rounded-lg mt-1.5 inline-block border border-[#EFE8E1] font-light">
+                      <p className="text-xs text-[#A86B60] bg-[#FAF7F6] px-2.5 py-1 rounded-lg mt-1.5 inline-block border border-[#ECE2E4] font-light">
                         {task.notes}
                       </p>
                     )}
@@ -865,7 +865,7 @@ export const ChecklistModule: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleOpenEditModal(task)}
-                    className="text-[#8A7E72] hover:text-[#2B2826] p-1.5 rounded-lg hover:bg-white transition cursor-pointer"
+                    className="text-[#8A7E72] hover:text-[#4E3841] p-1.5 rounded-lg hover:bg-white transition cursor-pointer"
                     title={isNovios ? 'Agregar o editar nota' : 'Editar o agregar comentario'}
                   >
                     <Edit3 className="w-3.5 h-3.5" />
@@ -887,14 +887,14 @@ export const ChecklistModule: React.FC = () => {
       {/* Modal: Asignar desde Plantilla Maestra */}
       {showMasterModal && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl border border-[#EFE8E1] max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95">
+          <div className="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl border border-[#ECE2E4] max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95">
             {/* Modal Header */}
             <div className="flex items-start justify-between pb-4 border-b border-[#FAF8F5]">
               <div>
                 <span className="text-xs uppercase font-semibold tracking-wider text-[#C48B81]">
                   Base de Datos Maestra · {teamBrand}
                 </span>
-                <h3 className="font-serif text-2xl font-semibold text-[#2B2826]">
+                <h3 className="font-serif text-2xl font-semibold text-[#4E3841]">
                   Asignar Actividades a esta Boda
                 </h3>
                 <p className="text-xs text-[#8A7E72] mt-0.5">
@@ -904,7 +904,7 @@ export const ChecklistModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowMasterModal(false)}
-                className="text-[#8A7E72] hover:text-[#2B2826] p-1.5 rounded-xl hover:bg-[#FAF8F5]"
+                className="text-[#8A7E72] hover:text-[#4E3841] p-1.5 rounded-xl hover:bg-[#FAF7F6]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -921,17 +921,17 @@ export const ChecklistModule: React.FC = () => {
                     placeholder="Buscar actividad, etapa o sección..."
                     value={masterSearch}
                     onChange={e => setMasterSearch(e.target.value)}
-                    className="w-full pl-9 pr-3.5 py-2 text-xs border border-[#EFE8E1] rounded-xl bg-[#FAF8F5] text-[#2B2826] placeholder:text-[#8A7E72]/60 focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                    className="w-full pl-9 pr-3.5 py-2 text-xs border border-[#ECE2E4] rounded-xl bg-[#FAF7F6] text-[#4E3841] placeholder:text-[#8A7E72]/60 focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                   />
                 </div>
 
                 {/* Scope Tabs */}
-                <div className="flex items-center p-1 bg-[#FAF8F5] rounded-xl border border-[#EFE8E1]">
+                <div className="flex items-center p-1 bg-[#FAF7F6] rounded-xl border border-[#ECE2E4]">
                   <button
                     type="button"
                     onClick={() => setMasterModalTab('ALL')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                      masterModalTab === 'ALL' ? 'bg-white text-[#2B2826] shadow-xs' : 'text-[#8A7E72]'
+                      masterModalTab === 'ALL' ? 'bg-white text-[#4E3841] shadow-xs' : 'text-[#8A7E72]'
                     }`}
                   >
                     Todas ({masterTasks.length})
@@ -940,7 +940,7 @@ export const ChecklistModule: React.FC = () => {
                     type="button"
                     onClick={() => setMasterModalTab('GENERAL')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                      masterModalTab === 'GENERAL' ? 'bg-white text-[#2B2826] shadow-xs' : 'text-[#8A7E72]'
+                      masterModalTab === 'GENERAL' ? 'bg-white text-[#4E3841] shadow-xs' : 'text-[#8A7E72]'
                     }`}
                   >
                     Checklist General
@@ -949,7 +949,7 @@ export const ChecklistModule: React.FC = () => {
                     type="button"
                     onClick={() => setMasterModalTab('MESES')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                      masterModalTab === 'MESES' ? 'bg-white text-[#2B2826] shadow-xs' : 'text-[#8A7E72]'
+                      masterModalTab === 'MESES' ? 'bg-white text-[#4E3841] shadow-xs' : 'text-[#8A7E72]'
                     }`}
                   >
                     Por Meses
@@ -967,7 +967,7 @@ export const ChecklistModule: React.FC = () => {
                     className={`px-2.5 py-1 rounded-lg font-medium whitespace-nowrap transition cursor-pointer ${
                       masterMonthSubFilter === 'ALL'
                         ? 'bg-[#C48B81] text-white'
-                        : 'bg-[#FAF8F5] text-[#5A524C] hover:bg-[#F3ECE2]'
+                        : 'bg-[#FAF7F6] text-[#5A524C] hover:bg-[#F3ECE2]'
                     }`}
                   >
                     Todas
@@ -980,7 +980,7 @@ export const ChecklistModule: React.FC = () => {
                       className={`px-2.5 py-1 rounded-lg font-medium whitespace-nowrap transition cursor-pointer ${
                         masterMonthSubFilter === s
                           ? 'bg-[#C48B81] text-white'
-                          : 'bg-[#FAF8F5] text-[#5A524C] hover:bg-[#F3ECE2]'
+                          : 'bg-[#FAF7F6] text-[#5A524C] hover:bg-[#F3ECE2]'
                       }`}
                     >
                       {s}
@@ -992,7 +992,7 @@ export const ChecklistModule: React.FC = () => {
               {/* Selection Summary and Quick Controls */}
               <div className="flex items-center justify-between text-xs pt-1 px-1">
                 <span className="text-[#8A7E72]">
-                  Mostrando <strong className="text-[#2B2826]">{filteredMasterTasks.length}</strong> actividades
+                  Mostrando <strong className="text-[#4E3841]">{filteredMasterTasks.length}</strong> actividades
                 </span>
                 <div className="flex items-center space-x-3 font-semibold">
                   <button
@@ -1006,7 +1006,7 @@ export const ChecklistModule: React.FC = () => {
                   <button
                     type="button"
                     onClick={deselectAllFilteredMaster}
-                    className="text-[#8A7E72] hover:text-[#2B2826] cursor-pointer"
+                    className="text-[#8A7E72] hover:text-[#4E3841] cursor-pointer"
                   >
                     Deseleccionar visibles
                   </button>
@@ -1036,8 +1036,8 @@ export const ChecklistModule: React.FC = () => {
                       }}
                       className={`py-3 px-3 flex items-center justify-between gap-3 rounded-xl transition ${
                         isAlreadyAdded
-                          ? 'opacity-60 bg-[#FAF8F5]/40 cursor-not-allowed'
-                          : 'hover:bg-[#FAF8F5] cursor-pointer'
+                          ? 'opacity-60 bg-[#FAF7F6]/40 cursor-not-allowed'
+                          : 'hover:bg-[#FAF7F6] cursor-pointer'
                       }`}
                     >
                       <div className="flex items-center space-x-3 min-w-0 flex-1">
@@ -1049,17 +1049,17 @@ export const ChecklistModule: React.FC = () => {
                               ? 'border-[#D5E2D7] bg-[#E5EDE6] text-[#384C3A]'
                               : isChecked
                               ? 'bg-[#C48B81] border-[#C48B81] text-white'
-                              : 'border-[#EFE8E1] bg-white'
+                              : 'border-[#ECE2E4] bg-white'
                           }`}
                         >
                           {(isAlreadyAdded || isChecked) && <CheckCircle2 className="w-3.5 h-3.5" />}
                         </button>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs font-semibold text-[#2B2826] truncate">
+                          <p className="text-xs font-semibold text-[#4E3841] truncate">
                             {item.title}
                           </p>
                           <div className="flex items-center space-x-2 mt-0.5 text-[10px] text-[#8A7E72]">
-                            <span className="bg-[#FAF8F5] px-2 py-0.5 rounded border border-[#EFE8E1]">
+                            <span className="bg-[#FAF7F6] px-2 py-0.5 rounded border border-[#ECE2E4]">
                               {item.category}
                             </span>
                           </div>
@@ -1072,7 +1072,7 @@ export const ChecklistModule: React.FC = () => {
                             Ya en esta boda
                           </span>
                         ) : isChecked ? (
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FAF8F5] text-[#C48B81] border border-[#EFE8E1]">
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FAF7F6] text-[#C48B81] border border-[#ECE2E4]">
                             Para agregar
                           </span>
                         ) : null}
@@ -1085,7 +1085,7 @@ export const ChecklistModule: React.FC = () => {
 
             {/* Modal Footer */}
             <div className="pt-4 border-t border-[#FAF8F5] flex items-center justify-between gap-3 mt-2">
-              <span className="text-xs font-semibold text-[#2B2826]">
+              <span className="text-xs font-semibold text-[#4E3841]">
                 {countSelectedInModal} actividades listas para asignar
               </span>
 
@@ -1093,7 +1093,7 @@ export const ChecklistModule: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowMasterModal(false)}
-                  className="px-4 py-2 text-xs font-semibold text-[#8A7E72] hover:bg-[#FAF8F5] rounded-xl transition cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-[#8A7E72] hover:bg-[#FAF7F6] rounded-xl transition cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -1113,9 +1113,9 @@ export const ChecklistModule: React.FC = () => {
 
       {/* Modal: Nueva o Editar Actividad */}
       {showTaskModal && (
-        <div className="fixed inset-0 bg-[#2B2826]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#EFE8E1] animate-in fade-in zoom-in-95">
-            <h3 className="font-novios text-2xl font-normal text-[#2B2826] mb-4">
+        <div className="fixed inset-0 bg-[#8F606A]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#ECE2E4] animate-in fade-in zoom-in-95">
+            <h3 className="font-novios text-2xl font-normal text-[#4E3841] mb-4">
               {editingTaskId
                 ? isNovios
                   ? 'Notas de la Actividad'
@@ -1127,16 +1127,16 @@ export const ChecklistModule: React.FC = () => {
               {isNovios && editingTaskId ? (
                 /* Vista para Novios editando actividad existente: etapa y fecha bloqueadas, solo notas editables */
                 <>
-                  <div className="bg-[#FAF8F5] rounded-2xl p-4 border border-[#EFE8E1] space-y-2">
-                    <div className="text-sm font-medium text-[#2B2826] leading-snug">
+                  <div className="bg-[#FAF7F6] rounded-2xl p-4 border border-[#ECE2E4] space-y-2">
+                    <div className="text-sm font-medium text-[#4E3841] leading-snug">
                       {taskForm.title}
                     </div>
                     <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#8A7E72]">
-                      <span className="bg-white px-2.5 py-0.5 rounded-full border border-[#EFE8E1] text-[#5A524C]">
+                      <span className="bg-white px-2.5 py-0.5 rounded-full border border-[#ECE2E4] text-[#5A524C]">
                         {taskForm.category === 'Checklist General' ? taskForm.responsible : taskForm.category}
                       </span>
                       {taskForm.due_date && (
-                        <span className="inline-flex items-center space-x-1 bg-white px-2.5 py-0.5 rounded-full border border-[#EFE8E1]">
+                        <span className="inline-flex items-center space-x-1 bg-white px-2.5 py-0.5 rounded-full border border-[#ECE2E4]">
                           <Calendar className="w-3 h-3 text-[#C48B81]" />
                           <span>Fecha: {taskForm.due_date}</span>
                         </span>
@@ -1145,7 +1145,7 @@ export const ChecklistModule: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#2B2826] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#4E3841] mb-1.5">
                       Tus Notas o Comentarios
                     </label>
                     <textarea
@@ -1154,7 +1154,7 @@ export const ChecklistModule: React.FC = () => {
                       placeholder="Agrega aquí recordatorios, ideas, teléfonos o acuerdos sobre esta actividad..."
                       value={taskForm.notes}
                       onChange={e => setTaskForm({ ...taskForm, notes: e.target.value })}
-                      className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-2xl text-sm bg-[#FAF8F5] text-[#2B2826] placeholder:text-[#8A7E72]/50 focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                      className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-2xl text-sm bg-[#FAF7F6] text-[#4E3841] placeholder:text-[#8A7E72]/50 focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                     />
                   </div>
                 </>
@@ -1162,14 +1162,14 @@ export const ChecklistModule: React.FC = () => {
                 /* Vista para Admin/Coord o Novios creando nueva actividad */
                 <>
                   <div>
-                    <label className="block text-xs font-semibold text-[#2B2826] mb-1">Tarea / Actividad *</label>
+                    <label className="block text-xs font-semibold text-[#4E3841] mb-1">Tarea / Actividad *</label>
                     <input
                       type="text"
                       required
                       placeholder="Ej. Separar iglesia o confirmar banquete"
                       value={taskForm.title}
                       onChange={e => setTaskForm({ ...taskForm, title: e.target.value })}
-                      className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm bg-[#FAF8F5] text-[#2B2826] placeholder:text-[#8A7E72]/50 focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                      className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm bg-[#FAF7F6] text-[#4E3841] placeholder:text-[#8A7E72]/50 focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                     />
                   </div>
 
@@ -1177,11 +1177,11 @@ export const ChecklistModule: React.FC = () => {
                     <>
                       <div className={`grid ${taskForm.category === 'Checklist General' ? 'grid-cols-2' : 'grid-cols-1'} gap-3`}>
                         <div>
-                          <label className="block text-xs font-semibold text-[#2B2826] mb-1">Lista / Etapa</label>
+                          <label className="block text-xs font-semibold text-[#4E3841] mb-1">Lista / Etapa</label>
                           <select
                             value={taskForm.category}
                             onChange={e => setTaskForm({ ...taskForm, category: e.target.value })}
-                            className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF8F5] text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                            className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F6] text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                           >
                             <option value="Checklist General">Checklist General</option>
                             {MONTH_STAGES.map(s => (
@@ -1192,11 +1192,11 @@ export const ChecklistModule: React.FC = () => {
                         </div>
                         {taskForm.category === 'Checklist General' && (
                           <div>
-                            <label className="block text-xs font-semibold text-[#2B2826] mb-1">Sección General</label>
+                            <label className="block text-xs font-semibold text-[#4E3841] mb-1">Sección General</label>
                             <select
                               value={taskForm.responsible}
                               onChange={e => setTaskForm({ ...taskForm, responsible: e.target.value })}
-                              className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF8F5] text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                              className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F6] text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                             >
                               {GENERAL_SECTIONS_ORDER.map(sec => (
                                 <option key={sec} value={sec}>{sec}</option>
@@ -1208,11 +1208,11 @@ export const ChecklistModule: React.FC = () => {
 
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-xs font-semibold text-[#2B2826] mb-1">Prioridad</label>
+                          <label className="block text-xs font-semibold text-[#4E3841] mb-1">Prioridad</label>
                           <select
                             value={taskForm.priority}
                             onChange={e => setTaskForm({ ...taskForm, priority: e.target.value as any })}
-                            className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF8F5] text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                            className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F6] text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                           >
                             <option value="Alta">Alta</option>
                             <option value="Media">Media</option>
@@ -1220,12 +1220,12 @@ export const ChecklistModule: React.FC = () => {
                           </select>
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-[#2B2826] mb-1">Fecha Límite</label>
+                          <label className="block text-xs font-semibold text-[#4E3841] mb-1">Fecha Límite</label>
                           <input
                             type="date"
                             value={taskForm.due_date}
                             onChange={e => setTaskForm({ ...taskForm, due_date: e.target.value })}
-                            className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF8F5] text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                            className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F6] text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                           />
                         </div>
                       </div>
@@ -1233,11 +1233,11 @@ export const ChecklistModule: React.FC = () => {
                   ) : (
                     taskForm.category === 'Checklist General' && (
                       <div>
-                        <label className="block text-xs font-semibold text-[#2B2826] mb-1">Sección</label>
+                        <label className="block text-xs font-semibold text-[#4E3841] mb-1">Sección</label>
                         <select
                           value={taskForm.responsible}
                           onChange={e => setTaskForm({ ...taskForm, responsible: e.target.value })}
-                          className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF8F5] text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                          className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F6] text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                         >
                           {GENERAL_SECTIONS_ORDER.map(sec => (
                             <option key={sec} value={sec}>{sec}</option>
@@ -1248,13 +1248,13 @@ export const ChecklistModule: React.FC = () => {
                   )}
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#2B2826] mb-1">Notas / Comentarios</label>
+                    <label className="block text-xs font-semibold text-[#4E3841] mb-1">Notas / Comentarios</label>
                     <textarea
                       rows={3}
                       placeholder="Comentarios o acuerdos sobre esta tarea..."
                       value={taskForm.notes}
                       onChange={e => setTaskForm({ ...taskForm, notes: e.target.value })}
-                      className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm bg-[#FAF8F5] text-[#2B2826] placeholder:text-[#8A7E72]/50 focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                      className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm bg-[#FAF7F6] text-[#4E3841] placeholder:text-[#8A7E72]/50 focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                     />
                   </div>
                 </>
@@ -1267,7 +1267,7 @@ export const ChecklistModule: React.FC = () => {
                     setShowTaskModal(false);
                     setEditingTaskId(null);
                   }}
-                  className="px-4 py-2 text-xs font-medium text-[#8A7E72] hover:bg-[#FAF8F5] rounded-full transition cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium text-[#8A7E72] hover:bg-[#FAF7F6] rounded-full transition cursor-pointer"
                 >
                   Cancelar
                 </button>

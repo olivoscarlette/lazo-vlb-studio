@@ -286,7 +286,7 @@ export const ReunionesModule: React.FC = () => {
           <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#8A7E72]">
             Coordinación y Sesiones Estratégicas
           </span>
-          <h2 className="font-novios text-3xl sm:text-4xl text-[#2B2826] mt-1 tracking-tight">
+          <h2 className="font-novios text-3xl sm:text-4xl text-[#4E3841] mt-1 tracking-tight">
             Información & Reuniones
           </h2>
           <p className="text-xs sm:text-sm text-[#8A7E72] mt-1.5 leading-relaxed font-light">
@@ -299,7 +299,7 @@ export const ReunionesModule: React.FC = () => {
             href={vivaLaBrideWhatsAppUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-[#FAF8F5] text-[#2B2826] text-xs font-medium rounded-full border border-[#EFE8E1] transition shadow-2xs cursor-pointer"
+            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-[#FAF7F6] text-[#4E3841] text-xs font-medium rounded-full border border-[#ECE2E4] transition shadow-2xs cursor-pointer"
           >
             <MessageSquare className="w-3.5 h-3.5 text-[#2B5235]" />
             <span>Línea Concierge</span>
@@ -318,12 +318,12 @@ export const ReunionesModule: React.FC = () => {
 
       {/* Servicios Privados y Acompañamiento Concierge para Modalidad Digital */}
       {isPlannerVirtual && (
-        <div className="bg-[#FAF8F5] rounded-3xl p-6 sm:p-8 border border-[#EFE8E1] shadow-2xs relative overflow-hidden space-y-6">
+        <div className="bg-[#FAF7F6] rounded-3xl p-6 sm:p-8 border border-[#ECE2E4] shadow-2xs relative overflow-hidden space-y-6">
           {/* Top Badge & Subtitle */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#7D6F6B] border border-[#EFE8E1] shadow-2xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#8C767E] border border-[#ECE2E4] shadow-2xs">
               <span className="w-1.5 h-1.5 rounded-full bg-[#6E8C70]" />
-              <span className="font-medium text-[#2B2826]">Modalidad Digital Concierge</span>
+              <span className="font-medium text-[#4E3841]">Modalidad Digital Concierge</span>
               <span className="text-[#EFE8E1]">·</span>
               <span className="text-[#8A7E72]">Respaldo Viva la Bride</span>
             </div>
@@ -334,10 +334,10 @@ export const ReunionesModule: React.FC = () => {
 
           {/* Headline & Context */}
           <div className="max-w-2xl space-y-2">
-            <h3 className="font-novios text-2xl sm:text-3xl text-[#2B2826] font-normal tracking-tight">
+            <h3 className="font-novios text-2xl sm:text-3xl text-[#4E3841] font-normal tracking-tight">
               Acompañamiento y Dirección Técnica Presencial
             </h3>
-            <p className="text-xs sm:text-sm text-[#7D6F6B] leading-relaxed font-light">
+            <p className="text-xs sm:text-sm text-[#8C767E] leading-relaxed font-light">
               Tu plataforma digital te brinda autonomía y orden total. Si en cualquier momento deseas que el equipo directivo de Viva la Bride supervise tiempos en sitio o requieres una sesión de dirección estratégica, cuentas con acceso preferencial a nuestros servicios especializados.
             </p>
           </div>
@@ -345,18 +345,18 @@ export const ReunionesModule: React.FC = () => {
           {/* 3 Bento Luxury Tiles */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
             {/* Pilar 1 */}
-            <div className="bg-white p-6 rounded-2xl border border-[#EFE8E1] shadow-2xs flex flex-col justify-between group hover:border-[#C48B81] transition-all">
+            <div className="bg-white p-6 rounded-2xl border border-[#ECE2E4] shadow-2xs flex flex-col justify-between group hover:border-[#C48B81] transition-all">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-novios text-2xl text-[#C48B81]">01</span>
-                  <span className="text-[10px] uppercase tracking-[0.14em] font-medium text-[#8A7E72] bg-[#FAF8F5] px-2.5 py-0.5 rounded-full border border-[#EFE8E1]">
+                  <span className="text-[10px] uppercase tracking-[0.14em] font-medium text-[#8A7E72] bg-[#FAF7F6] px-2.5 py-0.5 rounded-full border border-[#ECE2E4]">
                     Estrategia
                   </span>
                 </div>
-                <h4 className="font-novios text-lg text-[#2B2826] mb-1.5 group-hover:text-[#A86B60] transition-colors">
+                <h4 className="font-novios text-lg text-[#4E3841] mb-1.5 group-hover:text-[#A86B60] transition-colors">
                   Asesoría Personalizada
                 </h4>
-                <p className="text-xs text-[#7D6F6B] leading-relaxed font-light">
+                <p className="text-xs text-[#8C767E] leading-relaxed font-light">
                   Sesiones directas 1 a 1 con una Wedding Planner para afinar cada rubro de presupuesto, selección y negociación con proveedores clave.
                 </p>
               </div>
@@ -366,18 +366,18 @@ export const ReunionesModule: React.FC = () => {
             </div>
 
             {/* Pilar 2 */}
-            <div className="bg-white p-6 rounded-2xl border border-[#EFE8E1] shadow-2xs flex flex-col justify-between group hover:border-[#C48B81] transition-all">
+            <div className="bg-white p-6 rounded-2xl border border-[#ECE2E4] shadow-2xs flex flex-col justify-between group hover:border-[#C48B81] transition-all">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-novios text-2xl text-[#C48B81]">02</span>
-                  <span className="text-[10px] uppercase tracking-[0.14em] font-medium text-[#8A7E72] bg-[#FAF8F5] px-2.5 py-0.5 rounded-full border border-[#EFE8E1]">
+                  <span className="text-[10px] uppercase tracking-[0.14em] font-medium text-[#8A7E72] bg-[#FAF7F6] px-2.5 py-0.5 rounded-full border border-[#ECE2E4]">
                     Logística
                   </span>
                 </div>
-                <h4 className="font-novios text-lg text-[#2B2826] mb-1.5 group-hover:text-[#A86B60] transition-colors">
+                <h4 className="font-novios text-lg text-[#4E3841] mb-1.5 group-hover:text-[#A86B60] transition-colors">
                   Minuto a Minuto & Locación
                 </h4>
-                <p className="text-xs text-[#7D6F6B] leading-relaxed font-light">
+                <p className="text-xs text-[#8C767E] leading-relaxed font-light">
                   Revisión técnica de contratos, escaleta oficial de tiempos y alineación logística con la locación y el equipo operativo.
                 </p>
               </div>
@@ -387,18 +387,18 @@ export const ReunionesModule: React.FC = () => {
             </div>
 
             {/* Pilar 3 */}
-            <div className="bg-white p-6 rounded-2xl border border-[#EFE8E1] shadow-2xs flex flex-col justify-between group hover:border-[#C48B81] transition-all">
+            <div className="bg-white p-6 rounded-2xl border border-[#ECE2E4] shadow-2xs flex flex-col justify-between group hover:border-[#C48B81] transition-all">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-novios text-2xl text-[#C48B81]">03</span>
-                  <span className="text-[10px] uppercase tracking-[0.14em] font-medium text-[#8A7E72] bg-[#FAF8F5] px-2.5 py-0.5 rounded-full border border-[#EFE8E1]">
+                  <span className="text-[10px] uppercase tracking-[0.14em] font-medium text-[#8A7E72] bg-[#FAF7F6] px-2.5 py-0.5 rounded-full border border-[#ECE2E4]">
                     Presencial
                   </span>
                 </div>
-                <h4 className="font-novios text-lg text-[#2B2826] mb-1.5 group-hover:text-[#A86B60] transition-colors">
+                <h4 className="font-novios text-lg text-[#4E3841] mb-1.5 group-hover:text-[#A86B60] transition-colors">
                   Coordinación: El Gran Día
                 </h4>
-                <p className="text-xs text-[#7D6F6B] leading-relaxed font-light">
+                <p className="text-xs text-[#8C767E] leading-relaxed font-light">
                   Presencia física del coordinador titular y equipo de staff en sitio para que tú y tu familia solo se dediquen a disfrutar.
                 </p>
               </div>
@@ -409,8 +409,8 @@ export const ReunionesModule: React.FC = () => {
           </div>
 
           {/* Bottom Action Bar */}
-          <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#EFE8E1]/80">
-            <div className="flex items-center gap-2 text-xs text-[#7D6F6B] font-light">
+          <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#ECE2E4]/80">
+            <div className="flex items-center gap-2 text-xs text-[#8C767E] font-light">
               <span className="w-2 h-2 rounded-full bg-[#6E8C70]" />
               <span>Atención prioritaria con la dirección de Viva la Bride</span>
             </div>
@@ -419,7 +419,7 @@ export const ReunionesModule: React.FC = () => {
               href={vivaLaBrideWhatsAppUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#2B2826] hover:bg-[#181514] text-white text-xs font-medium rounded-full shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium rounded-full shadow-2xs transition-all cursor-pointer"
             >
               <MessageSquare className="w-3.5 h-3.5 text-[#C48B81]" />
               <span>Consultar con Dirección de Viva la Bride</span>
@@ -430,14 +430,14 @@ export const ReunionesModule: React.FC = () => {
 
       {/* Expandable Package Allowance Banner */}
       {packageInfo && !isPlannerVirtual && (
-        <div className="bg-white rounded-2xl border border-[#EFE8E1] shadow-xs overflow-hidden transition-all duration-200">
+        <div className="bg-white rounded-2xl border border-[#ECE2E4] shadow-xs overflow-hidden transition-all duration-200">
           <div
             onClick={() => setIsPackageExpanded(!isPackageExpanded)}
-            className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:bg-[#FAF8F5]/50 transition select-none"
+            className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:bg-[#FAF7F6]/50 transition select-none"
             title="Haz clic para desplegar u ocultar la información del paquete"
           >
             <div className="flex items-start space-x-3 min-w-0 flex-1">
-              <div className="w-8 h-8 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] flex items-center justify-center text-[#C48B81] shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] flex items-center justify-center text-[#C48B81] shrink-0 mt-0.5">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div className="min-w-0 flex-1">
@@ -445,7 +445,7 @@ export const ReunionesModule: React.FC = () => {
                   <span className="text-[10px] font-bold text-[#C48B81] uppercase tracking-wider bg-[#F7EDEB] px-2 py-0.5 rounded border border-[#ECD9D5]">
                     {packageInfo.packageName}
                   </span>
-                  <span className="text-xs font-semibold text-[#2B2826] leading-snug">
+                  <span className="text-xs font-semibold text-[#4E3841] leading-snug">
                     {packageInfo.description}
                   </span>
                 </div>
@@ -462,11 +462,11 @@ export const ReunionesModule: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2 self-start md:self-center shrink-0 text-xs">
-              <span className="px-3 py-1 rounded-xl bg-[#FAF8F5] text-[#2B2826] border border-[#EFE8E1] font-semibold">
+              <span className="px-3 py-1 rounded-xl bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4] font-semibold">
                 Agendadas: <strong>{packageInfo.usedMeetings}</strong>
               </span>
               {packageInfo.maxMeetings === 0 ? (
-                <span className="px-3 py-1 rounded-xl bg-[#FAF7F5] text-[#8A7E72] border border-[#EFE8E1] font-semibold">
+                <span className="px-3 py-1 rounded-xl bg-[#FAF7F5] text-[#8A7E72] border border-[#ECE2E4] font-semibold">
                   Reuniones no incluidas
                 </span>
               ) : (
@@ -474,7 +474,7 @@ export const ReunionesModule: React.FC = () => {
                   Disponibles: <strong>{packageInfo.remainingMeetings}</strong>
                 </span>
               )}
-              <div className="p-1 rounded-lg text-[#8A7E72] hover:text-[#2B2826]">
+              <div className="p-1 rounded-lg text-[#8A7E72] hover:text-[#4E3841]">
                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isPackageExpanded ? 'rotate-180' : ''}`} />
               </div>
             </div>
@@ -484,7 +484,7 @@ export const ReunionesModule: React.FC = () => {
           {isPackageExpanded && (
             <div className="px-4 pb-4 pt-2 border-t border-[#F5EFEB] bg-[#FCFAF7] space-y-3 animate-in fade-in duration-150">
               <div className="text-xs text-[#5A524C] leading-relaxed">
-                <span className="font-semibold text-[#2B2826]">Alcance del paquete contratado:</span> {packageInfo.description}
+                <span className="font-semibold text-[#4E3841]">Alcance del paquete contratado:</span> {packageInfo.description}
               </div>
 
               {packageInfo.includes && packageInfo.includes.length > 0 && (
@@ -494,7 +494,7 @@ export const ReunionesModule: React.FC = () => {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {packageInfo.includes.map((inc, i) => (
-                      <div key={i} className="flex items-start space-x-2 text-xs text-[#2B2826] bg-white p-2 rounded-xl border border-[#EFE8E1]">
+                      <div key={i} className="flex items-start space-x-2 text-xs text-[#4E3841] bg-white p-2 rounded-xl border border-[#ECE2E4]">
                         <Check className="w-3.5 h-3.5 text-[#6B8E6E] shrink-0 mt-0.5" />
                         <span>{inc}</span>
                       </div>
@@ -514,7 +514,7 @@ export const ReunionesModule: React.FC = () => {
             <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#8A7E72]">
               Seguimiento Oficial
             </span>
-            <h3 className="font-novios text-2xl text-[#2B2826] mt-0.5">
+            <h3 className="font-novios text-2xl text-[#4E3841] mt-0.5">
               Historial de Sesiones & Minutas
             </h3>
           </div>
@@ -528,14 +528,14 @@ export const ReunionesModule: React.FC = () => {
             Cargando sesiones...
           </div>
         ) : meetings.length === 0 ? (
-          <div className="py-12 sm:py-16 px-4 text-center flex flex-col items-center justify-center bg-[#FAF8F5] rounded-2xl border border-[#EFE8E1]">
-            <div className="w-12 h-12 rounded-full bg-white border border-[#EFE8E1] shadow-2xs flex items-center justify-center mb-3 text-[#C48B81]">
+          <div className="py-12 sm:py-16 px-4 text-center flex flex-col items-center justify-center bg-[#FAF7F6] rounded-2xl border border-[#ECE2E4]">
+            <div className="w-12 h-12 rounded-full bg-white border border-[#ECE2E4] shadow-2xs flex items-center justify-center mb-3 text-[#C48B81]">
               <Sparkles className="w-5 h-5" />
             </div>
-            <h4 className="font-novios text-xl text-[#2B2826] font-normal">
+            <h4 className="font-novios text-xl text-[#4E3841] font-normal">
               Bitácora de Sesiones & Acuerdos Oficiales
             </h4>
-            <p className="text-xs text-[#7D6F6B] max-w-md mt-2 font-light leading-relaxed">
+            <p className="text-xs text-[#8C767E] max-w-md mt-2 font-light leading-relaxed">
               {isPlannerVirtual
                 ? 'En tu modalidad digital, aquí quedará archivada cualquier minuta, acuerdo firmado o sesión estratégica 1 a 1 que lleves a cabo con tu Wedding Planner.'
                 : 'No hay sesiones registradas aún. Solicita tu primera sesión de planeación con el equipo de coordinación.'}
@@ -554,7 +554,7 @@ export const ReunionesModule: React.FC = () => {
                   href={vivaLaBrideWhatsAppUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center space-x-1.5 px-5 py-2.5 bg-[#2B2826] hover:bg-[#181514] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 px-5 py-2.5 bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
                 >
                   <MessageSquare className="w-3.5 h-3.5 text-[#C48B81]" />
                   <span>Consultar con Dirección de Viva la Bride</span>
@@ -572,7 +572,7 @@ export const ReunionesModule: React.FC = () => {
             return (
               <div
                 key={m.id}
-                className="bg-white rounded-2xl p-6 border border-[#EFE8E1] shadow-xs hover:border-[#ECD9D5] transition space-y-4"
+                className="bg-white rounded-2xl p-6 border border-[#ECE2E4] shadow-xs hover:border-[#ECD9D5] transition space-y-4"
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
@@ -584,7 +584,7 @@ export const ReunionesModule: React.FC = () => {
                           ? 'bg-[#FAF3E8] text-[#7C5824] border border-[#E8D7B8] animate-pulse'
                           : m.status === 'PROPUESTA'
                           ? 'bg-[#F7EDEB] text-[#C48B81] border border-[#ECD9D5] font-semibold'
-                          : 'bg-[#FAF8F5] text-[#2B2826] border border-[#EFE8E1]'
+                          : 'bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4]'
                       }`}>
                         {m.status}
                       </span>
@@ -608,7 +608,7 @@ export const ReunionesModule: React.FC = () => {
                           href="https://meet.google.com/new"
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center space-x-1 px-2.5 py-0.5 text-[11px] text-[#8A7E72] hover:text-[#1967D2] bg-[#FAF8F5] hover:bg-[#4285F4]/10 rounded-full border border-[#EFE8E1] transition"
+                          className="inline-flex items-center space-x-1 px-2.5 py-0.5 text-[11px] text-[#8A7E72] hover:text-[#1967D2] bg-[#FAF7F6] hover:bg-[#4285F4]/10 rounded-full border border-[#ECE2E4] transition"
                           title="Crear sala de Google Meet para esta sesión"
                         >
                           <Video className="w-3 h-3 text-[#8A7E72]" />
@@ -617,7 +617,7 @@ export const ReunionesModule: React.FC = () => {
                       )}
                     </div>
 
-                    <h4 className="font-novios text-2xl text-[#2B2826] mt-2 font-normal">{m.title}</h4>
+                    <h4 className="font-novios text-2xl text-[#4E3841] mt-2 font-normal">{m.title}</h4>
 
                     <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-[#5A524C] mt-2">
                       <div className="flex items-center space-x-2 font-medium">
@@ -631,7 +631,7 @@ export const ReunionesModule: React.FC = () => {
                     </div>
 
                     {m.notes && (
-                      <p className="text-xs text-[#5A524C] mt-3 italic bg-[#FAF8F5] p-3 rounded-xl border border-[#EFE8E1] leading-relaxed font-light">
+                      <p className="text-xs text-[#5A524C] mt-3 italic bg-[#FAF7F6] p-3 rounded-xl border border-[#ECE2E4] leading-relaxed font-light">
                         {m.notes}
                       </p>
                     )}
@@ -662,7 +662,7 @@ export const ReunionesModule: React.FC = () => {
                             setSlot1({ date: m.date, time: '16:00', note: 'Opción A (Tarde)' });
                             setSlot2({ date: m.date, time: '11:00', note: 'Opción B (Mañana)' });
                           }}
-                          className="px-4 py-2 bg-[#FAF8F5] hover:bg-[#F3ECE2] text-[#2B2826] text-xs font-semibold rounded-xl border border-[#EFE8E1] transition cursor-pointer"
+                          className="px-4 py-2 bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#4E3841] text-xs font-semibold rounded-xl border border-[#ECE2E4] transition cursor-pointer"
                         >
                           Proponer 2 Alternativas
                         </button>
@@ -682,7 +682,7 @@ export const ReunionesModule: React.FC = () => {
                         });
                         setRawTranscript('');
                       }}
-                      className="px-4 py-2 bg-[#FAF8F5] hover:bg-[#F3ECE2] text-[#2B2826] text-xs font-semibold rounded-xl border border-[#EFE8E1] transition cursor-pointer"
+                      className="px-4 py-2 bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#4E3841] text-xs font-semibold rounded-xl border border-[#ECE2E4] transition cursor-pointer"
                     >
                       Ver Acuerdos y Minuta
                     </button>
@@ -691,11 +691,11 @@ export const ReunionesModule: React.FC = () => {
 
                 {/* Condition: Planning team approvals strip (Foto 1) */}
                 {(m.status === 'SOLICITADA' || m.status === 'PROPUESTA') && (
-                  <div className="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                  <div className="p-3.5 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                     <div className="space-y-1">
                       <div className="flex items-center space-x-2">
                         <Users className="w-4 h-4 text-[#C48B81]" />
-                        <span className="font-bold text-[#2B2826]">Aprobación del Equipo de Planeación:</span>
+                        <span className="font-bold text-[#4E3841]">Aprobación del Equipo de Planeación:</span>
                         <span className={`px-2 py-0.5 rounded-full font-bold text-[11px] ${
                           acceptedList.length >= 2
                             ? 'bg-[#E4ECE5] text-[#2B5235]'
@@ -712,7 +712,7 @@ export const ReunionesModule: React.FC = () => {
                       {acceptedList.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 pt-1">
                           {acceptedList.map((acc, idx) => (
-                            <span key={idx} className="bg-white px-2 py-0.5 rounded-md border border-[#EFE8E1] text-[11px] text-[#2B2826] font-medium">
+                            <span key={idx} className="bg-white px-2 py-0.5 rounded-md border border-[#ECE2E4] text-[11px] text-[#4E3841] font-medium">
                               ✓ {acc.userName} ({acc.role})
                             </span>
                           ))}
@@ -737,7 +737,7 @@ export const ReunionesModule: React.FC = () => {
                           className="bg-white p-3.5 rounded-xl border border-[#ECD9D5] flex items-center justify-between shadow-xs"
                         >
                           <div>
-                            <div className="text-sm font-bold text-[#2B2826]">{slot.note || `Opción ${i + 1}`}</div>
+                            <div className="text-sm font-bold text-[#4E3841]">{slot.note || `Opción ${i + 1}`}</div>
                             <div className="text-xs text-[#8A7E72] font-mono mt-0.5">{slot.date} — {slot.time} hrs</div>
                           </div>
 
@@ -758,7 +758,7 @@ export const ReunionesModule: React.FC = () => {
                 {/* Agreements preview if present */}
                 {m.agreements && (
                   <div className="mt-4 pt-3 border-t border-[#FAF8F5] text-sm">
-                    <span className="font-bold text-[#2B2826]">Acuerdos pactados:</span>{' '}
+                    <span className="font-bold text-[#4E3841]">Acuerdos pactados:</span>{' '}
                     <span className="text-[#5A524C]">{m.agreements}</span>
                   </div>
                 )}
@@ -770,13 +770,13 @@ export const ReunionesModule: React.FC = () => {
 
       {/* Modal: Solicitar / Agendar Reunión (Solo si está habilitado en su paquete o es Administrador/Coordinador) */}
       {showScheduleModal && (!isNovios || (packageInfo && packageInfo.maxMeetings > 0)) && (
-        <div className="fixed inset-0 bg-[#2B2826]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#EFE8E1]">
+        <div className="fixed inset-0 bg-[#8F606A]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#ECE2E4]">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="font-serif text-2xl font-bold text-[#2B2826]">
+              <h3 className="font-serif text-2xl font-bold text-[#4E3841]">
                 {isNovios ? 'Solicitar Reunión con Viva la Bride' : 'Agendar Nueva Reunión'}
               </h3>
-              <button onClick={() => setShowScheduleModal(false)} className="text-[#8A7E72] hover:text-[#2B2826] p-1 rounded-lg">
+              <button onClick={() => setShowScheduleModal(false)} className="text-[#8A7E72] hover:text-[#4E3841] p-1 rounded-lg">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -794,10 +794,10 @@ export const ReunionesModule: React.FC = () => {
 
             {/* Real-time Conflict Alert (Foto 3 / Extra req) */}
             {scheduleConflictAlert && (
-              <div className="mb-3 p-3.5 rounded-xl bg-[#FAF4F0] text-[#8A6D5E] text-xs border border-[#EFE8E1] flex items-start space-x-2">
+              <div className="mb-3 p-3.5 rounded-xl bg-[#FAF4F0] text-[#8A6D5E] text-xs border border-[#ECE2E4] flex items-start space-x-2">
                 <AlertTriangle className="w-4 h-4 text-[#C48B81] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-bold text-[#2B2826]">¡Alerta de empalme de horario!</div>
+                  <div className="font-bold text-[#4E3841]">¡Alerta de empalme de horario!</div>
                   <div className="mt-0.5">{scheduleConflictAlert}</div>
                 </div>
               </div>
@@ -805,43 +805,43 @@ export const ReunionesModule: React.FC = () => {
 
             <form onSubmit={handleCreateMeeting} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Motivo o Título de la Sesión *</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Motivo o Título de la Sesión *</label>
                 <input
                   type="text"
                   required
                   placeholder="Ej. Revisión de Itinerario y Minuta Final"
                   value={formData.title}
                   onChange={e => setFormData({ ...formData, title: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Fecha Deseada *</label>
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Fecha Deseada *</label>
                   <input
                     type="date"
                     required
                     value={formData.date}
                     onChange={e => setFormData({ ...formData, date: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                    className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Hora Deseada *</label>
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Hora Deseada *</label>
                   <input
                     type="time"
                     required
                     value={formData.time}
                     onChange={e => setFormData({ ...formData, time: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                    className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider">Enlace de Google Meet (Opcional)</label>
+                  <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider">Enlace de Google Meet (Opcional)</label>
                   <a
                     href="https://meet.google.com/new"
                     target="_blank"
@@ -857,26 +857,26 @@ export const ReunionesModule: React.FC = () => {
                   placeholder="https://meet.google.com/..."
                   value={formData.meet_url}
                   onChange={e => setFormData({ ...formData, meet_url: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Temas o Notas Previas</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Temas o Notas Previas</label>
                 <textarea
                   rows={2}
                   placeholder="Puntos clave que te gustaría revisar en esta sesión..."
                   value={formData.notes}
                   onChange={e => setFormData({ ...formData, notes: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
 
-              <div className="flex justify-end space-x-2 pt-4 border-t border-[#EFE8E1]">
+              <div className="flex justify-end space-x-2 pt-4 border-t border-[#ECE2E4]">
                 <button
                   type="button"
                   onClick={() => setShowScheduleModal(false)}
-                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF8F5] rounded-xl transition"
+                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF7F6] rounded-xl transition"
                 >
                   Cancelar
                 </button>
@@ -894,13 +894,13 @@ export const ReunionesModule: React.FC = () => {
 
       {/* Modal: Proponer 2 Alternativas (Team Only) */}
       {proposingMeeting && (
-        <div className="fixed inset-0 bg-[#2B2826]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#EFE8E1]">
+        <div className="fixed inset-0 bg-[#8F606A]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#ECE2E4]">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="font-serif text-2xl font-bold text-[#2B2826]">
+              <h3 className="font-serif text-2xl font-bold text-[#4E3841]">
                 Proponer 2 Alternativas
               </h3>
-              <button onClick={() => setProposingMeeting(null)} className="text-[#8A7E72] hover:text-[#2B2826] p-1 rounded-lg">
+              <button onClick={() => setProposingMeeting(null)} className="text-[#8A7E72] hover:text-[#4E3841] p-1 rounded-lg">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -910,52 +910,52 @@ export const ReunionesModule: React.FC = () => {
 
             <form onSubmit={handleSendAlternativeSlots} className="space-y-4">
               {/* Slot 1 */}
-              <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] space-y-2">
-                <div className="text-xs font-bold text-[#2B2826] uppercase tracking-wider">Opción 1:</div>
+              <div className="p-4 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] space-y-2">
+                <div className="text-xs font-bold text-[#4E3841] uppercase tracking-wider">Opción 1:</div>
                 <div className="grid grid-cols-2 gap-2.5">
                   <input
                     type="date"
                     required
                     value={slot1.date}
                     onChange={e => setSlot1({ ...slot1, date: e.target.value })}
-                    className="px-3 py-2 border border-[#EFE8E1] rounded-xl text-sm bg-white text-[#2B2826]"
+                    className="px-3 py-2 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841]"
                   />
                   <input
                     type="time"
                     required
                     value={slot1.time}
                     onChange={e => setSlot1({ ...slot1, time: e.target.value })}
-                    className="px-3 py-2 border border-[#EFE8E1] rounded-xl text-sm bg-white text-[#2B2826]"
+                    className="px-3 py-2 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841]"
                   />
                 </div>
               </div>
 
               {/* Slot 2 */}
-              <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] space-y-2">
-                <div className="text-xs font-bold text-[#2B2826] uppercase tracking-wider">Opción 2:</div>
+              <div className="p-4 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] space-y-2">
+                <div className="text-xs font-bold text-[#4E3841] uppercase tracking-wider">Opción 2:</div>
                 <div className="grid grid-cols-2 gap-2.5">
                   <input
                     type="date"
                     required
                     value={slot2.date}
                     onChange={e => setSlot2({ ...slot2, date: e.target.value })}
-                    className="px-3 py-2 border border-[#EFE8E1] rounded-xl text-sm bg-white text-[#2B2826]"
+                    className="px-3 py-2 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841]"
                   />
                   <input
                     type="time"
                     required
                     value={slot2.time}
                     onChange={e => setSlot2({ ...slot2, time: e.target.value })}
-                    className="px-3 py-2 border border-[#EFE8E1] rounded-xl text-sm bg-white text-[#2B2826]"
+                    className="px-3 py-2 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841]"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end space-x-2 pt-4 border-t border-[#EFE8E1]">
+              <div className="flex justify-end space-x-2 pt-4 border-t border-[#ECE2E4]">
                 <button
                   type="button"
                   onClick={() => setProposingMeeting(null)}
-                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF8F5] rounded-xl transition"
+                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF7F6] rounded-xl transition"
                 >
                   Cancelar
                 </button>
@@ -973,13 +973,13 @@ export const ReunionesModule: React.FC = () => {
 
       {/* Modal: Ver / Editar Acuerdos y Notas */}
       {viewingMeeting && (
-        <div className="fixed inset-0 bg-[#2B2826]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#EFE8E1]">
+        <div className="fixed inset-0 bg-[#8F606A]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#ECE2E4]">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="font-serif text-2xl font-bold text-[#2B2826]">
+              <h3 className="font-serif text-2xl font-bold text-[#4E3841]">
                 Minuta: {viewingMeeting.title}
               </h3>
-              <button onClick={() => setViewingMeeting(null)} className="text-[#8A7E72] hover:text-[#2B2826] p-1 rounded-lg">
+              <button onClick={() => setViewingMeeting(null)} className="text-[#8A7E72] hover:text-[#4E3841] p-1 rounded-lg">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -989,12 +989,12 @@ export const ReunionesModule: React.FC = () => {
 
             <div className="space-y-4 max-h-[75vh] overflow-y-auto pr-1">
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Estatus de la Sesión</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Estatus de la Sesión</label>
                 <select
                   disabled={isNovios}
                   value={meetingNotes.status}
                   onChange={e => setMeetingNotes({ ...meetingNotes, status: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm bg-white text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81] disabled:bg-[#FAF8F5]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81] disabled:bg-[#FAF7F6]"
                 >
                   <option value="PROGRAMADA">PROGRAMADA</option>
                   <option value="SOLICITADA">SOLICITADA</option>
@@ -1007,7 +1007,7 @@ export const ReunionesModule: React.FC = () => {
               {/* Google Meet Link (Foto 2) */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-[#2B2826] uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider">
                     Enlace de Google Meet
                   </label>
                   {meetingNotes.meet_url ? (
@@ -1039,19 +1039,19 @@ export const ReunionesModule: React.FC = () => {
                   placeholder="https://meet.google.com/abc-defg-hij"
                   value={meetingNotes.meet_url}
                   onChange={e => setMeetingNotes({ ...meetingNotes, meet_url: e.target.value })}
-                  className="w-full px-3.5 py-2 border border-[#EFE8E1] rounded-xl text-sm bg-white text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81] disabled:bg-[#FAF8F5]"
+                  className="w-full px-3.5 py-2 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81] disabled:bg-[#FAF7F6]"
                 />
               </div>
 
               {/* AI Minuta & Recording Summarizer (Foto 2) */}
               {!isNovios && (
-                <div className="p-3.5 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1] space-y-2.5">
+                <div className="p-3.5 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4] space-y-2.5">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-1.5 text-xs font-bold text-[#C48B81]">
                       <Bot className="w-4 h-4" />
                       <span>Minuta Inteligente con IA (Google Meet / Notas)</span>
                     </div>
-                    <span className="text-[10px] text-[#8A7E72] bg-white px-2 py-0.5 rounded border border-[#EFE8E1]">
+                    <span className="text-[10px] text-[#8A7E72] bg-white px-2 py-0.5 rounded border border-[#ECE2E4]">
                       Asistente Lazo IA
                     </span>
                   </div>
@@ -1063,7 +1063,7 @@ export const ReunionesModule: React.FC = () => {
                     placeholder="Ejemplo: 'La novia aprobó el proveedor de audio por $25,000. Queda pendiente que el coordinador envíe el contrato antes del viernes...'"
                     value={rawTranscript}
                     onChange={e => setRawTranscript(e.target.value)}
-                    className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-white text-[#2B2826] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
+                    className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-white text-[#4E3841] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
                   />
                   <div className="flex justify-end">
                     <button
@@ -1080,41 +1080,41 @@ export const ReunionesModule: React.FC = () => {
               )}
 
               {meetingNotes.summary && (
-                <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs">
-                  <div className="font-bold text-[#2B2826] mb-1">Resumen Ejecutivo de la Sesión:</div>
+                <div className="p-3 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs">
+                  <div className="font-bold text-[#4E3841] mb-1">Resumen Ejecutivo de la Sesión:</div>
                   <div className="text-[#5A524C] whitespace-pre-line">{meetingNotes.summary}</div>
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Acuerdos Principales</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Acuerdos Principales</label>
                 <textarea
                   rows={3}
                   disabled={isNovios}
                   placeholder="Compromisos y decisiones tomadas en la sesión..."
                   value={meetingNotes.agreements}
                   onChange={e => setMeetingNotes({ ...meetingNotes, agreements: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81] disabled:bg-[#FAF8F5]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81] disabled:bg-[#FAF7F6]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#2B2826] mb-1.5 uppercase tracking-wider">Tareas Pendientes Asignadas</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Tareas Pendientes Asignadas</label>
                 <textarea
                   rows={2}
                   disabled={isNovios}
                   placeholder="Acciones a realizar antes de la siguiente sesión..."
                   value={meetingNotes.pending_tasks}
                   onChange={e => setMeetingNotes({ ...meetingNotes, pending_tasks: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] rounded-xl text-sm text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81] disabled:bg-[#FAF8F5]"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81] disabled:bg-[#FAF7F6]"
                 />
               </div>
 
-              <div className="flex justify-end space-x-2 pt-4 border-t border-[#EFE8E1]">
+              <div className="flex justify-end space-x-2 pt-4 border-t border-[#ECE2E4]">
                 <button
                   type="button"
                   onClick={() => setViewingMeeting(null)}
-                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF8F5] rounded-xl transition"
+                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF7F6] rounded-xl transition"
                 >
                   Cerrar
                 </button>

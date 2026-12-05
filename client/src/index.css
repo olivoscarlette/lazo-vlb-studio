@@ -2,24 +2,29 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Marcellus&display=swap');
 
 :root {
-  /* Paleta Principal LAZO: Dusty Rose / Blush Satin & Marfil Cálido */
+  /* Paleta Principal LAZO: Higo Ahumado & Acentos Terracota (Cero Negro) */
+  --lazo-fig: #8F606A;
+  --lazo-fig-dark: #7B505A;
+  --lazo-fig-soft: #F2E8EA;
+  --lazo-fig-border: #E3D1D5;
+
   --lazo-rose: #C48B81;
   --lazo-rose-dark: #A86B60;
   --lazo-rose-light: #D9A59B;
-  --lazo-blush: #F7EDEB;
-  --lazo-blush-border: #EEDAD6;
+  --lazo-blush: #F6ECE9;
+  --lazo-blush-border: #EBD7D2;
 
   /* Alias de compatibilidad para tokens existentes */
-  --lazo-green: #C48B81;
-  --lazo-green-dark: #A86B60;
+  --lazo-green: #8F606A;
+  --lazo-green-dark: #7B505A;
   --lazo-sage: #D5DFD6;
 
-  --lazo-cream: #FAF7F5;
-  --lazo-beige: #F5EFEB;
-  --lazo-sand: #EFE8E1;
+  --lazo-cream: #FAF7F6;
+  --lazo-beige: #F2E8EA;
+  --lazo-sand: #ECE2E4;
 
-  --lazo-text: #2B2826;
-  --lazo-text-secondary: #7D6F6B;
+  --lazo-text: #4E3841;
+  --lazo-text-secondary: #8C767E;
 
   --lazo-white: #FFFFFF;
 
@@ -35,31 +40,34 @@
   --font-novios: 'Marcellus', Georgia, serif;
 
   /* Explicit LAZO Design System Tokens */
+  --color-lazo-fig: #8F606A;
+  --color-lazo-fig-dark: #7B505A;
+  --color-lazo-fig-soft: #F2E8EA;
   --color-lazo-rose: #C48B81;
   --color-lazo-rose-dark: #A86B60;
   --color-lazo-rose-light: #D9A59B;
-  --color-lazo-blush: #F7EDEB;
-  --color-lazo-green: #C48B81;
-  --color-lazo-green-dark: #A86B60;
+  --color-lazo-blush: #F6ECE9;
+  --color-lazo-green: #8F606A;
+  --color-lazo-green-dark: #7B505A;
   --color-lazo-sage: #D5DFD6;
-  --color-lazo-cream: #FAF7F5;
-  --color-lazo-beige: #F5EFEB;
-  --color-lazo-sand: #EFE8E1;
-  --color-lazo-text: #2B2826;
-  --color-lazo-text-secondary: #7D6F6B;
+  --color-lazo-cream: #FAF7F6;
+  --color-lazo-beige: #F2E8EA;
+  --color-lazo-sand: #ECE2E4;
+  --color-lazo-text: #4E3841;
+  --color-lazo-text-secondary: #8C767E;
   --color-lazo-white: #FFFFFF;
 
-  /* Harmonize neutral/stone scale to Warm Alabaster & Cream Palette */
-  --color-stone-50: #FAF7F5;
-  --color-stone-100: #F5EFEB;
-  --color-stone-200: #EFE8E1;
-  --color-stone-300: #E2D7CC;
-  --color-stone-400: #8A7E7A;
-  --color-stone-500: #7D6F6B;
-  --color-stone-600: #5E524E;
-  --color-stone-700: #4A3F3C;
-  --color-stone-800: #3E3432;
-  --color-stone-900: #2B2826;
+  /* Harmonize neutral/stone scale to Luminous Fig-Alabaster Palette (Zero Black) */
+  --color-stone-50: #FAF7F6;
+  --color-stone-100: #F4ECEE;
+  --color-stone-200: #ECE2E4;
+  --color-stone-300: #E3D1D5;
+  --color-stone-400: #9E8890;
+  --color-stone-500: #8C767E;
+  --color-stone-600: #725B64;
+  --color-stone-700: #5E4750;
+  --color-stone-800: #543D46;
+  --color-stone-900: #4E3841;
 
   /* Estados de éxito: Tono Salvia Suave y Discreto (Confirmados / Pagados) */
   --color-emerald-50: #F3F7F4;

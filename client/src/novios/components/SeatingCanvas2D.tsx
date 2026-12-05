@@ -939,10 +939,10 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                 : 'bg-white border-[#E5DDD5] hover:border-[#C48B81]/70'
             }`}
           >
-            <span className="text-[10px] font-medium text-[#2B2826] leading-tight line-clamp-2">
+            <span className="text-[10px] font-medium text-[#4E3841] leading-tight line-clamp-2">
               {table.name}
             </span>
-            <span className={`text-[9px] mt-0.5 font-semibold ${isOver ? 'text-rose-600' : 'text-[#7D6F6B]'}`}>
+            <span className={`text-[9px] mt-0.5 font-semibold ${isOver ? 'text-rose-600' : 'text-[#8C767E]'}`}>
               {usedSeats}/{cap}
             </span>
           </div>
@@ -1100,10 +1100,10 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
             {/* Clean centered label pill */}
             <div
               style={{ transform: `rotate(${-rot}deg)` }}
-              className="absolute px-2.5 py-0.5 rounded-full bg-white/95 border border-[#EFE8E1] shadow-2xs flex items-center gap-1.5 pointer-events-none"
+              className="absolute px-2.5 py-0.5 rounded-full bg-white/95 border border-[#ECE2E4] shadow-2xs flex items-center gap-1.5 pointer-events-none"
             >
-              <span className="text-[10px] font-medium text-[#2B2826] whitespace-nowrap">{table.name}</span>
-              <span className={`text-[9px] font-semibold ${isOver ? 'text-rose-600' : 'text-[#7D6F6B]'}`}>
+              <span className="text-[10px] font-medium text-[#4E3841] whitespace-nowrap">{table.name}</span>
+              <span className={`text-[9px] font-semibold ${isOver ? 'text-rose-600' : 'text-[#8C767E]'}`}>
                 {usedSeats}/{cap}
               </span>
             </div>
@@ -1202,10 +1202,10 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                 className="flex flex-col items-center justify-center leading-tight pointer-events-none"
                 style={{ transform: `rotate(${-rot}deg)` }}
               >
-                <span className="text-[10px] font-medium text-[#2B2826] whitespace-nowrap">
+                <span className="text-[10px] font-medium text-[#4E3841] whitespace-nowrap">
                   {table.name}
                 </span>
-                <span className={`text-[9px] font-semibold mt-0.5 ${isOver ? 'text-rose-600' : 'text-[#7D6F6B]'}`}>
+                <span className={`text-[9px] font-semibold mt-0.5 ${isOver ? 'text-rose-600' : 'text-[#8C767E]'}`}>
                   {usedSeats}/{cap}
                 </span>
               </div>
@@ -1317,10 +1317,10 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
               className="flex flex-col items-center justify-center leading-tight pointer-events-none"
               style={{ transform: `rotate(${-rot}deg)` }}
             >
-              <span className="text-[10px] font-medium text-[#2B2826] whitespace-nowrap">
+              <span className="text-[10px] font-medium text-[#4E3841] whitespace-nowrap">
                 {table.name}
               </span>
-              <span className={`text-[9px] font-semibold mt-0.5 ${isOver ? 'text-rose-600' : 'text-[#7D6F6B]'}`}>
+              <span className={`text-[9px] font-semibold mt-0.5 ${isOver ? 'text-rose-600' : 'text-[#8C767E]'}`}>
                 {usedSeats}/{cap}
               </span>
             </div>
@@ -1334,20 +1334,20 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
     <div
       className={
         isFullscreen
-          ? 'fixed inset-0 z-[100] bg-[#FAF8F5] p-3 sm:p-5 flex flex-col gap-3 overflow-hidden'
+          ? 'fixed inset-0 z-[100] bg-[#FAF7F6] p-3 sm:p-5 flex flex-col gap-3 overflow-hidden'
           : 'space-y-4'
       }
     >
       {/* Top Studio Toolbar (hidden in readOnly Wedding Day Mode, replaced by compact locked zoom bar) */}
       {readOnly ? (
-        <div className="bg-white rounded-2xl px-3.5 py-2 border border-[#EFE8E1] shadow-2xs flex flex-wrap items-center justify-between gap-2">
+        <div className="bg-white rounded-2xl px-3.5 py-2 border border-[#ECE2E4] shadow-2xs flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex items-center gap-2 text-xs text-[#5A524C]">
             <Lock className="w-3.5 h-3.5 text-[#C48B81]" />
-            <span className="font-medium text-[#2B2826]">Plano bloqueado (modo consulta)</span>
-            <span className="hidden sm:inline text-[#7D6F6B] font-light">· Toca cualquier mesa para ver quién se sienta ahí</span>
+            <span className="font-medium text-[#4E3841]">Plano bloqueado (modo consulta)</span>
+            <span className="hidden sm:inline text-[#8C767E] font-light">· Toca cualquier mesa para ver quién se sienta ahí</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="inline-flex items-center gap-1 bg-[#FAF8F5] rounded-full px-1.5 py-1 border border-[#EFE8E1]">
+            <div className="inline-flex items-center gap-1 bg-[#FAF7F6] rounded-full px-1.5 py-1 border border-[#ECE2E4]">
               <button
                 type="button"
                 onClick={() => setZoom(z => Math.max(0.35, Number((z - 0.1).toFixed(2))))}
@@ -1371,7 +1371,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
             <button
               type="button"
               onClick={() => setIsFullscreen(v => !v)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#FAF8F5] text-[#2B2826] border border-[#EFE8E1] text-xs font-medium transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium transition cursor-pointer"
             >
               {isFullscreen ? (
                 <>
@@ -1388,7 +1388,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
           </div>
         </div>
       ) : (
-      <div className="bg-white rounded-2xl p-2.5 border border-[#EFE8E1] shadow-2xs flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-white rounded-2xl p-2.5 border border-[#ECE2E4] shadow-2xs flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
@@ -1404,7 +1404,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
               const c = getViewportCenter();
               onAddElement('pista', { label: 'Pista de Baile', width: 148, height: 148, x: c.x, y: c.y });
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#5A524C] border border-[#EFE8E1] text-[11px] font-medium transition cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#5A524C] border border-[#ECE2E4] text-[11px] font-medium transition cursor-pointer"
           >
             <Sparkles className="w-3 h-3 text-[#C48B81]" />
             <span>+ Pista</span>
@@ -1415,7 +1415,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
               const c = getViewportCenter();
               onAddElement('dj', { label: 'DJ / Escenario', width: 150, height: 48, x: c.x, y: c.y });
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#5A524C] border border-[#EFE8E1] text-[11px] font-medium transition cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#5A524C] border border-[#ECE2E4] text-[11px] font-medium transition cursor-pointer"
           >
             <Music className="w-3 h-3 text-[#C48B81]" />
             <span>+ DJ</span>
@@ -1426,7 +1426,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
               const c = getViewportCenter();
               onAddElement('barra', { label: 'Barra de Bebidas', width: 136, height: 48, x: c.x, y: c.y });
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#5A524C] border border-[#EFE8E1] text-[11px] font-medium transition cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#5A524C] border border-[#ECE2E4] text-[11px] font-medium transition cursor-pointer"
           >
             <Wine className="w-3 h-3 text-[#C48B81]" />
             <span>+ Barra</span>
@@ -1437,7 +1437,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
               const c = getViewportCenter();
               onAddElement('entrada', { label: 'Entrada Principal', width: 130, height: 42, x: c.x, y: c.y });
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#5A524C] border border-[#EFE8E1] text-[11px] font-medium transition cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#5A524C] border border-[#ECE2E4] text-[11px] font-medium transition cursor-pointer"
           >
             <DoorOpen className="w-3 h-3 text-[#C48B81]" />
             <span>+ Entrada</span>
@@ -1468,7 +1468,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
               setPendingSpawnPos(getViewportCenter());
               setShowOtherModal(true);
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white hover:bg-[#FAF8F5] text-[#2B2826] border border-[#D8CFC8] text-[11px] font-medium transition cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#D8CFC8] text-[11px] font-medium transition cursor-pointer"
           >
             <Shapes className="w-3 h-3 text-[#C48B81]" />
             <span>+ Otro</span>
@@ -1520,12 +1520,12 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
         {/* Zoom + Tool Mode + Unassigned pill */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Pan vs Multi-Select Box Mode */}
-          <div className="inline-flex items-center bg-[#FAF8F5] rounded-full border border-[#EFE8E1] p-0.5">
+          <div className="inline-flex items-center bg-[#FAF7F6] rounded-full border border-[#ECE2E4] p-0.5">
             <button
               type="button"
               onClick={() => setCanvasTool('pan')}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-medium transition cursor-pointer ${
-                canvasTool === 'pan' ? 'bg-[#2B2826] text-white' : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                canvasTool === 'pan' ? 'bg-[#8F606A] text-white' : 'text-[#8C767E] hover:text-[#4E3841]'
               }`}
               title="Modo Mover plano (arrastra el fondo para moverte)"
             >
@@ -1536,7 +1536,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
               type="button"
               onClick={() => setCanvasTool('select')}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-medium transition cursor-pointer ${
-                canvasTool === 'select' ? 'bg-[#2B2826] text-white' : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                canvasTool === 'select' ? 'bg-[#8F606A] text-white' : 'text-[#8C767E] hover:text-[#4E3841]'
               }`}
               title="Modo Selección múltiple (arrastra un recuadro para seleccionar varias cosas y copiar/pegar)"
             >
@@ -1545,16 +1545,16 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
             </button>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] text-[11px] text-[#7D6F6B]">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] text-[11px] text-[#8C767E]">
             <Users className="w-3 h-3 text-[#C48B81]" />
             <span>{totalUnassignedPasses} sin mesa</span>
           </span>
 
-          <div className="inline-flex items-center bg-[#FAF8F5] rounded-full border border-[#EFE8E1] p-0.5">
+          <div className="inline-flex items-center bg-[#FAF7F6] rounded-full border border-[#ECE2E4] p-0.5">
             <button
               type="button"
               onClick={() => setZoom(z => Math.max(0.35, Number((z - 0.1).toFixed(2))))}
-              className="p-1 text-[#7D6F6B] hover:text-[#2B2826] cursor-pointer"
+              className="p-1 text-[#8C767E] hover:text-[#4E3841] cursor-pointer"
               title="Alejar"
             >
               <ZoomOut className="w-3.5 h-3.5" />
@@ -1565,7 +1565,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
             <button
               type="button"
               onClick={() => setZoom(z => Math.min(2.0, Number((z + 0.1).toFixed(2))))}
-              className="p-1 text-[#7D6F6B] hover:text-[#2B2826] cursor-pointer"
+              className="p-1 text-[#8C767E] hover:text-[#4E3841] cursor-pointer"
               title="Acercar"
             >
               <ZoomIn className="w-3.5 h-3.5" />
@@ -1573,7 +1573,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
             <button
               type="button"
               onClick={handleResetView}
-              className="p-1 text-[#7D6F6B] hover:text-[#2B2826] border-l border-[#EFE8E1] ml-0.5 pl-1.5 cursor-pointer"
+              className="p-1 text-[#8C767E] hover:text-[#4E3841] border-l border-[#ECE2E4] ml-0.5 pl-1.5 cursor-pointer"
               title="Ver plano completo"
             >
               <Crosshair className="w-3.5 h-3.5" />
@@ -1583,7 +1583,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
           <button
             type="button"
             onClick={() => setIsFullscreen(v => !v)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#FAF8F5] text-[#2B2826] border border-[#EFE8E1] text-xs font-medium transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium transition cursor-pointer"
             title={isFullscreen ? 'Salir de pantalla completa (Esc)' : 'Expandir plano a pantalla completa'}
           >
             {isFullscreen ? (
@@ -1616,20 +1616,20 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
       >
         {/* 2D Floor Plan Canvas */}
         <div
-          className={`bg-white rounded-3xl border border-[#EFE8E1] shadow-2xs overflow-hidden flex flex-col ${
+          className={`bg-white rounded-3xl border border-[#ECE2E4] shadow-2xs overflow-hidden flex flex-col ${
             isFullscreen ? 'h-full min-h-0' : ''
           }`}
         >
-          <div className="px-4 py-2.5 border-b border-[#FAF8F5] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#7D6F6B] font-light shrink-0">
+          <div className="px-4 py-2.5 border-b border-[#FAF8F5] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8C767E] font-light shrink-0">
             {multiSelected.length > 0 ? (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-[#2B2826]">
+                <span className="font-semibold text-[#4E3841]">
                   {multiSelected.length} seleccionados
                 </span>
                 <button
                   type="button"
                   onClick={handleCopySelection}
-                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border border-[#EFE8E1] text-[11px] font-medium cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#4E3841] border border-[#ECE2E4] text-[11px] font-medium cursor-pointer"
                 >
                   <Copy className="w-3 h-3 text-[#C48B81]" />
                   <span>Copiar (⌘C)</span>
@@ -1638,7 +1638,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                   <button
                     type="button"
                     onClick={() => handlePasteClipboard()}
-                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#2B2826] text-white text-[11px] font-medium cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#8F606A] text-white text-[11px] font-medium cursor-pointer"
                   >
                     <ClipboardPaste className="w-3 h-3 text-[#C48B81]" />
                     <span>Pegar (⌘V)</span>
@@ -1655,7 +1655,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                 <button
                   type="button"
                   onClick={() => setMultiSelected([])}
-                  className="text-[11px] text-[#7D6F6B] hover:text-[#2B2826] underline cursor-pointer"
+                  className="text-[11px] text-[#8C767E] hover:text-[#4E3841] underline cursor-pointer"
                 >
                   Limpiar
                 </button>
@@ -1667,7 +1667,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
             )}
             <div className="flex items-center gap-3">
               {(floorPlanUrl || floorPlanUrl2) && (
-                <div className="flex flex-wrap items-center gap-2 bg-[#FAF8F5] border border-[#EFE8E1] rounded-full px-2.5 py-0.5">
+                <div className="flex flex-wrap items-center gap-2 bg-[#FAF7F6] border border-[#ECE2E4] rounded-full px-2.5 py-0.5">
                   <FileImage className="w-3 h-3 text-[#C48B81]" />
                   <input
                     type="range"
@@ -1683,7 +1683,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                     <button
                       type="button"
                       onClick={() => onDualLayoutChange(dualLayout === 'side-by-side' ? 'stacked' : 'side-by-side')}
-                      className="text-[10px] font-medium text-[#5A524C] hover:text-[#2B2826] px-1.5 py-0.5 rounded-full bg-white border border-[#EFE8E1] cursor-pointer"
+                      className="text-[10px] font-medium text-[#5A524C] hover:text-[#4E3841] px-1.5 py-0.5 rounded-full bg-white border border-[#ECE2E4] cursor-pointer"
                       title="Cambiar acomodo de los 2 planos"
                     >
                       {dualLayout === 'side-by-side' ? 'Lado a lado' : 'Arriba / Abajo'}
@@ -1692,7 +1692,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                   <button
                     type="button"
                     onClick={() => setFloorPlanVisible(v => !v)}
-                    className="text-[#7D6F6B] hover:text-[#2B2826] cursor-pointer"
+                    className="text-[#8C767E] hover:text-[#4E3841] cursor-pointer"
                     title={floorPlanVisible ? 'Ocultar planos' : 'Mostrar planos'}
                   >
                     {floorPlanVisible ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -1701,7 +1701,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                     <button
                       type="button"
                       onClick={() => handleRemoveFloorPlan(1)}
-                      className="inline-flex items-center gap-0.5 text-[10px] text-[#7D6F6B] hover:text-rose-600 cursor-pointer"
+                      className="inline-flex items-center gap-0.5 text-[10px] text-[#8C767E] hover:text-rose-600 cursor-pointer"
                       title="Quitar Plano 1"
                     >
                       <Trash2 className="w-3 h-3" />
@@ -1712,7 +1712,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                     <button
                       type="button"
                       onClick={() => handleRemoveFloorPlan(2)}
-                      className="inline-flex items-center gap-0.5 text-[10px] text-[#7D6F6B] hover:text-rose-600 cursor-pointer"
+                      className="inline-flex items-center gap-0.5 text-[10px] text-[#8C767E] hover:text-rose-600 cursor-pointer"
                       title="Quitar Plano 2"
                     >
                       <Trash2 className="w-3 h-3" />
@@ -1735,7 +1735,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
             onPointerMove={handleViewportPointerMove}
             onPointerUp={handlePointerUp}
             onPointerLeave={handlePointerUp}
-            className={`overflow-auto p-3 bg-[#FAF8F5] ${
+            className={`overflow-auto p-3 bg-[#FAF7F6] ${
               isFullscreen ? 'flex-1 min-h-0' : 'h-[600px] sm:h-[74vh] sm:min-h-[640px]'
             } ${canvasTool === 'select' ? 'cursor-crosshair' : panning ? 'cursor-grabbing' : 'cursor-grab'}`}
           >
@@ -1753,7 +1753,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                 backgroundImage: 'radial-gradient(#DDD4CB 1px, transparent 1px)',
                 backgroundSize: `${20 * zoom}px ${20 * zoom}px`
               }}
-              className="relative mx-auto rounded-2xl bg-[#FCFBF9] border border-[#EFE8E1] select-none overflow-hidden"
+              className="relative mx-auto rounded-2xl bg-[#FCFBF9] border border-[#ECE2E4] select-none overflow-hidden"
             >
               <div
                 data-floorplan-canvas="true"
@@ -1832,9 +1832,9 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                     isNote
                       ? 'bg-[#FFFDF4]/95 border-[#E5D9B6] text-[#4A4238] shadow-xs'
                       : el.type === 'pista'
-                      ? 'bg-[#F5EFEA]/80 border-dashed border-[#D2C2B6] text-[#7D6F6B]'
+                      ? 'bg-[#F5EFEA]/80 border-dashed border-[#D2C2B6] text-[#8C767E]'
                       : el.type === 'dj'
-                      ? 'bg-[#2B2826]/90 border-[#2B2826] text-white'
+                      ? 'bg-[#8F606A]/90 border-[#8F606A] text-white'
                       : el.tone === 'nature'
                       ? 'bg-[#E5EDE6]/90 border-[#BDD4C1] text-[#354B38]'
                       : el.tone === 'water'
@@ -2120,7 +2120,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                             type="button"
                             onPointerDown={e => handlePointerDownResize(e, el, 'e')}
                             onClick={e => e.stopPropagation()}
-                            className="absolute top-1/2 -right-2.5 -translate-y-1/2 w-5 h-5 rounded-full bg-white border border-[#D8CFC8] hover:border-[#C48B81] text-[#7D6F6B] hover:text-[#A86B60] shadow-sm flex items-center justify-center cursor-ew-resize"
+                            className="absolute top-1/2 -right-2.5 -translate-y-1/2 w-5 h-5 rounded-full bg-white border border-[#D8CFC8] hover:border-[#C48B81] text-[#8C767E] hover:text-[#A86B60] shadow-sm flex items-center justify-center cursor-ew-resize"
                             title="Arrastra para ajustar ancho"
                           >
                             <MoveHorizontal className="w-2.5 h-2.5" />
@@ -2129,7 +2129,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                             type="button"
                             onPointerDown={e => handlePointerDownResize(e, el, 's')}
                             onClick={e => e.stopPropagation()}
-                            className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-white border border-[#D8CFC8] hover:border-[#C48B81] text-[#7D6F6B] hover:text-[#A86B60] shadow-sm flex items-center justify-center cursor-ns-resize"
+                            className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-white border border-[#D8CFC8] hover:border-[#C48B81] text-[#8C767E] hover:text-[#A86B60] shadow-sm flex items-center justify-center cursor-ns-resize"
                             title="Arrastra para ajustar alto"
                           >
                             <MoveVertical className="w-2.5 h-2.5" />
@@ -2146,7 +2146,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                             onDeleteElement(el.id);
                             setSelectedElementId(null);
                           }}
-                          className="absolute -top-2.5 -right-2.5 w-6 h-6 rounded-full bg-white border border-[#EFE8E1] text-rose-600 shadow-sm flex items-center justify-center cursor-pointer"
+                          className="absolute -top-2.5 -right-2.5 w-6 h-6 rounded-full bg-white border border-[#ECE2E4] text-rose-600 shadow-sm flex items-center justify-center cursor-pointer"
                           title="Quitar elemento"
                         >
                           <Trash2 className="w-3 h-3" />
@@ -2209,7 +2209,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                       {table.locked && (
                         <span
                           style={{ transform: `scale(${invScale})` }}
-                          className="absolute -top-2 -left-2 w-5 h-5 rounded-full bg-[#2B2826] text-[#C48B81] flex items-center justify-center shadow-sm pointer-events-none"
+                          className="absolute -top-2 -left-2 w-5 h-5 rounded-full bg-[#8F606A] text-[#C48B81] flex items-center justify-center shadow-sm pointer-events-none"
                         >
                           <Lock className="w-2.5 h-2.5" />
                         </span>
@@ -2254,7 +2254,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                             setSelectedTableId(null);
                           }}
                           style={{ transform: `scale(${invScale})` }}
-                          className="absolute -top-2.5 -right-2.5 w-6 h-6 rounded-full bg-white border border-[#EFE8E1] text-rose-600 shadow-sm flex items-center justify-center cursor-pointer"
+                          className="absolute -top-2.5 -right-2.5 w-6 h-6 rounded-full bg-white border border-[#ECE2E4] text-rose-600 shadow-sm flex items-center justify-center cursor-pointer"
                           title="Eliminar mesa"
                         >
                           <Trash2 className="w-3 h-3" />
@@ -2284,7 +2284,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
         {/* Right Side Inspector: Selected Table or Floor Element Controls (hidden in readOnly mode) */}
         {!readOnly && (
         <div
-          className={`bg-white rounded-3xl p-5 border border-[#EFE8E1] shadow-2xs space-y-4 overflow-y-auto ${
+          className={`bg-white rounded-3xl p-5 border border-[#ECE2E4] shadow-2xs space-y-4 overflow-y-auto ${
             isFullscreen ? 'h-full max-h-full' : 'lg:max-h-[74vh]'
           }`}
         >
@@ -2295,10 +2295,10 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                   <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#C48B81]">
                     {selectedElement.shape === 'note' ? 'Nota en el plano' : 'Elemento del plano'}
                   </span>
-                  <h4 className="font-editorial text-xl text-[#2B2826] leading-tight">
+                  <h4 className="font-editorial text-xl text-[#4E3841] leading-tight">
                     {selectedElement.shape === 'note' ? 'Nota de texto' : selectedElement.label}
                   </h4>
-                  <span className="text-[11px] text-[#7D6F6B] font-light">
+                  <span className="text-[11px] text-[#8C767E] font-light">
                     Arrastra las flechitas del elemento o ajusta aquí
                   </span>
                 </div>
@@ -2308,7 +2308,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                     onDeleteElement(selectedElement.id);
                     setSelectedElementId(null);
                   }}
-                  className="p-2 rounded-full text-[#7D6F6B]/50 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                  className="p-2 rounded-full text-[#8C767E]/50 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
                   title="Quitar elemento"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -2318,7 +2318,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
               {/* Editable Text / Note Content */}
               {onUpdateElement && (
                 <div>
-                  <label className="text-[10px] uppercase tracking-[0.14em] font-semibold text-[#7D6F6B] block mb-1">
+                  <label className="text-[10px] uppercase tracking-[0.14em] font-semibold text-[#8C767E] block mb-1">
                     {selectedElement.shape === 'note' ? 'Texto de la nota' : 'Nombre / Etiqueta'}
                   </label>
                   {selectedElement.shape === 'note' ? (
@@ -2327,37 +2327,37 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                       value={selectedElement.label}
                       onChange={e => onUpdateElement(selectedElement.id, { label: e.target.value })}
                       placeholder="Escribe indicaciones de montaje, mantelería, sillas, horarios..."
-                      className="w-full px-3 py-2 rounded-2xl bg-[#FFFDF4] border border-[#E5D9B6] text-xs text-[#2B2826] focus:outline-none focus:border-[#C48B81] leading-relaxed"
+                      className="w-full px-3 py-2 rounded-2xl bg-[#FFFDF4] border border-[#E5D9B6] text-xs text-[#4E3841] focus:outline-none focus:border-[#C48B81] leading-relaxed"
                     />
                   ) : (
                     <input
                       type="text"
                       value={selectedElement.label}
                       onChange={e => onUpdateElement(selectedElement.id, { label: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs text-[#2B2826] focus:outline-none focus:border-[#C48B81]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs text-[#4E3841] focus:outline-none focus:border-[#C48B81]"
                     />
                   )}
                 </div>
               )}
 
               {selectedElement.shape === 'circle' ? (
-                <div className="flex items-center justify-between bg-[#FAF8F5] px-3.5 py-2.5 rounded-2xl border border-[#EFE8E1]">
+                <div className="flex items-center justify-between bg-[#FAF7F6] px-3.5 py-2.5 rounded-2xl border border-[#ECE2E4]">
                   <span className="text-xs font-medium text-[#5A524C]">Tamaño</span>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => onResizeElement(selectedElement.id, selectedElement.width - 14, selectedElement.height - 14)}
-                      className="w-7 h-7 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
+                      className="w-7 h-7 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
                     >
                       <Minus className="w-3 h-3" />
                     </button>
-                    <span className="text-xs font-semibold text-[#2B2826] w-10 text-center">
+                    <span className="text-xs font-semibold text-[#4E3841] w-10 text-center">
                       {selectedElement.width}
                     </span>
                     <button
                       type="button"
                       onClick={() => onResizeElement(selectedElement.id, selectedElement.width + 14, selectedElement.height + 14)}
-                      className="w-7 h-7 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
+                      className="w-7 h-7 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
                     </button>
@@ -2365,68 +2365,68 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                 </div>
               ) : (
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between bg-[#FAF8F5] px-3.5 py-2.5 rounded-2xl border border-[#EFE8E1]">
+                  <div className="flex items-center justify-between bg-[#FAF7F6] px-3.5 py-2.5 rounded-2xl border border-[#ECE2E4]">
                     <span className="text-xs font-medium text-[#5A524C]">Ancho</span>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => onResizeElement(selectedElement.id, selectedElement.width - 16, selectedElement.height)}
-                        className="w-7 h-7 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="text-xs font-semibold text-[#2B2826] w-10 text-center">
+                      <span className="text-xs font-semibold text-[#4E3841] w-10 text-center">
                         {selectedElement.width}
                       </span>
                       <button
                         type="button"
                         onClick={() => onResizeElement(selectedElement.id, selectedElement.width + 16, selectedElement.height)}
-                        className="w-7 h-7 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between bg-[#FAF8F5] px-3.5 py-2.5 rounded-2xl border border-[#EFE8E1]">
+                  <div className="flex items-center justify-between bg-[#FAF7F6] px-3.5 py-2.5 rounded-2xl border border-[#ECE2E4]">
                     <span className="text-xs font-medium text-[#5A524C]">Alto</span>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => onResizeElement(selectedElement.id, selectedElement.width, selectedElement.height - 14)}
-                        className="w-7 h-7 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="text-xs font-semibold text-[#2B2826] w-10 text-center">
+                      <span className="text-xs font-semibold text-[#4E3841] w-10 text-center">
                         {selectedElement.height}
                       </span>
                       <button
                         type="button"
                         onClick={() => onResizeElement(selectedElement.id, selectedElement.width, selectedElement.height + 14)}
-                        className="w-7 h-7 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between bg-[#FAF8F5] px-3.5 py-2.5 rounded-2xl border border-[#EFE8E1]">
+                  <div className="flex items-center justify-between bg-[#FAF7F6] px-3.5 py-2.5 rounded-2xl border border-[#ECE2E4]">
                     <span className="text-xs font-medium text-[#5A524C]">Rotación</span>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => onRotateElement(selectedElement.id, (selectedElement.rotation || 0) - 45)}
-                        className="px-2 h-7 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] text-[11px] font-medium text-[#5A524C] cursor-pointer"
+                        className="px-2 h-7 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] text-[11px] font-medium text-[#5A524C] cursor-pointer"
                         title="Girar -45°"
                       >
                         -45°
                       </button>
-                      <span className="text-xs font-semibold text-[#2B2826] w-10 text-center">
+                      <span className="text-xs font-semibold text-[#4E3841] w-10 text-center">
                         {selectedElement.rotation || 0}°
                       </span>
                       <button
                         type="button"
                         onClick={() => onRotateElement(selectedElement.id, (selectedElement.rotation || 0) + 45)}
-                        className="px-2 h-7 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] text-[11px] font-medium text-[#5A524C] cursor-pointer"
+                        className="px-2 h-7 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] text-[11px] font-medium text-[#5A524C] cursor-pointer"
                         title="Girar +45°"
                       >
                         +45°
@@ -2438,8 +2438,8 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
             </div>
           ) : !selectedTable ? (
             <div className="py-10 text-center space-y-2">
-              <p className="font-editorial text-lg text-[#2B2826]">Selecciona una mesa o elemento</p>
-              <p className="text-xs text-[#7D6F6B] font-light">
+              <p className="font-editorial text-lg text-[#4E3841]">Selecciona una mesa o elemento</p>
+              <p className="text-xs text-[#8C767E] font-light">
                 Haz clic en una mesa para sentar invitados o en un elemento para cambiar su tamaño.
               </p>
             </div>
@@ -2460,7 +2460,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                       type="text"
                       value={selectedTable.name}
                       onChange={e => onUpdateTable(selectedTable.id, { name: e.target.value })}
-                      className="block w-full font-editorial text-xl text-[#2B2826] leading-tight bg-transparent border-b border-transparent hover:border-[#EFE8E1] focus:border-[#C48B81] focus:outline-none py-0.5 transition"
+                      className="block w-full font-editorial text-xl text-[#4E3841] leading-tight bg-transparent border-b border-transparent hover:border-[#ECE2E4] focus:border-[#C48B81] focus:outline-none py-0.5 transition"
                       aria-label="Nombre de la mesa"
                     />
                     <span className={`text-xs font-medium ${isOver ? 'text-rose-600' : 'text-[#577355]'}`}>
@@ -2473,7 +2473,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                       <button
                         type="button"
                         onClick={() => onRotateTable(selectedTable.id)}
-                        className="p-2 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border border-[#EFE8E1] transition cursor-pointer"
+                        className="p-2 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#4E3841] border border-[#ECE2E4] transition cursor-pointer"
                         title="Rotar 45°"
                       >
                         <RotateCw className="w-3.5 h-3.5" />
@@ -2485,7 +2485,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                         onDeleteTable(selectedTable.id);
                         setSelectedTableId(null);
                       }}
-                      className="p-2 rounded-full text-[#7D6F6B]/50 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                      className="p-2 rounded-full text-[#8C767E]/50 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
                       title="Eliminar mesa"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -2497,7 +2497,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                 <button
                   type="button"
                   onClick={() => setSeatModalTableId(selectedTable.id)}
-                  className="w-full py-2.5 px-3.5 rounded-2xl bg-[#2B2826] hover:bg-[#181514] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer shadow-2xs"
+                  className="w-full py-2.5 px-3.5 rounded-2xl bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer shadow-2xs"
                 >
                   <Maximize2 className="w-3.5 h-3.5 text-[#C48B81]" />
                   <span>Abrir mesa en grande (asiento por asiento)</span>
@@ -2506,7 +2506,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                 {/* Table Design Controls: Shape, Capacity, Size, Rotation */}
                 <div className="space-y-2.5 pb-3 border-b border-[#FAF8F5]">
                   <div>
-                    <span className="text-[10px] uppercase tracking-[0.14em] text-[#7D6F6B] font-semibold block mb-1.5">
+                    <span className="text-[10px] uppercase tracking-[0.14em] text-[#8C767E] font-semibold block mb-1.5">
                       Forma de la mesa
                     </span>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -2521,8 +2521,8 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                               shape === 'Serpentina (S)' ? 'col-span-2' : ''
                             } ${
                               active
-                                ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                                : 'bg-[#FAF8F5] text-[#5A524C] border-[#EFE8E1] hover:border-[#C48B81]'
+                                ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                                : 'bg-[#FAF7F6] text-[#5A524C] border-[#ECE2E4] hover:border-[#C48B81]'
                             }`}
                           >
                             {shape === 'Serpentina (S)' ? 'Serpentina (S)' : shape}
@@ -2532,7 +2532,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                     </div>
                   </div>
 
-                  <div className="bg-[#FAF8F5] px-3 py-2 rounded-2xl border border-[#EFE8E1] space-y-2">
+                  <div className="bg-[#FAF7F6] px-3 py-2 rounded-2xl border border-[#ECE2E4] space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-medium text-[#5A524C]">Lugares</span>
                       <div className="flex items-center gap-2">
@@ -2543,11 +2543,11 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                               capacity: Math.max(2, (selectedTable.capacity || 10) - 1)
                             })
                           }
-                          className="w-7 h-7 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
+                          className="w-7 h-7 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="text-xs font-semibold text-[#2B2826] w-8 text-center">
+                        <span className="text-xs font-semibold text-[#4E3841] w-8 text-center">
                           {selectedTable.capacity}
                         </span>
                         <button
@@ -2557,7 +2557,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                               capacity: Math.min(30, (selectedTable.capacity || 10) + 1)
                             })
                           }
-                          className="w-7 h-7 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
+                          className="w-7 h-7 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
                         >
                           <Plus className="w-3 h-3" />
                         </button>
@@ -2571,8 +2571,8 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                           onClick={() => onUpdateTable(selectedTable.id, { capacity: preset })}
                           className={`flex-1 py-1 rounded-lg text-[10px] font-medium border transition cursor-pointer ${
                             selectedTable.capacity === preset
-                              ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                              : 'bg-white text-[#7D6F6B] border-[#EFE8E1] hover:border-[#C48B81]'
+                              ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                              : 'bg-white text-[#8C767E] border-[#ECE2E4] hover:border-[#C48B81]'
                           }`}
                         >
                           {preset} pers.
@@ -2582,9 +2582,9 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                   </div>
 
                   {(selectedTable.shape === 'Rectangular' || selectedTable.shape === 'Imperial') && (
-                    <div className="flex items-center justify-between bg-[#FAF8F5] px-3 py-2 rounded-2xl border border-[#EFE8E1]">
+                    <div className="flex items-center justify-between bg-[#FAF7F6] px-3 py-2 rounded-2xl border border-[#ECE2E4]">
                       <span className="text-xs font-medium text-[#5A524C]">Sillas en</span>
-                      <div className="inline-flex items-center bg-white p-0.5 rounded-full border border-[#EFE8E1]">
+                      <div className="inline-flex items-center bg-white p-0.5 rounded-full border border-[#ECE2E4]">
                         {([
                           { id: 'both', label: 'Ambos' },
                           { id: 'top', label: 'Arriba' },
@@ -2599,7 +2599,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                               type="button"
                               onClick={() => onUpdateTable(selectedTable.id, { seatSides: opt.id })}
                               className={`px-2 py-1 rounded-full text-[10px] font-medium transition cursor-pointer ${
-                                active ? 'bg-[#2B2826] text-white' : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                                active ? 'bg-[#8F606A] text-white' : 'text-[#8C767E] hover:text-[#4E3841]'
                               }`}
                             >
                               {opt.label}
@@ -2614,11 +2614,11 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                     selectedTable.capacity >= 3 && (() => {
                       const { left: curL, right: curR } = getHeadSeatCounts(selectedTable);
                       return (
-                        <div className="bg-[#FAF8F5] px-3 py-2 rounded-2xl border border-[#EFE8E1] space-y-1.5">
+                        <div className="bg-[#FAF7F6] px-3 py-2 rounded-2xl border border-[#ECE2E4] space-y-1.5">
                           <span className="text-xs font-medium text-[#5A524C] block">Cabeceras</span>
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-1">
-                              <span className="text-[10px] text-[#7D6F6B] mr-0.5">Izq</span>
+                              <span className="text-[10px] text-[#8C767E] mr-0.5">Izq</span>
                               {[0, 1, 2].map(n => (
                                 <button
                                   key={`insp_hl_${n}`}
@@ -2632,8 +2632,8 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                                   }
                                   className={`w-6 h-6 rounded-full text-[10px] font-semibold transition cursor-pointer ${
                                     curL === n
-                                      ? 'bg-[#2B2826] text-white'
-                                      : 'bg-white text-[#5A524C] border border-[#EFE8E1] hover:border-[#C48B81]'
+                                      ? 'bg-[#8F606A] text-white'
+                                      : 'bg-white text-[#5A524C] border border-[#ECE2E4] hover:border-[#C48B81]'
                                   }`}
                                 >
                                   {n}
@@ -2641,7 +2641,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                               ))}
                             </div>
                             <div className="flex items-center gap-1">
-                              <span className="text-[10px] text-[#7D6F6B] mr-0.5">Der</span>
+                              <span className="text-[10px] text-[#8C767E] mr-0.5">Der</span>
                               {[0, 1, 2].map(n => (
                                 <button
                                   key={`insp_hr_${n}`}
@@ -2655,8 +2655,8 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                                   }
                                   className={`w-6 h-6 rounded-full text-[10px] font-semibold transition cursor-pointer ${
                                     curR === n
-                                      ? 'bg-[#2B2826] text-white'
-                                      : 'bg-white text-[#5A524C] border border-[#EFE8E1] hover:border-[#C48B81]'
+                                      ? 'bg-[#8F606A] text-white'
+                                      : 'bg-white text-[#5A524C] border border-[#ECE2E4] hover:border-[#C48B81]'
                                   }`}
                                 >
                                   {n}
@@ -2668,7 +2668,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                       );
                     })()}
 
-                  <div className="flex items-center justify-between bg-[#FAF8F5] px-3 py-2 rounded-2xl border border-[#EFE8E1]">
+                  <div className="flex items-center justify-between bg-[#FAF7F6] px-3 py-2 rounded-2xl border border-[#ECE2E4]">
                     <span className="text-xs font-medium text-[#5A524C]">Tamaño</span>
                     <div className="flex items-center gap-2">
                       <button
@@ -2678,11 +2678,11 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                             scale: Math.max(0.5, Number((currentScale - 0.1).toFixed(2)))
                           })
                         }
-                        className="w-7 h-7 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="text-xs font-semibold text-[#2B2826] w-10 text-center">
+                      <span className="text-xs font-semibold text-[#4E3841] w-10 text-center">
                         {Math.round(currentScale * 100)}%
                       </span>
                       <button
@@ -2692,7 +2692,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                             scale: Math.min(1.8, Number((currentScale + 0.1).toFixed(2)))
                           })
                         }
-                        className="w-7 h-7 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] flex items-center justify-center text-[#5A524C] cursor-pointer"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
@@ -2700,7 +2700,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                   </div>
 
                   {selectedTable.shape !== 'Redonda' && (
-                    <div className="flex items-center justify-between bg-[#FAF8F5] px-3 py-2 rounded-2xl border border-[#EFE8E1]">
+                    <div className="flex items-center justify-between bg-[#FAF7F6] px-3 py-2 rounded-2xl border border-[#ECE2E4]">
                       <span className="text-xs font-medium text-[#5A524C]">Rotación</span>
                       <div className="flex items-center gap-1.5">
                         <button
@@ -2710,11 +2710,11 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                               rotation: (((selectedTable.rotation || 0) - 45) % 360 + 360) % 360
                             })
                           }
-                          className="px-2 h-7 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] text-[11px] font-medium text-[#5A524C] cursor-pointer"
+                          className="px-2 h-7 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] text-[11px] font-medium text-[#5A524C] cursor-pointer"
                         >
                           -45°
                         </button>
-                        <span className="text-xs font-semibold text-[#2B2826] w-9 text-center">
+                        <span className="text-xs font-semibold text-[#4E3841] w-9 text-center">
                           {selectedTable.rotation || 0}°
                         </span>
                         <button
@@ -2724,7 +2724,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                               rotation: ((selectedTable.rotation || 0) + 45) % 360
                             })
                           }
-                          className="px-2 h-7 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] text-[11px] font-medium text-[#5A524C] cursor-pointer"
+                          className="px-2 h-7 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] text-[11px] font-medium text-[#5A524C] cursor-pointer"
                         >
                           +45°
                         </button>
@@ -2735,11 +2735,11 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
 
                 {/* Seated Guests */}
                 <div className="space-y-2">
-                  <span className="text-[10px] uppercase tracking-wider font-semibold text-[#7D6F6B]">
+                  <span className="text-[10px] uppercase tracking-wider font-semibold text-[#8C767E]">
                     Invitados en esta mesa
                   </span>
                   {seated.length === 0 ? (
-                    <p className="text-xs text-[#7D6F6B] italic font-light py-2">
+                    <p className="text-xs text-[#8C767E] italic font-light py-2">
                       Aún no hay invitados sentados aquí.
                     </p>
                   ) : (
@@ -2747,10 +2747,10 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                       {seated.map(g => (
                         <div
                           key={g.id}
-                          className="flex items-center justify-between text-xs bg-[#FAF8F5] px-3 py-2 rounded-xl border border-[#EFE8E1]/60"
+                          className="flex items-center justify-between text-xs bg-[#FAF7F6] px-3 py-2 rounded-xl border border-[#ECE2E4]/60"
                         >
-                          <span className="text-[#2B2826] truncate">
-                            {g.name} <span className="text-[#7D6F6B]">({g.passes})</span>
+                          <span className="text-[#4E3841] truncate">
+                            {g.name} <span className="text-[#8C767E]">({g.passes})</span>
                           </span>
                           <button
                             type="button"
@@ -2770,7 +2770,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                   <select
                     value=""
                     onChange={e => e.target.value && onAssignGuest(e.target.value, selectedTable.id)}
-                    className="w-full px-3.5 py-2.5 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] text-xs text-[#2B2826] cursor-pointer focus:outline-none focus:border-[#C48B81]"
+                    className="w-full px-3.5 py-2.5 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] text-xs text-[#4E3841] cursor-pointer focus:outline-none focus:border-[#C48B81]"
                   >
                     <option value="">+ Sentar invitado en esta mesa...</option>
                     {unassignedGuests.map(g => (
@@ -2798,14 +2798,14 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
             top: Math.min(contextMenu.y, typeof window !== 'undefined' ? window.innerHeight - 240 : contextMenu.y)
           }}
           onClick={e => e.stopPropagation()}
-          className="fixed z-[140] w-56 bg-white rounded-2xl border border-[#EFE8E1] shadow-xl py-1.5 text-xs text-[#2B2826]"
+          className="fixed z-[140] w-56 bg-white rounded-2xl border border-[#ECE2E4] shadow-xl py-1.5 text-xs text-[#4E3841]"
         >
           {contextMenu.kind === 'table' && (() => {
             const t = tables.find(x => x.id === contextMenu.targetId);
             if (!t) return null;
             return (
               <>
-                <div className="px-3 py-1 text-[10px] uppercase tracking-wider font-semibold text-[#7D6F6B] border-b border-[#FAF8F5]">
+                <div className="px-3 py-1 text-[10px] uppercase tracking-wider font-semibold text-[#8C767E] border-b border-[#FAF8F5]">
                   {t.name}
                 </div>
                 <button
@@ -2814,7 +2814,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                     setSeatModalTableId(t.id);
                     setContextMenu(null);
                   }}
-                  className="w-full px-3 py-2 text-left hover:bg-[#FAF8F5] flex items-center gap-2 cursor-pointer"
+                  className="w-full px-3 py-2 text-left hover:bg-[#FAF7F6] flex items-center gap-2 cursor-pointer"
                 >
                   <Maximize2 className="w-3.5 h-3.5 text-[#C48B81]" />
                   <span>Abrir asiento por asiento</span>
@@ -2826,9 +2826,9 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                       onDuplicateTable(t);
                       setContextMenu(null);
                     }}
-                    className="w-full px-3 py-2 text-left hover:bg-[#FAF8F5] flex items-center gap-2 cursor-pointer"
+                    className="w-full px-3 py-2 text-left hover:bg-[#FAF7F6] flex items-center gap-2 cursor-pointer"
                   >
-                    <Copy className="w-3.5 h-3.5 text-[#7D6F6B]" />
+                    <Copy className="w-3.5 h-3.5 text-[#8C767E]" />
                     <span>Duplicar mesa</span>
                   </button>
                 )}
@@ -2839,9 +2839,9 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                       onUpdateTable(t.id, { rotation: ((t.rotation || 0) + 90) % 360 });
                       setContextMenu(null);
                     }}
-                    className="w-full px-3 py-2 text-left hover:bg-[#FAF8F5] flex items-center gap-2 cursor-pointer"
+                    className="w-full px-3 py-2 text-left hover:bg-[#FAF7F6] flex items-center gap-2 cursor-pointer"
                   >
-                    <RotateCw className="w-3.5 h-3.5 text-[#7D6F6B]" />
+                    <RotateCw className="w-3.5 h-3.5 text-[#8C767E]" />
                     <span>Rotar 90°</span>
                   </button>
                 )}
@@ -2851,9 +2851,9 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                     onUpdateTable(t.id, { locked: !t.locked });
                     setContextMenu(null);
                   }}
-                  className="w-full px-3 py-2 text-left hover:bg-[#FAF8F5] flex items-center gap-2 cursor-pointer"
+                  className="w-full px-3 py-2 text-left hover:bg-[#FAF7F6] flex items-center gap-2 cursor-pointer"
                 >
-                  <Lock className="w-3.5 h-3.5 text-[#7D6F6B]" />
+                  <Lock className="w-3.5 h-3.5 text-[#8C767E]" />
                   <span>{t.locked ? 'Desbloquear posición' : 'Bloquear posición'}</span>
                 </button>
                 <div className="my-1 border-t border-[#FAF8F5]" />
@@ -2878,7 +2878,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
             if (!el) return null;
             return (
               <>
-                <div className="px-3 py-1 text-[10px] uppercase tracking-wider font-semibold text-[#7D6F6B] border-b border-[#FAF8F5] truncate">
+                <div className="px-3 py-1 text-[10px] uppercase tracking-wider font-semibold text-[#8C767E] border-b border-[#FAF8F5] truncate">
                   {el.label}
                 </div>
                 {onDuplicateElement && (
@@ -2888,7 +2888,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                       onDuplicateElement(el);
                       setContextMenu(null);
                     }}
-                    className="w-full px-3 py-2 text-left hover:bg-[#FAF8F5] flex items-center gap-2 cursor-pointer"
+                    className="w-full px-3 py-2 text-left hover:bg-[#FAF7F6] flex items-center gap-2 cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5 text-[#C48B81]" />
                     <span>Duplicar elemento</span>
@@ -2900,9 +2900,9 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                     onRotateElement(el.id, (el.rotation || 0) + 45);
                     setContextMenu(null);
                   }}
-                  className="w-full px-3 py-2 text-left hover:bg-[#FAF8F5] flex items-center gap-2 cursor-pointer"
+                  className="w-full px-3 py-2 text-left hover:bg-[#FAF7F6] flex items-center gap-2 cursor-pointer"
                 >
-                  <RotateCw className="w-3.5 h-3.5 text-[#7D6F6B]" />
+                  <RotateCw className="w-3.5 h-3.5 text-[#8C767E]" />
                   <span>Rotar 45°</span>
                 </button>
                 <div className="my-1 border-t border-[#FAF8F5]" />
@@ -2924,7 +2924,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
 
           {contextMenu.kind === 'canvas' && (
             <>
-              <div className="px-3 py-1 text-[10px] uppercase tracking-wider font-semibold text-[#7D6F6B] border-b border-[#FAF8F5]">
+              <div className="px-3 py-1 text-[10px] uppercase tracking-wider font-semibold text-[#8C767E] border-b border-[#FAF8F5]">
                 Agregar al plano
               </div>
               {clipboard && (
@@ -2950,7 +2950,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                   onOpenNewTable();
                   setContextMenu(null);
                 }}
-                className="w-full px-3 py-2 text-left hover:bg-[#FAF8F5] flex items-center gap-2 cursor-pointer"
+                className="w-full px-3 py-2 text-left hover:bg-[#FAF7F6] flex items-center gap-2 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5 text-[#C48B81]" />
                 <span>Nueva Mesa</span>
@@ -2969,7 +2969,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                   });
                   setContextMenu(null);
                 }}
-                className="w-full px-3 py-2 text-left hover:bg-[#FAF8F5] flex items-center gap-2 cursor-pointer"
+                className="w-full px-3 py-2 text-left hover:bg-[#FAF7F6] flex items-center gap-2 cursor-pointer"
               >
                 <StickyNote className="w-3.5 h-3.5 text-[#B59246]" />
                 <span>Nota de texto aquí</span>
@@ -2988,9 +2988,9 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                   });
                   setContextMenu(null);
                 }}
-                className="w-full px-3 py-2 text-left hover:bg-[#FAF8F5] flex items-center gap-2 cursor-pointer"
+                className="w-full px-3 py-2 text-left hover:bg-[#FAF7F6] flex items-center gap-2 cursor-pointer"
               >
-                <Armchair className="w-3.5 h-3.5 text-[#7D6F6B]" />
+                <Armchair className="w-3.5 h-3.5 text-[#8C767E]" />
                 <span>Sillón / Sofá aquí</span>
               </button>
               <button
@@ -3007,9 +3007,9 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                   });
                   setContextMenu(null);
                 }}
-                className="w-full px-3 py-2 text-left hover:bg-[#FAF8F5] flex items-center gap-2 cursor-pointer"
+                className="w-full px-3 py-2 text-left hover:bg-[#FAF7F6] flex items-center gap-2 cursor-pointer"
               >
-                <Armchair className="w-3.5 h-3.5 text-[#7D6F6B]" />
+                <Armchair className="w-3.5 h-3.5 text-[#8C767E]" />
                 <span>Silla individual aquí</span>
               </button>
               <button
@@ -3023,7 +3023,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                   setShowOtherModal(true);
                   setContextMenu(null);
                 }}
-                className="w-full px-3 py-2 text-left hover:bg-[#FAF8F5] flex items-center gap-2 cursor-pointer"
+                className="w-full px-3 py-2 text-left hover:bg-[#FAF7F6] flex items-center gap-2 cursor-pointer"
               >
                 <Shapes className="w-3.5 h-3.5 text-[#C48B81]" />
                 <span>Más elementos aquí...</span>
@@ -3035,9 +3035,9 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                   handleResetView();
                   setContextMenu(null);
                 }}
-                className="w-full px-3 py-2 text-left hover:bg-[#FAF8F5] flex items-center gap-2 cursor-pointer"
+                className="w-full px-3 py-2 text-left hover:bg-[#FAF7F6] flex items-center gap-2 cursor-pointer"
               >
-                <Crosshair className="w-3.5 h-3.5 text-[#7D6F6B]" />
+                <Crosshair className="w-3.5 h-3.5 text-[#8C767E]" />
                 <span>Ver plano completo</span>
               </button>
             </>
@@ -3075,7 +3075,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
         <div className="space-y-5">
           {/* Quick Presets */}
           <div>
-            <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B] block mb-2">
+            <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E] block mb-2">
               Elementos rápidos (1 clic)
             </span>
             <div className="flex flex-wrap gap-2">
@@ -3117,7 +3117,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                     setPendingSpawnPos(null);
                     setShowOtherModal(false);
                   }}
-                  className="px-3 py-1.5 rounded-full text-xs bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border border-[#EFE8E1] transition cursor-pointer"
+                  className="px-3 py-1.5 rounded-full text-xs bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#4E3841] border border-[#ECE2E4] transition cursor-pointer"
                 >
                   + {preset.label}
                 </button>
@@ -3170,7 +3170,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
             }}
             className="pt-4 border-t border-[#FAF8F5] space-y-3"
           >
-            <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B] block">
+            <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E] block">
               O crea uno personalizado
             </span>
             <input
@@ -3179,15 +3179,15 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
               placeholder="Ej. Carrito de Shots, Arco Floral, Baños..."
               value={customEl.label}
               onChange={e => setCustomEl({ ...customEl, label: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:outline-none focus:border-[#C48B81]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:outline-none focus:border-[#C48B81]"
             />
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] text-[#7D6F6B] block mb-1">Forma</label>
+                <label className="text-[11px] text-[#8C767E] block mb-1">Forma</label>
                 <select
                   value={customEl.shape}
                   onChange={e => setCustomEl({ ...customEl, shape: e.target.value as any })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
                 >
                   <option value="rect">Rectangular</option>
                   <option value="square">Cuadrado</option>
@@ -3205,11 +3205,11 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                 </select>
               </div>
               <div>
-                <label className="text-[11px] text-[#7D6F6B] block mb-1">Estilo / Color</label>
+                <label className="text-[11px] text-[#8C767E] block mb-1">Estilo / Color</label>
                 <select
                   value={customEl.tone}
                   onChange={e => setCustomEl({ ...customEl, tone: e.target.value as any })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+                  className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
                 >
                   <option value="neutral">Arena / Neutro</option>
                   <option value="stone">Gris Claro / Construcción</option>
@@ -3224,7 +3224,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
               <button
                 type="button"
                 onClick={() => setShowOtherModal(false)}
-                className="px-4 py-2 text-xs text-[#7D6F6B] cursor-pointer"
+                className="px-4 py-2 text-xs text-[#8C767E] cursor-pointer"
               >
                 Cancelar
               </button>

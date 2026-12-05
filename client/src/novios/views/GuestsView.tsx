@@ -856,10 +856,10 @@ export const GuestsView: React.FC<{
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#7D6F6B]">
+          <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#8C767E]">
             {mesasOnly ? 'Distribución & Plano 2D' : 'Cortesía & Asistencia'}
           </span>
-          <h2 className="font-editorial text-3xl sm:text-4xl text-[#2B2826] mt-0.5">
+          <h2 className="font-editorial text-3xl sm:text-4xl text-[#4E3841] mt-0.5">
             {mesasOnly ? 'Acomodo de Mesas' : 'Invitados & Mesas'}
           </h2>
         </div>
@@ -868,12 +868,12 @@ export const GuestsView: React.FC<{
           {subTab === 'mesas' ? (
             <>
               {mesasOnly && !weddingDayMode && (
-                <div className="inline-flex items-center p-1 bg-white rounded-full border border-[#EFE8E1] shadow-2xs">
+                <div className="inline-flex items-center p-1 bg-white rounded-full border border-[#ECE2E4] shadow-2xs">
                   <button
                     type="button"
                     onClick={() => setTablesView('plano')}
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
-                      tablesView === 'plano' ? 'bg-[#2B2826] text-white' : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                      tablesView === 'plano' ? 'bg-[#8F606A] text-white' : 'text-[#8C767E] hover:text-[#4E3841]'
                     }`}
                   >
                     {canUseLayout2D ? <MapIcon className="w-3.5 h-3.5" /> : <Lock className="w-3 h-3 text-[#C48B81]" />}
@@ -883,7 +883,7 @@ export const GuestsView: React.FC<{
                     type="button"
                     onClick={() => setTablesView('tarjetas')}
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
-                      tablesView === 'tarjetas' ? 'bg-[#2B2826] text-white' : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                      tablesView === 'tarjetas' ? 'bg-[#8F606A] text-white' : 'text-[#8C767E] hover:text-[#4E3841]'
                     }`}
                   >
                     <LayoutList className="w-3.5 h-3.5" />
@@ -897,7 +897,7 @@ export const GuestsView: React.FC<{
                 <button
                   type="button"
                   onClick={() => setShowVersionsMenu(v => !v)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#2B2826] border border-[#EFE8E1] text-xs font-medium shadow-2xs transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium shadow-2xs transition cursor-pointer"
                   title="Guarda y alterna entre varias versiones de este plano"
                 >
                   <Layers className="w-3.5 h-3.5 text-[#C48B81]" />
@@ -905,18 +905,18 @@ export const GuestsView: React.FC<{
                     {activeVersionName ? activeVersionName : 'Versiones'}
                     {eventSnapshots.length > 0 ? ` (${eventSnapshots.length})` : ''}
                   </span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-[#7D6F6B] transition-transform ${showVersionsMenu ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-3.5 h-3.5 text-[#8C767E] transition-transform ${showVersionsMenu ? 'rotate-180' : ''}`} />
                 </button>
 
                 {showVersionsMenu && (
                   <>
                     <div className="fixed inset-0 z-30" onClick={() => setShowVersionsMenu(false)} />
-                    <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-3xl shadow-xl border border-[#EFE8E1] p-3 z-40 space-y-3">
+                    <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-3xl shadow-xl border border-[#ECE2E4] p-3 z-40 space-y-3">
                       <div>
-                        <p className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B]">
+                        <p className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E]">
                           Versiones · {isCivilLayout ? 'Boda Civil' : 'Boda Principal'}
                         </p>
-                        <p className="text-[11px] text-[#7D6F6B] font-light mt-0.5">
+                        <p className="text-[11px] text-[#8C767E] font-light mt-0.5">
                           Guarda tu acomodo actual para probar otra opción sin perderlo.
                         </p>
                       </div>
@@ -927,18 +927,18 @@ export const GuestsView: React.FC<{
                           value={newVersionName}
                           onChange={e => setNewVersionName(e.target.value)}
                           placeholder={`Ej. ${isCivilLayout ? 'Boda Civil' : 'Boda Principal'} v${eventSnapshots.length + 1}`}
-                          className="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs focus:outline-none focus:border-[#C48B81]"
+                          className="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs focus:outline-none focus:border-[#C48B81]"
                         />
                         <button
                           type="submit"
-                          className="px-3 py-1.5 rounded-xl bg-[#2B2826] hover:bg-[#181514] text-white text-xs font-medium shrink-0 cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium shrink-0 cursor-pointer"
                         >
                           Guardar
                         </button>
                       </form>
 
                       {eventSnapshots.length === 0 ? (
-                        <p className="text-[11px] text-[#7D6F6B] font-light text-center py-3 bg-[#FAF8F5] rounded-2xl">
+                        <p className="text-[11px] text-[#8C767E] font-light text-center py-3 bg-[#FAF7F6] rounded-2xl">
                           Aún no hay versiones guardadas para este evento.
                         </p>
                       ) : (
@@ -949,15 +949,15 @@ export const GuestsView: React.FC<{
                               <div
                                 key={snap.id}
                                 className={`flex items-center justify-between gap-2 px-3 py-2 rounded-2xl border transition ${
-                                  isCurrent ? 'bg-[#F7EDEB]/60 border-[#E5CFCB]' : 'bg-[#FAF8F5] border-[#EFE8E1]'
+                                  isCurrent ? 'bg-[#F7EDEB]/60 border-[#E5CFCB]' : 'bg-[#FAF7F6] border-[#ECE2E4]'
                                 }`}
                               >
                                 <div className="min-w-0">
-                                  <div className="text-xs font-semibold text-[#2B2826] truncate flex items-center gap-1">
+                                  <div className="text-xs font-semibold text-[#4E3841] truncate flex items-center gap-1">
                                     {isCurrent && <Check className="w-3 h-3 text-[#C48B81] shrink-0" />}
                                     <span className="truncate">{snap.name}</span>
                                   </div>
-                                  <div className="text-[10px] text-[#7D6F6B] font-light">
+                                  <div className="text-[10px] text-[#8C767E] font-light">
                                     {snap.tables.length} {snap.tables.length === 1 ? 'mesa' : 'mesas'} · {new Date(snap.createdAt).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}
                                   </div>
                                 </div>
@@ -965,14 +965,14 @@ export const GuestsView: React.FC<{
                                   <button
                                     type="button"
                                     onClick={() => handleLoadSnapshot(snap)}
-                                    className="px-2.5 py-1 rounded-full bg-white hover:bg-[#2B2826] hover:text-white text-[#2B2826] border border-[#EFE8E1] text-[10px] font-medium transition cursor-pointer"
+                                    className="px-2.5 py-1 rounded-full bg-white hover:bg-[#8F606A] hover:text-white text-[#4E3841] border border-[#ECE2E4] text-[10px] font-medium transition cursor-pointer"
                                   >
                                     Abrir
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => handleDeleteSnapshot(snap.id)}
-                                    className="p-1 text-[#7D6F6B]/60 hover:text-rose-600 cursor-pointer"
+                                    className="p-1 text-[#8C767E]/60 hover:text-rose-600 cursor-pointer"
                                     title="Eliminar versión"
                                   >
                                     <Trash2 className="w-3 h-3" />
@@ -1029,7 +1029,7 @@ export const GuestsView: React.FC<{
                       }
                     );
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#2B2826] border border-[#EFE8E1] text-xs font-medium shadow-2xs transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium shadow-2xs transition cursor-pointer"
                   title="Descargar Plano 2D y Mesas en PDF"
                 >
                   <Download className="w-3.5 h-3.5 text-[#C48B81]" />
@@ -1063,11 +1063,11 @@ export const GuestsView: React.FC<{
                 <button
                   type="button"
                   onClick={() => setShowToolsMenu(!showToolsMenu)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#2B2826] border border-[#E5D5CE] text-xs font-medium shadow-2xs transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#E5D5CE] text-xs font-medium shadow-2xs transition cursor-pointer"
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 text-[#C48B81]" />
                   <span>Herramientas</span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-[#7D6F6B] transition-transform ${showToolsMenu ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-3.5 h-3.5 text-[#8C767E] transition-transform ${showToolsMenu ? 'rotate-180' : ''}`} />
                 </button>
 
                 {showToolsMenu && (
@@ -1076,8 +1076,8 @@ export const GuestsView: React.FC<{
                       className="fixed inset-0 z-30"
                       onClick={() => setShowToolsMenu(false)}
                     />
-                    <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] bg-white rounded-3xl shadow-xl border border-[#EFE8E1] p-2 z-40">
-                      <div className="px-3 py-2 text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B]">
+                    <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] bg-white rounded-3xl shadow-xl border border-[#ECE2E4] p-2 z-40">
+                      <div className="px-3 py-2 text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E]">
                         Archivos y Listas
                       </div>
 
@@ -1085,24 +1085,24 @@ export const GuestsView: React.FC<{
                         <button
                           type="button"
                           onClick={handleExportConfirmedTablesExcel}
-                          className="w-full px-3 py-2.5 flex items-start gap-3 text-left hover:bg-[#FAF8F5] rounded-2xl transition cursor-pointer"
+                          className="w-full px-3 py-2.5 flex items-start gap-3 text-left hover:bg-[#FAF7F6] rounded-2xl transition cursor-pointer"
                         >
                           <FileSpreadsheet className="w-4 h-4 text-[#C48B81] mt-0.5 shrink-0" />
                           <div>
-                            <p className="text-xs font-semibold text-[#2B2826]">Asistencia y Mesas (Excel)</p>
-                            <p className="text-[11px] text-[#7D6F6B] font-light">Confirmados en orden A–Z con mesa</p>
+                            <p className="text-xs font-semibold text-[#4E3841]">Asistencia y Mesas (Excel)</p>
+                            <p className="text-[11px] text-[#8C767E] font-light">Confirmados en orden A–Z con mesa</p>
                           </div>
                         </button>
 
                         <button
                           type="button"
                           onClick={handleExportFullExcel}
-                          className="w-full px-3 py-2.5 flex items-start gap-3 text-left hover:bg-[#FAF8F5] rounded-2xl transition cursor-pointer"
+                          className="w-full px-3 py-2.5 flex items-start gap-3 text-left hover:bg-[#FAF7F6] rounded-2xl transition cursor-pointer"
                         >
-                          <Download className="w-4 h-4 text-[#7D6F6B] mt-0.5 shrink-0" />
+                          <Download className="w-4 h-4 text-[#8C767E] mt-0.5 shrink-0" />
                           <div>
-                            <p className="text-xs font-semibold text-[#2B2826]">Lista Completa (.xlsx)</p>
-                            <p className="text-[11px] text-[#7D6F6B] font-light">Todos los invitados y estatus</p>
+                            <p className="text-xs font-semibold text-[#4E3841]">Lista Completa (.xlsx)</p>
+                            <p className="text-[11px] text-[#8C767E] font-light">Todos los invitados y estatus</p>
                           </div>
                         </button>
 
@@ -1112,41 +1112,41 @@ export const GuestsView: React.FC<{
                             setShowToolsMenu(false);
                             exportGuestsPdf(profile, guests, tables);
                           }}
-                          className="w-full px-3 py-2.5 flex items-start gap-3 text-left hover:bg-[#FAF8F5] rounded-2xl transition cursor-pointer"
+                          className="w-full px-3 py-2.5 flex items-start gap-3 text-left hover:bg-[#FAF7F6] rounded-2xl transition cursor-pointer"
                         >
-                          <FileText className="w-4 h-4 text-[#7D6F6B] mt-0.5 shrink-0" />
+                          <FileText className="w-4 h-4 text-[#8C767E] mt-0.5 shrink-0" />
                           <div>
-                            <p className="text-xs font-semibold text-[#2B2826]">Descargar Lista en PDF</p>
-                            <p className="text-[11px] text-[#7D6F6B] font-light">Formato editorial con alergias</p>
+                            <p className="text-xs font-semibold text-[#4E3841]">Descargar Lista en PDF</p>
+                            <p className="text-[11px] text-[#8C767E] font-light">Formato editorial con alergias</p>
                           </div>
                         </button>
 
                         <button
                           type="button"
                           onClick={handleDownloadTemplate}
-                          className="w-full px-3 py-2.5 flex items-start gap-3 text-left hover:bg-[#FAF8F5] rounded-2xl transition cursor-pointer"
+                          className="w-full px-3 py-2.5 flex items-start gap-3 text-left hover:bg-[#FAF7F6] rounded-2xl transition cursor-pointer"
                         >
                           <Download className="w-4 h-4 text-[#C48B81] mt-0.5 shrink-0" />
                           <div>
-                            <p className="text-xs font-semibold text-[#2B2826]">Descargar plantilla vacía</p>
-                            <p className="text-[11px] text-[#7D6F6B] font-light">Formato oficial para importar</p>
+                            <p className="text-xs font-semibold text-[#4E3841]">Descargar plantilla vacía</p>
+                            <p className="text-[11px] text-[#8C767E] font-light">Formato oficial para importar</p>
                           </div>
                         </button>
 
                         <button
                           type="button"
                           onClick={() => excelInputRef.current?.click()}
-                          className="w-full px-3 py-2.5 flex items-start gap-3 text-left hover:bg-[#FAF8F5] rounded-2xl transition cursor-pointer"
+                          className="w-full px-3 py-2.5 flex items-start gap-3 text-left hover:bg-[#FAF7F6] rounded-2xl transition cursor-pointer"
                         >
                           <Upload className="w-4 h-4 text-[#C48B81] mt-0.5 shrink-0" />
                           <div>
-                            <p className="text-xs font-semibold text-[#2B2826]">Importar archivo Excel</p>
-                            <p className="text-[11px] text-[#7D6F6B] font-light">Cargar lista desde archivo (.xlsx / .csv)</p>
+                            <p className="text-xs font-semibold text-[#4E3841]">Importar archivo Excel</p>
+                            <p className="text-[11px] text-[#8C767E] font-light">Cargar lista desde archivo (.xlsx / .csv)</p>
                           </div>
                         </button>
                       </div>
 
-                      <div className="mt-1 pt-2 border-t border-[#EFE8E1]">
+                      <div className="mt-1 pt-2 border-t border-[#ECE2E4]">
                         <div className="px-3 pb-1 text-[10px] uppercase tracking-[0.16em] font-semibold text-[#A86B60]">
                           Zona de Gestión
                         </div>
@@ -1183,11 +1183,11 @@ export const GuestsView: React.FC<{
       {/* Sub-Tabs Pill (only shown when not mesasOnly) */}
       {!mesasOnly && (
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center p-1 bg-white rounded-full border border-[#EFE8E1] w-fit shadow-2xs">
+          <div className="flex items-center p-1 bg-white rounded-full border border-[#ECE2E4] w-fit shadow-2xs">
             <button
               onClick={() => setSubTab('lista')}
               className={`px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
-                subTab === 'lista' ? 'bg-[#2B2826] text-white' : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                subTab === 'lista' ? 'bg-[#8F606A] text-white' : 'text-[#8C767E] hover:text-[#4E3841]'
               }`}
             >
               Lista ({totalPasses} pases)
@@ -1195,7 +1195,7 @@ export const GuestsView: React.FC<{
             <button
               onClick={() => setSubTab('mesas')}
               className={`px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
-                subTab === 'mesas' ? 'bg-[#2B2826] text-white' : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                subTab === 'mesas' ? 'bg-[#8F606A] text-white' : 'text-[#8C767E] hover:text-[#4E3841]'
               }`}
             >
               Mesas ({tables.length})
@@ -1203,12 +1203,12 @@ export const GuestsView: React.FC<{
           </div>
 
           {subTab === 'mesas' && (
-            <div className="inline-flex items-center p-1 bg-white rounded-full border border-[#EFE8E1] shadow-2xs">
+            <div className="inline-flex items-center p-1 bg-white rounded-full border border-[#ECE2E4] shadow-2xs">
               <button
                 type="button"
                 onClick={() => setTablesView('plano')}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
-                  tablesView === 'plano' ? 'bg-[#2B2826] text-white' : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                  tablesView === 'plano' ? 'bg-[#8F606A] text-white' : 'text-[#8C767E] hover:text-[#4E3841]'
                 }`}
               >
                 {canUseLayout2D ? <MapIcon className="w-3.5 h-3.5" /> : <Lock className="w-3 h-3 text-[#C48B81]" />}
@@ -1218,7 +1218,7 @@ export const GuestsView: React.FC<{
                 type="button"
                 onClick={() => setTablesView('tarjetas')}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
-                  tablesView === 'tarjetas' ? 'bg-[#2B2826] text-white' : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                  tablesView === 'tarjetas' ? 'bg-[#8F606A] text-white' : 'text-[#8C767E] hover:text-[#4E3841]'
                 }`}
               >
                 <LayoutList className="w-3.5 h-3.5" />
@@ -1233,7 +1233,7 @@ export const GuestsView: React.FC<{
       {subTab === 'lista' && (
         <div className="space-y-4">
           {importFeedback && (
-            <div className="bg-[#FAF8F5] border border-[#C48B81]/50 rounded-2xl px-4 py-3 text-xs text-[#2B2826] font-medium">
+            <div className="bg-[#FAF7F6] border border-[#C48B81]/50 rounded-2xl px-4 py-3 text-xs text-[#4E3841] font-medium">
               {importFeedback}
             </div>
           )}
@@ -1249,9 +1249,9 @@ export const GuestsView: React.FC<{
           {/* 4 Clickable KPI Filter Cards (Zero Redundancy) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { key: 'TODOS' as const, label: 'Total', value: totalPasses, sub: 'Personas', color: 'text-[#2B2826]' },
+              { key: 'TODOS' as const, label: 'Total', value: totalPasses, sub: 'Personas', color: 'text-[#4E3841]' },
               { key: 'Confirmado' as const, label: 'Confirmados', value: confirmedPasses, sub: 'Asistirán', color: 'text-[#455C44]' },
-              { key: 'Pendiente' as const, label: 'Pendientes', value: pendingPasses, sub: 'Por confirmar', color: 'text-[#2B2826]' },
+              { key: 'Pendiente' as const, label: 'Pendientes', value: pendingPasses, sub: 'Por confirmar', color: 'text-[#4E3841]' },
               { key: 'No asistirá' as const, label: 'Declinados', value: declinedPasses, sub: 'No asistirán', color: 'text-[#A86B60]' }
             ].map(kpi => {
               const active = statusFilter === kpi.key;
@@ -1262,17 +1262,17 @@ export const GuestsView: React.FC<{
                   className={`text-left rounded-2xl p-4 border transition cursor-pointer ${
                     active
                       ? 'bg-white border-[#E5D5CE] shadow-sm'
-                      : 'bg-[#FAF8F5] border-[#EFE8E1] hover:bg-white/70'
+                      : 'bg-[#FAF7F6] border-[#ECE2E4] hover:bg-white/70'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] uppercase tracking-[0.15em] font-semibold text-[#7D6F6B]">
+                    <span className="text-[10px] uppercase tracking-[0.15em] font-semibold text-[#8C767E]">
                       {kpi.label}
                     </span>
                     {active && <span className="w-1.5 h-1.5 rounded-full bg-[#C48B81]" />}
                   </div>
                   <div className={`font-editorial text-3xl mt-1 ${kpi.color}`}>{kpi.value}</div>
-                  <div className="text-[11px] text-[#7D6F6B] font-light">{kpi.sub}</div>
+                  <div className="text-[11px] text-[#8C767E] font-light">{kpi.sub}</div>
                 </button>
               );
             })}
@@ -1280,24 +1280,24 @@ export const GuestsView: React.FC<{
 
           {/* Clean Search Input */}
           <div className="relative">
-            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#7D6F6B]" />
+            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#8C767E]" />
             <input
               type="text"
               placeholder="Buscar invitado por nombre..."
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#EFE8E1] text-xs focus:outline-none focus:border-[#C48B81]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#ECE2E4] text-xs focus:outline-none focus:border-[#C48B81]"
             />
           </div>
 
           {/* Mobile-First Guest Cards */}
           {filteredGuests.length === 0 ? (
-            <div className="bg-white rounded-3xl p-10 text-center border border-[#EFE8E1] space-y-3">
-              <div className="w-12 h-12 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] flex items-center justify-center mx-auto text-[#C48B81]">
+            <div className="bg-white rounded-3xl p-10 text-center border border-[#ECE2E4] space-y-3">
+              <div className="w-12 h-12 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] flex items-center justify-center mx-auto text-[#C48B81]">
                 <Users className="w-5 h-5" />
               </div>
-              <h3 className="font-editorial text-2xl text-[#2B2826]">Tu lista de invitados</h3>
-              <p className="text-xs text-[#7D6F6B] max-w-sm mx-auto font-light">
+              <h3 className="font-editorial text-2xl text-[#4E3841]">Tu lista de invitados</h3>
+              <p className="text-xs text-[#8C767E] max-w-sm mx-auto font-light">
                 Agrega a tus invitados para llevar pases, alergias y confirmar asistencia con 1 clic por WhatsApp.
               </p>
               <button
@@ -1316,14 +1316,14 @@ export const GuestsView: React.FC<{
                   <div
                     key={g.id}
                     onClick={() => openEditGuest(g)}
-                    className="bg-white rounded-2xl p-4 border border-[#EFE8E1] hover:border-[#C48B81]/60 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition cursor-pointer group"
+                    className="bg-white rounded-2xl p-4 border border-[#ECE2E4] hover:border-[#C48B81]/60 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition cursor-pointer group"
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-medium text-sm text-[#2B2826] group-hover:text-[#A86B60] transition-colors">
+                        <span className="font-medium text-sm text-[#4E3841] group-hover:text-[#A86B60] transition-colors">
                           {g.name}
                         </span>
-                        <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] text-[#5A524C]">
+                        <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] text-[#5A524C]">
                           {g.passes} {g.passes === 1 ? 'lugar' : 'lugares'}
                         </span>
                         {assignedTable && (
@@ -1338,7 +1338,7 @@ export const GuestsView: React.FC<{
                         )}
                       </div>
                       {g.dietary && (
-                        <p className="text-[11px] text-[#7D6F6B] font-light">{g.dietary}</p>
+                        <p className="text-[11px] text-[#8C767E] font-light">{g.dietary}</p>
                       )}
                     </div>
 
@@ -1351,7 +1351,7 @@ export const GuestsView: React.FC<{
                             ? 'bg-[#E5EDE6] text-[#384C3A] border-[#D0DDD1]'
                             : g.status === 'No asistirá'
                             ? 'bg-[#FAF4F3] text-[#A86B60] border-[#EEDAD6]'
-                            : 'bg-[#FAF8F5] text-[#7D6F6B] border-[#EFE8E1]'
+                            : 'bg-[#FAF7F6] text-[#8C767E] border-[#ECE2E4]'
                         }`}
                       >
                         <option value="Pendiente">Pendiente</option>
@@ -1373,7 +1373,7 @@ export const GuestsView: React.FC<{
 
                       <button
                         onClick={() => updateWedding(prev => ({ ...prev, guests: prev.guests.filter(x => x.id !== g.id) }))}
-                        className="p-2 rounded-full text-[#7D6F6B]/50 hover:text-rose-600 cursor-pointer"
+                        className="p-2 rounded-full text-[#8C767E]/50 hover:text-rose-600 cursor-pointer"
                         title="Eliminar"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -1392,7 +1392,7 @@ export const GuestsView: React.FC<{
         <div className="space-y-3">
           {/* Dual-event layout selector (Boda Principal vs Boda Civil) */}
           {hasCivilLayout && (
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-2 rounded-2xl border border-[#EFE8E1] shadow-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-2 rounded-2xl border border-[#ECE2E4] shadow-2xs">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -1412,8 +1412,8 @@ export const GuestsView: React.FC<{
                   }}
                   className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer border ${
                     !isCivilLayout
-                      ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                      : 'bg-white text-[#5A524C] border-[#EFE8E1] hover:border-[#C48B81]'
+                      ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                      : 'bg-white text-[#5A524C] border-[#ECE2E4] hover:border-[#C48B81]'
                   }`}
                 >
                   <span>Boda Principal</span>
@@ -1422,7 +1422,7 @@ export const GuestsView: React.FC<{
                       ({formatShortDate(profile.weddingDate)})
                     </span>
                   )}
-                  <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${!isCivilLayout ? 'bg-white/15 text-white' : 'bg-[#FAF8F5] text-[#5A524C]'}`}>
+                  <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${!isCivilLayout ? 'bg-white/15 text-white' : 'bg-[#FAF7F6] text-[#5A524C]'}`}>
                     {tables.length} {tables.length === 1 ? 'mesa' : 'mesas'}
                   </span>
                 </button>
@@ -1444,8 +1444,8 @@ export const GuestsView: React.FC<{
                   }}
                   className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer border ${
                     isCivilLayout
-                      ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                      : 'bg-white text-[#5A524C] border-[#EFE8E1] hover:border-[#C48B81]'
+                      ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                      : 'bg-white text-[#5A524C] border-[#ECE2E4] hover:border-[#C48B81]'
                   }`}
                 >
                   <span>Boda Civil</span>
@@ -1454,12 +1454,12 @@ export const GuestsView: React.FC<{
                       ({formatShortDate(wedding.ceremonies.civilDate)})
                     </span>
                   )}
-                  <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${isCivilLayout ? 'bg-white/15 text-white' : 'bg-[#FAF8F5] text-[#5A524C]'}`}>
+                  <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${isCivilLayout ? 'bg-white/15 text-white' : 'bg-[#FAF7F6] text-[#5A524C]'}`}>
                     {civilTables.length} {civilTables.length === 1 ? 'mesa' : 'mesas'}
                   </span>
                 </button>
               </div>
-              <span className="text-[11px] text-[#7D6F6B] font-light hidden sm:inline">
+              <span className="text-[11px] text-[#8C767E] font-light hidden sm:inline">
                 {isCivilLayout
                   ? `Plano independiente de Boda Civil · ${activeLayoutGuests.length} invitados en lista`
                   : `Plano independiente de Boda Principal · ${activeLayoutGuests.length} invitados en lista`}
@@ -1468,15 +1468,15 @@ export const GuestsView: React.FC<{
           )}
 
           {tablesView === 'plano' && !canUseLayout2D ? (
-            <div className="bg-white rounded-3xl p-10 text-center border border-[#EFE8E1] shadow-2xs space-y-3">
-              <div className="w-12 h-12 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] flex items-center justify-center mx-auto text-[#C48B81]">
+            <div className="bg-white rounded-3xl p-10 text-center border border-[#ECE2E4] shadow-2xs space-y-3">
+              <div className="w-12 h-12 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] flex items-center justify-center mx-auto text-[#C48B81]">
                 <Lock className="w-5 h-5" />
               </div>
               <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#C48B81] block">
                 Exclusivo Lazo Pro
               </span>
-              <h3 className="font-editorial text-2xl text-[#2B2826]">Plano 2D Interactivo de Mesas</h3>
-              <p className="text-xs text-[#7D6F6B] max-w-md mx-auto font-light leading-relaxed">
+              <h3 className="font-editorial text-2xl text-[#4E3841]">Plano 2D Interactivo de Mesas</h3>
+              <p className="text-xs text-[#8C767E] max-w-md mx-auto font-light leading-relaxed">
                 Diseña tu salón en 2D con mesas redondas, imperiales y serpentina, pista de baile, alberca y elementos a escala, además de envío automatizado de invitaciones por WhatsApp.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
@@ -1492,7 +1492,7 @@ export const GuestsView: React.FC<{
                 <button
                   type="button"
                   onClick={() => setTablesView('tarjetas')}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border border-[#EFE8E1] text-xs font-medium cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium cursor-pointer"
                 >
                   <span>Volver a Vista Lista</span>
                 </button>
@@ -1522,7 +1522,7 @@ export const GuestsView: React.FC<{
             return (
               <div className="space-y-3">
                 {weddingDayMode && (
-                  <div className="bg-white rounded-2xl p-3.5 border border-[#EFE8E1] shadow-2xs space-y-2.5">
+                  <div className="bg-white rounded-2xl p-3.5 border border-[#ECE2E4] shadow-2xs space-y-2.5">
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
                       <div className="relative flex-1">
                         <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#C48B81]" />
@@ -1534,7 +1534,7 @@ export const GuestsView: React.FC<{
                             if (!e.target.value.trim()) setReadOnlyTableId(null);
                           }}
                           placeholder="Buscar invitado para iluminar su mesa en el plano..."
-                          className="w-full pl-9 pr-9 py-2 text-sm sm:text-xs rounded-full bg-[#FAF8F5] border border-[#EFE8E1] focus:bg-white focus:border-[#C48B81] focus:outline-none text-[#2B2826]"
+                          className="w-full pl-9 pr-9 py-2 text-sm sm:text-xs rounded-full bg-[#FAF7F6] border border-[#ECE2E4] focus:bg-white focus:border-[#C48B81] focus:outline-none text-[#4E3841]"
                         />
                         {dayTableSearch && (
                           <button
@@ -1544,7 +1544,7 @@ export const GuestsView: React.FC<{
                               setReadOnlyTableId(null);
                             }}
                             aria-label="Limpiar búsqueda"
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#8A7E72] hover:text-[#2B2826] hover:bg-[#EFE8E1]/70 transition cursor-pointer"
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#8A7E72] hover:text-[#4E3841] hover:bg-[#F2E8EA]/70 transition cursor-pointer"
                           >
                             <X className="w-3.5 h-3.5" />
                           </button>
@@ -1557,7 +1557,7 @@ export const GuestsView: React.FC<{
                             setDayTableSearch('');
                             setReadOnlyTableId(null);
                           }}
-                          className="px-3 py-1.5 rounded-full text-xs text-[#7D6F6B] hover:text-[#2B2826] bg-[#FAF8F5] border border-[#EFE8E1] cursor-pointer self-start sm:self-auto"
+                          className="px-3 py-1.5 rounded-full text-xs text-[#8C767E] hover:text-[#4E3841] bg-[#FAF7F6] border border-[#ECE2E4] cursor-pointer self-start sm:self-auto"
                         >
                           Limpiar búsqueda
                         </button>
@@ -1579,7 +1579,7 @@ export const GuestsView: React.FC<{
                               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition cursor-pointer ${
                                 active
                                   ? 'bg-[#C48B81] text-white border-[#C48B81]'
-                                  : 'bg-[#FAF8F5] text-[#2B2826] border-[#EFE8E1] hover:border-[#C48B81]'
+                                  : 'bg-[#FAF7F6] text-[#4E3841] border-[#ECE2E4] hover:border-[#C48B81]'
                               }`}
                             >
                               <span className="font-medium">{g.name}</span>
@@ -1596,19 +1596,19 @@ export const GuestsView: React.FC<{
                       <div className="bg-[#FAF4F0] rounded-2xl p-3.5 border border-[#E6D2CB] flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div className="space-y-1.5 flex-1">
                           <div className="flex items-center gap-2">
-                            <span className="font-editorial text-lg text-[#2B2826]">{inspectedTable.name}</span>
-                            <span className="text-[11px] text-[#7D6F6B] bg-white px-2.5 py-0.5 rounded-full border border-[#EFE8E1]">
+                            <span className="font-editorial text-lg text-[#4E3841]">{inspectedTable.name}</span>
+                            <span className="text-[11px] text-[#8C767E] bg-white px-2.5 py-0.5 rounded-full border border-[#ECE2E4]">
                               {inspectedGuests.reduce((s, g) => s + g.passes, 0)} / {inspectedTable.capacity} lugares
                             </span>
                           </div>
                           {inspectedGuests.length === 0 ? (
-                            <p className="text-xs text-[#7D6F6B] italic">Sin invitados asignados a esta mesa.</p>
+                            <p className="text-xs text-[#8C767E] italic">Sin invitados asignados a esta mesa.</p>
                           ) : (
                             <div className="flex flex-wrap gap-1.5">
                               {inspectedGuests.map(g => (
                                 <span
                                   key={g.id}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-white text-[#2B2826] border border-[#EFE8E1]"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-white text-[#4E3841] border border-[#ECE2E4]"
                                 >
                                   <span className="font-medium">{g.name}</span>
                                   {g.passes > 1 && (
@@ -1625,7 +1625,7 @@ export const GuestsView: React.FC<{
                         <button
                           type="button"
                           onClick={() => setReadOnlyTableId(null)}
-                          className="text-xs text-[#7D6F6B] hover:text-[#2B2826] cursor-pointer shrink-0"
+                          className="text-xs text-[#8C767E] hover:text-[#4E3841] cursor-pointer shrink-0"
                         >
                           Cerrar ✕
                         </button>
@@ -1701,28 +1701,28 @@ export const GuestsView: React.FC<{
                 const unassigned = activeLayoutGuests.filter(g => !g.tableId && g.status !== 'No asistirá');
 
                 return (
-                  <div key={table.id} className="bg-white rounded-2xl p-5 border border-[#EFE8E1] shadow-2xs space-y-3.5">
+                  <div key={table.id} className="bg-white rounded-2xl p-5 border border-[#ECE2E4] shadow-2xs space-y-3.5">
                     <div className="flex items-center justify-between pb-3 border-b border-[#FAF8F5]">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] flex items-center justify-center text-[#C48B81]">
+                        <div className="w-9 h-9 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] flex items-center justify-center text-[#C48B81]">
                           <Armchair className="w-4 h-4" />
                         </div>
                         <div>
-                          <h4 className="font-editorial text-lg text-[#2B2826]">{table.name}</h4>
-                          <span className="text-[11px] text-[#7D6F6B] font-light">{table.shape}</span>
+                          <h4 className="font-editorial text-lg text-[#4E3841]">{table.name}</h4>
+                          <span className="text-[11px] text-[#8C767E] font-light">{table.shape}</span>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className={`text-xs px-2.5 py-0.5 rounded-full border ${
                           usedSeats > table.capacity
                             ? 'bg-rose-50 text-rose-700 border-rose-200'
-                            : 'bg-[#FAF8F5] text-[#5A524C] border-[#EFE8E1]'
+                            : 'bg-[#FAF7F6] text-[#5A524C] border-[#ECE2E4]'
                         }`}>
                           {usedSeats} / {table.capacity}
                         </span>
                         <button
                           onClick={() => handleDeleteTable(table.id)}
-                          className="text-[#7D6F6B]/50 hover:text-rose-600 p-1 cursor-pointer"
+                          className="text-[#8C767E]/50 hover:text-rose-600 p-1 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1730,12 +1730,12 @@ export const GuestsView: React.FC<{
                     </div>
 
                     {seatedGuests.length === 0 ? (
-                      <p className="text-xs text-[#7D6F6B] italic font-light py-2">Sin invitados asignados aún.</p>
+                      <p className="text-xs text-[#8C767E] italic font-light py-2">Sin invitados asignados aún.</p>
                     ) : (
                       <div className="space-y-1.5">
                         {seatedGuests.map(g => (
-                          <div key={g.id} className="flex items-center justify-between text-xs bg-[#FAF8F5] px-3 py-2 rounded-xl">
-                            <span className="text-[#2B2826]">{g.name} ({g.passes})</span>
+                          <div key={g.id} className="flex items-center justify-between text-xs bg-[#FAF7F6] px-3 py-2 rounded-xl">
+                            <span className="text-[#4E3841]">{g.name} ({g.passes})</span>
                             <button
                               onClick={() => handleAssignTable(g.id, '')}
                               className="text-[11px] text-[#A86B60] hover:underline cursor-pointer"
@@ -1751,7 +1751,7 @@ export const GuestsView: React.FC<{
                       <select
                         value=""
                         onChange={e => e.target.value && handleAssignTable(e.target.value, table.id)}
-                        className="w-full px-3 py-2 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] text-xs text-[#5A524C] cursor-pointer focus:outline-none"
+                        className="w-full px-3 py-2 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] text-xs text-[#5A524C] cursor-pointer focus:outline-none"
                       >
                         <option value="">+ Sentar invitado en esta mesa...</option>
                         {unassigned.map(g => (
@@ -1783,30 +1783,30 @@ export const GuestsView: React.FC<{
         <form onSubmit={handleSaveGuest} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-semibold text-[#2B2826] mb-1.5">Nombre *</label>
+              <label className="block text-xs font-semibold text-[#4E3841] mb-1.5">Nombre *</label>
               <input
                 type="text"
                 required
                 autoFocus
                 value={guestForm.firstName}
                 onChange={e => setGuestForm({ ...guestForm, firstName: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#EFE8E1] text-sm text-[#2B2826] focus:outline-none focus:border-[#C48B81]"
+                className="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#ECE2E4] text-sm text-[#4E3841] focus:outline-none focus:border-[#C48B81]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#2B2826] mb-1.5">Apellido *</label>
+              <label className="block text-xs font-semibold text-[#4E3841] mb-1.5">Apellido *</label>
               <input
                 type="text"
                 required
                 value={guestForm.lastName}
                 onChange={e => setGuestForm({ ...guestForm, lastName: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#EFE8E1] text-sm text-[#2B2826] focus:outline-none focus:border-[#C48B81]"
+                className="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#ECE2E4] text-sm text-[#4E3841] focus:outline-none focus:border-[#C48B81]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#2B2826] mb-1.5">
+            <label className="block text-xs font-semibold text-[#4E3841] mb-1.5">
               WhatsApp / Teléfono (con código de país) *
             </label>
             <input
@@ -1814,31 +1814,31 @@ export const GuestsView: React.FC<{
               required
               value={guestForm.phone}
               onChange={e => setGuestForm({ ...guestForm, phone: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#EFE8E1] text-sm text-[#2B2826] focus:outline-none focus:border-[#C48B81]"
+              className="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#ECE2E4] text-sm text-[#4E3841] focus:outline-none focus:border-[#C48B81]"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-semibold text-[#2B2826] mb-1.5"># Acompañantes</label>
+              <label className="block text-xs font-semibold text-[#4E3841] mb-1.5"># Acompañantes</label>
               <input
                 type="number"
                 min={0}
                 value={guestForm.companions}
                 onChange={e => setGuestForm({ ...guestForm, companions: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#EFE8E1] text-sm text-[#2B2826] focus:outline-none focus:border-[#C48B81]"
+                className="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#ECE2E4] text-sm text-[#4E3841] focus:outline-none focus:border-[#C48B81]"
               />
-              <span className="block text-[11px] text-[#7D6F6B] mt-1 font-light">
+              <span className="block text-[11px] text-[#8C767E] mt-1 font-light">
                 Total: {1 + Math.max(0, Number(guestForm.companions) || 0)}{' '}
                 {1 + Math.max(0, Number(guestForm.companions) || 0) === 1 ? 'lugar' : 'lugares'}
               </span>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#2B2826] mb-1.5">Estatus</label>
+              <label className="block text-xs font-semibold text-[#4E3841] mb-1.5">Estatus</label>
               <select
                 value={guestForm.status}
                 onChange={e => setGuestForm({ ...guestForm, status: e.target.value as GuestStatus })}
-                className="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#EFE8E1] text-sm text-[#2B2826] focus:outline-none focus:border-[#C48B81] cursor-pointer"
+                className="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#ECE2E4] text-sm text-[#4E3841] focus:outline-none focus:border-[#C48B81] cursor-pointer"
               >
                 <option value="Pendiente">Pendiente</option>
                 <option value="Confirmado">Confirmado</option>
@@ -1848,25 +1848,25 @@ export const GuestsView: React.FC<{
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#2B2826] mb-1.5">Mesa Asignada</label>
-            <div className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] flex items-center justify-between gap-2 text-xs">
+            <label className="block text-xs font-semibold text-[#4E3841] mb-1.5">Mesa Asignada</label>
+            <div className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] flex items-center justify-between gap-2 text-xs">
               <span className="font-medium text-[#A86B60]">
                 {guestForm.tableId
                   ? tables.find(t => t.id === guestForm.tableId)?.name || 'Mesa asignada'
                   : 'Sin mesa asignada'}
               </span>
-              <span className="italic text-[#7D6F6B] font-light">(Asignar en pestaña Mesas)</span>
+              <span className="italic text-[#8C767E] font-light">(Asignar en pestaña Mesas)</span>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#2B2826] mb-1.5">Observaciones</label>
+            <label className="block text-xs font-semibold text-[#4E3841] mb-1.5">Observaciones</label>
             <textarea
               rows={3}
               placeholder="Restricciones alimentarias, detalles de transporte, etc."
               value={guestForm.dietary}
               onChange={e => setGuestForm({ ...guestForm, dietary: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#EFE8E1] text-sm text-[#2B2826] placeholder:text-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+              className="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#ECE2E4] text-sm text-[#4E3841] placeholder:text-[#8C767E]/60 focus:outline-none focus:border-[#C48B81]"
             />
           </div>
 
@@ -1877,7 +1877,7 @@ export const GuestsView: React.FC<{
                 setShowGuestModal(false);
                 setEditingGuestId(null);
               }}
-              className="px-4 py-2.5 text-xs font-medium text-[#5A524C] hover:text-[#2B2826] cursor-pointer"
+              className="px-4 py-2.5 text-xs font-medium text-[#5A524C] hover:text-[#4E3841] cursor-pointer"
             >
               Cancelar
             </button>
@@ -1905,7 +1905,7 @@ export const GuestsView: React.FC<{
             placeholder="Ej. Mesa 2 · Amigos"
             value={tableForm.name}
             onChange={e => setTableForm({ ...tableForm, name: e.target.value })}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm"
           />
           <div className="grid grid-cols-2 gap-3">
             <select
@@ -1918,7 +1918,7 @@ export const GuestsView: React.FC<{
                   capacity: nextShape === 'Serpentina (S)' ? '16' : nextShape === 'Cuadrada' ? '8' : tableForm.capacity
                 });
               }}
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+              className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
             >
               <option value="Redonda">Redonda</option>
               <option value="Cuadrada">Cuadrada</option>
@@ -1931,11 +1931,11 @@ export const GuestsView: React.FC<{
               min={2}
               value={tableForm.capacity}
               onChange={e => setTableForm({ ...tableForm, capacity: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+              className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
             />
           </div>
           <div className="flex justify-end gap-2 pt-3">
-            <button type="button" onClick={() => setShowTableModal(false)} className="px-4 py-2 text-xs text-[#7D6F6B] cursor-pointer">
+            <button type="button" onClick={() => setShowTableModal(false)} className="px-4 py-2 text-xs text-[#8C767E] cursor-pointer">
               Cancelar
             </button>
             <button type="submit" className="px-5 py-2 rounded-full bg-[#C48B81] text-white text-xs font-medium cursor-pointer">

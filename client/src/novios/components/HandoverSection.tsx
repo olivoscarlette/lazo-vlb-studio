@@ -82,7 +82,7 @@ const getStageBadgeClass = (stage: string) => {
   if (upper === 'CIVIL') return 'bg-[#F7EDEB] text-[#A86B60] border-[#ECD9D5]';
   if (upper === 'IGLESIA') return 'bg-[#FAF3E8] text-[#7C5824] border-[#E8D7B8]';
   if (upper === 'OTRO') return 'bg-[#F3EFEA] text-[#6B615A] border-[#E6DFD6]';
-  return 'bg-[#FAF8F5] text-[#5A524C] border-[#EFE8E1]';
+  return 'bg-[#FAF7F6] text-[#5A524C] border-[#ECE2E4]';
 };
 
 export const HandoverSection: React.FC<HandoverSectionProps> = ({
@@ -335,17 +335,17 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
   return (
     <div className="space-y-4">
       {/* Compact Editorial Control Bar */}
-      <div className="bg-white rounded-3xl px-4 py-3.5 sm:px-5 sm:py-4 border border-[#EFE8E1] shadow-2xs space-y-3">
+      <div className="bg-white rounded-3xl px-4 py-3.5 sm:px-5 sm:py-4 border border-[#ECE2E4] shadow-2xs space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* 2-Phase Switcher */}
-          <div className="grid grid-cols-2 sm:inline-flex items-center p-1 bg-[#FAF8F5] rounded-2xl sm:rounded-full border border-[#EFE8E1] gap-1">
+          <div className="grid grid-cols-2 sm:inline-flex items-center p-1 bg-[#FAF7F6] rounded-2xl sm:rounded-full border border-[#ECE2E4] gap-1">
             <button
               type="button"
               onClick={() => setPhase('recepcion')}
               className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl sm:rounded-full text-xs font-medium transition cursor-pointer ${
                 phase === 'recepcion'
-                  ? 'bg-[#2B2826] text-white'
-                  : 'text-[#6E605C] hover:text-[#2B2826]'
+                  ? 'bg-[#8F606A] text-white'
+                  : 'text-[#6E605C] hover:text-[#4E3841]'
               }`}
             >
               <Package className="w-3.5 h-3.5 shrink-0" />
@@ -356,8 +356,8 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
               onClick={() => setPhase('devolucion')}
               className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl sm:rounded-full text-xs font-medium transition cursor-pointer ${
                 phase === 'devolucion'
-                  ? 'bg-[#2B2826] text-white'
-                  : 'text-[#6E605C] hover:text-[#2B2826]'
+                  ? 'bg-[#8F606A] text-white'
+                  : 'text-[#6E605C] hover:text-[#4E3841]'
               }`}
             >
               <PackageCheck className="w-3.5 h-3.5 shrink-0" />
@@ -376,7 +376,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                     stageFilter === 'TODAS' ? undefined : stageFilter
                   )
                 }
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#FAF8F5] text-[#5A524C] border border-[#EFE8E1] text-xs font-medium transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#FAF7F6] text-[#5A524C] border border-[#ECE2E4] text-xs font-medium transition cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 text-[#C48B81]" />
                 <span>{stageFilter === 'TODAS' ? 'PDF' : `PDF ${stageFilter}`}</span>
@@ -402,8 +402,8 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                 onClick={() => setStageFilter('TODAS')}
                 className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
                   stageFilter === 'TODAS'
-                    ? 'bg-[#FAF4F0] text-[#2B2826] font-semibold'
-                    : 'text-[#8A7E72] hover:text-[#2B2826]'
+                    ? 'bg-[#FAF4F0] text-[#4E3841] font-semibold'
+                    : 'text-[#8A7E72] hover:text-[#4E3841]'
                 }`}
               >
                 Todos ({items.length})
@@ -420,7 +420,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                     className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
                       active
                         ? 'bg-[#F7EDEB] text-[#A86B60] font-semibold'
-                        : 'text-[#8A7E72] hover:text-[#2B2826]'
+                        : 'text-[#8A7E72] hover:text-[#4E3841]'
                     }`}
                   >
                     {st.charAt(0) + st.slice(1).toLowerCase()} ({count})
@@ -444,12 +444,12 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
 
       {/* Items List */}
       {items.length === 0 ? (
-        <div className="bg-white rounded-[1.75rem] p-7 sm:p-10 border border-[#EFE8E1] shadow-2xs text-center space-y-5">
+        <div className="bg-white rounded-[1.75rem] p-7 sm:p-10 border border-[#ECE2E4] shadow-2xs text-center space-y-5">
           <div className="max-w-md mx-auto space-y-1.5">
-            <h3 className="font-editorial text-2xl text-[#2B2826]">
+            <h3 className="font-editorial text-2xl text-[#4E3841]">
               Control de Artículos &amp; Sobrantes
             </h3>
-            <p className="text-xs sm:text-sm text-[#7D6F6B] font-light leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#8C767E] font-light leading-relaxed">
               Registra todo lo que los novios entregan para llevar el día del evento y lleva el control exacto de qué sobró y a quién se devolvió al cierre.
             </p>
           </div>
@@ -464,7 +464,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                   key={s.name}
                   type="button"
                   onClick={() => handleQuickAdd(s)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FAF8F5] hover:bg-[#F7EDEB] border border-[#EFE8E1] hover:border-[#C48B81]/60 text-xs text-[#2B2826] transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FAF7F6] hover:bg-[#F7EDEB] border border-[#ECE2E4] hover:border-[#C48B81]/60 text-xs text-[#4E3841] transition cursor-pointer"
                 >
                   <Plus className="w-3 h-3 text-[#C48B81]" />
                   <span>{s.name}</span>
@@ -474,11 +474,11 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
           </div>
         </div>
       ) : visibleItems.length === 0 ? (
-        <div className="bg-white rounded-[1.75rem] p-8 border border-[#EFE8E1] shadow-2xs text-center space-y-3">
-          <p className="font-editorial text-xl text-[#2B2826]">
+        <div className="bg-white rounded-[1.75rem] p-8 border border-[#ECE2E4] shadow-2xs text-center space-y-3">
+          <p className="font-editorial text-xl text-[#4E3841]">
             No hay artículos marcados para {stageFilter}
           </p>
-          <p className="text-xs text-[#7D6F6B] font-light">
+          <p className="text-xs text-[#8C767E] font-light">
             Agrega un artículo nuevo o edita uno existente para asignarlo a {stageFilter}.
           </p>
           <button
@@ -491,14 +491,14 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
           </button>
         </div>
       ) : (
-        <div className="bg-white rounded-[1.75rem] border border-[#EFE8E1] shadow-2xs overflow-hidden divide-y divide-[#F5EFEA]">
+        <div className="bg-white rounded-[1.75rem] border border-[#ECE2E4] shadow-2xs overflow-hidden divide-y divide-[#F5EFEA]">
           {visibleItems.map(item => {
             const isChecked = phase === 'recepcion' ? item.receivedByStaff : item.returnedToCouple;
             const itemStages = getItemStages(item);
             return (
               <div
                 key={item.id}
-                className="px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 hover:bg-[#FAF8F5]/60 transition group"
+                className="px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 hover:bg-[#FAF7F6]/60 transition group"
               >
                 <div className="flex items-start gap-3 flex-1 min-w-0">
                   <button
@@ -525,7 +525,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                   <div onClick={() => openEditModal(item)} className="min-w-0 flex-1 cursor-pointer">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-3">
                       <div className="min-w-0">
-                        <p className="text-[14.5px] font-medium text-[#2B2826] leading-snug truncate">
+                        <p className="text-[14.5px] font-medium text-[#4E3841] leading-snug truncate">
                           {item.name}
                         </p>
                         {phase === 'recepcion' ? (
@@ -543,7 +543,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                               <span className="text-[#455C44] font-medium">· Devuelto: {item.qtyReturned}</span>
                             )}
                             {item.returnedToWhom && (
-                              <span className="inline-flex items-center gap-1 text-[#2B2826]">
+                              <span className="inline-flex items-center gap-1 text-[#4E3841]">
                                 · <UserCheck className="w-3 h-3 text-[#C48B81]" />
                                 {item.returnedToWhom}
                               </span>
@@ -581,7 +581,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => openEditModal(item)}
-                    className="p-2 rounded-full text-[#7D6F6B] hover:text-[#2B2826] hover:bg-white transition cursor-pointer"
+                    className="p-2 rounded-full text-[#8C767E] hover:text-[#4E3841] hover:bg-white transition cursor-pointer"
                     title="Editar detalle"
                   >
                     <Pencil className="w-3.5 h-3.5" />
@@ -589,7 +589,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => deleteItem(item.id)}
-                    className="p-2 rounded-full text-[#7D6F6B]/50 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer sm:opacity-0 sm:group-hover:opacity-100"
+                    className="p-2 rounded-full text-[#8C767E]/50 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer sm:opacity-0 sm:group-hover:opacity-100"
                     title="Eliminar artículo"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -601,7 +601,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
 
           {/* Subtle quick-add row at the bottom when suggestions remain */}
           {availableSuggestions.length > 0 && phase === 'recepcion' && (
-            <div className="p-4 sm:p-5 bg-[#FAF8F5]/60 flex flex-wrap items-center gap-2">
+            <div className="p-4 sm:p-5 bg-[#FAF7F6]/60 flex flex-wrap items-center gap-2">
               <span className="text-[10.5px] uppercase tracking-[0.16em] text-[#9A8B84] font-medium mr-1">
                 Sugeridos:
               </span>
@@ -610,7 +610,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                   key={s.name}
                   type="button"
                   onClick={() => handleQuickAdd(s)}
-                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white hover:bg-[#F7EDEB] border border-[#EFE8E1] text-[11.5px] text-[#5A524C] transition cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white hover:bg-[#F7EDEB] border border-[#ECE2E4] text-[11.5px] text-[#5A524C] transition cursor-pointer"
                 >
                   <Plus className="w-3 h-3 text-[#C48B81]" />
                   <span>{s.name}</span>
@@ -638,7 +638,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
       >
         <form onSubmit={handleSave} className="space-y-3.5">
           <div>
-            <label className="text-[11px] uppercase tracking-wider text-[#7D6F6B] block mb-1">
+            <label className="text-[11px] uppercase tracking-wider text-[#8C767E] block mb-1">
               Artículo *
             </label>
             <input
@@ -647,8 +647,8 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
               placeholder="Ej. Copas de brindis, Pantuflas, Botellas..."
               value={form.name}
               onChange={e => setForm({ ...form, name: e.target.value })}
-              className={`w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border text-sm focus:outline-none ${
-                exactDuplicate ? 'border-[#C48B81] bg-[#FFF8F6]' : 'border-[#EFE8E1] focus:border-[#C48B81]'
+              className={`w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border text-sm focus:outline-none ${
+                exactDuplicate ? 'border-[#C48B81] bg-[#FFF8F6]' : 'border-[#ECE2E4] focus:border-[#C48B81]'
               }`}
             />
             {exactDuplicate && (
@@ -692,7 +692,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
 
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <label className="text-[11px] uppercase tracking-wider text-[#7D6F6B]">
+              <label className="text-[11px] uppercase tracking-wider text-[#8C767E]">
                 ¿Para qué momento(s) es?
               </label>
               <span className="text-[10px] text-[#A86B60] font-light">
@@ -710,7 +710,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                     className={`py-2 px-2.5 rounded-xl text-[11px] font-semibold tracking-wider border transition cursor-pointer ${
                       active
                         ? 'bg-[#C48B81] text-white border-[#C48B81] shadow-2xs'
-                        : 'bg-[#FAF8F5] text-[#6E605C] border-[#EFE8E1] hover:border-[#C48B81]'
+                        : 'bg-[#FAF7F6] text-[#6E605C] border-[#ECE2E4] hover:border-[#C48B81]'
                     }`}
                   >
                     {st}
@@ -720,8 +720,8 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
             </div>
 
             {form.stages.length > 1 && (
-              <div className="bg-[#FAF8F5] rounded-2xl p-3 border border-[#EFE8E1] space-y-2">
-                <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B] block">
+              <div className="bg-[#FAF7F6] rounded-2xl p-3 border border-[#ECE2E4] space-y-2">
+                <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E] block">
                   Reparto por momento ({HANDOVER_UNITS.find(u => u.value === form.qtyUnit)?.plural || 'piezas'})
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -743,7 +743,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                             stageSplit: { ...prev.stageSplit, [st]: e.target.value }
                           }))
                         }
-                        className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white border border-[#EFE8E1] text-xs focus:border-[#C48B81]"
+                        className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white border border-[#ECE2E4] text-xs focus:border-[#C48B81]"
                       />
                     </div>
                   ))}
@@ -754,13 +754,13 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-[11px] uppercase tracking-wider text-[#7D6F6B] block mb-1">
+              <label className="text-[11px] uppercase tracking-wider text-[#8C767E] block mb-1">
                 Categoría
               </label>
               <select
                 value={form.category}
                 onChange={e => setForm({ ...form, category: e.target.value })}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:border-[#C48B81]"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:border-[#C48B81]"
               >
                 {CATEGORIES.map(c => (
                   <option key={c} value={c}>
@@ -770,7 +770,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
               </select>
             </div>
             <div>
-              <label className="text-[11px] uppercase tracking-wider text-[#7D6F6B] block mb-1">
+              <label className="text-[11px] uppercase tracking-wider text-[#8C767E] block mb-1">
                 Cantidad entregada
               </label>
               <div className="flex items-center gap-1.5">
@@ -781,12 +781,12 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                   inputMode="decimal"
                   value={form.qtyNum}
                   onChange={e => setForm({ ...form, qtyNum: e.target.value })}
-                  className="w-20 px-3 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm text-center font-medium focus:border-[#C48B81]"
+                  className="w-20 px-3 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm text-center font-medium focus:border-[#C48B81]"
                 />
                 <select
                   value={form.qtyUnit}
                   onChange={e => setForm({ ...form, qtyUnit: e.target.value })}
-                  className="flex-1 min-w-0 px-2.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:border-[#C48B81]"
+                  className="flex-1 min-w-0 px-2.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:border-[#C48B81]"
                 >
                   {HANDOVER_UNITS.map(u => (
                     <option key={u.value} value={u.value}>
@@ -799,7 +799,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
           </div>
 
           <div>
-            <label className="text-[11px] uppercase tracking-wider text-[#7D6F6B] block mb-1">
+            <label className="text-[11px] uppercase tracking-wider text-[#8C767E] block mb-1">
               Notas de recepción / empaque
             </label>
             <input
@@ -807,18 +807,18 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
               placeholder="Ej. En caja blanca con listón, frágil..."
               value={form.deliveredNotes}
               onChange={e => setForm({ ...form, deliveredNotes: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:border-[#C48B81]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:border-[#C48B81]"
             />
           </div>
 
           {/* Closing / Return details */}
-          <div className="pt-3 border-t border-[#EFE8E1] space-y-3">
+          <div className="pt-3 border-t border-[#ECE2E4] space-y-3">
             <span className="text-[10.5px] uppercase tracking-[0.2em] font-semibold text-[#577355] block">
               Devolución al cierre del evento (lo que sobra)
             </span>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] uppercase tracking-wider text-[#7D6F6B] block mb-1">
+                <label className="text-[11px] uppercase tracking-wider text-[#8C767E] block mb-1">
                   Sobrante / Devuelto
                 </label>
                 <input
@@ -826,11 +826,11 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                   placeholder="Ej. Sobran 8 pares, Completo"
                   value={form.qtyReturned}
                   onChange={e => setForm({ ...form, qtyReturned: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:border-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:border-[#C48B81]"
                 />
               </div>
               <div>
-                <label className="text-[11px] uppercase tracking-wider text-[#7D6F6B] block mb-1">
+                <label className="text-[11px] uppercase tracking-wider text-[#8C767E] block mb-1">
                   ¿A quién se entregó?
                 </label>
                 <input
@@ -838,12 +838,12 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                   placeholder="Ej. Mamá de la novia, Auto..."
                   value={form.returnedToWhom}
                   onChange={e => setForm({ ...form, returnedToWhom: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:border-[#C48B81]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:border-[#C48B81]"
                 />
               </div>
             </div>
             <div>
-              <label className="text-[11px] uppercase tracking-wider text-[#7D6F6B] block mb-1">
+              <label className="text-[11px] uppercase tracking-wider text-[#8C767E] block mb-1">
                 Observaciones de cierre
               </label>
               <input
@@ -851,7 +851,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                 placeholder="Ej. Se consumió todo / Guardado en cajuela..."
                 value={form.returnNotes}
                 onChange={e => setForm({ ...form, returnNotes: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm focus:border-[#C48B81]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm focus:border-[#C48B81]"
               />
             </div>
           </div>
@@ -860,7 +860,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
             <button
               type="button"
               onClick={() => setShowModal(false)}
-              className="px-4 py-2 rounded-full text-xs text-[#7D6F6B] hover:text-[#2B2826] cursor-pointer"
+              className="px-4 py-2 rounded-full text-xs text-[#8C767E] hover:text-[#4E3841] cursor-pointer"
             >
               Cancelar
             </button>

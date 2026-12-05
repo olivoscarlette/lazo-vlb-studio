@@ -246,7 +246,7 @@ export const CivilModule: React.FC = () => {
           <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#8A7E72]">
             Protocolo Legal & Firma
           </span>
-          <h2 className="font-novios text-3xl sm:text-4xl text-[#2B2826] mt-1 tracking-tight">
+          <h2 className="font-novios text-3xl sm:text-4xl text-[#4E3841] mt-1 tracking-tight">
             Ceremonia Civil
           </h2>
           <p className="text-xs sm:text-sm text-[#8A7E72] mt-1.5 font-light">
@@ -260,15 +260,15 @@ export const CivilModule: React.FC = () => {
       </div>
 
       {/* Ceremony Overview Details Card — Fixed / Read-Only by Default */}
-      <div className="bg-white rounded-2xl p-6 border border-[#EFE8E1] shadow-2xs">
+      <div className="bg-white rounded-2xl p-6 border border-[#ECE2E4] shadow-2xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-[#FAF8F5]">
           <div className="flex items-center space-x-2.5">
-            <div className="w-9 h-9 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] flex items-center justify-center shrink-0">
               <Landmark className="w-4 h-4 text-[#C48B81]" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-novios text-xl font-normal text-[#2B2826]">
+                <h3 className="font-novios text-xl font-normal text-[#4E3841]">
                   Datos Oficiales de la Ceremonia
                 </h3>
                 {civil.date && currentWedding?.wedding_date && civil.date !== currentWedding.wedding_date ? (
@@ -276,7 +276,7 @@ export const CivilModule: React.FC = () => {
                     Fecha Independiente · {civil.date}
                   </span>
                 ) : (
-                  <span className="px-3 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wider bg-[#FAF8F5] text-[#8A7E72] border border-[#EFE8E1]">
+                  <span className="px-3 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wider bg-[#FAF7F6] text-[#8A7E72] border border-[#ECE2E4]">
                     Mismo Día de la Boda
                   </span>
                 )}
@@ -291,7 +291,7 @@ export const CivilModule: React.FC = () => {
             <button
               type="button"
               onClick={handleStartEditDetails}
-              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-[#FAF8F5] hover:bg-[#F3ECE2] text-[#2B2826] border border-[#EFE8E1] text-xs font-medium transition cursor-pointer self-start sm:self-auto"
+              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium transition cursor-pointer self-start sm:self-auto"
             >
               <Edit3 className="w-3.5 h-3.5 text-[#C48B81]" />
               <span>Editar Datos</span>
@@ -301,7 +301,7 @@ export const CivilModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsEditingDetails(false)}
-                className="inline-flex items-center space-x-1 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#7D6F6B] border border-[#EFE8E1] text-xs font-medium transition cursor-pointer"
+                className="inline-flex items-center space-x-1 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF7F6] text-[#8C767E] border border-[#ECE2E4] text-xs font-medium transition cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>Cancelar</span>
@@ -322,7 +322,7 @@ export const CivilModule: React.FC = () => {
           /* Fixed Read-Only View */
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1]">
+              <div className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4]">
                 <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#8A7E72] mb-1">
                   <span className="flex items-center space-x-1.5">
                     <Calendar className="w-3.5 h-3.5 text-[#C48B81]" />
@@ -332,47 +332,47 @@ export const CivilModule: React.FC = () => {
                     <span className="text-[#C48B81] font-semibold">Otro día</span>
                   )}
                 </div>
-                <div className="text-sm font-semibold text-[#2B2826]">
+                <div className="text-sm font-semibold text-[#4E3841]">
                   {civil.date || 'Por definir'}
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1]">
+              <div className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4]">
                 <div className="flex items-center space-x-1.5 text-xs font-semibold uppercase tracking-wider text-[#8A7E72] mb-1">
                   <Clock className="w-3.5 h-3.5 text-[#C48B81]" />
                   <span>Hora</span>
                 </div>
-                <div className="text-sm font-semibold text-[#2B2826]">
+                <div className="text-sm font-semibold text-[#4E3841]">
                   {civil.time ? `${civil.time} hrs` : 'Por definir'}
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1]">
+              <div className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4]">
                 <div className="flex items-center space-x-1.5 text-xs font-semibold uppercase tracking-wider text-[#8A7E72] mb-1">
                   <MapPin className="w-3.5 h-3.5 text-[#C48B81]" />
                   <span>Ubicación / Juzgado</span>
                 </div>
-                <div className="text-sm font-semibold text-[#2B2826]">
+                <div className="text-sm font-semibold text-[#4E3841]">
                   {civil.location || 'Por definir'}
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1]">
+              <div className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4]">
                 <div className="flex items-center space-x-1.5 text-xs font-semibold uppercase tracking-wider text-[#8A7E72] mb-1">
                   <User className="w-3.5 h-3.5 text-[#C48B81]" />
                   <span>Juez u Oficial del Registro</span>
                 </div>
-                <div className="text-sm font-semibold text-[#2B2826]">
+                <div className="text-sm font-semibold text-[#4E3841]">
                   {civil.juez_oficial || 'Por definir'}
                 </div>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1]">
+            <div className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4]">
               <div className="text-xs font-semibold uppercase tracking-wider text-[#8A7E72] mb-1">
                 Notas y Protocolo de Firma
               </div>
-              <div className="text-sm text-[#2B2826] leading-relaxed">
+              <div className="text-sm text-[#4E3841] leading-relaxed">
                 {civil.notes || 'Sin notas adicionales registradas.'}
               </div>
             </div>
@@ -380,9 +380,9 @@ export const CivilModule: React.FC = () => {
         ) : (
           /* Editable Form Mode */
           <form onSubmit={handleSaveDetails} className="space-y-4">
-            <div className="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] flex flex-wrap items-center justify-between gap-3">
+            <div className="p-3.5 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="text-xs font-semibold text-[#2B2826]">¿Cuándo se realiza la Ceremonia Civil?</div>
+                <div className="text-xs font-semibold text-[#4E3841]">¿Cuándo se realiza la Ceremonia Civil?</div>
                 <div className="text-xs text-[#8A7E72]">
                   Selecciona si el civil se celebra el mismo día de la boda o en una fecha diferente.
                 </div>
@@ -393,8 +393,8 @@ export const CivilModule: React.FC = () => {
                   onClick={() => setDetailsDraft({ ...detailsDraft, date: currentWedding?.wedding_date || '' })}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition border cursor-pointer ${
                     detailsDraft.date === currentWedding?.wedding_date
-                      ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                      : 'bg-white text-[#2B2826] border-[#EFE8E1] hover:border-[#C48B81]'
+                      ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                      : 'bg-white text-[#4E3841] border-[#ECE2E4] hover:border-[#C48B81]'
                   }`}
                 >
                   Mismo día de la boda ({currentWedding?.wedding_date})
@@ -409,7 +409,7 @@ export const CivilModule: React.FC = () => {
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition border cursor-pointer ${
                     detailsDraft.date !== currentWedding?.wedding_date
                       ? 'bg-[#C48B81] text-white border-[#C48B81]'
-                      : 'bg-white text-[#2B2826] border-[#EFE8E1] hover:border-[#C48B81]'
+                      : 'bg-white text-[#4E3841] border-[#ECE2E4] hover:border-[#C48B81]'
                   }`}
                 >
                   Otro día diferente
@@ -419,55 +419,55 @@ export const CivilModule: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#2B2826] mb-1">
+                <label className="block text-xs font-semibold text-[#4E3841] mb-1">
                   {detailsDraft.date !== currentWedding?.wedding_date ? 'Fecha de la Boda Civil (Otro día) *' : 'Fecha'}
                 </label>
                 <input
                   type="date"
                   value={detailsDraft.date}
                   onChange={e => setDetailsDraft({ ...detailsDraft, date: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF8F5] text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F6] text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#2B2826] mb-1">Hora</label>
+                <label className="block text-xs font-semibold text-[#4E3841] mb-1">Hora</label>
                 <input
                   type="time"
                   value={detailsDraft.time}
                   onChange={e => setDetailsDraft({ ...detailsDraft, time: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF8F5] text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F6] text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#2B2826] mb-1">Ubicación / Juzgado</label>
+                <label className="block text-xs font-semibold text-[#4E3841] mb-1">Ubicación / Juzgado</label>
                 <input
                   type="text"
                   placeholder="Juzgado, Restaurante, Terraza..."
                   value={detailsDraft.location}
                   onChange={e => setDetailsDraft({ ...detailsDraft, location: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF8F5] text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F6] text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#2B2826] mb-1">Juez u Oficial del Registro</label>
+                <label className="block text-xs font-semibold text-[#4E3841] mb-1">Juez u Oficial del Registro</label>
                 <input
                   type="text"
                   placeholder="Lic. Fernando Morales (Oficialía 14)"
                   value={detailsDraft.juez_oficial}
                   onChange={e => setDetailsDraft({ ...detailsDraft, juez_oficial: e.target.value })}
-                  className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF8F5] text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                  className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F6] text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#2B2826] mb-1">Notas y Protocolo de Firma</label>
+              <label className="block text-xs font-semibold text-[#4E3841] mb-1">Notas y Protocolo de Firma</label>
               <textarea
                 rows={2}
                 placeholder="Mobiliario especial, pluma de firmas, copas de brindis nupcial..."
                 value={detailsDraft.notes}
                 onChange={e => setDetailsDraft({ ...detailsDraft, notes: e.target.value })}
-                className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF8F5] text-[#2B2826] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
+                className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F6] text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81]"
               />
             </div>
           </form>
@@ -478,30 +478,30 @@ export const CivilModule: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Testigos List (Selected from Confirmed Guests) */}
         {/* Testigos List (Selected from Confirmed Guests) */}
-        <div className="bg-white rounded-3xl p-6 border border-[#EFE8E1] shadow-xs flex flex-col justify-between">
+        <div className="bg-white rounded-3xl p-6 border border-[#ECE2E4] shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
                 <span className="text-xs uppercase font-semibold tracking-wider text-[#C48B81]">
                   Firmantes · Desde Invitados Confirmados
                 </span>
-                <h3 className="font-serif text-lg font-semibold text-[#2B2826]">Testigos de Honor</h3>
+                <h3 className="font-serif text-lg font-semibold text-[#4E3841]">Testigos de Honor</h3>
               </div>
-              <span className="text-xs font-semibold text-[#A86B60] bg-[#FAF8F5] border border-[#EFE8E1] px-3 py-1 rounded-full whitespace-nowrap shrink-0 inline-flex items-center">
+              <span className="text-xs font-semibold text-[#A86B60] bg-[#FAF7F6] border border-[#ECE2E4] px-3 py-1 rounded-full whitespace-nowrap shrink-0 inline-flex items-center">
                 {civil.witnesses.length} asignados
               </span>
             </div>
 
             <div className="space-y-2 mb-5">
               {civil.witnesses.length === 0 ? (
-                <p className="text-xs text-[#8A7E72] italic py-4 text-center bg-[#FAF8F5] rounded-2xl border border-dashed border-[#EFE8E1]">
+                <p className="text-xs text-[#8A7E72] italic py-4 text-center bg-[#FAF7F6] rounded-2xl border border-dashed border-[#ECE2E4]">
                   No se han asignado testigos aún. Selecciónalos de la lista de invitados confirmados abajo.
                 </p>
               ) : (
                 civil.witnesses.map((w, index) => (
                   <div
                     key={index}
-                    className="p-3 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1] flex items-center justify-between text-xs font-medium text-[#2B2826]"
+                    className="p-3 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4] flex items-center justify-between text-xs font-medium text-[#4E3841]"
                   >
                     <div className="flex items-center space-x-2.5">
                       <User className="w-4 h-4 text-[#C48B81]" />
@@ -523,7 +523,7 @@ export const CivilModule: React.FC = () => {
 
           <form onSubmit={handleAddWitness} className="pt-3 border-t border-[#FAF8F5] space-y-2">
             <div className="flex items-center justify-between text-xs mb-1">
-              <label className="font-semibold text-[#2B2826]">
+              <label className="font-semibold text-[#4E3841]">
                 Agregar Testigo:
               </label>
               <div className="flex items-center space-x-2 text-[11px]">
@@ -533,7 +533,7 @@ export const CivilModule: React.FC = () => {
                   className={`px-2 py-0.5 rounded-lg font-medium transition cursor-pointer ${
                     witnessInputMode === 'guest'
                       ? 'bg-[#C48B81] text-white'
-                      : 'text-[#786C68] hover:text-[#2B2826]'
+                      : 'text-[#786C68] hover:text-[#4E3841]'
                   }`}
                 >
                   Desde Invitados
@@ -544,7 +544,7 @@ export const CivilModule: React.FC = () => {
                   className={`px-2 py-0.5 rounded-lg font-medium transition cursor-pointer ${
                     witnessInputMode === 'custom'
                       ? 'bg-[#C48B81] text-white'
-                      : 'text-[#786C68] hover:text-[#2B2826]'
+                      : 'text-[#786C68] hover:text-[#4E3841]'
                   }`}
                 >
                   Escribir Nombre
@@ -557,7 +557,7 @@ export const CivilModule: React.FC = () => {
                 <select
                   value={selectedWitnessGuest}
                   onChange={e => setSelectedWitnessGuest(e.target.value)}
-                  className="flex-1 px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF8F5] text-[#2B2826] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
+                  className="flex-1 px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F6] text-[#4E3841] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
                 >
                   <option value="">— Seleccionar de {confirmedGuests.length} confirmados —</option>
                   {availableConfirmedNames.map(name => (
@@ -572,7 +572,7 @@ export const CivilModule: React.FC = () => {
                   placeholder="Nombre completo del testigo..."
                   value={customWitnessName}
                   onChange={e => setCustomWitnessName(e.target.value)}
-                  className="flex-1 px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF8F5] text-[#2B2826] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
+                  className="flex-1 px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F6] text-[#4E3841] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
                 />
               )}
               <button
@@ -587,24 +587,24 @@ export const CivilModule: React.FC = () => {
         </div>
 
         {/* Trámites y Requisitos Prenupciales (with Master Template Loader) */}
-        <div className="bg-white rounded-3xl p-6 border border-[#EFE8E1] shadow-xs flex flex-col justify-between">
+        <div className="bg-white rounded-3xl p-6 border border-[#ECE2E4] shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
                 <span className="text-xs uppercase font-semibold tracking-wider text-[#C48B81]">Expediente Legal</span>
-                <h3 className="font-serif text-lg font-semibold text-[#2B2826]">Requisitos y Trámites Legales</h3>
+                <h3 className="font-serif text-lg font-semibold text-[#4E3841]">Requisitos y Trámites Legales</h3>
               </div>
               <div className="flex items-center space-x-2">
                 <button
                   type="button"
                   onClick={handleLoadMasterRequirements}
-                  className="inline-flex items-center space-x-1 text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#F3ECE2] text-[#2B2826] border border-[#EFE8E1] transition cursor-pointer"
+                  className="inline-flex items-center space-x-1 text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#4E3841] border border-[#ECE2E4] transition cursor-pointer"
                   title="Cargar requisitos estándar de la Plantilla Maestra"
                 >
                   <Download className="w-3.5 h-3.5 text-[#C48B81]" />
                   <span>Cargar Plantilla Maestra</span>
                 </button>
-                <span className="text-xs font-semibold text-[#2B2826] bg-[#FAF8F5] border border-[#EFE8E1] px-2.5 py-1 rounded-full whitespace-nowrap shrink-0 inline-flex items-center">
+                <span className="text-xs font-semibold text-[#4E3841] bg-[#FAF7F6] border border-[#ECE2E4] px-2.5 py-1 rounded-full whitespace-nowrap shrink-0 inline-flex items-center">
                   {civil.requirements_status.filter(r => r.completed).length} / {civil.requirements_status.length}
                 </span>
               </div>
@@ -612,7 +612,7 @@ export const CivilModule: React.FC = () => {
 
             <div className="space-y-2 mb-5 max-h-64 overflow-y-auto pr-1">
               {civil.requirements_status.length === 0 ? (
-                <p className="text-xs text-[#8A7E72] italic py-4 text-center bg-[#FAF8F5] rounded-2xl border border-dashed border-[#EFE8E1]">
+                <p className="text-xs text-[#8A7E72] italic py-4 text-center bg-[#FAF7F6] rounded-2xl border border-dashed border-[#ECE2E4]">
                   No hay requisitos cargados. Haz clic en "Cargar Plantilla Maestra" o agrega uno abajo.
                 </p>
               ) : (
@@ -623,7 +623,7 @@ export const CivilModule: React.FC = () => {
                     className={`p-2.5 rounded-2xl border flex items-center justify-between cursor-pointer text-xs transition ${
                       r.completed
                         ? 'bg-[#E4ECE5] border-[#D0DED2] text-[#2B5235] font-medium'
-                        : 'bg-[#FCFAF7] border-[#EFE8E1] text-[#2B2826] hover:bg-[#FAF8F5]'
+                        : 'bg-[#FCFAF7] border-[#ECE2E4] text-[#4E3841] hover:bg-[#FAF7F6]'
                     }`}
                   >
                     <div className="flex items-center space-x-3">
@@ -654,7 +654,7 @@ export const CivilModule: React.FC = () => {
                 placeholder="Agregar requisito adicional a esta boda..."
                 value={newReq}
                 onChange={e => setNewReq(e.target.value)}
-                className="flex-1 px-3 py-2.5 border border-[#EFE8E1] rounded-xl text-xs bg-[#FAF8F5] text-[#2B2826] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
+                className="flex-1 px-3 py-2.5 border border-[#ECE2E4] rounded-xl text-xs bg-[#FAF7F6] text-[#4E3841] focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
               />
               <button
                 type="submit"
@@ -667,14 +667,14 @@ export const CivilModule: React.FC = () => {
       </div>
 
       {/* Música en la Ceremonia Civil */}
-      <div className="bg-white rounded-3xl p-6 border border-[#EFE8E1] shadow-xs space-y-5">
+      <div className="bg-white rounded-3xl p-6 border border-[#ECE2E4] shadow-xs space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center space-x-1.5 text-[#C48B81] text-xs font-semibold uppercase tracking-wider">
               <Music className="w-3.5 h-3.5" />
               <span>Ambientación Sonora</span>
             </div>
-            <h3 className="font-serif text-xl font-semibold text-[#2B2826]">
+            <h3 className="font-serif text-xl font-semibold text-[#4E3841]">
               Música durante la Ceremonia Civil
             </h3>
             <p className="text-xs text-[#8A7E72] mt-0.5">
@@ -682,14 +682,14 @@ export const CivilModule: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center space-x-2 bg-[#FAF8F5] p-1.5 rounded-2xl border border-[#EFE8E1]">
+          <div className="flex items-center space-x-2 bg-[#FAF7F6] p-1.5 rounded-2xl border border-[#ECE2E4]">
             <button
               type="button"
               onClick={() => handleToggleMusic(false)}
               className={`px-4 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                 !civil.has_music
-                  ? 'bg-[#2B2826] text-white shadow-xs'
-                  : 'text-[#786C68] hover:text-[#2B2826]'
+                  ? 'bg-[#8F606A] text-white shadow-xs'
+                  : 'text-[#786C68] hover:text-[#4E3841]'
               }`}
             >
               No habrá música
@@ -700,7 +700,7 @@ export const CivilModule: React.FC = () => {
               className={`px-4 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                 civil.has_music
                   ? 'bg-[#C48B81] text-white shadow-xs'
-                  : 'text-[#786C68] hover:text-[#2B2826]'
+                  : 'text-[#786C68] hover:text-[#4E3841]'
               }`}
             >
               Sí, habrá música
@@ -711,7 +711,7 @@ export const CivilModule: React.FC = () => {
         {civil.has_music && (
           <div className="space-y-4 pt-2 border-t border-[#F5EFEB]">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#2B2826]">
+              <span className="text-xs font-semibold text-[#4E3841]">
                 Canciones y Momentos Seleccionados ({(civil.music_songs || []).length})
               </span>
               <span className="text-[11px] text-[#8A7E72]">
@@ -721,7 +721,7 @@ export const CivilModule: React.FC = () => {
 
             {/* Song List */}
             {(!civil.music_songs || civil.music_songs.length === 0) ? (
-              <div className="p-6 text-center text-xs text-[#8A7E72] bg-[#FAF8F5] rounded-2xl border border-dashed border-[#EFE8E1]">
+              <div className="p-6 text-center text-xs text-[#8A7E72] bg-[#FAF7F6] rounded-2xl border border-dashed border-[#ECE2E4]">
                 Aún no has agregado canciones. Usa el formulario de abajo para registrar el primer momento musical.
               </div>
             ) : (
@@ -729,22 +729,22 @@ export const CivilModule: React.FC = () => {
                 {civil.music_songs.map((song, idx) => (
                   <div
                     key={song.id || idx}
-                    className="p-3.5 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1] flex items-start justify-between gap-3 text-xs"
+                    className="p-3.5 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4] flex items-start justify-between gap-3 text-xs"
                   >
                     <div className="space-y-1 min-w-0">
                       <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#EFE2DF] text-[#7A4E49] border border-[#DFC9C4]">
                         {song.moment}
                       </span>
-                      <div className="font-semibold text-sm text-[#2B2826] truncate">
+                      <div className="font-semibold text-sm text-[#4E3841] truncate">
                         {song.title}
                       </div>
                       {song.artist && (
                         <div className="text-[11px] text-[#786C68]">
-                          Artista / Versión: <span className="text-[#2B2826]">{song.artist}</span>
+                          Artista / Versión: <span className="text-[#4E3841]">{song.artist}</span>
                         </div>
                       )}
                       {song.notes && (
-                        <div className="text-[10px] text-[#8A7E72] italic bg-[#FAF8F5] p-1.5 rounded-lg border border-[#EFE8E1]/60">
+                        <div className="text-[10px] text-[#8A7E72] italic bg-[#FAF7F6] p-1.5 rounded-lg border border-[#ECE2E4]/60">
                           {song.notes}
                         </div>
                       )}
@@ -764,8 +764,8 @@ export const CivilModule: React.FC = () => {
             )}
 
             {/* Add Song Form */}
-            <form onSubmit={handleAddSong} className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] space-y-3">
-              <div className="text-xs font-semibold text-[#2B2826]">
+            <form onSubmit={handleAddSong} className="p-4 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] space-y-3">
+              <div className="text-xs font-semibold text-[#4E3841]">
                 + Registrar Nueva Canción
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -779,7 +779,7 @@ export const CivilModule: React.FC = () => {
                     placeholder="Ej. Entrada de Novios, Firmas..."
                     value={songDraft.moment}
                     onChange={e => setSongDraft({ ...songDraft, moment: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-white text-[#2B2826] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
+                    className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-white text-[#4E3841] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
                   />
                 </div>
                 <div>
@@ -792,7 +792,7 @@ export const CivilModule: React.FC = () => {
                     placeholder="Ej. Canon en Re Mayor"
                     value={songDraft.title}
                     onChange={e => setSongDraft({ ...songDraft, title: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-white text-[#2B2826] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
+                    className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-white text-[#4E3841] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
                   />
                 </div>
                 <div>
@@ -804,7 +804,7 @@ export const CivilModule: React.FC = () => {
                     placeholder="Ej. Pachelbel / Versión Acústica"
                     value={songDraft.artist}
                     onChange={e => setSongDraft({ ...songDraft, artist: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-white text-[#2B2826] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
+                    className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-white text-[#4E3841] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
                   />
                 </div>
               </div>
@@ -815,7 +815,7 @@ export const CivilModule: React.FC = () => {
                   placeholder="Notas adicionales (ej. iniciar en el minuto 0:45, volumen suave...)"
                   value={songDraft.notes}
                   onChange={e => setSongDraft({ ...songDraft, notes: e.target.value })}
-                  className="w-full sm:flex-1 px-3 py-2 border border-[#EFE8E1] rounded-xl text-xs bg-white text-[#2B2826] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
+                  className="w-full sm:flex-1 px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-white text-[#4E3841] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
                 />
                 <button
                   type="submit"
@@ -830,27 +830,27 @@ export const CivilModule: React.FC = () => {
       </div>
 
       {/* AUTOMATIC REUSE: Reused Vendors Card for Civil */}
-      <div className="bg-white rounded-3xl p-6 border border-[#EFE8E1] shadow-xs">
+      <div className="bg-white rounded-3xl p-6 border border-[#ECE2E4] shadow-xs">
         <div className="flex items-center justify-between mb-4">
           <div>
             <div className="flex items-center space-x-1.5 text-[#C48B81] text-xs font-semibold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Reutilización Automática de Proveedores</span>
             </div>
-            <h3 className="font-serif text-xl font-semibold text-[#2B2826]">
+            <h3 className="font-serif text-xl font-semibold text-[#4E3841]">
               Proveedores que participan en Ceremonia Civil
             </h3>
             <p className="text-sm text-[#8A7E72] mt-0.5">
               Reflejados automáticamente desde el módulo Proveedores y Pagos con la etiqueta <strong>CIVIL</strong>. Sin doble captura.
             </p>
           </div>
-          <span className="text-xs font-semibold text-[#A86B60] bg-[#FAF8F5] border border-[#EFE8E1] px-3 py-1 rounded-full whitespace-nowrap shrink-0 inline-flex items-center">
+          <span className="text-xs font-semibold text-[#A86B60] bg-[#FAF7F6] border border-[#ECE2E4] px-3 py-1 rounded-full whitespace-nowrap shrink-0 inline-flex items-center">
             {reusedVendors.length} proveedores
           </span>
         </div>
 
         {reusedVendors.length === 0 ? (
-          <div className="p-8 text-center text-xs text-[#8A7E72] bg-[#FAF8F5] rounded-2xl border border-dashed border-[#EFE8E1]">
+          <div className="p-8 text-center text-xs text-[#8A7E72] bg-[#FAF7F6] rounded-2xl border border-dashed border-[#ECE2E4]">
             No hay proveedores etiquetados con participación en "CIVIL". Ve a <strong>Proveedores y Pagos</strong> y selecciona la casilla CIVIL en el proveedor correspondiente.
           </div>
         ) : (
@@ -858,14 +858,14 @@ export const CivilModule: React.FC = () => {
             {reusedVendors.map(v => (
               <div
                 key={v.id}
-                className="bg-[#FCFAF7] p-4 rounded-2xl border border-[#EFE8E1] shadow-xs flex flex-col justify-between"
+                className="bg-[#FCFAF7] p-4 rounded-2xl border border-[#ECE2E4] shadow-xs flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-semibold text-[#8A7E72] uppercase tracking-wider">{v.type}</span>
-                    <span className="text-[10px] bg-[#FAF8F5] text-[#C48B81] font-semibold border border-[#EFE8E1] px-2 py-0.5 rounded-full">CIVIL</span>
+                    <span className="text-[10px] bg-[#FAF7F6] text-[#C48B81] font-semibold border border-[#ECE2E4] px-2 py-0.5 rounded-full">CIVIL</span>
                   </div>
-                  <h4 className="font-semibold text-[#2B2826] text-sm">{v.name}</h4>
+                  <h4 className="font-semibold text-[#4E3841] text-sm">{v.name}</h4>
                   {v.contact_person && (
                     <p className="text-xs text-[#8A7E72] mt-0.5">Contacto: {v.contact_person}</p>
                   )}
@@ -874,12 +874,12 @@ export const CivilModule: React.FC = () => {
                   )}
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-[#EFE8E1] flex items-center justify-between">
+                <div className="mt-4 pt-3 border-t border-[#ECE2E4] flex items-center justify-between">
                   <a
                     href={`https://wa.me/${v.phone.replace(/[^0-9]/g, '')}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center space-x-1.5 text-xs text-[#A86B60] hover:text-[#2B2826] font-mono transition"
+                    className="inline-flex items-center space-x-1.5 text-xs text-[#A86B60] hover:text-[#4E3841] font-mono transition"
                   >
                     <MessageSquare className="w-3.5 h-3.5 text-[#C48B81]" />
                     <span>{v.phone}</span>

@@ -106,11 +106,11 @@ export const DocumentosModule: React.FC = () => {
       case 'proveedor':
         return 'bg-[#F7EDEB] text-[#C48B81] border border-[#F0D5D1]';
       case 'operativo':
-        return 'bg-[#FAF8F5] text-[#5A524C] border border-[#EFE8E1]';
+        return 'bg-[#FAF7F6] text-[#5A524C] border border-[#ECE2E4]';
       case 'civil_iglesia':
-        return 'bg-[#FAF8F5] text-[#70443D] border border-[#EFE8E1]';
+        return 'bg-[#FAF7F6] text-[#70443D] border border-[#ECE2E4]';
       default:
-        return 'bg-[#FAF8F5] text-[#5A524C] border border-[#EFE8E1]';
+        return 'bg-[#FAF7F6] text-[#5A524C] border border-[#ECE2E4]';
     }
   };
 
@@ -142,7 +142,7 @@ export const DocumentosModule: React.FC = () => {
           <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#8A7E72]">
             Archivo Privado & Contratos
           </span>
-          <h2 className="font-novios text-3xl sm:text-4xl text-[#2B2826] mt-1 tracking-tight">
+          <h2 className="font-novios text-3xl sm:text-4xl text-[#4E3841] mt-1 tracking-tight">
             Documentos de la Boda
           </h2>
           <p className="text-xs sm:text-sm text-[#8A7E72] mt-1.5 leading-relaxed font-light">
@@ -160,10 +160,10 @@ export const DocumentosModule: React.FC = () => {
       </div>
 
       {/* Security Privacy Notice — Sutil y cálido */}
-      <div className="px-4 py-3 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] text-[#7D6F6B] flex items-center space-x-2.5 text-xs font-light">
+      <div className="px-4 py-3 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] text-[#8C767E] flex items-center space-x-2.5 text-xs font-light">
         <Lock className="w-3.5 h-3.5 text-[#C48B81] shrink-0" />
         <span>
-          <strong className="font-medium text-[#2B2826]">Resguardo privado:</strong> tus archivos están protegidos y solo son accesibles dentro de tu boda.
+          <strong className="font-medium text-[#4E3841]">Resguardo privado:</strong> tus archivos están protegidos y solo son accesibles dentro de tu boda.
         </span>
       </div>
 
@@ -180,8 +180,8 @@ export const DocumentosModule: React.FC = () => {
             onClick={() => setCategoryFilter(tab.key)}
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition cursor-pointer ${
               categoryFilter === tab.key
-                ? 'bg-[#2B2826] text-white shadow-2xs'
-                : 'bg-white text-[#7D6F6B] hover:bg-[#FAF8F5] hover:text-[#2B2826] border border-[#EFE8E1]'
+                ? 'bg-[#8F606A] text-white shadow-2xs'
+                : 'bg-white text-[#8C767E] hover:bg-[#FAF7F6] hover:text-[#4E3841] border border-[#ECE2E4]'
             }`}
           >
             {tab.label}
@@ -190,16 +190,16 @@ export const DocumentosModule: React.FC = () => {
       </div>
 
       {/* Documents Container */}
-      <div className="bg-white rounded-2xl overflow-hidden border border-[#EFE8E1] shadow-2xs">
+      <div className="bg-white rounded-2xl overflow-hidden border border-[#ECE2E4] shadow-2xs">
         {loading ? (
           <div className="py-12 text-center text-[#8A7E72] text-xs font-light">Cargando documentos...</div>
         ) : documents.length === 0 ? (
           /* Luxury Concierge Empty State */
-          <div className="py-14 px-5 text-center flex flex-col items-center justify-center bg-[#FAF8F5]/70">
-            <div className="w-12 h-12 rounded-full bg-white border border-[#EFE8E1] shadow-2xs flex items-center justify-center mb-3 text-[#C48B81]">
+          <div className="py-14 px-5 text-center flex flex-col items-center justify-center bg-[#FAF7F6]/70">
+            <div className="w-12 h-12 rounded-full bg-white border border-[#ECE2E4] shadow-2xs flex items-center justify-center mb-3 text-[#C48B81]">
               <FileText className="w-5 h-5" />
             </div>
-            <h3 className="font-novios text-2xl text-[#2B2826] font-normal">
+            <h3 className="font-novios text-2xl text-[#4E3841] font-normal">
               Tu archivo privado comienza aquí
             </h3>
             <p className="text-xs sm:text-sm text-[#8A7E72] max-w-md mt-2 font-light leading-relaxed">
@@ -213,7 +213,7 @@ export const DocumentosModule: React.FC = () => {
               <span>Subir Primer Documento</span>
             </button>
 
-            <div className="mt-7 pt-5 border-t border-[#EFE8E1]/70 w-full max-w-md flex flex-wrap justify-center gap-2">
+            <div className="mt-7 pt-5 border-t border-[#ECE2E4]/70 w-full max-w-md flex flex-wrap justify-center gap-2">
               {[
                 { label: '+ Contrato', cat: 'contrato' as const },
                 { label: '+ Comprobante de Pago', cat: 'comprobante_pago' as const },
@@ -229,7 +229,7 @@ export const DocumentosModule: React.FC = () => {
                     setUploadError('');
                     setShowUploadModal(true);
                   }}
-                  className="px-3.5 py-1.5 rounded-full text-xs bg-white hover:bg-[#F4EFEA] text-[#5A524C] border border-[#EFE8E1] transition shadow-2xs cursor-pointer font-light"
+                  className="px-3.5 py-1.5 rounded-full text-xs bg-white hover:bg-[#F4EFEA] text-[#5A524C] border border-[#ECE2E4] transition shadow-2xs cursor-pointer font-light"
                 >
                   {chip.label}
                 </button>
@@ -249,7 +249,7 @@ export const DocumentosModule: React.FC = () => {
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex items-center space-x-2">
                       <FileCheck className="w-4 h-4 text-[#C48B81] shrink-0" />
-                      <span className="font-medium text-sm text-[#2B2826] truncate">{doc.original_name}</span>
+                      <span className="font-medium text-sm text-[#4E3841] truncate">{doc.original_name}</span>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       <span className={`text-[10px] font-medium px-2.5 py-0.5 rounded-full ${getCategoryBadge(doc.category)}`}>
@@ -259,12 +259,12 @@ export const DocumentosModule: React.FC = () => {
                         {formatFileSize(doc.file_size)} · {new Date(doc.created_at).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}
                       </span>
                     </div>
-                    {doc.notes && <p className="text-xs text-[#7D6F6B] font-light">{doc.notes}</p>}
+                    {doc.notes && <p className="text-xs text-[#8C767E] font-light">{doc.notes}</p>}
                   </div>
                   <div className="flex items-center space-x-1 shrink-0">
                     <button
                       onClick={() => handleDownload(doc.id, doc.original_name)}
-                      className="p-2 text-[#5A524C] hover:text-[#C48B81] bg-[#FAF8F5] rounded-full border border-[#EFE8E1] cursor-pointer"
+                      className="p-2 text-[#5A524C] hover:text-[#C48B81] bg-[#FAF7F6] rounded-full border border-[#ECE2E4] cursor-pointer"
                       title="Descargar"
                     >
                       <Download className="w-3.5 h-3.5" />
@@ -287,7 +287,7 @@ export const DocumentosModule: React.FC = () => {
             <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#FAF8F5] border-b border-[#EFE8E1] text-[11px] font-semibold uppercase tracking-wider text-[#8A7E72]">
+                  <tr className="bg-[#FAF7F6] border-b border-[#ECE2E4] text-[11px] font-semibold uppercase tracking-wider text-[#8A7E72]">
                     <th className="py-3.5 px-5">DOCUMENTO</th>
                     <th className="py-3.5 px-4">CATEGORÍA</th>
                     <th className="py-3.5 px-4">TAMAÑO</th>
@@ -299,11 +299,11 @@ export const DocumentosModule: React.FC = () => {
                 </thead>
                 <tbody className="divide-y divide-[#FAF8F5]">
                   {filteredDocs.map(doc => (
-                    <tr key={doc.id} className="hover:bg-[#FAF8F5]/60 transition group">
+                    <tr key={doc.id} className="hover:bg-[#FAF7F6]/60 transition group">
                       <td className="py-3.5 px-5">
                         <div className="flex items-center space-x-2.5">
                           <FileCheck className="w-4 h-4 text-[#C48B81] shrink-0" />
-                          <span className="font-medium text-sm text-[#2B2826] max-w-xs truncate">{doc.original_name}</span>
+                          <span className="font-medium text-sm text-[#4E3841] max-w-xs truncate">{doc.original_name}</span>
                         </div>
                       </td>
                       <td className="py-3.5 px-4">
@@ -314,12 +314,12 @@ export const DocumentosModule: React.FC = () => {
                       <td className="py-3.5 px-4 font-mono text-xs text-[#8A7E72]">{formatFileSize(doc.file_size)}</td>
                       <td className="py-3.5 px-4 text-[#5A524C] font-light">{doc.uploaded_by}</td>
                       <td className="py-3.5 px-4 text-[#8A7E72] text-xs font-light">{new Date(doc.created_at).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
-                      <td className="py-3.5 px-4 text-[#7D6F6B] max-w-xs truncate font-light">{doc.notes || '—'}</td>
+                      <td className="py-3.5 px-4 text-[#8C767E] max-w-xs truncate font-light">{doc.notes || '—'}</td>
                       <td className="py-3.5 px-4 text-center">
                         <div className="flex items-center justify-center space-x-1.5">
                           <button
                             onClick={() => handleDownload(doc.id, doc.original_name)}
-                            className="p-2 text-[#5A524C] hover:text-[#C48B81] bg-[#FAF8F5] hover:bg-[#EFE8E0] rounded-full transition border border-[#EFE8E1] cursor-pointer"
+                            className="p-2 text-[#5A524C] hover:text-[#C48B81] bg-[#FAF7F6] hover:bg-[#EFE8E0] rounded-full transition border border-[#ECE2E4] cursor-pointer"
                             title="Descargar archivo privado"
                           >
                             <Download className="w-3.5 h-3.5" />
@@ -346,13 +346,13 @@ export const DocumentosModule: React.FC = () => {
 
       {/* Modal: Subir Documento */}
       {showUploadModal && (
-        <div className="fixed inset-0 bg-[#2B2826]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-[#EFE8E1] animate-in fade-in zoom-in-95">
+        <div className="fixed inset-0 bg-[#8F606A]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-[#ECE2E4] animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="font-novios text-2xl font-normal text-[#2B2826]">Subir Documento</h3>
+              <h3 className="font-novios text-2xl font-normal text-[#4E3841]">Subir Documento</h3>
               <button
                 onClick={() => setShowUploadModal(false)}
-                className="p-1.5 rounded-full text-[#8A7E72] hover:bg-[#FAF8F5] cursor-pointer"
+                className="p-1.5 rounded-full text-[#8A7E72] hover:bg-[#FAF7F6] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -375,7 +375,7 @@ export const DocumentosModule: React.FC = () => {
                   type="file"
                   required
                   onChange={e => setSelectedFile(e.target.files?.[0] || null)}
-                  className="w-full text-xs text-[#5A524C] file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-[#FAF8F5] file:text-[#2B2826] hover:file:bg-[#EFE8E0] file:border file:border-[#EFE8E1] file:cursor-pointer"
+                  className="w-full text-xs text-[#5A524C] file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-[#FAF7F6] file:text-[#4E3841] hover:file:bg-[#EFE8E0] file:border file:border-[#ECE2E4] file:cursor-pointer"
                 />
               </div>
 
@@ -384,7 +384,7 @@ export const DocumentosModule: React.FC = () => {
                 <select
                   value={category}
                   onChange={e => setCategory(e.target.value as any)}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] bg-[#FAF8F5] rounded-xl text-sm focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] bg-[#FAF7F6] rounded-xl text-sm focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
                 >
                   <option value="contrato">Contrato Legal</option>
                   <option value="comprobante_pago">Comprobante de Pago</option>
@@ -401,7 +401,7 @@ export const DocumentosModule: React.FC = () => {
                   placeholder="Detalles sobre este comprobante o documento..."
                   value={notes}
                   onChange={e => setNotes(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-[#EFE8E1] bg-[#FAF8F5] rounded-xl text-sm focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] bg-[#FAF7F6] rounded-xl text-sm focus:ring-2 focus:ring-[#C48B81] focus:outline-none"
                 />
               </div>
 
@@ -409,7 +409,7 @@ export const DocumentosModule: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowUploadModal(false)}
-                  className="px-4 py-2 text-xs font-medium text-[#8A7E72] hover:bg-[#FAF8F5] rounded-full transition cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium text-[#8A7E72] hover:bg-[#FAF7F6] rounded-full transition cursor-pointer"
                 >
                   Cancelar
                 </button>

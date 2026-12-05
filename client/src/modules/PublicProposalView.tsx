@@ -263,9 +263,9 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FCFAF7] flex flex-col items-center justify-center p-4 text-[#332A28]">
-        <div className="w-10 h-10 rounded-full border-2 border-[#EFE8E1] border-t-[#C83460] animate-spin mb-4" />
+        <div className="w-10 h-10 rounded-full border-2 border-[#ECE2E4] border-t-[#C83460] animate-spin mb-4" />
         <span className="font-serif text-2xl font-bold tracking-tight">Viva la Bride</span>
-        <span className="text-xs text-[#7D6F6B] uppercase tracking-widest mt-1">Cargando propuesta digital...</span>
+        <span className="text-xs text-[#8C767E] uppercase tracking-widest mt-1">Cargando propuesta digital...</span>
       </div>
     );
   }
@@ -273,10 +273,10 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
   if (error || !quote) {
     return (
       <div className="min-h-screen bg-[#FCFAF7] flex flex-col items-center justify-center p-4 text-[#332A28]">
-        <div className="bg-[#FFFFFF] p-8 rounded-3xl border border-[#EFE8E1] max-w-md w-full text-center space-y-4 shadow-sm">
+        <div className="bg-[#FFFFFF] p-8 rounded-3xl border border-[#ECE2E4] max-w-md w-full text-center space-y-4 shadow-sm">
           <AlertCircle className="w-12 h-12 text-[#C83460] mx-auto" />
           <h2 className="font-serif text-2xl font-bold">Propuesta No Encontrada</h2>
-          <p className="text-xs text-[#7D6F6B] leading-relaxed">
+          <p className="text-xs text-[#8C767E] leading-relaxed">
             {error || 'El enlace que recibiste es inválido o la propuesta fue removida. Por favor contacta al equipo de Viva la Bride para solicitar un nuevo enlace.'}
           </p>
           <a
@@ -297,7 +297,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
       <div className="max-w-3xl mx-auto space-y-6">
 
         {/* TOP BRANDING BAR */}
-        <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-3xl border border-[#EFE8E1] shadow-xs space-y-4 relative overflow-hidden">
+        <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-3xl border border-[#ECE2E4] shadow-xs space-y-4 relative overflow-hidden">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F7F3EE] pb-5">
             <div className="flex items-center">
               <img
@@ -339,7 +339,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
           {/* DATOS DE LA CELEBRACIÓN O ENTREGA */}
           <div className={`grid ${isDeliveryOnly ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'} gap-3 pt-1`}>
             <div className="bg-[#FCFAF7] p-3.5 rounded-2xl border border-[#EAE3DA]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#7D6F6B] block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C767E] block">
                 {isDeliveryOnly ? 'Cliente / Novios' : 'Pareja / Novios'}
               </span>
               <span className="font-serif font-bold text-base text-[#222222] block mt-0.5 truncate">
@@ -348,7 +348,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
             </div>
 
             <div className="bg-[#FCFAF7] p-3.5 rounded-2xl border border-[#EAE3DA]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#7D6F6B] block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C767E] block">
                 {isDeliveryOnly ? 'Día de Entrega' : 'Fecha del Gran Día'}
               </span>
               <span className="font-bold text-sm text-[#C83460] flex items-center space-x-1.5 mt-0.5">
@@ -358,7 +358,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
             </div>
 
             <div className="bg-[#FCFAF7] p-3.5 rounded-2xl border border-[#EAE3DA]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#7D6F6B] block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C767E] block">
                 {isDeliveryOnly ? 'Lugar de Entrega / Venue' : 'Sede / Venue'}
               </span>
               <span className="font-semibold text-xs text-[#222222] flex items-center space-x-1.5 mt-0.5 truncate">
@@ -369,7 +369,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
 
             {!isDeliveryOnly && (
               <div className="bg-[#FCFAF7] p-3.5 rounded-2xl border border-[#EAE3DA]">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#7D6F6B] block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C767E] block">
                   Horario
                 </span>
                 <span className="font-semibold text-xs text-[#222222] flex items-center space-x-1.5 mt-0.5 truncate">
@@ -382,7 +382,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
         </div>
 
         {/* DESGLOSE DE PARTIDAS Y ARTÍCULOS */}
-        <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-3xl border border-[#EFE8E1] shadow-xs space-y-4">
+        <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-3xl border border-[#ECE2E4] shadow-xs space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[#F7F3EE]">
             <div className="flex items-center space-x-2">
               <Tag className="w-4 h-4 text-[#C83460]" />
@@ -402,12 +402,12 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
                     </span>
                   </div>
                   {it.description && (
-                    <p className="text-xs text-[#7D6F6B] leading-relaxed max-w-xl">
+                    <p className="text-xs text-[#8C767E] leading-relaxed max-w-xl">
                       {it.description}
                     </p>
                   )}
                   {it.pricing_type === 'PER_PIECE' && (
-                    <div className="text-[11px] text-[#7D6F6B]">
+                    <div className="text-[11px] text-[#8C767E]">
                       {it.quantity} piezas a ${it.unit_price.toLocaleString('es-MX', { minimumFractionDigits: 2 })} c/u
                     </div>
                   )}
@@ -424,18 +424,18 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
         </div>
 
         {/* DESGLOSE FINANCIERO Y POLÍTICA DE SEPARACIÓN */}
-        <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-3xl border border-[#EFE8E1] shadow-xs space-y-5">
+        <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-3xl border border-[#ECE2E4] shadow-xs space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-[#F7F3EE]">
             <h3 className="font-serif text-lg font-bold text-[#222222]">
               Inversión & Esquema de Pagos
             </h3>
-            <span className="text-xs font-semibold text-[#7D6F6B]">
+            <span className="text-xs font-semibold text-[#8C767E]">
               Valores en MXN
             </span>
           </div>
 
           <div className="space-y-3 text-sm">
-            <div className="flex justify-between text-[#7D6F6B]">
+            <div className="flex justify-between text-[#8C767E]">
               <span>Subtotal Artículos:</span>
               <span className="font-semibold text-[#222222]">
                 ${(quote.subtotal || totalCalculated).toLocaleString('es-MX', { minimumFractionDigits: 2 })}
@@ -482,7 +482,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
                       <div key={p.id || pIdx} className="flex justify-between items-center py-1 border-b border-[#BCE8CB]/40 last:border-b-0">
                         <span>
                           • <strong className="font-semibold">{formatDateMX(p.payment_date)}</strong>{' '}
-                          <span className="text-[#7D6F6B]">({p.payment_method || 'Abono'}{p.reference_notes ? ` · ${p.reference_notes}` : ''})</span>
+                          <span className="text-[#8C767E]">({p.payment_method || 'Abono'}{p.reference_notes ? ` · ${p.reference_notes}` : ''})</span>
                         </span>
                         <span className="font-bold text-[#384C3A]">
                           ${Number(p.amount).toLocaleString('es-MX', { minimumFractionDigits: 2 })}
@@ -580,21 +580,21 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
               <div className="bg-[#FFFFFF]/90 backdrop-blur-xs p-3.5 rounded-2xl border border-[#EAE3DA]">
-                <span className="text-[10px] text-[#7D6F6B] uppercase font-bold tracking-wider block">Beneficiario</span>
+                <span className="text-[10px] text-[#8C767E] uppercase font-bold tracking-wider block">Beneficiario</span>
                 <span className="text-sm font-bold text-[#222222] mt-0.5 block">Scarlette Olivo</span>
               </div>
               <div className="bg-[#FFFFFF]/90 backdrop-blur-xs p-3.5 rounded-2xl border border-[#EAE3DA]">
-                <span className="text-[10px] text-[#7D6F6B] uppercase font-bold tracking-wider block">Banco</span>
+                <span className="text-[10px] text-[#8C767E] uppercase font-bold tracking-wider block">Banco</span>
                 <span className="text-sm font-bold text-[#222222] mt-0.5 block">BBVA</span>
               </div>
               <div className="bg-[#FFFFFF]/90 backdrop-blur-xs p-3.5 rounded-2xl border border-[#EAE3DA] sm:col-span-2">
-                <span className="text-[10px] text-[#7D6F6B] uppercase font-bold tracking-wider block">Cuenta CLABE (SPEI)</span>
+                <span className="text-[10px] text-[#8C767E] uppercase font-bold tracking-wider block">Cuenta CLABE (SPEI)</span>
                 <span className="text-base font-mono font-bold text-[#C83460] select-all tracking-wider mt-0.5 block">
                   012 180 01519982172 1
                 </span>
               </div>
               <div className="bg-[#FFFFFF]/90 backdrop-blur-xs p-3.5 rounded-2xl border border-[#EAE3DA] sm:col-span-2">
-                <span className="text-[10px] text-[#7D6F6B] uppercase font-bold tracking-wider block">Concepto de Transferencia Sugerido</span>
+                <span className="text-[10px] text-[#8C767E] uppercase font-bold tracking-wider block">Concepto de Transferencia Sugerido</span>
                 <span className="text-xs font-semibold text-[#222222] select-all mt-0.5 block">
                   {quote.client_name} {conceptDateNum}
                 </span>
@@ -602,7 +602,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
             </div>
 
             <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#EAE3DA]/80">
-              <p className="text-xs text-[#7D6F6B] leading-relaxed">
+              <p className="text-xs text-[#8C767E] leading-relaxed">
                 ✨ <strong>Paso siguiente:</strong> Revisa las cláusulas del contrato abajo, asienta tu firma digital y realiza tu transferencia de anticipo para formalizar tu fecha.
               </p>
               <a
@@ -621,7 +621,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
         {/* ======================================================== */}
         {/* CONTRATO MAESTRO DINÁMICO & CLÁUSULAS LEGALES            */}
         {/* ======================================================== */}
-        <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-3xl border border-[#EFE8E1] shadow-xs space-y-5">
+        <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-3xl border border-[#ECE2E4] shadow-xs space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#F7F3EE] gap-2">
             <div className="flex items-center space-x-2">
               <FileText className="w-5 h-5 text-[#C83460]" />
@@ -644,7 +644,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
             )}
           </div>
 
-          <p className="text-xs text-[#7D6F6B] leading-relaxed">
+          <p className="text-xs text-[#8C767E] leading-relaxed">
             Contrato celebrado entre <strong>{quote.client_name} {quote.partner_name ? `& ${quote.partner_name}` : ''}</strong> ("La Contratante") y <strong>Viva la Bride</strong> ("La Prestadora de Servicios"), correspondiente a los servicios y especificaciones del folio <strong>{formatFolio(quote.quote_number)}</strong>.
           </p>
 
@@ -664,7 +664,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
 
             <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
               {contractClauses.map((cl, cIdx) => (
-                <div key={cIdx} className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#EFE8E1] space-y-1">
+                <div key={cIdx} className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4] space-y-1">
                   <h4 className="text-xs font-bold text-[#C83460] uppercase tracking-wider">
                     {cl.title}
                   </h4>
@@ -680,7 +680,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
         {/* ======================================================== */}
         {/* FIRMA DIGITAL & ACEPTACIÓN EN LA NUBE                    */}
         {/* ======================================================== */}
-        <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-3xl border border-[#EFE8E1] shadow-xs space-y-5">
+        <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-3xl border border-[#ECE2E4] shadow-xs space-y-5">
           <div className="flex items-center space-x-2 pb-3 border-b border-[#F7F3EE]">
             <ShieldCheck className="w-5 h-5 text-[#C83460]" />
             <h3 className="font-serif text-lg font-bold text-[#222222]">
@@ -703,7 +703,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-2 max-w-lg mx-auto text-left">
                 {/* Firma Contratante */}
                 <div className="p-3.5 bg-white rounded-xl border border-[#BCE8CB] flex flex-col items-center text-center">
-                  <span className="text-[10px] text-[#7D6F6B] uppercase font-bold block mb-1">
+                  <span className="text-[10px] text-[#8C767E] uppercase font-bold block mb-1">
                     Firma de la Contratante
                   </span>
                   {quote.signature_data ? (
@@ -713,14 +713,14 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
                       className="max-h-20 max-w-full my-1 object-contain"
                     />
                   ) : (
-                    <span className="text-xs text-[#7D6F6B] italic my-4">Registrada digitalmente</span>
+                    <span className="text-xs text-[#8C767E] italic my-4">Registrada digitalmente</span>
                   )}
                   <span className="text-xs font-bold text-[#384C3A] block mt-1">
                     {quote.signed_by_name || quote.client_name}
                   </span>
-                  <span className="text-[10px] text-[#7D6F6B] block">Contratante</span>
+                  <span className="text-[10px] text-[#8C767E] block">Contratante</span>
                   {quote.signed_at && (
-                    <span className="text-[10px] text-[#7D6F6B] block mt-0.5">
+                    <span className="text-[10px] text-[#8C767E] block mt-0.5">
                       {formatDateMX(quote.signed_at)}
                     </span>
                   )}
@@ -728,7 +728,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
 
                 {/* Firma Prestadora */}
                 <div className="p-3.5 bg-white rounded-xl border border-[#BCE8CB] flex flex-col items-center text-center">
-                  <span className="text-[10px] text-[#7D6F6B] uppercase font-bold block mb-1">
+                  <span className="text-[10px] text-[#8C767E] uppercase font-bold block mb-1">
                     Firma Prestadora de Servicios
                   </span>
                   <img
@@ -742,7 +742,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
                   <span className="text-[10px] text-[#222222] font-semibold block">
                     Representante de Viva la Bride
                   </span>
-                  <span className="text-[10px] text-[#7D6F6B] block mt-0.5">
+                  <span className="text-[10px] text-[#8C767E] block mt-0.5">
                     Viva la Bride Atelier
                   </span>
                 </div>
@@ -756,14 +756,14 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
                   <Download className="w-4 h-4 text-white" />
                   <span>Descargar Contrato Oficial Firmado en PDF</span>
                 </button>
-                <p className="text-[11px] text-[#7D6F6B] mt-2">
+                <p className="text-[11px] text-[#8C767E] mt-2">
                   El PDF generado incluye todos los conceptos contratados y tu firma digital estampada.
                 </p>
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmitSignature} className="space-y-4">
-              <p className="text-xs text-[#7D6F6B] leading-relaxed">
+              <p className="text-xs text-[#8C767E] leading-relaxed">
                 Al firmar en este recuadro confirmas la aceptación de los conceptos, montos y políticas de pago estipuladas. Tu firma quedará encriptada y archivada como comprobante digital de aceptación.
               </p>
 
@@ -797,7 +797,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
                   <button
                     type="button"
                     onClick={handleClearSignature}
-                    className="inline-flex items-center space-x-1 text-[11px] font-semibold text-[#7D6F6B] hover:text-[#C83460] cursor-pointer"
+                    className="inline-flex items-center space-x-1 text-[11px] font-semibold text-[#8C767E] hover:text-[#C83460] cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3" />
                     <span>Limpiar trazo</span>
@@ -817,7 +817,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
                     className="w-full h-44 cursor-crosshair block"
                   />
                   {!hasDrawn && (
-                    <div className="absolute inset-0 pointer-events-none flex items-center justify-center text-xs text-[#7D6F6B]/60 italic">
+                    <div className="absolute inset-0 pointer-events-none flex items-center justify-center text-xs text-[#8C767E]/60 italic">
                       Firma aquí con tu dedo o cursor
                     </div>
                   )}
@@ -838,10 +838,10 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
 
         {/* FOOTER */}
         <div className="text-center py-4 space-y-1">
-          <p className="text-xs text-[#7D6F6B]">
+          <p className="text-xs text-[#8C767E]">
             Viva la Bride · Atelier de Papelería Social & Experiencias de Bienvenida
           </p>
-          <p className="text-[10px] text-[#7D6F6B]/60">
+          <p className="text-[10px] text-[#8C767E]/60">
             Contacto: 56 6140 6247
           </p>
         </div>

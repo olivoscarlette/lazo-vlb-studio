@@ -114,42 +114,42 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
     return (
       <div className="space-y-5">
         {!ceremonies.civilEnabled && !ceremonies.religiousEnabled ? (
-          <div className="bg-white rounded-3xl p-8 border border-[#EFE8E1] text-center text-xs text-[#7D6F6B]">
+          <div className="bg-white rounded-3xl p-8 border border-[#ECE2E4] text-center text-xs text-[#8C767E]">
             No hay ceremonias activas configuradas para esta boda.
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {ceremonies.civilEnabled && (
-              <div className="bg-white rounded-3xl p-6 border border-[#EFE8E1] shadow-2xs space-y-4">
+              <div className="bg-white rounded-3xl p-6 border border-[#ECE2E4] shadow-2xs space-y-4">
                 <div className="flex items-center gap-3 pb-3 border-b border-[#FAF8F5]">
                   <div className="w-9 h-9 rounded-2xl bg-[#FAF4F3] border border-[#EEDAD6] flex items-center justify-center text-[#C48B81]">
                     <Landmark className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="font-editorial text-xl text-[#2B2826]">Ceremonia Civil</h3>
-                    <p className="text-xs text-[#7D6F6B]">
+                    <h3 className="font-editorial text-xl text-[#4E3841]">Ceremonia Civil</h3>
+                    <p className="text-xs text-[#8C767E]">
                       {[ceremonies.civilDate || weddingDate, ceremonies.civilTime, ceremonies.civilVenue].filter(Boolean).join(' · ') || 'Sin horario definido'}
                     </p>
                   </div>
                 </div>
 
                 {ceremonies.civilJudge && (
-                  <div className="text-xs text-[#2B2826] flex items-center gap-2">
+                  <div className="text-xs text-[#4E3841] flex items-center gap-2">
                     <User className="w-3.5 h-3.5 text-[#C48B81]" />
-                    <span className="text-[#7D6F6B]">Juez / Oficial:</span>
+                    <span className="text-[#8C767E]">Juez / Oficial:</span>
                     <span className="font-medium">{ceremonies.civilJudge}</span>
                   </div>
                 )}
 
                 {civilWitnesses.length > 0 && (
                   <div className="space-y-1.5">
-                    <div className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B] flex items-center gap-1.5">
+                    <div className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E] flex items-center gap-1.5">
                       <Users className="w-3.5 h-3.5 text-[#C48B81]" />
                       <span>Testigos ({civilWitnesses.length})</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {civilWitnesses.map(w => (
-                        <span key={w} className="px-2.5 py-1 rounded-full text-xs bg-[#FAF8F5] text-[#2B2826] border border-[#EFE8E1]">
+                        <span key={w} className="px-2.5 py-1 rounded-full text-xs bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4]">
                           {w}
                         </span>
                       ))}
@@ -159,7 +159,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
 
                 {civilSongs.length > 0 && (
                   <div className="space-y-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B] flex items-center gap-1.5">
+                    <div className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E] flex items-center gap-1.5">
                       <Music className="w-3.5 h-3.5 text-[#C48B81]" />
                       <span>Música Civil</span>
                     </div>
@@ -167,7 +167,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                       {civilSongs.map(s => (
                         <div key={s.id} className="py-1.5 flex items-baseline justify-between gap-2 text-xs">
                           <span className="font-medium text-[#A86B60] shrink-0">{s.moment}</span>
-                          <span className="text-[#2B2826] text-right">
+                          <span className="text-[#4E3841] text-right">
                             {s.title}{s.artist ? ` · ${s.artist}` : ''}
                           </span>
                         </div>
@@ -177,7 +177,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                 )}
 
                 {ceremonies.civilNotes && (
-                  <p className="text-xs text-[#5E524E] bg-[#FAF8F5] rounded-2xl p-3 border border-[#EFE8E1]">
+                  <p className="text-xs text-[#5E524E] bg-[#FAF7F6] rounded-2xl p-3 border border-[#ECE2E4]">
                     {ceremonies.civilNotes}
                   </p>
                 )}
@@ -185,30 +185,30 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
             )}
 
             {ceremonies.religiousEnabled && (
-              <div className="bg-white rounded-3xl p-6 border border-[#EFE8E1] shadow-2xs space-y-4">
+              <div className="bg-white rounded-3xl p-6 border border-[#ECE2E4] shadow-2xs space-y-4">
                 <div className="flex items-center gap-3 pb-3 border-b border-[#FAF8F5]">
                   <div className="w-9 h-9 rounded-2xl bg-[#FAF4F3] border border-[#EEDAD6] flex items-center justify-center text-[#C48B81]">
                     <Church className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="font-editorial text-xl text-[#2B2826]">Ceremonia Religiosa</h3>
-                    <p className="text-xs text-[#7D6F6B]">
+                    <h3 className="font-editorial text-xl text-[#4E3841]">Ceremonia Religiosa</h3>
+                    <p className="text-xs text-[#8C767E]">
                       {[ceremonies.religiousDate || weddingDate, ceremonies.religiousTime, ceremonies.religiousVenue].filter(Boolean).join(' · ') || 'Sin horario definido'}
                     </p>
                   </div>
                 </div>
 
                 {ceremonies.religiousOfficiant && (
-                  <div className="text-xs text-[#2B2826] flex items-center gap-2">
+                  <div className="text-xs text-[#4E3841] flex items-center gap-2">
                     <User className="w-3.5 h-3.5 text-[#C48B81]" />
-                    <span className="text-[#7D6F6B]">Sacerdote / Celebrante:</span>
+                    <span className="text-[#8C767E]">Sacerdote / Celebrante:</span>
                     <span className="font-medium">{ceremonies.religiousOfficiant}</span>
                   </div>
                 )}
 
                 {relReadings.length > 0 && (
                   <div className="space-y-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B] flex items-center gap-1.5">
+                    <div className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E] flex items-center gap-1.5">
                       <BookOpen className="w-3.5 h-3.5 text-[#C48B81]" />
                       <span>Lecturas ({relReadings.length})</span>
                     </div>
@@ -216,7 +216,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                       {relReadings.map(r => (
                         <div key={r.id} className="py-1.5 flex items-baseline justify-between gap-2 text-xs">
                           <span className="font-medium text-[#A86B60] shrink-0">{r.type}</span>
-                          <span className="text-[#2B2826] text-right">
+                          <span className="text-[#4E3841] text-right">
                             {r.reader || 'Por asignar'}{r.title ? ` (${r.title})` : ''}
                           </span>
                         </div>
@@ -227,7 +227,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
 
                 {relSongs.length > 0 && (
                   <div className="space-y-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B] flex items-center gap-1.5">
+                    <div className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E] flex items-center gap-1.5">
                       <Music className="w-3.5 h-3.5 text-[#C48B81]" />
                       <span>Repertorio Musical ({relSongs.length})</span>
                     </div>
@@ -235,7 +235,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                       {relSongs.map(s => (
                         <div key={s.id} className="py-1.5 flex items-baseline justify-between gap-2 text-xs">
                           <span className="font-medium text-[#A86B60] shrink-0">{s.moment}</span>
-                          <span className="text-[#2B2826] text-right">
+                          <span className="text-[#4E3841] text-right">
                             {s.title}{s.artist ? ` · ${s.artist}` : ''}
                           </span>
                         </div>
@@ -245,7 +245,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                 )}
 
                 {ceremonies.religiousNotes && (
-                  <p className="text-xs text-[#5E524E] bg-[#FAF8F5] rounded-2xl p-3 border border-[#EFE8E1]">
+                  <p className="text-xs text-[#5E524E] bg-[#FAF7F6] rounded-2xl p-3 border border-[#ECE2E4]">
                     {ceremonies.religiousNotes}
                   </p>
                 )}
@@ -364,24 +364,24 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
   return (
     <div className="space-y-5">
       {/* ==================== CEREMONIA CIVIL ==================== */}
-      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#EFE8E1] shadow-2xs space-y-6">
+      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#ECE2E4] shadow-2xs space-y-6">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] flex items-center justify-center text-[#C48B81] shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] flex items-center justify-center text-[#C48B81] shrink-0">
               <Landmark className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#7D6F6B] block">
+              <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#8C767E] block">
                 Protocolo Legal & Firma
               </span>
-              <h3 className="font-editorial text-2xl text-[#2B2826] leading-tight">
+              <h3 className="font-editorial text-2xl text-[#4E3841] leading-tight">
                 Ceremonia Civil
               </h3>
             </div>
           </div>
 
           <label className="inline-flex items-center gap-2.5 cursor-pointer select-none">
-            <span className="text-xs text-[#7D6F6B] hidden sm:inline">
+            <span className="text-xs text-[#8C767E] hidden sm:inline">
               {ceremonies.civilEnabled ? 'Activa' : 'Activar'}
             </span>
             <input
@@ -397,34 +397,34 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
           <div className="space-y-6 pt-4 border-t border-[#FAF8F5]">
             {/* 1. Datos Principales */}
             <div className="space-y-3">
-              <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B]">
+              <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E]">
                 Datos de la Ceremonia
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="bg-[#FAF8F5] rounded-2xl p-3 border border-[#EFE8E1]">
-                  <label className="text-[10px] uppercase tracking-wider text-[#7D6F6B] flex items-center gap-1 mb-1">
+                <div className="bg-[#FAF7F6] rounded-2xl p-3 border border-[#ECE2E4]">
+                  <label className="text-[10px] uppercase tracking-wider text-[#8C767E] flex items-center gap-1 mb-1">
                     <Calendar className="w-3 h-3 text-[#C48B81]" /> Fecha
                   </label>
                   <input
                     type="date"
                     value={ceremonies.civilDate || weddingDate}
                     onChange={e => onChange(prev => ({ ...prev, civilDate: e.target.value }))}
-                    className="w-full bg-transparent text-xs text-[#2B2826] font-medium focus:outline-none"
+                    className="w-full bg-transparent text-xs text-[#4E3841] font-medium focus:outline-none"
                   />
                 </div>
-                <div className="bg-[#FAF8F5] rounded-2xl p-3 border border-[#EFE8E1]">
-                  <label className="text-[10px] uppercase tracking-wider text-[#7D6F6B] flex items-center gap-1 mb-1">
+                <div className="bg-[#FAF7F6] rounded-2xl p-3 border border-[#ECE2E4]">
+                  <label className="text-[10px] uppercase tracking-wider text-[#8C767E] flex items-center gap-1 mb-1">
                     <Clock className="w-3 h-3 text-[#C48B81]" /> Hora
                   </label>
                   <input
                     type="time"
                     value={ceremonies.civilTime || ''}
                     onChange={e => onChange(prev => ({ ...prev, civilTime: e.target.value }))}
-                    className="w-full bg-transparent text-xs text-[#2B2826] font-medium focus:outline-none"
+                    className="w-full bg-transparent text-xs text-[#4E3841] font-medium focus:outline-none"
                   />
                 </div>
-                <div className="bg-[#FAF8F5] rounded-2xl p-3 border border-[#EFE8E1]">
-                  <label className="text-[10px] uppercase tracking-wider text-[#7D6F6B] flex items-center gap-1 mb-1">
+                <div className="bg-[#FAF7F6] rounded-2xl p-3 border border-[#ECE2E4]">
+                  <label className="text-[10px] uppercase tracking-wider text-[#8C767E] flex items-center gap-1 mb-1">
                     <MapPin className="w-3 h-3 text-[#C48B81]" /> Lugar / Juzgado
                   </label>
                   <input
@@ -432,11 +432,11 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                     placeholder="Ej. Jardín Hacienda / Oficialía 2"
                     value={ceremonies.civilVenue || ''}
                     onChange={e => onChange(prev => ({ ...prev, civilVenue: e.target.value }))}
-                    className="w-full bg-transparent text-xs text-[#2B2826] placeholder:text-[#7D6F6B]/60 focus:outline-none"
+                    className="w-full bg-transparent text-xs text-[#4E3841] placeholder:text-[#8C767E]/60 focus:outline-none"
                   />
                 </div>
-                <div className="bg-[#FAF8F5] rounded-2xl p-3 border border-[#EFE8E1]">
-                  <label className="text-[10px] uppercase tracking-wider text-[#7D6F6B] flex items-center gap-1 mb-1">
+                <div className="bg-[#FAF7F6] rounded-2xl p-3 border border-[#ECE2E4]">
+                  <label className="text-[10px] uppercase tracking-wider text-[#8C767E] flex items-center gap-1 mb-1">
                     <User className="w-3 h-3 text-[#C48B81]" /> Juez / Oficial
                   </label>
                   <input
@@ -444,7 +444,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                     placeholder="Nombre del juez u oficial"
                     value={ceremonies.civilJudge || ''}
                     onChange={e => onChange(prev => ({ ...prev, civilJudge: e.target.value }))}
-                    className="w-full bg-transparent text-xs text-[#2B2826] placeholder:text-[#7D6F6B]/60 focus:outline-none"
+                    className="w-full bg-transparent text-xs text-[#4E3841] placeholder:text-[#8C767E]/60 focus:outline-none"
                   />
                 </div>
               </div>
@@ -454,25 +454,25 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                 placeholder="Notas de protocolo, régimen patrimonial, detalles de llegada del juez..."
                 value={ceremonies.civilNotes || ''}
                 onChange={e => onChange(prev => ({ ...prev, civilNotes: e.target.value }))}
-                className="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs text-[#2B2826] placeholder:text-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+                className="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs text-[#4E3841] placeholder:text-[#8C767E]/60 focus:outline-none focus:border-[#C48B81]"
               />
             </div>
 
             {/* 2. Testigos + Requisitos en 2 columnas */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               {/* Testigos */}
-              <div className="bg-[#FAF8F5]/70 rounded-2xl p-4 border border-[#EFE8E1] space-y-3">
+              <div className="bg-[#FAF7F6]/70 rounded-2xl p-4 border border-[#ECE2E4] space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B] flex items-center gap-1.5">
+                  <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E] flex items-center gap-1.5">
                     <Users className="w-3.5 h-3.5 text-[#C48B81]" />
                     Testigos ({civilWitnesses.length})
                   </span>
-                  <div className="flex items-center bg-white rounded-full border border-[#EFE8E1] p-0.5 text-[10px]">
+                  <div className="flex items-center bg-white rounded-full border border-[#ECE2E4] p-0.5 text-[10px]">
                     <button
                       type="button"
                       onClick={() => setWitnessMode('guest')}
                       className={`px-2 py-0.5 rounded-full cursor-pointer focus:outline-none ${
-                        witnessMode === 'guest' ? 'bg-[#2B2826] text-white' : 'text-[#7D6F6B]'
+                        witnessMode === 'guest' ? 'bg-[#8F606A] text-white' : 'text-[#8C767E]'
                       }`}
                     >
                       De lista
@@ -481,7 +481,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                       type="button"
                       onClick={() => setWitnessMode('custom')}
                       className={`px-2 py-0.5 rounded-full cursor-pointer focus:outline-none ${
-                        witnessMode === 'custom' ? 'bg-[#2B2826] text-white' : 'text-[#7D6F6B]'
+                        witnessMode === 'custom' ? 'bg-[#8F606A] text-white' : 'text-[#8C767E]'
                       }`}
                     >
                       Manual
@@ -490,7 +490,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                 </div>
 
                 {civilWitnesses.length === 0 ? (
-                  <p className="text-xs text-[#7D6F6B] italic font-light">
+                  <p className="text-xs text-[#8C767E] italic font-light">
                     Aún no has agregado testigos confirmados.
                   </p>
                 ) : (
@@ -498,13 +498,13 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                     {civilWitnesses.map(w => (
                       <span
                         key={w}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#EFE8E1] text-xs text-[#2B2826]"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#ECE2E4] text-xs text-[#4E3841]"
                       >
                         {w}
                         <button
                           type="button"
                           onClick={() => handleRemoveWitness(w)}
-                          className="text-[#7D6F6B] hover:text-rose-600 cursor-pointer focus:outline-none"
+                          className="text-[#8C767E] hover:text-rose-600 cursor-pointer focus:outline-none"
                         >
                           <Trash2 className="w-3 h-3" />
                         </button>
@@ -518,7 +518,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                     <select
                       value={selectedWitnessGuest}
                       onChange={e => setSelectedWitnessGuest(e.target.value)}
-                      className="flex-1 px-3 py-2 rounded-full bg-white border border-[#EFE8E1] text-xs text-[#2B2826] focus:outline-none focus:border-[#C48B81]"
+                      className="flex-1 px-3 py-2 rounded-full bg-white border border-[#ECE2E4] text-xs text-[#4E3841] focus:outline-none focus:border-[#C48B81]"
                     >
                       <option value="">Elegir de tus invitados...</option>
                       {activeGuests
@@ -535,12 +535,12 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                       placeholder="Nombre completo del testigo..."
                       value={customWitness}
                       onChange={e => setCustomWitness(e.target.value)}
-                      className="flex-1 px-3.5 py-2 rounded-full bg-white border border-[#EFE8E1] text-xs focus:outline-none focus:border-[#C48B81]"
+                      className="flex-1 px-3.5 py-2 rounded-full bg-white border border-[#ECE2E4] text-xs focus:outline-none focus:border-[#C48B81]"
                     />
                   )}
                   <button
                     type="submit"
-                    className="px-3.5 py-2 rounded-full bg-[#2B2826] text-white text-xs font-medium cursor-pointer focus:outline-none"
+                    className="px-3.5 py-2 rounded-full bg-[#8F606A] text-white text-xs font-medium cursor-pointer focus:outline-none"
                   >
                     + Agregar
                   </button>
@@ -548,9 +548,9 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
               </div>
 
               {/* Requisitos Civiles */}
-              <div className="bg-[#FAF8F5]/70 rounded-2xl p-4 border border-[#EFE8E1] space-y-3">
+              <div className="bg-[#FAF7F6]/70 rounded-2xl p-4 border border-[#ECE2E4] space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B]">
+                  <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E]">
                     Requisitos & Trámites Civiles
                   </span>
                   <span className="text-[11px] font-medium text-[#577355] bg-[#E5EDE6] px-2.5 py-0.5 rounded-full">
@@ -563,7 +563,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                     <div
                       key={req.id}
                       onClick={() => handleToggleCivilReq(req.id)}
-                      className="flex items-start justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-[#EFE8E1]/70 cursor-pointer group"
+                      className="flex items-start justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-[#ECE2E4]/70 cursor-pointer group"
                     >
                       <div className="flex items-start gap-2.5 min-w-0">
                         <span
@@ -577,7 +577,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                         </span>
                         <span
                           className={`text-xs leading-snug ${
-                            req.completed ? 'line-through text-[#7D6F6B]' : 'text-[#2B2826]'
+                            req.completed ? 'line-through text-[#8C767E]' : 'text-[#4E3841]'
                           }`}
                         >
                           {req.title}
@@ -589,7 +589,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                           e.stopPropagation();
                           handleRemoveCivilReq(req.id);
                         }}
-                        className="text-[#7D6F6B]/40 hover:text-rose-600 opacity-0 group-hover:opacity-100 transition cursor-pointer focus:outline-none"
+                        className="text-[#8C767E]/40 hover:text-rose-600 opacity-0 group-hover:opacity-100 transition cursor-pointer focus:outline-none"
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
@@ -603,11 +603,11 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                     placeholder="Agregar otro requisito..."
                     value={newCivilReq}
                     onChange={e => setNewCivilReq(e.target.value)}
-                    className="flex-1 px-3.5 py-2 rounded-full bg-white border border-[#EFE8E1] text-xs focus:outline-none focus:border-[#C48B81]"
+                    className="flex-1 px-3.5 py-2 rounded-full bg-white border border-[#ECE2E4] text-xs focus:outline-none focus:border-[#C48B81]"
                   />
                   <button
                     type="submit"
-                    className="px-3.5 py-2 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] text-xs text-[#2B2826] cursor-pointer focus:outline-none"
+                    className="px-3.5 py-2 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] text-xs text-[#4E3841] cursor-pointer focus:outline-none"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -616,9 +616,9 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
             </div>
 
             {/* 3. Música de Ceremonia Civil (Opcional) */}
-            <div className="bg-[#FAF8F5]/70 rounded-2xl p-4 border border-[#EFE8E1] space-y-3">
+            <div className="bg-[#FAF7F6]/70 rounded-2xl p-4 border border-[#ECE2E4] space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B] flex items-center gap-1.5">
+                <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E] flex items-center gap-1.5">
                   <Music className="w-3.5 h-3.5 text-[#C48B81]" />
                   Música en Ceremonia Civil
                 </span>
@@ -638,12 +638,12 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                   {civilSongs.map(s => (
                     <div
                       key={s.id}
-                      className="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-[#EFE8E1]/70 text-xs"
+                      className="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-[#ECE2E4]/70 text-xs"
                     >
                       <div>
                         <span className="font-semibold text-[#A86B60]">{s.moment}:</span>{' '}
-                        <span className="text-[#2B2826]">{s.title}</span>
-                        {s.artist && <span className="text-[#7D6F6B]"> · {s.artist}</span>}
+                        <span className="text-[#4E3841]">{s.title}</span>
+                        {s.artist && <span className="text-[#8C767E]"> · {s.artist}</span>}
                       </div>
                       <button
                         type="button"
@@ -653,7 +653,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                             civilMusicSongs: civilSongs.filter(x => x.id !== s.id)
                           }))
                         }
-                        className="text-[#7D6F6B]/50 hover:text-rose-600 cursor-pointer focus:outline-none"
+                        className="text-[#8C767E]/50 hover:text-rose-600 cursor-pointer focus:outline-none"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -667,7 +667,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                       placeholder="Momento (ej. Entrada)"
                       value={civilSongDraft.moment}
                       onChange={e => setCivilSongDraft({ ...civilSongDraft, moment: e.target.value })}
-                      className="px-3 py-2 rounded-full bg-white border border-[#EFE8E1] text-xs focus:outline-none focus:border-[#C48B81]"
+                      className="px-3 py-2 rounded-full bg-white border border-[#ECE2E4] text-xs focus:outline-none focus:border-[#C48B81]"
                     />
                     <input
                       type="text"
@@ -675,18 +675,18 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                       placeholder="Canción *"
                       value={civilSongDraft.title}
                       onChange={e => setCivilSongDraft({ ...civilSongDraft, title: e.target.value })}
-                      className="px-3 py-2 rounded-full bg-white border border-[#EFE8E1] text-xs focus:outline-none focus:border-[#C48B81]"
+                      className="px-3 py-2 rounded-full bg-white border border-[#ECE2E4] text-xs focus:outline-none focus:border-[#C48B81]"
                     />
                     <input
                       type="text"
                       placeholder="Artista (opcional)"
                       value={civilSongDraft.artist}
                       onChange={e => setCivilSongDraft({ ...civilSongDraft, artist: e.target.value })}
-                      className="px-3 py-2 rounded-full bg-white border border-[#EFE8E1] text-xs focus:outline-none focus:border-[#C48B81]"
+                      className="px-3 py-2 rounded-full bg-white border border-[#ECE2E4] text-xs focus:outline-none focus:border-[#C48B81]"
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 rounded-full bg-[#2B2826] text-white text-xs font-medium cursor-pointer focus:outline-none"
+                      className="px-4 py-2 rounded-full bg-[#8F606A] text-white text-xs font-medium cursor-pointer focus:outline-none"
                     >
                       + Canción
                     </button>
@@ -699,24 +699,24 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
       </div>
 
       {/* ==================== CEREMONIA RELIGIOSA ==================== */}
-      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#EFE8E1] shadow-2xs space-y-6">
+      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#ECE2E4] shadow-2xs space-y-6">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] flex items-center justify-center text-[#C48B81] shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] flex items-center justify-center text-[#C48B81] shrink-0">
               <Church className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#7D6F6B] block">
+              <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#8C767E] block">
                 Sacramento & Liturgia
               </span>
-              <h3 className="font-editorial text-2xl text-[#2B2826] leading-tight">
+              <h3 className="font-editorial text-2xl text-[#4E3841] leading-tight">
                 Ceremonia Religiosa
               </h3>
             </div>
           </div>
 
           <label className="inline-flex items-center gap-2.5 cursor-pointer select-none">
-            <span className="text-xs text-[#7D6F6B] hidden sm:inline">
+            <span className="text-xs text-[#8C767E] hidden sm:inline">
               {ceremonies.religiousEnabled ? 'Activa' : 'Activar'}
             </span>
             <input
@@ -732,34 +732,34 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
           <div className="space-y-6 pt-4 border-t border-[#FAF8F5]">
             {/* 1. Datos del Templo */}
             <div className="space-y-3">
-              <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B]">
+              <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E]">
                 Datos del Templo
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="bg-[#FAF8F5] rounded-2xl p-3 border border-[#EFE8E1]">
-                  <label className="text-[10px] uppercase tracking-wider text-[#7D6F6B] flex items-center gap-1 mb-1">
+                <div className="bg-[#FAF7F6] rounded-2xl p-3 border border-[#ECE2E4]">
+                  <label className="text-[10px] uppercase tracking-wider text-[#8C767E] flex items-center gap-1 mb-1">
                     <Calendar className="w-3 h-3 text-[#C48B81]" /> Fecha
                   </label>
                   <input
                     type="date"
                     value={ceremonies.religiousDate || weddingDate}
                     onChange={e => onChange(prev => ({ ...prev, religiousDate: e.target.value }))}
-                    className="w-full bg-transparent text-xs text-[#2B2826] font-medium focus:outline-none"
+                    className="w-full bg-transparent text-xs text-[#4E3841] font-medium focus:outline-none"
                   />
                 </div>
-                <div className="bg-[#FAF8F5] rounded-2xl p-3 border border-[#EFE8E1]">
-                  <label className="text-[10px] uppercase tracking-wider text-[#7D6F6B] flex items-center gap-1 mb-1">
+                <div className="bg-[#FAF7F6] rounded-2xl p-3 border border-[#ECE2E4]">
+                  <label className="text-[10px] uppercase tracking-wider text-[#8C767E] flex items-center gap-1 mb-1">
                     <Clock className="w-3 h-3 text-[#C48B81]" /> Hora
                   </label>
                   <input
                     type="time"
                     value={ceremonies.religiousTime || ''}
                     onChange={e => onChange(prev => ({ ...prev, religiousTime: e.target.value }))}
-                    className="w-full bg-transparent text-xs text-[#2B2826] font-medium focus:outline-none"
+                    className="w-full bg-transparent text-xs text-[#4E3841] font-medium focus:outline-none"
                   />
                 </div>
-                <div className="bg-[#FAF8F5] rounded-2xl p-3 border border-[#EFE8E1]">
-                  <label className="text-[10px] uppercase tracking-wider text-[#7D6F6B] flex items-center gap-1 mb-1">
+                <div className="bg-[#FAF7F6] rounded-2xl p-3 border border-[#ECE2E4]">
+                  <label className="text-[10px] uppercase tracking-wider text-[#8C767E] flex items-center gap-1 mb-1">
                     <MapPin className="w-3 h-3 text-[#C48B81]" /> Parroquia / Templo
                   </label>
                   <input
@@ -767,11 +767,11 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                     placeholder="Ej. Parroquia de Guadalupe"
                     value={ceremonies.religiousVenue || ''}
                     onChange={e => onChange(prev => ({ ...prev, religiousVenue: e.target.value }))}
-                    className="w-full bg-transparent text-xs text-[#2B2826] placeholder:text-[#7D6F6B]/60 focus:outline-none"
+                    className="w-full bg-transparent text-xs text-[#4E3841] placeholder:text-[#8C767E]/60 focus:outline-none"
                   />
                 </div>
-                <div className="bg-[#FAF8F5] rounded-2xl p-3 border border-[#EFE8E1]">
-                  <label className="text-[10px] uppercase tracking-wider text-[#7D6F6B] flex items-center gap-1 mb-1">
+                <div className="bg-[#FAF7F6] rounded-2xl p-3 border border-[#ECE2E4]">
+                  <label className="text-[10px] uppercase tracking-wider text-[#8C767E] flex items-center gap-1 mb-1">
                     <User className="w-3 h-3 text-[#C48B81]" /> Sacerdote / Oficiante
                   </label>
                   <input
@@ -779,7 +779,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                     placeholder="Nombre del padre"
                     value={ceremonies.religiousOfficiant || ''}
                     onChange={e => onChange(prev => ({ ...prev, religiousOfficiant: e.target.value }))}
-                    className="w-full bg-transparent text-xs text-[#2B2826] placeholder:text-[#7D6F6B]/60 focus:outline-none"
+                    className="w-full bg-transparent text-xs text-[#4E3841] placeholder:text-[#8C767E]/60 focus:outline-none"
                   />
                 </div>
               </div>
@@ -789,19 +789,19 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                 placeholder="Notas del templo, padrinos (velación, anillos, arras, lazo), cortejo..."
                 value={ceremonies.religiousNotes || ''}
                 onChange={e => onChange(prev => ({ ...prev, religiousNotes: e.target.value }))}
-                className="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs text-[#2B2826] placeholder:text-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+                className="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs text-[#4E3841] placeholder:text-[#8C767E]/60 focus:outline-none focus:border-[#C48B81]"
               />
             </div>
 
             {/* 2. Repertorio Musical por Momento */}
-            <div className="bg-[#FAF8F5]/70 rounded-2xl p-4 border border-[#EFE8E1] space-y-3">
-              <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B] flex items-center gap-1.5">
+            <div className="bg-[#FAF7F6]/70 rounded-2xl p-4 border border-[#ECE2E4] space-y-3">
+              <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E] flex items-center gap-1.5">
                 <Music className="w-3.5 h-3.5 text-[#C48B81]" />
                 Repertorio Musical ({relSongs.length})
               </span>
 
               {relSongs.length === 0 ? (
-                <p className="text-xs text-[#7D6F6B] italic font-light">
+                <p className="text-xs text-[#8C767E] italic font-light">
                   Agrega las canciones para cada momento de la misa (entrada, anillos, firmas, salida).
                 </p>
               ) : (
@@ -809,12 +809,12 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                   {relSongs.map(s => (
                     <div
                       key={s.id}
-                      className="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-[#EFE8E1]/70 text-xs"
+                      className="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-[#ECE2E4]/70 text-xs"
                     >
                       <div>
                         <span className="font-semibold text-[#A86B60]">{s.moment}:</span>{' '}
-                        <span className="text-[#2B2826]">{s.title}</span>
-                        {s.artist && <span className="text-[#7D6F6B]"> · {s.artist}</span>}
+                        <span className="text-[#4E3841]">{s.title}</span>
+                        {s.artist && <span className="text-[#8C767E]"> · {s.artist}</span>}
                       </div>
                       <button
                         type="button"
@@ -824,7 +824,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                             religiousMusicList: relSongs.filter(x => x.id !== s.id)
                           }))
                         }
-                        className="text-[#7D6F6B]/50 hover:text-rose-600 cursor-pointer focus:outline-none"
+                        className="text-[#8C767E]/50 hover:text-rose-600 cursor-pointer focus:outline-none"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -837,7 +837,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                 <select
                   value={relSongDraft.moment}
                   onChange={e => setRelSongDraft({ ...relSongDraft, moment: e.target.value })}
-                  className="px-3 py-2 rounded-full bg-white border border-[#EFE8E1] text-xs text-[#2B2826] focus:outline-none focus:border-[#C48B81]"
+                  className="px-3 py-2 rounded-full bg-white border border-[#ECE2E4] text-xs text-[#4E3841] focus:outline-none focus:border-[#C48B81]"
                 >
                   {SACRAMENT_MOMENTS.map(m => (
                     <option key={m} value={m}>
@@ -851,18 +851,18 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                   placeholder="Canción / Pieza *"
                   value={relSongDraft.title}
                   onChange={e => setRelSongDraft({ ...relSongDraft, title: e.target.value })}
-                  className="px-3.5 py-2 rounded-full bg-white border border-[#EFE8E1] text-xs focus:outline-none focus:border-[#C48B81]"
+                  className="px-3.5 py-2 rounded-full bg-white border border-[#ECE2E4] text-xs focus:outline-none focus:border-[#C48B81]"
                 />
                 <input
                   type="text"
                   placeholder="Coro / Intérprete (opcional)"
                   value={relSongDraft.artist}
                   onChange={e => setRelSongDraft({ ...relSongDraft, artist: e.target.value })}
-                  className="px-3.5 py-2 rounded-full bg-white border border-[#EFE8E1] text-xs focus:outline-none focus:border-[#C48B81]"
+                  className="px-3.5 py-2 rounded-full bg-white border border-[#ECE2E4] text-xs focus:outline-none focus:border-[#C48B81]"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-full bg-[#2B2826] text-white text-xs font-medium cursor-pointer focus:outline-none"
+                  className="px-4 py-2 rounded-full bg-[#8F606A] text-white text-xs font-medium cursor-pointer focus:outline-none"
                 >
                   + Agregar Canción
                 </button>
@@ -872,14 +872,14 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
             {/* 3. Lecturas + Requisitos Eclesiásticos en 2 columnas */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               {/* Lecturas */}
-              <div className="bg-[#FAF8F5]/70 rounded-2xl p-4 border border-[#EFE8E1] space-y-3">
-                <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B] flex items-center gap-1.5">
+              <div className="bg-[#FAF7F6]/70 rounded-2xl p-4 border border-[#ECE2E4] space-y-3">
+                <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E] flex items-center gap-1.5">
                   <BookOpen className="w-3.5 h-3.5 text-[#C48B81]" />
                   Lecturas & Lectores ({relReadings.length})
                 </span>
 
                 {relReadings.length === 0 ? (
-                  <p className="text-xs text-[#7D6F6B] italic font-light">
+                  <p className="text-xs text-[#8C767E] italic font-light">
                     Asigna las lecturas y quién pasará al ambón.
                   </p>
                 ) : (
@@ -887,14 +887,14 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                     {relReadings.map(r => (
                       <div
                         key={r.id}
-                        className="flex items-start justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-[#EFE8E1]/70 text-xs"
+                        className="flex items-start justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-[#ECE2E4]/70 text-xs"
                       >
                         <div>
                           <span className="text-[10px] uppercase tracking-wider font-semibold text-[#C48B81] block">
                             {r.type}
                           </span>
-                          <p className="text-[#2B2826] font-medium">{r.title}</p>
-                          <p className="text-[11px] text-[#7D6F6B] font-light">Lector: {r.reader}</p>
+                          <p className="text-[#4E3841] font-medium">{r.title}</p>
+                          <p className="text-[11px] text-[#8C767E] font-light">Lector: {r.reader}</p>
                         </div>
                         <button
                           type="button"
@@ -904,7 +904,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                               religiousReadingsList: relReadings.filter(x => x.id !== r.id)
                             }))
                           }
-                          className="text-[#7D6F6B]/50 hover:text-rose-600 cursor-pointer focus:outline-none"
+                          className="text-[#8C767E]/50 hover:text-rose-600 cursor-pointer focus:outline-none"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -918,7 +918,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                     <select
                       value={relReadingDraft.type}
                       onChange={e => setRelReadingDraft({ ...relReadingDraft, type: e.target.value })}
-                      className="px-3 py-2 rounded-full bg-white border border-[#EFE8E1] text-xs focus:outline-none focus:border-[#C48B81]"
+                      className="px-3 py-2 rounded-full bg-white border border-[#ECE2E4] text-xs focus:outline-none focus:border-[#C48B81]"
                     >
                       {READING_TYPES.map(rt => (
                         <option key={rt} value={rt}>
@@ -931,7 +931,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                       placeholder="Lector (ej. Hermana)"
                       value={relReadingDraft.reader}
                       onChange={e => setRelReadingDraft({ ...relReadingDraft, reader: e.target.value })}
-                      className="px-3 py-2 rounded-full bg-white border border-[#EFE8E1] text-xs focus:outline-none focus:border-[#C48B81]"
+                      className="px-3 py-2 rounded-full bg-white border border-[#ECE2E4] text-xs focus:outline-none focus:border-[#C48B81]"
                     />
                   </div>
                   <div className="flex gap-2">
@@ -941,11 +941,11 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                       placeholder="Cita o título (ej. 1 Corintios 13)"
                       value={relReadingDraft.title}
                       onChange={e => setRelReadingDraft({ ...relReadingDraft, title: e.target.value })}
-                      className="flex-1 px-3.5 py-2 rounded-full bg-white border border-[#EFE8E1] text-xs focus:outline-none focus:border-[#C48B81]"
+                      className="flex-1 px-3.5 py-2 rounded-full bg-white border border-[#ECE2E4] text-xs focus:outline-none focus:border-[#C48B81]"
                     />
                     <button
                       type="submit"
-                      className="px-3.5 py-2 rounded-full bg-[#2B2826] text-white text-xs font-medium cursor-pointer focus:outline-none"
+                      className="px-3.5 py-2 rounded-full bg-[#8F606A] text-white text-xs font-medium cursor-pointer focus:outline-none"
                     >
                       + Lectura
                     </button>
@@ -954,9 +954,9 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
               </div>
 
               {/* Requisitos Eclesiásticos */}
-              <div className="bg-[#FAF8F5]/70 rounded-2xl p-4 border border-[#EFE8E1] space-y-3">
+              <div className="bg-[#FAF7F6]/70 rounded-2xl p-4 border border-[#ECE2E4] space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#7D6F6B]">
+                  <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E]">
                     Requisitos Eclesiásticos
                   </span>
                   <span className="text-[11px] font-medium text-[#577355] bg-[#E5EDE6] px-2.5 py-0.5 rounded-full">
@@ -969,7 +969,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                     <div
                       key={req.id}
                       onClick={() => handleToggleRelReq(req.id)}
-                      className="flex items-start justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-[#EFE8E1]/70 cursor-pointer group"
+                      className="flex items-start justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-[#ECE2E4]/70 cursor-pointer group"
                     >
                       <div className="flex items-start gap-2.5 min-w-0">
                         <span
@@ -983,7 +983,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                         </span>
                         <span
                           className={`text-xs leading-snug ${
-                            req.completed ? 'line-through text-[#7D6F6B]' : 'text-[#2B2826]'
+                            req.completed ? 'line-through text-[#8C767E]' : 'text-[#4E3841]'
                           }`}
                         >
                           {req.title}
@@ -995,7 +995,7 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                           e.stopPropagation();
                           handleRemoveRelReq(req.id);
                         }}
-                        className="text-[#7D6F6B]/40 hover:text-rose-600 opacity-0 group-hover:opacity-100 transition cursor-pointer focus:outline-none"
+                        className="text-[#8C767E]/40 hover:text-rose-600 opacity-0 group-hover:opacity-100 transition cursor-pointer focus:outline-none"
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
@@ -1009,11 +1009,11 @@ export const CeremoniesSection: React.FC<CeremoniesSectionProps> = ({
                     placeholder="Agregar otro requisito..."
                     value={newRelReq}
                     onChange={e => setNewRelReq(e.target.value)}
-                    className="flex-1 px-3.5 py-2 rounded-full bg-white border border-[#EFE8E1] text-xs focus:outline-none focus:border-[#C48B81]"
+                    className="flex-1 px-3.5 py-2 rounded-full bg-white border border-[#ECE2E4] text-xs focus:outline-none focus:border-[#C48B81]"
                   />
                   <button
                     type="submit"
-                    className="px-3.5 py-2 rounded-full bg-white border border-[#EFE8E1] hover:border-[#C48B81] text-xs text-[#2B2826] cursor-pointer focus:outline-none"
+                    className="px-3.5 py-2 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] text-xs text-[#4E3841] cursor-pointer focus:outline-none"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>

@@ -118,20 +118,20 @@ export const VlbCoordinationModal: React.FC<VlbCoordinationModalProps> = ({
               key={pkg.id}
               className={`rounded-3xl p-5 border flex flex-col justify-between space-y-4 ${
                 pkg.dark
-                  ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                  : 'bg-[#FAF8F5] text-[#2B2826] border-[#EFE8E1]'
+                  ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                  : 'bg-[#FAF7F6] text-[#4E3841] border-[#ECE2E4]'
               }`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className={`font-editorial text-2xl ${pkg.dark ? 'text-white' : 'text-[#2B2826]'}`}>
+                  <h4 className={`font-editorial text-2xl ${pkg.dark ? 'text-white' : 'text-[#4E3841]'}`}>
                     {pkg.name}
                   </h4>
                   <span
                     className={`text-[10px] uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full border whitespace-nowrap ${
                       pkg.dark
                         ? 'bg-[#C48B81]/20 text-[#E5B7AE] border-[#C48B81]/30'
-                        : 'bg-white text-[#A86B60] border-[#EFE8E1]'
+                        : 'bg-white text-[#A86B60] border-[#ECE2E4]'
                     }`}
                   >
                     {pkg.tag}
@@ -141,7 +141,7 @@ export const VlbCoordinationModal: React.FC<VlbCoordinationModalProps> = ({
                 <div>
                   <span
                     className={`text-[10px] uppercase tracking-[0.16em] font-semibold block mb-1.5 ${
-                      pkg.dark ? 'text-[#C48B81]' : 'text-[#7D6F6B]'
+                      pkg.dark ? 'text-[#C48B81]' : 'text-[#8C767E]'
                     }`}
                   >
                     Previo a tu Gran Día
@@ -159,7 +159,7 @@ export const VlbCoordinationModal: React.FC<VlbCoordinationModalProps> = ({
                 <div>
                   <span
                     className={`text-[10px] uppercase tracking-[0.16em] font-semibold block mb-1.5 ${
-                      pkg.dark ? 'text-[#C48B81]' : 'text-[#7D6F6B]'
+                      pkg.dark ? 'text-[#C48B81]' : 'text-[#8C767E]'
                     }`}
                   >
                     El Gran Día
@@ -181,8 +181,8 @@ export const VlbCoordinationModal: React.FC<VlbCoordinationModalProps> = ({
                 rel="noreferrer"
                 className={`w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full text-xs font-medium transition ${
                   pkg.dark
-                    ? 'bg-[#C48B81] hover:bg-[#2B2826] text-white'
-                    : 'bg-white hover:bg-[#EFE8E1] text-[#2B2826] border border-[#EFE8E1]'
+                    ? 'bg-[#C48B81] hover:bg-[#8F606A] text-white'
+                    : 'bg-white hover:bg-[#F2E8EA] text-[#4E3841] border border-[#ECE2E4]'
                 }`}
               >
                 <MessageSquare className="w-3.5 h-3.5" />
@@ -192,7 +192,7 @@ export const VlbCoordinationModal: React.FC<VlbCoordinationModalProps> = ({
           ))}
         </div>
 
-        <div className="flex items-center justify-center gap-2 text-[11px] text-[#7D6F6B] pt-1 font-light">
+        <div className="flex items-center justify-center gap-2 text-[11px] text-[#8C767E] pt-1 font-light">
           <Sparkles className="w-3.5 h-3.5 text-[#C48B81]" />
           <span>Al contratar tu coordinación, se desbloquea automáticamente tu agenda de Reuniones en Lazo.</span>
         </div>

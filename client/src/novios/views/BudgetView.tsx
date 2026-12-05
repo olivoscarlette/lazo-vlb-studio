@@ -26,7 +26,7 @@ const getLocationBadgeClass = (loc: string) => {
   if (upper === 'CIVIL') return 'bg-[#F7EDEB] text-[#A86B60] border border-[#ECD9D5]';
   if (upper === 'IGLESIA') return 'bg-[#FAF3E8] text-[#7C5824] border border-[#E8D7B8]';
   if (upper === 'OTRO') return 'bg-[#F3EFEA] text-[#6B615A] border border-[#E6DFD6]';
-  return 'bg-[#FAF8F5] text-[#5A524C] border border-[#EFE8E1]';
+  return 'bg-[#FAF7F6] text-[#5A524C] border border-[#ECE2E4]';
 };
 
 export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMode = false }) => {
@@ -141,16 +141,16 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
           <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#8A7E72]">
             Modo Día de la Boda · Operación en Vivo
           </span>
-          <h2 className="font-editorial text-3xl sm:text-4xl text-[#2B2826] mt-1">
+          <h2 className="font-editorial text-3xl sm:text-4xl text-[#4E3841] mt-1">
             Proveedores del Día
           </h2>
-          <p className="text-xs sm:text-sm text-[#7D6F6B] mt-1.5 font-light">
+          <p className="text-xs sm:text-sm text-[#8C767E] mt-1.5 font-light">
             Directorio rápido de contacto — llamar o escribir por WhatsApp en 1 toque, sin montos ni finanzas.
           </p>
         </div>
 
         {/* Buscador y filtro por etapa */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-[#EFE8E1] shadow-2xs">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-[#ECE2E4] shadow-2xs">
           <div className="relative flex-1 w-full lg:max-w-md">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8A7E72]" />
             <input
@@ -158,14 +158,14 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               placeholder="Buscar proveedor, servicio o nota..."
               value={dayVendorSearch}
               onChange={e => setDayVendorSearch(e.target.value)}
-              className="w-full pl-9 pr-9 py-2 text-sm sm:text-xs border border-[#EFE8E1] rounded-full bg-[#FAF8F5]/60 focus:bg-white text-[#2B2826] placeholder:text-[#8A7E72]/70 focus:outline-none focus:border-[#C48B81] transition"
+              className="w-full pl-9 pr-9 py-2 text-sm sm:text-xs border border-[#ECE2E4] rounded-full bg-[#FAF7F6]/60 focus:bg-white text-[#4E3841] placeholder:text-[#8A7E72]/70 focus:outline-none focus:border-[#C48B81] transition"
             />
             {dayVendorSearch && (
               <button
                 type="button"
                 onClick={() => setDayVendorSearch('')}
                 aria-label="Limpiar búsqueda"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#8A7E72] hover:text-[#2B2826] hover:bg-[#EFE8E1]/70 transition cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#8A7E72] hover:text-[#4E3841] hover:bg-[#F2E8EA]/70 transition cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -180,8 +180,8 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 onClick={() => setVendorLocationFilter(loc)}
                 className={`px-3 py-1.5 rounded-full text-[11px] font-medium transition cursor-pointer ${
                   vendorLocationFilter === loc
-                    ? 'bg-[#2B2826] text-white'
-                    : 'bg-[#FAF8F5] text-[#6E605C] hover:text-[#2B2826] border border-[#EFE8E1]'
+                    ? 'bg-[#8F606A] text-white'
+                    : 'bg-[#FAF7F6] text-[#6E605C] hover:text-[#4E3841] border border-[#ECE2E4]'
                 }`}
               >
                 {loc === 'TODAS' ? `Todos (${vendors.length})` : loc}
@@ -191,7 +191,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
         </div>
 
         {filteredDayVendors.length === 0 ? (
-          <div className="bg-white rounded-3xl p-10 border border-[#EFE8E1] text-center text-xs text-[#7D6F6B]">
+          <div className="bg-white rounded-3xl p-10 border border-[#ECE2E4] text-center text-xs text-[#8C767E]">
             No hay proveedores registrados en este filtro.
           </div>
         ) : (
@@ -203,7 +203,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               return (
                 <div
                   key={v.id}
-                  className="bg-white rounded-3xl p-5 border border-[#EFE8E1] shadow-2xs flex flex-col justify-between gap-4"
+                  className="bg-white rounded-3xl p-5 border border-[#ECE2E4] shadow-2xs flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
@@ -223,11 +223,11 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                     </div>
 
                     <div>
-                      <h3 className="font-editorial text-xl text-[#2B2826] leading-snug">
+                      <h3 className="font-editorial text-xl text-[#4E3841] leading-snug">
                         {v.name}
                       </h3>
                       {v.phone && (
-                        <p className="text-xs font-mono text-[#7D6F6B] mt-0.5">{v.phone}</p>
+                        <p className="text-xs font-mono text-[#8C767E] mt-0.5">{v.phone}</p>
                       )}
                     </div>
 
@@ -250,7 +250,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                       <>
                         <a
                           href={`tel:${telPhone}`}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border border-[#EFE8E1] text-xs font-medium transition"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium transition"
                         >
                           <Phone className="w-3.5 h-3.5 text-[#C48B81]" />
                           <span>Llamar</span>
@@ -537,7 +537,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
           <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C48B81]">
             Control Financiero
           </span>
-          <h2 className="font-editorial text-3xl sm:text-4xl text-[#2B2826] mt-1">
+          <h2 className="font-editorial text-3xl sm:text-4xl text-[#4E3841] mt-1">
             Presupuesto
           </h2>
         </div>
@@ -545,7 +545,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowQuoteModal(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#2B2826] border border-[#EFE8E1] text-xs font-medium shadow-2xs transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium shadow-2xs transition cursor-pointer"
           >
             <Scale className="w-3.5 h-3.5 text-[#C48B81]" />
             <span>Nueva Cotización</span>
@@ -561,7 +561,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
       </div>
 
       {/* Minimalist Underlined Sub-Tabs */}
-      <div className="flex items-center gap-6 border-b border-[#EFE8E1] overflow-x-auto max-w-full no-scrollbar">
+      <div className="flex items-center gap-6 border-b border-[#ECE2E4] overflow-x-auto max-w-full no-scrollbar">
         {[
           { id: 'resumen', label: 'Resumen' },
           { id: 'comparador', label: `Cotizaciones (${quotes.length})` },
@@ -574,7 +574,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
             className={`pb-2.5 text-xs tracking-wide whitespace-nowrap border-b-2 transition cursor-pointer ${
               subTab === t.id
                 ? 'border-[#C48B81] text-[#A86B60] font-medium'
-                : 'border-transparent text-[#7D6F6B] hover:text-[#2B2826]'
+                : 'border-transparent text-[#8C767E] hover:text-[#4E3841]'
             }`}
           >
             {t.label}
@@ -611,9 +611,9 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
           <div className="space-y-5">
             {/* 3 Executive KPI Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#EFE8E1] shadow-2xs flex flex-col justify-between">
+              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#ECE2E4] shadow-2xs flex flex-col justify-between">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#7D6F6B]">
+                  <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#8C767E]">
                     Presupuesto Meta
                   </span>
                   {!editingGoal && (
@@ -623,7 +623,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                         setGoalDraft(String(profile.budgetGoal || 0));
                         setEditingGoal(true);
                       }}
-                      className="p-1 rounded-full text-[#7D6F6B] hover:text-[#C48B81] hover:bg-[#FAF8F5] transition cursor-pointer"
+                      className="p-1 rounded-full text-[#8C767E] hover:text-[#C48B81] hover:bg-[#FAF7F6] transition cursor-pointer"
                       title="Editar presupuesto meta"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
@@ -647,26 +647,26 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                       autoFocus
                       value={goalDraft}
                       onChange={e => setGoalDraft(e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-xl bg-[#FAF8F5] border border-[#C48B81] text-sm font-medium text-[#2B2826]"
+                      className="w-full px-3 py-1.5 rounded-xl bg-[#FAF7F6] border border-[#C48B81] text-sm font-medium text-[#4E3841]"
                     />
                     <button
                       type="submit"
-                      className="p-2 rounded-xl bg-[#2B2826] text-white cursor-pointer shrink-0"
+                      className="p-2 rounded-xl bg-[#8F606A] text-white cursor-pointer shrink-0"
                       title="Guardar"
                     >
                       <Check className="w-3.5 h-3.5" />
                     </button>
                   </form>
                 ) : (
-                  <div className="font-editorial text-3xl text-[#2B2826] mt-1.5">
+                  <div className="font-editorial text-3xl text-[#4E3841] mt-1.5">
                     {formatMXN(profile.budgetGoal)}
                   </div>
                 )}
 
-                <div className="mt-3.5 h-1.5 w-full bg-[#FAF8F5] rounded-full overflow-hidden">
+                <div className="mt-3.5 h-1.5 w-full bg-[#FAF7F6] rounded-full overflow-hidden">
                   <div className="h-full bg-[#C48B81] rounded-full transition-all" style={{ width: `${budgetUsedPct}%` }} />
                 </div>
-                <div className="mt-2 flex items-center justify-between text-[11px] text-[#7D6F6B] font-light">
+                <div className="mt-2 flex items-center justify-between text-[11px] text-[#8C767E] font-light">
                   <span>{budgetUsedPct}% contratado</span>
                   <span>
                     {availableBudget >= 0
@@ -676,12 +676,12 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 </div>
               </div>
 
-              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#EFE8E1] shadow-2xs flex flex-col justify-between">
+              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#ECE2E4] shadow-2xs flex flex-col justify-between">
                 <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#577355]">
                   Total Liquidado
                 </span>
                 <div className="font-editorial text-3xl text-[#455C44] mt-1.5">{formatMXN(totalPaid)}</div>
-                <div className="mt-3.5 h-1.5 w-full bg-[#FAF8F5] rounded-full overflow-hidden">
+                <div className="mt-3.5 h-1.5 w-full bg-[#FAF7F6] rounded-full overflow-hidden">
                   <div className="h-full bg-[#577355] rounded-full transition-all" style={{ width: `${paidPct}%` }} />
                 </div>
                 <div className="mt-2 flex items-center justify-between text-[11px] text-[#577355] font-light">
@@ -690,7 +690,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 </div>
               </div>
 
-              <div className="bg-[#2B2826] text-white rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
+              <div className="bg-[#8F606A] text-white rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
                 <div className="pointer-events-none absolute -top-12 -right-12 w-32 h-32 rounded-full bg-[#C48B81]/15 blur-2xl" />
                 <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#E5B7AE]">
                   Saldo Por Liquidar
@@ -715,24 +715,24 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
             {/* 2-Column Studio Financial Insights */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
               {/* Left: Category Breakdown */}
-              <div className="lg:col-span-6 bg-white rounded-3xl p-6 border border-[#EFE8E1] shadow-2xs space-y-4">
+              <div className="lg:col-span-6 bg-white rounded-3xl p-6 border border-[#ECE2E4] shadow-2xs space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
                     <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#C48B81]">
                       Inversión por Rubro
                     </span>
-                    <h3 className="font-editorial text-2xl text-[#2B2826] mt-0.5">
+                    <h3 className="font-editorial text-2xl text-[#4E3841] mt-0.5">
                       Desglose por Categoría
                     </h3>
                   </div>
-                  <span className="text-[11px] text-[#7D6F6B] font-light">
+                  <span className="text-[11px] text-[#8C767E] font-light">
                     {categoryBreakdown.length} {categoryBreakdown.length === 1 ? 'rubro' : 'rubros'}
                   </span>
                 </div>
 
                 {categoryBreakdown.length === 0 ? (
-                  <div className="py-10 text-center space-y-2 bg-[#FAF8F5] rounded-2xl border border-dashed border-[#EFE8E1]">
-                    <p className="text-xs text-[#7D6F6B]">Aún no tienes proveedores contratados.</p>
+                  <div className="py-10 text-center space-y-2 bg-[#FAF7F6] rounded-2xl border border-dashed border-[#ECE2E4]">
+                    <p className="text-xs text-[#8C767E]">Aún no tienes proveedores contratados.</p>
                     <button
                       type="button"
                       onClick={() => setShowVendorModal(true)}
@@ -750,22 +750,22 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                       return (
                         <div key={item.category} className="space-y-1.5">
                           <div className="flex items-center justify-between gap-2 text-xs">
-                            <span className="font-medium text-[#2B2826] truncate">
+                            <span className="font-medium text-[#4E3841] truncate">
                               {item.category}{' '}
-                              <span className="text-[11px] text-[#7D6F6B] font-light">({item.count})</span>
+                              <span className="text-[11px] text-[#8C767E] font-light">({item.count})</span>
                             </span>
-                            <span className="text-[#2B2826] font-medium shrink-0">
+                            <span className="text-[#4E3841] font-medium shrink-0">
                               {formatMXN(item.total)}{' '}
-                              <span className="text-[11px] text-[#7D6F6B] font-light">· {share}%</span>
+                              <span className="text-[11px] text-[#8C767E] font-light">· {share}%</span>
                             </span>
                           </div>
-                          <div className="h-2 w-full bg-[#FAF8F5] rounded-full overflow-hidden">
+                          <div className="h-2 w-full bg-[#FAF7F6] rounded-full overflow-hidden">
                             <div
                               className="h-full bg-[#C48B81] rounded-full transition-all"
                               style={{ width: `${Math.max(share, 3)}%` }}
                             />
                           </div>
-                          <div className="flex items-center justify-between text-[10px] text-[#7D6F6B] font-light">
+                          <div className="flex items-center justify-between text-[10px] text-[#8C767E] font-light">
                             <span>Pagado: {formatMXN(item.paid)} ({catPaidPct}%)</span>
                             <span>Resta: {formatMXN(Math.max(0, item.total - item.paid))}</span>
                           </div>
@@ -777,14 +777,14 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               </div>
 
               {/* Right: Pending Balances & Recent Payments */}
-              <div className="lg:col-span-6 bg-white rounded-3xl p-6 border border-[#EFE8E1] shadow-2xs flex flex-col justify-between space-y-5">
+              <div className="lg:col-span-6 bg-white rounded-3xl p-6 border border-[#ECE2E4] shadow-2xs flex flex-col justify-between space-y-5">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#C48B81]">
                         Calendario de Saldos
                       </span>
-                      <h3 className="font-editorial text-2xl text-[#2B2826] mt-0.5">
+                      <h3 className="font-editorial text-2xl text-[#4E3841] mt-0.5">
                         Próximos Pagos
                       </h3>
                     </div>
@@ -799,7 +799,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                   </div>
 
                   {pendingVendors.length === 0 ? (
-                    <div className="py-8 text-center text-xs text-[#577355] bg-[#FAF8F5] rounded-2xl">
+                    <div className="py-8 text-center text-xs text-[#577355] bg-[#FAF7F6] rounded-2xl">
                       {vendors.length === 0
                         ? 'Registra tus proveedores contratados para llevar el control de tus pagos.'
                         : '¡Excelente! No tienes saldos pendientes por liquidar.'}
@@ -813,11 +813,11 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                             key={v.id}
                             type="button"
                             onClick={() => openVendorDetail(v)}
-                            className="w-full py-3 px-2 -mx-2 rounded-xl hover:bg-[#FAF8F5] flex items-center justify-between gap-3 text-left transition cursor-pointer"
+                            className="w-full py-3 px-2 -mx-2 rounded-xl hover:bg-[#FAF7F6] flex items-center justify-between gap-3 text-left transition cursor-pointer"
                           >
                             <div className="min-w-0">
-                              <div className="text-sm font-medium text-[#2B2826] truncate">{v.name}</div>
-                              <div className="text-[11px] text-[#7D6F6B] font-light flex items-center gap-1.5 mt-0.5">
+                              <div className="text-sm font-medium text-[#4E3841] truncate">{v.name}</div>
+                              <div className="text-[11px] text-[#8C767E] font-light flex items-center gap-1.5 mt-0.5">
                                 <span>{v.category}</span>
                                 {v.nextDueDate && (
                                   <>
@@ -832,7 +832,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                             </div>
                             <div className="text-right shrink-0">
                               <div className="text-sm font-semibold text-[#A86B60]">{formatMXN(rem)}</div>
-                              <div className="text-[10px] text-[#7D6F6B]">por liquidar</div>
+                              <div className="text-[10px] text-[#8C767E]">por liquidar</div>
                             </div>
                           </button>
                         );
@@ -843,7 +843,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
 
                 {/* Recent Payments Mini Strip */}
                 {allPayments.length > 0 && (
-                  <div className="pt-4 border-t border-[#EFE8E1] space-y-2.5">
+                  <div className="pt-4 border-t border-[#ECE2E4] space-y-2.5">
                     <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] font-semibold text-[#577355]">
                       <Receipt className="w-3.5 h-3.5" />
                       <span>Últimos abonos registrados</span>
@@ -851,9 +851,9 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                     <div className="space-y-1.5">
                       {allPayments.slice(0, 3).map(p => (
                         <div key={p.id} className="flex items-center justify-between text-xs">
-                          <span className="text-[#2B2826] truncate pr-2">
+                          <span className="text-[#4E3841] truncate pr-2">
                             {p.vendorName}{' '}
-                            <span className="text-[#7D6F6B] font-light">· {p.concept}</span>
+                            <span className="text-[#8C767E] font-light">· {p.concept}</span>
                           </span>
                           <span className="font-medium text-[#455C44] shrink-0">+{formatMXN(p.amount)}</span>
                         </div>
@@ -871,12 +871,12 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
       {subTab === 'comparador' && (
         <div className="space-y-4">
           {quotes.length === 0 ? (
-            <div className="bg-white rounded-3xl p-10 text-center border border-[#EFE8E1] space-y-3">
-              <div className="w-12 h-12 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] flex items-center justify-center mx-auto text-[#C48B81]">
+            <div className="bg-white rounded-3xl p-10 text-center border border-[#ECE2E4] space-y-3">
+              <div className="w-12 h-12 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] flex items-center justify-center mx-auto text-[#C48B81]">
                 <Scale className="w-5 h-5" />
               </div>
-              <h3 className="font-editorial text-2xl text-[#2B2826]">Compara antes de firmar</h3>
-              <p className="text-xs text-[#7D6F6B] max-w-md mx-auto font-light leading-relaxed">
+              <h3 className="font-editorial text-2xl text-[#4E3841]">Compara antes de firmar</h3>
+              <p className="text-xs text-[#8C767E] max-w-md mx-auto font-light leading-relaxed">
                 Guarda hasta 3 cotizaciones por categoría (fotógrafo, banquete, flores) para ver pros, contras y precios lado a lado antes de elegir.
               </p>
               <button
@@ -890,21 +890,21 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {quotes.map(q => (
-                <div key={q.id} className="bg-white rounded-2xl p-5 border border-[#EFE8E1] shadow-2xs flex flex-col justify-between space-y-4">
+                <div key={q.id} className="bg-white rounded-2xl p-5 border border-[#ECE2E4] shadow-2xs flex flex-col justify-between space-y-4">
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF8F5] text-[#7D6F6B] border border-[#EFE8E1]">
+                      <span className="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF7F6] text-[#8C767E] border border-[#ECE2E4]">
                         {q.category}
                       </span>
                       <button
                         onClick={() => updateWedding(prev => ({ ...prev, quotes: prev.quotes.filter(x => x.id !== q.id) }))}
-                        className="text-[#7D6F6B]/50 hover:text-rose-600 p-1 cursor-pointer"
+                        className="text-[#8C767E]/50 hover:text-rose-600 p-1 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
                     <div>
-                      <h4 className="font-editorial text-xl text-[#2B2826]">{q.vendorName}</h4>
+                      <h4 className="font-editorial text-xl text-[#4E3841]">{q.vendorName}</h4>
                       <div className="font-editorial text-2xl text-[#C48B81] mt-0.5">{formatMXN(q.price)}</div>
                     </div>
                     {q.includes && (
@@ -924,7 +924,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
 
                   <button
                     onClick={() => handleHireQuote(q)}
-                    className="w-full py-2.5 rounded-full bg-[#2B2826] hover:bg-[#181514] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
+                    className="w-full py-2.5 rounded-full bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
                   >
                     <Check className="w-3.5 h-3.5 text-[#C48B81]" />
                     <span>Elegir y pasar a Contratados</span>
@@ -940,12 +940,12 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
       {subTab === 'proveedores' && (
         <div className="space-y-6">
           {vendors.length === 0 ? (
-            <div className="bg-white rounded-3xl p-10 text-center border border-[#EFE8E1] space-y-3">
-              <div className="w-12 h-12 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] flex items-center justify-center mx-auto text-[#C48B81]">
+            <div className="bg-white rounded-3xl p-10 text-center border border-[#ECE2E4] space-y-3">
+              <div className="w-12 h-12 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] flex items-center justify-center mx-auto text-[#C48B81]">
                 <Sparkles className="w-5 h-5" />
               </div>
-              <h3 className="font-editorial text-2xl text-[#2B2826]">Tu equipo de ensueño comienza aquí</h3>
-              <p className="text-xs text-[#7D6F6B] max-w-md mx-auto font-light">
+              <h3 className="font-editorial text-2xl text-[#4E3841]">Tu equipo de ensueño comienza aquí</h3>
+              <p className="text-xs text-[#8C767E] max-w-md mx-auto font-light">
                 Agrega a tus proveedores confirmados para llevar tus anticipos, saldos y fechas límite en orden.
               </p>
               <button
@@ -979,24 +979,24 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                         onClick={() => setVendorLocationFilter(loc)}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium transition cursor-pointer border ${
                           active
-                            ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                            : 'bg-white text-[#7D6F6B] border-[#EFE8E1] hover:text-[#2B2826]'
+                            ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                            : 'bg-white text-[#8C767E] border-[#ECE2E4] hover:text-[#4E3841]'
                         }`}
                       >
                         <span>{loc === 'TODAS' ? 'Todas' : loc.charAt(0) + loc.slice(1).toLowerCase()}</span>
-                        <span className={`text-[10px] ${active ? 'text-[#C48B81]' : 'text-[#7D6F6B]/70'}`}>{count}</span>
+                        <span className={`text-[10px] ${active ? 'text-[#C48B81]' : 'text-[#8C767E]/70'}`}>{count}</span>
                       </button>
                     );
                   })}
                 </div>
-                <div className="inline-flex items-center bg-white border border-[#EFE8E1] rounded-full p-1 shadow-2xs">
+                <div className="inline-flex items-center bg-white border border-[#ECE2E4] rounded-full p-1 shadow-2xs">
                   <button
                     type="button"
                     onClick={() => handleSetVendorsView('cards')}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
                       vendorsViewMode === 'cards'
-                        ? 'bg-[#2B2826] text-white shadow-2xs'
-                        : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                        ? 'bg-[#8F606A] text-white shadow-2xs'
+                        : 'text-[#8C767E] hover:text-[#4E3841]'
                     }`}
                   >
                     <LayoutGrid className="w-3.5 h-3.5" />
@@ -1007,8 +1007,8 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                     onClick={() => handleSetVendorsView('list')}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
                       vendorsViewMode === 'list'
-                        ? 'bg-[#2B2826] text-white shadow-2xs'
-                        : 'text-[#7D6F6B] hover:text-[#2B2826]'
+                        ? 'bg-[#8F606A] text-white shadow-2xs'
+                        : 'text-[#8C767E] hover:text-[#4E3841]'
                     }`}
                   >
                     <List className="w-3.5 h-3.5" />
@@ -1018,7 +1018,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               </div>
 
               {visibleVendors.length === 0 ? (
-                <div className="bg-white rounded-3xl p-8 text-center border border-[#EFE8E1] text-xs text-[#7D6F6B]">
+                <div className="bg-white rounded-3xl p-8 text-center border border-[#ECE2E4] text-xs text-[#8C767E]">
                   No hay proveedores asignados a esta etapa todavía.
                 </div>
               ) : vendorsViewMode === 'cards' ? (
@@ -1030,14 +1030,14 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                     <div
                       key={v.id}
                       onClick={() => openVendorDetail(v, false)}
-                      className="bg-white rounded-2xl p-5 border border-[#EFE8E1] hover:border-[#C48B81]/70 shadow-2xs space-y-3.5 transition cursor-pointer group"
+                      className="bg-white rounded-2xl p-5 border border-[#ECE2E4] hover:border-[#C48B81]/70 shadow-2xs space-y-3.5 transition cursor-pointer group"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <span className="text-[10px] uppercase tracking-wider text-[#7D6F6B] font-semibold">
+                          <span className="text-[10px] uppercase tracking-wider text-[#8C767E] font-semibold">
                             {v.category}
                           </span>
-                          <h4 className="font-editorial text-xl text-[#2B2826] group-hover:text-[#A86B60] transition-colors">
+                          <h4 className="font-editorial text-xl text-[#4E3841] group-hover:text-[#A86B60] transition-colors">
                             {v.name}
                           </h4>
                           <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
@@ -1074,7 +1074,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                           )}
                           <button
                             onClick={() => openVendorDetail(v, false)}
-                            className="p-2 rounded-full text-[#7D6F6B] hover:text-[#2B2826] hover:bg-[#FAF8F5] transition cursor-pointer"
+                            className="p-2 rounded-full text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF7F6] transition cursor-pointer"
                             title="Ver detalle y editar"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
@@ -1085,7 +1085,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                                 updateWedding(prev => ({ ...prev, vendors: prev.vendors.filter(x => x.id !== v.id) }));
                               }
                             }}
-                            className="p-2 rounded-full text-[#7D6F6B]/50 hover:text-rose-600 cursor-pointer"
+                            className="p-2 rounded-full text-[#8C767E]/50 hover:text-rose-600 cursor-pointer"
                             title="Eliminar proveedor"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1093,14 +1093,14 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                         </div>
                       </div>
 
-                      <div className="h-1.5 w-full bg-[#FAF8F5] rounded-full overflow-hidden">
+                      <div className="h-1.5 w-full bg-[#FAF7F6] rounded-full overflow-hidden">
                         <div className="h-full bg-[#577355] rounded-full transition-all" style={{ width: `${pct}%` }} />
                       </div>
 
-                      <div className="grid grid-cols-3 gap-2 text-xs bg-[#FAF8F5] p-3 rounded-xl">
+                      <div className="grid grid-cols-3 gap-2 text-xs bg-[#FAF7F6] p-3 rounded-xl">
                         <div>
-                          <span className="text-[10px] text-[#7D6F6B] block">Total</span>
-                          <strong className="text-[#2B2826]">{formatMXN(v.totalCost)}</strong>
+                          <span className="text-[10px] text-[#8C767E] block">Total</span>
+                          <strong className="text-[#4E3841]">{formatMXN(v.totalCost)}</strong>
                         </div>
                         <div>
                           <span className="text-[10px] text-[#577355] block">Pagado</span>
@@ -1113,7 +1113,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                       </div>
 
                       <div className="flex items-center justify-between pt-1">
-                        <span className="text-[11px] text-[#7D6F6B] font-light">
+                        <span className="text-[11px] text-[#8C767E] font-light">
                           {v.nextDueDate ? `Próximo pago: ${formatShortDate(v.nextDueDate)}` : 'Sin fecha límite'}
                         </span>
                         <button
@@ -1121,7 +1121,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                             e.stopPropagation();
                             openVendorDetail(v, true);
                           }}
-                          className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border border-[#EFE8E1] text-xs font-medium cursor-pointer transition"
+                          className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium cursor-pointer transition"
                         >
                           <Wallet className="w-3 h-3 text-[#577355]" />
                           <span>+ Abonar</span>
@@ -1133,11 +1133,11 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               </div>
               ) : (
               /* Vista Lista (Tabla compacta sin recorte horizontal) */
-              <div className="bg-white rounded-3xl border border-[#EFE8E1] shadow-2xs overflow-hidden">
+              <div className="bg-white rounded-3xl border border-[#ECE2E4] shadow-2xs overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-[#EFE8E1] bg-[#FAF8F5]/70 text-[10px] uppercase tracking-[0.14em] text-[#7D6F6B] font-semibold">
+                      <tr className="border-b border-[#ECE2E4] bg-[#FAF7F6]/70 text-[10px] uppercase tracking-[0.14em] text-[#8C767E] font-semibold">
                         <th className="py-3 pl-5 pr-2.5">Proveedor</th>
                         <th className="py-3 px-2.5">Participa en</th>
                         <th className="py-3 px-2.5 text-right">Total</th>
@@ -1154,14 +1154,14 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                           <tr
                             key={v.id}
                             onClick={() => openVendorDetail(v, false)}
-                            className="hover:bg-[#FAF8F5]/75 transition cursor-pointer group"
+                            className="hover:bg-[#FAF7F6]/75 transition cursor-pointer group"
                           >
                             <td className="py-3 pl-5 pr-2.5 min-w-[200px]">
-                              <div className="font-editorial text-base text-[#2B2826] group-hover:text-[#A86B60] transition-colors leading-snug">
+                              <div className="font-editorial text-base text-[#4E3841] group-hover:text-[#A86B60] transition-colors leading-snug">
                                 {v.name}
                               </div>
                               <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
-                                <span className="text-[10px] uppercase tracking-wider text-[#7D6F6B] font-medium">
+                                <span className="text-[10px] uppercase tracking-wider text-[#8C767E] font-medium">
                                   {v.category}
                                 </span>
                                 {isInternalTeam && v.teamResponsible && (
@@ -1187,12 +1187,12 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                                 ))}
                               </div>
                             </td>
-                            <td className="py-3 px-2.5 text-right font-medium text-[#2B2826] whitespace-nowrap">
+                            <td className="py-3 px-2.5 text-right font-medium text-[#4E3841] whitespace-nowrap">
                               {formatMXN(v.totalCost)}
                             </td>
                             <td className="py-3 px-2.5 text-right whitespace-nowrap">
                               <div className="font-medium text-[#455C44]">{formatMXN(v.paidAmount)}</div>
-                              <div className="mt-1 h-1 w-12 ml-auto bg-[#FAF8F5] rounded-full overflow-hidden">
+                              <div className="mt-1 h-1 w-12 ml-auto bg-[#FAF7F6] rounded-full overflow-hidden">
                                 <div className="h-full bg-[#577355] rounded-full" style={{ width: `${pct}%` }} />
                               </div>
                             </td>
@@ -1207,7 +1207,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                                 )}
                               </div>
                               {v.nextDueDate && (
-                                <div className="text-[10px] text-[#7D6F6B] font-light mt-0.5">
+                                <div className="text-[10px] text-[#8C767E] font-light mt-0.5">
                                   {formatShortDate(v.nextDueDate)}
                                 </div>
                               )}
@@ -1217,7 +1217,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                                 <button
                                   type="button"
                                   onClick={() => openVendorDetail(v, true)}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border border-[#EFE8E1] text-[11px] font-medium cursor-pointer transition"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#4E3841] border border-[#ECE2E4] text-[11px] font-medium cursor-pointer transition"
                                 >
                                   <Wallet className="w-3 h-3 text-[#577355]" />
                                   <span>Abonar</span>
@@ -1236,7 +1236,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                                 <button
                                   type="button"
                                   onClick={() => openVendorDetail(v, false)}
-                                  className="p-1.5 rounded-full text-[#7D6F6B] hover:text-[#2B2826] hover:bg-[#FAF8F5] transition cursor-pointer"
+                                  className="p-1.5 rounded-full text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF7F6] transition cursor-pointer"
                                   title="Ver detalle y editar"
                                 >
                                   <Edit3 className="w-3.5 h-3.5" />
@@ -1248,7 +1248,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                                       updateWedding(prev => ({ ...prev, vendors: prev.vendors.filter(x => x.id !== v.id) }));
                                     }
                                   }}
-                                  className="p-1.5 rounded-full text-[#7D6F6B]/50 hover:text-rose-600 cursor-pointer"
+                                  className="p-1.5 rounded-full text-[#8C767E]/50 hover:text-rose-600 cursor-pointer"
                                   title="Eliminar proveedor"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -1268,23 +1268,23 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               })()}
 
               {/* Historial Global de Pagos */}
-              <div className="bg-white rounded-3xl p-6 border border-[#EFE8E1] shadow-2xs space-y-4">
+              <div className="bg-white rounded-3xl p-6 border border-[#ECE2E4] shadow-2xs space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#7D6F6B]">
+                    <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#8C767E]">
                       Bitácora de Liquidación
                     </span>
-                    <h3 className="font-editorial text-2xl text-[#2B2826] mt-0.5">
+                    <h3 className="font-editorial text-2xl text-[#4E3841] mt-0.5">
                       Historial de Pagos
                     </h3>
                   </div>
-                  <span className="text-xs text-[#7D6F6B] font-light">
+                  <span className="text-xs text-[#8C767E] font-light">
                     {allPayments.length} {allPayments.length === 1 ? 'pago' : 'pagos'}
                   </span>
                 </div>
 
                 {allPayments.length === 0 ? (
-                  <p className="text-xs text-[#7D6F6B] text-center py-6 font-light bg-[#FAF8F5] rounded-2xl">
+                  <p className="text-xs text-[#8C767E] text-center py-6 font-light bg-[#FAF7F6] rounded-2xl">
                     Aún no has registrado pagos. Haz clic en <strong>+ Abonar</strong> en cualquier proveedor para llevar tu historial.
                   </p>
                 ) : (
@@ -1296,17 +1296,17 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                           const target = vendors.find(v => v.id === p.vendorId);
                           if (target) openVendorDetail(target, false);
                         }}
-                        className="py-3 flex items-center justify-between gap-3 hover:bg-[#FAF8F5]/60 px-2 rounded-xl transition cursor-pointer"
+                        className="py-3 flex items-center justify-between gap-3 hover:bg-[#FAF7F6]/60 px-2 rounded-xl transition cursor-pointer"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="w-8 h-8 rounded-full bg-[#E5EDE6] text-[#384C3A] flex items-center justify-center shrink-0">
                             <Receipt className="w-3.5 h-3.5" />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-sm font-medium text-[#2B2826] truncate">
-                              {p.vendorName} <span className="text-[#7D6F6B] font-light">· {p.concept}</span>
+                            <p className="text-sm font-medium text-[#4E3841] truncate">
+                              {p.vendorName} <span className="text-[#8C767E] font-light">· {p.concept}</span>
                             </p>
-                            <p className="text-[11px] text-[#7D6F6B] font-light">
+                            <p className="text-[11px] text-[#8C767E] font-light">
                               {p.date ? formatShortDate(p.date) : 'Sin fecha'} · {p.method}
                             </p>
                           </div>
@@ -1326,11 +1326,11 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
 
       {/* SUB-TAB 4: CONTRATOS Y COMPROBANTES */}
       {subTab === 'archivos' && (
-        <div className="bg-white rounded-3xl p-6 border border-[#EFE8E1] shadow-2xs space-y-4">
+        <div className="bg-white rounded-3xl p-6 border border-[#ECE2E4] shadow-2xs space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h3 className="font-editorial text-2xl text-[#2B2826]">Contratos & Comprobantes</h3>
-              <p className="text-xs text-[#7D6F6B] font-light">Guarda tus contratos y recibos de pago en orden.</p>
+              <h3 className="font-editorial text-2xl text-[#4E3841]">Contratos & Comprobantes</h3>
+              <p className="text-xs text-[#8C767E] font-light">Guarda tus contratos y recibos de pago en orden.</p>
             </div>
             <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium cursor-pointer shrink-0 transition">
               <Upload className="w-3.5 h-3.5" />
@@ -1340,7 +1340,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
           </div>
 
           {files.length === 0 ? (
-            <p className="text-xs text-[#7D6F6B] text-center py-8 font-light">
+            <p className="text-xs text-[#8C767E] text-center py-8 font-light">
               Aún no has guardado contratos o comprobantes.
             </p>
           ) : (
@@ -1349,22 +1349,22 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 <div
                   key={f.id}
                   onClick={() => setPreviewFile(f)}
-                  className="py-3 px-2 flex items-center justify-between gap-3 hover:bg-[#FAF8F5]/70 rounded-xl transition cursor-pointer group"
+                  className="py-3 px-2 flex items-center justify-between gap-3 hover:bg-[#FAF7F6]/70 rounded-xl transition cursor-pointer group"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <FileCheck className="w-4 h-4 text-[#C48B81] shrink-0" />
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-[#2B2826] group-hover:text-[#A86B60] transition truncate">
+                      <p className="text-sm font-medium text-[#4E3841] group-hover:text-[#A86B60] transition truncate">
                         {f.name}
                       </p>
-                      <p className="text-[11px] text-[#7D6F6B] font-light">{f.category} · {f.date}</p>
+                      <p className="text-[11px] text-[#8C767E] font-light">{f.category} · {f.date}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-1 shrink-0" onClick={e => e.stopPropagation()}>
                     <button
                       type="button"
                       onClick={() => setPreviewFile(f)}
-                      className="p-1.5 rounded-full text-[#7D6F6B] hover:text-[#2B2826] hover:bg-white transition cursor-pointer"
+                      className="p-1.5 rounded-full text-[#8C767E] hover:text-[#4E3841] hover:bg-white transition cursor-pointer"
                       title="Ver vista previa"
                     >
                       <Eye className="w-3.5 h-3.5" />
@@ -1372,7 +1372,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                     <button
                       type="button"
                       onClick={() => updateWedding(prev => ({ ...prev, files: prev.files.filter(x => x.id !== f.id) }))}
-                      className="p-1.5 rounded-full text-[#7D6F6B]/50 hover:text-rose-600 cursor-pointer"
+                      className="p-1.5 rounded-full text-[#8C767E]/50 hover:text-rose-600 cursor-pointer"
                       title="Eliminar archivo"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -1397,7 +1397,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
           <div className="space-y-4">
             {previewFile.dataUrl ? (
               previewFile.mimeType?.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif)$/i.test(previewFile.name) ? (
-                <div className="bg-[#FAF8F5] rounded-2xl border border-[#EFE8E1] p-3 flex items-center justify-center max-h-[65vh] overflow-auto">
+                <div className="bg-[#FAF7F6] rounded-2xl border border-[#ECE2E4] p-3 flex items-center justify-center max-h-[65vh] overflow-auto">
                   <img
                     src={previewFile.dataUrl}
                     alt={previewFile.name}
@@ -1405,7 +1405,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                   />
                 </div>
               ) : previewFile.mimeType === 'application/pdf' || /\.pdf$/i.test(previewFile.name) ? (
-                <div className="bg-[#FAF8F5] rounded-2xl border border-[#EFE8E1] overflow-hidden h-[65vh]">
+                <div className="bg-[#FAF7F6] rounded-2xl border border-[#ECE2E4] overflow-hidden h-[65vh]">
                   <iframe
                     src={previewFile.dataUrl}
                     title={previewFile.name}
@@ -1413,17 +1413,17 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                   />
                 </div>
               ) : (
-                <div className="bg-[#FAF8F5] rounded-2xl border border-[#EFE8E1] p-10 text-center space-y-2">
+                <div className="bg-[#FAF7F6] rounded-2xl border border-[#ECE2E4] p-10 text-center space-y-2">
                   <FileCheck className="w-8 h-8 text-[#C48B81] mx-auto" />
-                  <p className="text-sm text-[#2B2826] font-medium">Vista previa no disponible para este formato</p>
-                  <p className="text-xs text-[#7D6F6B] font-light">Puedes descargarlo directamente para abrirlo en tu dispositivo.</p>
+                  <p className="text-sm text-[#4E3841] font-medium">Vista previa no disponible para este formato</p>
+                  <p className="text-xs text-[#8C767E] font-light">Puedes descargarlo directamente para abrirlo en tu dispositivo.</p>
                 </div>
               )
             ) : (
-              <div className="bg-[#FAF8F5] rounded-2xl border border-[#EFE8E1] p-10 text-center space-y-2">
+              <div className="bg-[#FAF7F6] rounded-2xl border border-[#ECE2E4] p-10 text-center space-y-2">
                 <FileCheck className="w-8 h-8 text-[#C48B81] mx-auto" />
-                <p className="text-sm text-[#2B2826] font-medium">Archivo de referencia sin vista previa cargada</p>
-                <p className="text-xs text-[#7D6F6B] font-light max-w-sm mx-auto">
+                <p className="text-sm text-[#4E3841] font-medium">Archivo de referencia sin vista previa cargada</p>
+                <p className="text-xs text-[#8C767E] font-light max-w-sm mx-auto">
                   Sube un archivo nuevo (imagen o PDF) desde el botón <strong>Subir</strong> para verlo en vista previa completa aquí.
                 </p>
               </div>
@@ -1433,7 +1433,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               <button
                 type="button"
                 onClick={() => setPreviewFile(null)}
-                className="px-4 py-2 text-xs text-[#7D6F6B] hover:text-[#2B2826] cursor-pointer"
+                className="px-4 py-2 text-xs text-[#8C767E] hover:text-[#4E3841] cursor-pointer"
               >
                 Cerrar
               </button>
@@ -1441,7 +1441,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 <a
                   href={previewFile.dataUrl}
                   download={previewFile.name}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#2B2826] hover:bg-[#181514] text-white text-xs font-medium transition"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium transition"
                 >
                   <Download className="w-3.5 h-3.5 text-[#C48B81]" />
                   <span>Descargar</span>
@@ -1470,22 +1470,22 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               /* Modo Edición del Proveedor */
               <form onSubmit={handleSaveVendorEdit} className="space-y-3">
                 <div>
-                  <label className="text-[11px] text-[#7D6F6B] block mb-1">Nombre del proveedor *</label>
+                  <label className="text-[11px] text-[#8C767E] block mb-1">Nombre del proveedor *</label>
                   <input
                     type="text"
                     required
                     value={editVendorDraft.name}
                     onChange={e => setEditVendorDraft({ ...editVendorDraft, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] text-[#7D6F6B] block mb-1">Categoría</label>
+                    <label className="text-[11px] text-[#8C767E] block mb-1">Categoría</label>
                     <select
                       value={editVendorDraft.category}
                       onChange={e => setEditVendorDraft({ ...editVendorDraft, category: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
                     >
                       {VENDOR_CATEGORIES.map(c => (
                         <option key={c}>{c}</option>
@@ -1493,38 +1493,38 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] text-[#7D6F6B] block mb-1">WhatsApp</label>
+                    <label className="text-[11px] text-[#8C767E] block mb-1">WhatsApp</label>
                     <input
                       type="tel"
                       value={editVendorDraft.phone}
                       onChange={e => setEditVendorDraft({ ...editVendorDraft, phone: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
                     />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] text-[#7D6F6B] block mb-1">Costo Total (MXN)</label>
+                    <label className="text-[11px] text-[#8C767E] block mb-1">Costo Total (MXN)</label>
                     <input
                       type="number"
                       required
                       value={editVendorDraft.totalCost}
                       onChange={e => setEditVendorDraft({ ...editVendorDraft, totalCost: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] text-[#7D6F6B] block mb-1">Próxima fecha límite</label>
+                    <label className="text-[11px] text-[#8C767E] block mb-1">Próxima fecha límite</label>
                     <input
                       type="date"
                       value={editVendorDraft.nextDueDate}
                       onChange={e => setEditVendorDraft({ ...editVendorDraft, nextDueDate: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+                      className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="text-[11px] text-[#7D6F6B] block mb-1.5">¿Dónde participa?</label>
+                  <label className="text-[11px] text-[#8C767E] block mb-1.5">¿Dónde participa?</label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {VENDOR_LOCATIONS.map(loc => {
                       const checked = editVendorDraft.locations.includes(loc);
@@ -1540,8 +1540,8 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                           }}
                           className={`px-2.5 py-2 rounded-xl text-[11px] font-medium border transition cursor-pointer flex items-center justify-center gap-1 ${
                             checked
-                              ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                              : 'bg-[#FAF8F5] text-[#5A524C] border-[#EFE8E1] hover:border-[#C48B81]'
+                              ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                              : 'bg-[#FAF7F6] text-[#5A524C] border-[#ECE2E4] hover:border-[#C48B81]'
                           }`}
                         >
                           <span>{loc.charAt(0) + loc.slice(1).toLowerCase()}</span>
@@ -1553,7 +1553,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 </div>
                 {isInternalTeam && (
                   <div>
-                    <label className="text-[11px] text-[#7D6F6B] flex items-center gap-1.5 mb-1">
+                    <label className="text-[11px] text-[#8C767E] flex items-center gap-1.5 mb-1">
                       <span>Responsable del equipo (quién habla con el proveedor)</span>
                       <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-[#F7EDEB] text-[#8A4D43]">Nota interna</span>
                     </label>
@@ -1562,24 +1562,24 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                       placeholder="Ej. Scarlette — confirmar horarios de montaje y accesos"
                       value={editVendorDraft.teamResponsible}
                       onChange={e => setEditVendorDraft({ ...editVendorDraft, teamResponsible: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
                     />
                   </div>
                 )}
                 <div>
-                  <label className="text-[11px] text-[#7D6F6B] block mb-1">Notas y qué incluye</label>
+                  <label className="text-[11px] text-[#8C767E] block mb-1">Notas y qué incluye</label>
                   <textarea
                     rows={3}
                     value={editVendorDraft.notes}
                     onChange={e => setEditVendorDraft({ ...editVendorDraft, notes: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
                   />
                 </div>
                 <div className="flex justify-end gap-2 pt-2">
                   <button
                     type="button"
                     onClick={() => setIsEditingVendor(false)}
-                    className="px-4 py-2 text-xs text-[#7D6F6B] cursor-pointer"
+                    className="px-4 py-2 text-xs text-[#8C767E] cursor-pointer"
                   >
                     Cancelar
                   </button>
@@ -1609,7 +1609,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                       </a>
                     )}
                     {selectedVendor.nextDueDate && (
-                      <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#FAF8F5] border border-[#EFE8E1] text-[11px] text-[#7D6F6B]">
+                      <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] text-[11px] text-[#8C767E]">
                         <Calendar className="w-3 h-3 text-[#C48B81]" />
                         <span>Límite: {formatShortDate(selectedVendor.nextDueDate)}</span>
                       </span>
@@ -1627,7 +1627,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                   <button
                     type="button"
                     onClick={startEditSelectedVendor}
-                    className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#EFE8E1] text-[#2B2826] border border-[#EFE8E1] text-xs font-medium transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium transition cursor-pointer"
                   >
                     <Edit3 className="w-3 h-3 text-[#C48B81]" />
                     <span>Editar</span>
@@ -1635,11 +1635,11 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 </div>
 
                 {/* Financial Summary Box */}
-                <div className="bg-[#FAF8F5] rounded-2xl p-4 border border-[#EFE8E1] space-y-3">
+                <div className="bg-[#FAF7F6] rounded-2xl p-4 border border-[#ECE2E4] space-y-3">
                   <div className="grid grid-cols-3 gap-2 text-center">
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-[#7D6F6B] block">Total</span>
-                      <span className="font-editorial text-xl text-[#2B2826]">{formatMXN(selectedVendor.totalCost)}</span>
+                      <span className="text-[10px] uppercase tracking-wider text-[#8C767E] block">Total</span>
+                      <span className="font-editorial text-xl text-[#4E3841]">{formatMXN(selectedVendor.totalCost)}</span>
                     </div>
                     <div>
                       <span className="text-[10px] uppercase tracking-wider text-[#577355] block">Pagado</span>
@@ -1670,15 +1670,15 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                       <span className="text-[10px] uppercase tracking-wider font-semibold text-[#8A4D43] block mb-0.5">
                         Responsable del equipo · Nota interna
                       </span>
-                      <span className="text-[#2B2826] font-normal">{selectedVendor.teamResponsible}</span>
+                      <span className="text-[#4E3841] font-normal">{selectedVendor.teamResponsible}</span>
                     </div>
                   </div>
                 )}
 
                 {/* Notes / Package details */}
                 {selectedVendor.notes && (
-                  <div className="text-xs text-[#5A524C] bg-[#FAF8F5]/60 p-3.5 rounded-2xl border border-[#EFE8E1] font-light leading-relaxed">
-                    <span className="text-[10px] uppercase tracking-wider font-semibold text-[#7D6F6B] block mb-1">
+                  <div className="text-xs text-[#5A524C] bg-[#FAF7F6]/60 p-3.5 rounded-2xl border border-[#ECE2E4] font-light leading-relaxed">
+                    <span className="text-[10px] uppercase tracking-wider font-semibold text-[#8C767E] block mb-1">
                       Detalles y Notas
                     </span>
                     {selectedVendor.notes}
@@ -1688,7 +1688,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 {/* Per-Vendor Payment History */}
                 <div className="space-y-3 pt-2 border-t border-[#FAF8F5]">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-editorial text-lg text-[#2B2826]">Pagos registrados</h4>
+                    <h4 className="font-editorial text-lg text-[#4E3841]">Pagos registrados</h4>
                     <button
                       type="button"
                       onClick={() => setShowAddPaymentForm(!showAddPaymentForm)}
@@ -1700,10 +1700,10 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                   </div>
 
                   {showAddPaymentForm && (
-                    <form onSubmit={handleRecordPayment} className="bg-[#FAF8F5] p-4 rounded-2xl border border-[#EFE8E1] space-y-3">
+                    <form onSubmit={handleRecordPayment} className="bg-[#FAF7F6] p-4 rounded-2xl border border-[#ECE2E4] space-y-3">
                       <div className="grid grid-cols-2 gap-2.5">
                         <div>
-                          <label className="text-[10px] text-[#7D6F6B] block mb-1">Monto (MXN) *</label>
+                          <label className="text-[10px] text-[#8C767E] block mb-1">Monto (MXN) *</label>
                           <input
                             type="number"
                             required
@@ -1711,16 +1711,16 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                             placeholder="10000"
                             value={paymentDraft.amount}
                             onChange={e => setPaymentDraft({ ...paymentDraft, amount: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-white border border-[#EFE8E1] text-xs"
+                            className="w-full px-3 py-2 rounded-xl bg-white border border-[#ECE2E4] text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] text-[#7D6F6B] block mb-1">Fecha</label>
+                          <label className="text-[10px] text-[#8C767E] block mb-1">Fecha</label>
                           <input
                             type="date"
                             value={paymentDraft.date}
                             onChange={e => setPaymentDraft({ ...paymentDraft, date: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-white border border-[#EFE8E1] text-xs"
+                            className="w-full px-3 py-2 rounded-xl bg-white border border-[#ECE2E4] text-xs"
                           />
                         </div>
                       </div>
@@ -1730,12 +1730,12 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                           placeholder="Concepto (ej. Anticipo 2)"
                           value={paymentDraft.concept}
                           onChange={e => setPaymentDraft({ ...paymentDraft, concept: e.target.value })}
-                          className="w-full px-3 py-2 rounded-xl bg-white border border-[#EFE8E1] text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-white border border-[#ECE2E4] text-xs"
                         />
                         <select
                           value={paymentDraft.method}
                           onChange={e => setPaymentDraft({ ...paymentDraft, method: e.target.value as any })}
-                          className="w-full px-3 py-2 rounded-xl bg-white border border-[#EFE8E1] text-xs"
+                          className="w-full px-3 py-2 rounded-xl bg-white border border-[#ECE2E4] text-xs"
                         >
                           <option value="Transferencia">Transferencia</option>
                           <option value="Tarjeta">Tarjeta</option>
@@ -1747,13 +1747,13 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                         <button
                           type="button"
                           onClick={() => setShowAddPaymentForm(false)}
-                          className="px-3 py-1.5 text-xs text-[#7D6F6B] cursor-pointer"
+                          className="px-3 py-1.5 text-xs text-[#8C767E] cursor-pointer"
                         >
                           Cancelar
                         </button>
                         <button
                           type="submit"
-                          className="px-4 py-1.5 rounded-full bg-[#2B2826] text-white text-xs font-medium cursor-pointer"
+                          className="px-4 py-1.5 rounded-full bg-[#8F606A] text-white text-xs font-medium cursor-pointer"
                         >
                           Guardar Pago
                         </button>
@@ -1771,7 +1771,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
 
                     if (vendorPayments.length === 0) {
                       return (
-                        <p className="text-xs text-[#7D6F6B] text-center py-4 font-light bg-[#FAF8F5]/60 rounded-xl">
+                        <p className="text-xs text-[#8C767E] text-center py-4 font-light bg-[#FAF7F6]/60 rounded-xl">
                           Sin pagos registrados todavía para este proveedor.
                         </p>
                       );
@@ -1782,8 +1782,8 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                         {vendorPayments.map(p => (
                           <div key={p.id} className="py-2.5 flex items-center justify-between gap-3">
                             <div>
-                              <p className="text-xs font-medium text-[#2B2826]">{p.concept}</p>
-                              <p className="text-[11px] text-[#7D6F6B] font-light">
+                              <p className="text-xs font-medium text-[#4E3841]">{p.concept}</p>
+                              <p className="text-[11px] text-[#8C767E] font-light">
                                 {p.date ? formatShortDate(p.date) : 'Sin fecha'} · {p.method}
                               </p>
                             </div>
@@ -1793,7 +1793,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                                 <button
                                   type="button"
                                   onClick={() => handleDeletePayment(selectedVendor.id, p.id)}
-                                  className="p-1 text-[#7D6F6B]/40 hover:text-rose-600 cursor-pointer"
+                                  className="p-1 text-[#8C767E]/40 hover:text-rose-600 cursor-pointer"
                                   title="Eliminar pago"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -1821,11 +1821,11 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
         <form onSubmit={handleSaveQuote} className="space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-[11px] text-[#7D6F6B] block mb-1">Categoría</label>
+              <label className="text-[11px] text-[#8C767E] block mb-1">Categoría</label>
               <select
                 value={quoteForm.category}
                 onChange={e => setQuoteForm({ ...quoteForm, category: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+                className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
               >
                 {VENDOR_CATEGORIES.map(c => (
                   <option key={c}>{c}</option>
@@ -1833,14 +1833,14 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               </select>
             </div>
             <div>
-              <label className="text-[11px] text-[#7D6F6B] block mb-1">Precio (MXN)</label>
+              <label className="text-[11px] text-[#8C767E] block mb-1">Precio (MXN)</label>
               <input
                 type="number"
                 required
                 placeholder="45000"
                 value={quoteForm.price}
                 onChange={e => setQuoteForm({ ...quoteForm, price: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+                className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
               />
             </div>
           </div>
@@ -1850,31 +1850,31 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
             placeholder="Nombre del proveedor *"
             value={quoteForm.vendorName}
             onChange={e => setQuoteForm({ ...quoteForm, vendorName: e.target.value })}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm"
           />
           <textarea
             rows={2}
             placeholder="¿Qué incluye el paquete?"
             value={quoteForm.includes}
             onChange={e => setQuoteForm({ ...quoteForm, includes: e.target.value })}
-            className="w-full px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+            className="w-full px-3.5 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
           />
           <input
             type="text"
             placeholder="✓ Lo que me encantó (Pros)"
             value={quoteForm.pros}
             onChange={e => setQuoteForm({ ...quoteForm, pros: e.target.value })}
-            className="w-full px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+            className="w-full px-3.5 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
           />
           <input
             type="text"
             placeholder="· A considerar (Contras)"
             value={quoteForm.cons}
             onChange={e => setQuoteForm({ ...quoteForm, cons: e.target.value })}
-            className="w-full px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+            className="w-full px-3.5 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
           />
           <div className="flex justify-end gap-2 pt-3">
-            <button type="button" onClick={() => setShowQuoteModal(false)} className="px-4 py-2 text-xs text-[#7D6F6B] cursor-pointer">
+            <button type="button" onClick={() => setShowQuoteModal(false)} className="px-4 py-2 text-xs text-[#8C767E] cursor-pointer">
               Cancelar
             </button>
             <button type="submit" className="px-5 py-2 rounded-full bg-[#C48B81] text-white text-xs font-medium cursor-pointer">
@@ -1897,13 +1897,13 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
             placeholder="Nombre del proveedor *"
             value={vendorForm.name}
             onChange={e => setVendorForm({ ...vendorForm, name: e.target.value })}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-sm"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm"
           />
           <div className="grid grid-cols-2 gap-3">
             <select
               value={vendorForm.category}
               onChange={e => setVendorForm({ ...vendorForm, category: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+              className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
             >
               {VENDOR_CATEGORIES.map(c => (
                 <option key={c}>{c}</option>
@@ -1914,7 +1914,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               placeholder="WhatsApp (+52...)"
               value={vendorForm.phone}
               onChange={e => setVendorForm({ ...vendorForm, phone: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+              className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -1924,27 +1924,27 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               placeholder="Costo total (MXN)"
               value={vendorForm.totalCost}
               onChange={e => setVendorForm({ ...vendorForm, totalCost: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+              className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
             />
             <input
               type="number"
               placeholder="Anticipo pagado"
               value={vendorForm.paidAmount}
               onChange={e => setVendorForm({ ...vendorForm, paidAmount: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+              className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
             />
           </div>
           <div>
-            <label className="text-[11px] text-[#7D6F6B] block mb-1">Próxima fecha límite de pago</label>
+            <label className="text-[11px] text-[#8C767E] block mb-1">Próxima fecha límite de pago</label>
             <input
               type="date"
               value={vendorForm.nextDueDate}
               onChange={e => setVendorForm({ ...vendorForm, nextDueDate: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+              className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
             />
           </div>
           <div>
-            <label className="text-[11px] text-[#7D6F6B] block mb-1.5">¿Dónde participa?</label>
+            <label className="text-[11px] text-[#8C767E] block mb-1.5">¿Dónde participa?</label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {VENDOR_LOCATIONS.map(loc => {
                 const checked = vendorForm.locations.includes(loc);
@@ -1960,8 +1960,8 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                     }}
                     className={`px-2.5 py-2 rounded-xl text-[11px] font-medium border transition cursor-pointer flex items-center justify-center gap-1 ${
                       checked
-                        ? 'bg-[#2B2826] text-white border-[#2B2826]'
-                        : 'bg-[#FAF8F5] text-[#5A524C] border-[#EFE8E1] hover:border-[#C48B81]'
+                        ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                        : 'bg-[#FAF7F6] text-[#5A524C] border-[#ECE2E4] hover:border-[#C48B81]'
                     }`}
                   >
                     <span>{loc.charAt(0) + loc.slice(1).toLowerCase()}</span>
@@ -1973,7 +1973,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
           </div>
           {isInternalTeam && (
             <div>
-              <label className="text-[11px] text-[#7D6F6B] flex items-center gap-1.5 mb-1">
+              <label className="text-[11px] text-[#8C767E] flex items-center gap-1.5 mb-1">
                 <span>Responsable del equipo (quién habla con el proveedor)</span>
                 <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-[#F7EDEB] text-[#8A4D43]">Nota interna</span>
               </label>
@@ -1982,7 +1982,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 placeholder="Ej. Scarlette — confirmar horarios de montaje"
                 value={vendorForm.teamResponsible}
                 onChange={e => setVendorForm({ ...vendorForm, teamResponsible: e.target.value })}
-                className="w-full px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+                className="w-full px-3.5 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
               />
             </div>
           )}
@@ -1991,10 +1991,10 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
             placeholder="Notas o qué incluye el contrato (opcional)"
             value={vendorForm.notes}
             onChange={e => setVendorForm({ ...vendorForm, notes: e.target.value })}
-            className="w-full px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#EFE8E1] text-xs"
+            className="w-full px-3.5 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
           />
           <div className="flex justify-end gap-2 pt-3">
-            <button type="button" onClick={() => setShowVendorModal(false)} className="px-4 py-2 text-xs text-[#7D6F6B] cursor-pointer">
+            <button type="button" onClick={() => setShowVendorModal(false)} className="px-4 py-2 text-xs text-[#8C767E] cursor-pointer">
               Cancelar
             </button>
             <button type="submit" className="px-5 py-2 rounded-full bg-[#C48B81] text-white text-xs font-medium cursor-pointer">

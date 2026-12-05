@@ -69,7 +69,7 @@ export const VersionWatcher: React.FC = () => {
 
   return (
     <div className="fixed bottom-6 right-6 z-[9999] animate-bounce-subtle pointer-events-auto">
-      <div className="flex items-center space-x-3 px-5 py-3 rounded-full bg-[#2B2826] text-white shadow-2xl border border-[#C48B81]/40 backdrop-blur-md">
+      <div className="flex items-center space-x-3 px-5 py-3 rounded-full bg-[#8F606A] text-white shadow-2xl border border-[#C48B81]/40 backdrop-blur-md">
         <Sparkles className="w-4 h-4 text-[#C48B81] animate-spin-slow shrink-0" />
         <span className="text-xs font-semibold tracking-wide">
           Nueva versión disponible · Actualizando LAZO...
