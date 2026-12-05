@@ -213,7 +213,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#332A28] mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-[#4E3841] mb-1.5 uppercase tracking-wider">
                     Correo Electrónico
                   </label>
                   <div className="relative">
@@ -227,14 +227,14 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                       placeholder="nombre@ejemplo.com"
                       value={email}
                       onChange={e => setEmail(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#4E3841] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
                     />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-semibold text-[#332A28] uppercase tracking-wider">
+                    <label className="block text-xs font-semibold text-[#4E3841] uppercase tracking-wider">
                       Contraseña
                     </label>
                     <button
@@ -260,12 +260,12 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                       placeholder="••••••••"
                       value={password}
                       onChange={e => setPassword(e.target.value)}
-                      className="w-full pl-10 pr-10 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+                      className="w-full pl-10 pr-10 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#4E3841] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8C767E] hover:text-[#332A28] p-1 cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8C767E] hover:text-[#4E3841] p-1 cursor-pointer"
                       title={showPassword ? 'Ocultar contraseña' : 'Ver contraseña'}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -276,7 +276,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full mt-2 py-3.5 px-4 bg-[#C48B81] hover:bg-[#A86B60] text-[#FFFFFF] text-xs font-bold uppercase tracking-widest rounded-xl shadow-xs transition flex items-center justify-center space-x-2 disabled:opacity-50 cursor-pointer"
+                  className="w-full mt-2 py-3.5 px-4 bg-[#8F606A] hover:bg-[#7B505A] text-[#FFFFFF] text-xs font-bold uppercase tracking-widest rounded-xl shadow-xs transition flex items-center justify-center space-x-2 disabled:opacity-50 cursor-pointer"
                 >
                   <span>{submitting ? 'Ingresando...' : 'Entrar a Lazo'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -292,14 +292,14 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                 <button
                   type="button"
                   onClick={() => setViewMode('login')}
-                  className="p-1.5 -ml-1.5 text-[#8C767E] hover:text-[#332A28] rounded-lg hover:bg-[#FAF7F6] transition cursor-pointer"
+                  className="p-1.5 -ml-1.5 text-[#8C767E] hover:text-[#4E3841] rounded-lg hover:bg-[#FAF7F6] transition cursor-pointer"
                   title="Volver al inicio de sesión"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
                 <div className="flex items-center space-x-2">
                   <KeyRound className="w-4 h-4 text-[#C48B81]" />
-                  <h2 className="font-serif text-lg font-bold text-[#332A28]">
+                  <h2 className="font-serif text-lg font-bold text-[#4E3841]">
                     Recuperar Contraseña
                   </h2>
                 </div>
@@ -328,7 +328,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
 
               <form onSubmit={handleForgotSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#332A28] mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-[#4E3841] mb-1.5 uppercase tracking-wider">
                     Correo Electrónico Registrado
                   </label>
                   <div className="relative">
@@ -339,7 +339,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                       placeholder="nombre@ejemplo.com"
                       value={forgotEmail}
                       onChange={e => setForgotEmail(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#4E3841] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
                     />
                   </div>
                 </div>
@@ -347,7 +347,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                 <button
                   type="submit"
                   disabled={forgotSubmitting}
-                  className="w-full py-3 px-4 bg-[#C48B81] hover:bg-[#A86B60] text-[#FFFFFF] text-xs font-bold uppercase tracking-widest rounded-xl shadow-xs transition flex items-center justify-center space-x-2 disabled:opacity-50 cursor-pointer"
+                  className="w-full py-3 px-4 bg-[#8F606A] hover:bg-[#7B505A] text-[#FFFFFF] text-xs font-bold uppercase tracking-widest rounded-xl shadow-xs transition flex items-center justify-center space-x-2 disabled:opacity-50 cursor-pointer"
                 >
                   <span>{forgotSubmitting ? 'Enviando...' : 'Recuperar mi contraseña'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -358,7 +358,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                 <button
                   type="button"
                   onClick={() => setViewMode('login')}
-                  className="text-xs text-[#8C767E] hover:text-[#332A28] hover:underline font-medium cursor-pointer"
+                  className="text-xs text-[#8C767E] hover:text-[#4E3841] hover:underline font-medium cursor-pointer"
                 >
                   Recordé mi contraseña, volver al inicio
                 </button>
@@ -371,7 +371,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
             <div className="space-y-4">
               <div className="flex items-center space-x-2 mb-2">
                 <KeyRound className="w-4 h-4 text-[#C48B81]" />
-                <h2 className="font-serif text-lg font-bold text-[#332A28]">
+                <h2 className="font-serif text-lg font-bold text-[#4E3841]">
                   Crea tu Nueva Contraseña
                 </h2>
               </div>
@@ -399,7 +399,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
 
               <form onSubmit={handleResetSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#332A28] mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-[#4E3841] mb-1.5 uppercase tracking-wider">
                     Nueva Contraseña
                   </label>
                   <div className="relative">
@@ -410,13 +410,13 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                       placeholder="Mínimo 6 caracteres"
                       value={newPassword}
                       onChange={e => setNewPassword(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#4E3841] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#332A28] mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-[#4E3841] mb-1.5 uppercase tracking-wider">
                     Confirmar Nueva Contraseña
                   </label>
                   <div className="relative">
@@ -427,7 +427,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                       placeholder="Repite tu nueva contraseña"
                       value={confirmPassword}
                       onChange={e => setConfirmPassword(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+                      className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#4E3841] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
                     />
                   </div>
                 </div>
@@ -435,7 +435,7 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                 <button
                   type="submit"
                   disabled={resetSubmitting}
-                  className="w-full py-3.5 px-4 bg-[#C48B81] hover:bg-[#A86B60] text-[#FFFFFF] text-xs font-bold uppercase tracking-widest rounded-xl shadow-xs transition flex items-center justify-center space-x-2 disabled:opacity-50 cursor-pointer"
+                  className="w-full py-3.5 px-4 bg-[#8F606A] hover:bg-[#7B505A] text-[#FFFFFF] text-xs font-bold uppercase tracking-widest rounded-xl shadow-xs transition flex items-center justify-center space-x-2 disabled:opacity-50 cursor-pointer"
                 >
                   <span>{resetSubmitting ? 'Guardando...' : 'Actualizar Contraseña'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1034,7 +1034,7 @@ const AppContent: React.FC = () => {
 
   if (loading || checkoutVerifying) {
     return (
-      <div className="min-h-screen bg-[#FAF7F6] flex flex-col items-center justify-center text-[#332A28] px-5 text-center">
+      <div className="min-h-screen bg-[#FAF7F6] flex flex-col items-center justify-center text-[#4E3841] px-5 text-center">
         <div className="w-11 h-11 rounded-full border-2 border-[#ECE2E4] border-t-[#C48B81] animate-spin mb-4" />
         <img src="/lazo-logo.png" alt="LAZO" className="h-10 w-auto object-contain mb-2" />
         <span className="text-xs text-[#8C767E] uppercase tracking-[0.22em] mt-1">
@@ -1066,7 +1066,7 @@ const AppContent: React.FC = () => {
             onClick={() => {
               window.location.href = '/';
             }}
-            className="px-3.5 py-1 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-[11px] font-semibold shrink-0 cursor-pointer"
+            className="px-3.5 py-1 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-[11px] font-semibold shrink-0 cursor-pointer"
           >
             ← Volver al Dashboard
           </button>
@@ -1081,7 +1081,7 @@ const AppContent: React.FC = () => {
       {user.role === 'NOVIOS' ? (
         <NoviosStudioRoot />
       ) : user?.role === 'ADMINISTRADOR' && activeModule === 'vlb' ? (
-        <div className="min-h-screen flex flex-col bg-[#FAF7F6] text-[#332A28]">
+        <div className="min-h-screen flex flex-col bg-[#FAF7F6] text-[#4E3841]">
           <Navbar onToggleSidebar={handleToggleSidebar} sidebarOpen={sidebarOpen} />
           <div className="flex-1 bg-[#FAF7F6] p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
             <VivaLaBrideModule
@@ -1097,7 +1097,7 @@ const AppContent: React.FC = () => {
       ) : user.role !== 'NOVIOS' && !currentWedding ? (
         <GeneralDashboard />
       ) : (
-        <div className="min-h-screen flex flex-col bg-[#FAF7F6] text-[#332A28]">
+        <div className="min-h-screen flex flex-col bg-[#FAF7F6] text-[#4E3841]">
           <Navbar onToggleSidebar={handleToggleSidebar} sidebarOpen={sidebarOpen} />
           <MainWorkspace sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
         </div>
@@ -1119,7 +1119,7 @@ const AppContent: React.FC = () => {
                 setActiveToast(null);
               }}
             >
-              <div className="font-serif text-sm font-bold text-[#332A28]">
+              <div className="font-serif text-sm font-bold text-[#4E3841]">
                 {activeToast.title}
               </div>
               <div className="text-xs text-[#8C767E] mt-1 leading-snug line-clamp-3">
@@ -1133,7 +1133,7 @@ const AppContent: React.FC = () => {
             </div>
             <button
               onClick={() => setActiveToast(null)}
-              className="text-[#8C767E] hover:text-[#332A28] p-1 rounded-full cursor-pointer shrink-0"
+              className="text-[#8C767E] hover:text-[#4E3841] p-1 rounded-full cursor-pointer shrink-0"
               title="Cerrar"
             >
               <X className="w-4 h-4" />

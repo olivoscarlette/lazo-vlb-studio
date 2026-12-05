@@ -76,7 +76,7 @@ export const VersionWatcher: React.FC = () => {
         </span>
         <button
           onClick={() => window.location.reload()}
-          className="p-1 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white transition cursor-pointer"
+          className="p-1 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white transition cursor-pointer"
           title="Recargar ahora"
         >
           <RefreshCw className="w-3.5 h-3.5 animate-spin" />

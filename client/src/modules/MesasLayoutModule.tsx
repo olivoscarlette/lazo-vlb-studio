@@ -1084,7 +1084,7 @@ export const MesasLayoutModule: React.FC = () => {
           <button
             type="button"
             onClick={handleDownloadPDF}
-            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-[#F7F3EE] text-[#332A28] text-xs font-semibold rounded-xl border border-[#ECE2E4] transition shadow-2xs cursor-pointer"
+            className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white hover:bg-[#F7F3EE] text-[#4E3841] text-xs font-semibold rounded-xl border border-[#ECE2E4] transition shadow-2xs cursor-pointer"
             title="Descargar distribución en PDF"
           >
             <FileDown className="w-3.5 h-3.5 text-[#C48B81]" />
@@ -1108,7 +1108,7 @@ export const MesasLayoutModule: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowNewTableModal(true)}
-                  className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Crear Primera Mesa</span>
@@ -1300,7 +1300,7 @@ export const MesasLayoutModule: React.FC = () => {
                     href={layoutUpgradeWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center space-x-2 px-6 py-3.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-xs transition hover:shadow-md cursor-pointer"
+                    className="inline-flex items-center space-x-2 px-6 py-3.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-xs transition hover:shadow-md cursor-pointer"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>Cotizar Croquis 2D y Layout con Clara</span>
@@ -1383,7 +1383,7 @@ export const MesasLayoutModule: React.FC = () => {
                             type="button"
                             onClick={e => handleRotateElement(e, el)}
                             title="Girar 45°"
-                            className="bg-[#C48B81] text-white p-1 rounded-full hover:bg-[#A86B60] shadow cursor-pointer"
+                            className="bg-[#8F606A] text-white p-1 rounded-full hover:bg-[#A86B60] shadow cursor-pointer"
                           >
                             <RotateCw className="w-2.5 h-2.5" />
                           </button>
@@ -2631,7 +2631,7 @@ export const MesasLayoutModule: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-bold uppercase tracking-wider bg-[#C48B81] hover:bg-[#A86B60] text-white rounded-xl shadow-xs cursor-pointer"
+                  className="px-5 py-2 text-xs font-bold uppercase tracking-wider bg-[#8F606A] hover:bg-[#7B505A] text-white rounded-xl shadow-xs cursor-pointer"
                 >
                   Crear Mesa
                 </button>

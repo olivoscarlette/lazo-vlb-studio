@@ -134,7 +134,7 @@ export const VlbTimePicker: React.FC<VlbTimePickerProps> = ({
         <div className="flex items-center space-x-2.5 min-w-0">
           <Clock className={`w-4 h-4 shrink-0 ${parsed.isDefined ? 'text-[#9C665C]' : 'text-[#A0938F]'}`} />
           {parsed.isDefined ? (
-            <span className="font-semibold text-[#332A28] tracking-wide font-mono text-sm">
+            <span className="font-semibold text-[#4E3841] tracking-wide font-mono text-sm">
               {displayTime}
             </span>
           ) : (
@@ -242,7 +242,7 @@ export const VlbTimePicker: React.FC<VlbTimePickerProps> = ({
                       onClick={() => handleSelectPeriod(p)}
                       className={`w-full py-2.5 rounded-xl text-xs font-bold transition tracking-wider text-center cursor-pointer ${
                         isSelected
-                          ? 'bg-[#332A28] text-white shadow-2xs'
+                          ? 'bg-[#8F606A] text-white shadow-2xs'
                           : 'bg-[#FCFAF7] hover:bg-[#F0EAE1] text-[#70443D] border border-[#EAE3DA]'
                       }`}
                     >

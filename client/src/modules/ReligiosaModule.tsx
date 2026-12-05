@@ -487,7 +487,7 @@ export const ReligiosaModule: React.FC = () => {
                 setIsConfiguring(true);
                 setIsEditingDetails(true);
               }}
-              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium transition shadow-2xs cursor-pointer"
+              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium transition shadow-2xs cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Configurar Ceremonia Religiosa</span>
@@ -570,7 +570,7 @@ export const ReligiosaModule: React.FC = () => {
               <button
                 type="button"
                 onClick={handleSaveDetails}
-                className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold transition shadow-xs cursor-pointer"
+                className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold transition shadow-xs cursor-pointer"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>Guardar Cambios</span>
@@ -731,7 +731,7 @@ export const ReligiosaModule: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleLoadSacramentMoments}
-                    className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold transition shadow-2xs cursor-pointer"
+                    className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold transition shadow-2xs cursor-pointer"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Cargar Momentos del Sacramento del Matrimonio</span>
@@ -813,7 +813,7 @@ export const ReligiosaModule: React.FC = () => {
             <button
               type="submit"
               disabled={!newMusicSong.trim()}
-              className="w-full py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold rounded-xl shadow-xs disabled:opacity-40 transition cursor-pointer flex items-center justify-center space-x-1.5"
+              className="w-full py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold rounded-xl shadow-xs disabled:opacity-40 transition cursor-pointer flex items-center justify-center space-x-1.5"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>
@@ -918,7 +918,7 @@ export const ReligiosaModule: React.FC = () => {
               <button
                 type="submit"
                 disabled={!newReadingTitle.trim() || !newReadingReader}
-                className="px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold rounded-xl shadow-xs disabled:opacity-40 transition cursor-pointer flex items-center space-x-1"
+                className="px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold rounded-xl shadow-xs disabled:opacity-40 transition cursor-pointer flex items-center space-x-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Agregar</span>
@@ -998,7 +998,7 @@ export const ReligiosaModule: React.FC = () => {
           />
           <button
             type="submit"
-            className="px-4 py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer"
+            className="px-4 py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer"
           >
             Agregar
           </button>

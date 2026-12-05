@@ -84,7 +84,7 @@ export const BitacoraModule: React.FC = () => {
             onClick={() => setActionFilter('ALL')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
               actionFilter === 'ALL'
-                ? 'bg-[#C48B81] text-white shadow-xs'
+                ? 'bg-[#8F606A] text-white shadow-xs'
                 : 'bg-white text-[#5A524C] hover:bg-[#FAF7F6] border border-[#ECE2E4]'
             }`}
           >
@@ -94,7 +94,7 @@ export const BitacoraModule: React.FC = () => {
             onClick={() => setActionFilter('CREAR')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
               actionFilter === 'CREAR'
-                ? 'bg-[#C48B81] text-white shadow-xs'
+                ? 'bg-[#8F606A] text-white shadow-xs'
                 : 'bg-white text-[#5A524C] hover:bg-[#FAF7F6] border border-[#ECE2E4]'
             }`}
           >
@@ -104,7 +104,7 @@ export const BitacoraModule: React.FC = () => {
             onClick={() => setActionFilter('PAGO')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
               actionFilter === 'PAGO'
-                ? 'bg-[#C48B81] text-white shadow-xs'
+                ? 'bg-[#8F606A] text-white shadow-xs'
                 : 'bg-white text-[#5A524C] hover:bg-[#FAF7F6] border border-[#ECE2E4]'
             }`}
           >
@@ -114,7 +114,7 @@ export const BitacoraModule: React.FC = () => {
             onClick={() => setActionFilter('ELIMINAR')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
               actionFilter === 'ELIMINAR'
-                ? 'bg-[#C48B81] text-white shadow-xs'
+                ? 'bg-[#8F606A] text-white shadow-xs'
                 : 'bg-white text-[#5A524C] hover:bg-[#FAF7F6] border border-[#ECE2E4]'
             }`}
           >

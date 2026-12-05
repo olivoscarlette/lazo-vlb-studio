@@ -203,7 +203,7 @@ export const RsvpAutomationModule: React.FC<RsvpAutomationModuleProps> = ({ onNa
           <button
             type="button"
             onClick={() => setShowBroadcastModal(true)}
-            className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-2xs cursor-pointer shrink-0 self-start sm:self-center"
+            className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-2xs cursor-pointer shrink-0 self-start sm:self-center"
           >
             <Clock className="w-4 h-4" />
             <span>Configurar &amp; Programar</span>
@@ -223,7 +223,7 @@ export const RsvpAutomationModule: React.FC<RsvpAutomationModuleProps> = ({ onNa
                   <span>7 Días Antes ({weddingData?.reminder_7days_time || '11:00'} hrs)</span>
                 </span>
               </div>
-              <h3 className="font-editorial text-lg text-[#332A28] mt-2.5">
+              <h3 className="font-editorial text-lg text-[#4E3841] mt-2.5">
                 Ubicación, Dress Code y Horarios
               </h3>
               <p className="text-xs text-[#8C767E] mt-1 leading-relaxed">
@@ -234,7 +234,7 @@ export const RsvpAutomationModule: React.FC<RsvpAutomationModuleProps> = ({ onNa
             <div className="pt-3 border-t border-[#ECE2E4]/60 flex items-center justify-between">
               <span className="text-[11px] text-[#8C767E]">
                 Estatus:{' '}
-                <strong className="text-[#332A28]">
+                <strong className="text-[#4E3841]">
                   {weddingData?.reminder_7days_status === 'SENT' ? 'Enviado ✓' : 'Programado'}
                 </strong>
               </span>
@@ -260,7 +260,7 @@ export const RsvpAutomationModule: React.FC<RsvpAutomationModuleProps> = ({ onNa
                   <span>Día del Evento ({weddingData?.dayof_seating_time || '12:00'} hrs)</span>
                 </span>
               </div>
-              <h3 className="font-editorial text-lg text-[#332A28] mt-2.5">
+              <h3 className="font-editorial text-lg text-[#4E3841] mt-2.5">
                 Asignación de Mesa y Bienvenida
               </h3>
               <p className="text-xs text-[#8C767E] mt-1 leading-relaxed">
@@ -272,7 +272,7 @@ export const RsvpAutomationModule: React.FC<RsvpAutomationModuleProps> = ({ onNa
             <div className="pt-3 border-t border-[#ECE2E4]/60 flex items-center justify-between">
               <span className="text-[11px] text-[#8C767E]">
                 Estatus:{' '}
-                <strong className="text-[#332A28]">
+                <strong className="text-[#4E3841]">
                   {weddingData?.dayof_seating_status === 'SENT' ? 'Enviado ✓' : 'Programado'}
                 </strong>
               </span>
@@ -312,7 +312,7 @@ export const RsvpAutomationModule: React.FC<RsvpAutomationModuleProps> = ({ onNa
             <button
               type="button"
               onClick={() => onNavigateTab('invitados')}
-              className="px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-2xs flex items-center space-x-1.5 cursor-pointer"
+              className="px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-2xs flex items-center space-x-1.5 cursor-pointer"
             >
               <span>Enviar a Invitados</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -472,7 +472,7 @@ export const RsvpAutomationModule: React.FC<RsvpAutomationModuleProps> = ({ onNa
                     <p className="text-[11px] text-[#8C767E] mt-0.5 mb-3">
                       Sube el PDF diseñado de la boda (máximo 25 MB).
                     </p>
-                    <label className="inline-flex items-center space-x-2 px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-bold rounded-xl cursor-pointer transition shadow-2xs">
+                    <label className="inline-flex items-center space-x-2 px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold rounded-xl cursor-pointer transition shadow-2xs">
                       {uploadingPdf ? (
                         <>
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />

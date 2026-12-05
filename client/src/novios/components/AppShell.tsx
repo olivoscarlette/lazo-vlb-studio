@@ -493,7 +493,7 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
           <button
             type="submit"
             disabled={creatingEvent}
-            className="w-full py-3 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold uppercase tracking-wider shadow-2xs transition cursor-pointer disabled:opacity-60"
+            className="w-full py-3 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold uppercase tracking-wider shadow-2xs transition cursor-pointer disabled:opacity-60"
           >
             {creatingEvent ? 'Creando evento...' : 'Crear Evento'}
           </button>

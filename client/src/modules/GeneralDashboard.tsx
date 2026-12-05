@@ -1649,7 +1649,7 @@ export const GeneralDashboard: React.FC = () => {
                     setActiveModule('lazo');
                   }}
                   className={`px-2 py-1 rounded-full text-[11px] font-semibold transition ${
-                    activeTab !== 'vlb' ? 'bg-[#FFFFFF] text-[#332A28] shadow-xs' : 'text-[#8C767E]'
+                    activeTab !== 'vlb' ? 'bg-[#FFFFFF] text-[#4E3841] shadow-xs' : 'text-[#8C767E]'
                   }`}
                 >
                   Lazo
@@ -1700,7 +1700,7 @@ export const GeneralDashboard: React.FC = () => {
                           <BellRing className="w-3.5 h-3.5 text-[#C83460]" />
                         </div>
                         <div className="min-w-0">
-                          <div className="text-[11px] font-bold text-[#332A28] truncate">
+                          <div className="text-[11px] font-bold text-[#4E3841] truncate">
                             Alertas en tu pantalla
                           </div>
                           <div className="text-[9px] text-[#8C767E] leading-tight">
@@ -1828,8 +1828,8 @@ export const GeneralDashboard: React.FC = () => {
                       }}
                       className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                         activeTab !== 'vlb'
-                          ? 'bg-[#FFFFFF] text-[#332A28] shadow-xs'
-                          : 'text-[#8C767E] hover:text-[#332A28]'
+                          ? 'bg-[#FFFFFF] text-[#4E3841] shadow-xs'
+                          : 'text-[#8C767E] hover:text-[#4E3841]'
                       }`}
                       title="Módulo de Bodas, Invitados y Logística"
                     >
@@ -1845,7 +1845,7 @@ export const GeneralDashboard: React.FC = () => {
                       className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                         activeTab === 'vlb'
                           ? 'bg-[#9C665C] text-[#FFFFFF] shadow-xs'
-                          : 'text-[#8C767E] hover:text-[#332A28]'
+                          : 'text-[#8C767E] hover:text-[#4E3841]'
                       }`}
                       title="Papelería Social & Stands de Bienvenida"
                     >
@@ -1932,7 +1932,7 @@ export const GeneralDashboard: React.FC = () => {
                                 <BellRing className="w-4 h-4 text-[#C83460]" />
                               </div>
                               <div className="min-w-0">
-                                <div className="text-xs font-bold text-[#332A28] truncate">
+                                <div className="text-xs font-bold text-[#4E3841] truncate">
                                   Alertas en tu pantalla
                                 </div>
                                 <div className="text-[10px] text-[#8C767E] leading-tight">
@@ -2599,7 +2599,7 @@ export const GeneralDashboard: React.FC = () => {
             <div className="flex items-center justify-between pb-4 border-b border-[#ECE2E4]">
               <div className="flex items-center space-x-3.5">
                 <div>
-                  <h1 className="text-2xl font-serif font-bold text-[#332A28] tracking-tight">
+                  <h1 className="text-2xl font-serif font-bold text-[#4E3841] tracking-tight">
                     Calendario General
                   </h1>
                   <p className="text-xs text-[#8C767E] mt-0.5">
@@ -2674,7 +2674,7 @@ export const GeneralDashboard: React.FC = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#ECE2E4]">
                 <div>
                   <div className="flex items-center space-x-2.5">
-                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#332A28]">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4E3841]">
                       Usuarios & Accesos
                     </h2>
                     <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#F7EDEB] text-[#A86B60] border border-[#ECD9D5]">
@@ -2695,7 +2695,7 @@ export const GeneralDashboard: React.FC = () => {
                   </button>
                   <button
                     onClick={handleOpenNewUser}
-                    className="inline-flex items-center space-x-2 px-4 py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer"
+                    className="inline-flex items-center space-x-2 px-4 py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Nuevo Usuario / Cuenta</span>
@@ -2800,7 +2800,7 @@ export const GeneralDashboard: React.FC = () => {
                       onClick={() => setUserFilterSegment('EQUIPO')}
                       className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer flex items-center space-x-1.5 ${
                         userFilterSegment === 'EQUIPO'
-                          ? 'bg-[#C48B81] text-white shadow-2xs'
+                          ? 'bg-[#8F606A] text-white shadow-2xs'
                           : 'text-[#8C767E] hover:text-[#4E3841]'
                       }`}
                     >
@@ -3220,7 +3220,7 @@ export const GeneralDashboard: React.FC = () => {
                   type="button"
                   onClick={handleSyncTemplatesToWeddings}
                   disabled={syncingTemplates}
-                  className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold shadow-xs transition cursor-pointer"
                   title="Sincronizar cambios a eventos activos"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${syncingTemplates ? 'animate-spin' : ''}`} />
@@ -3575,7 +3575,7 @@ export const GeneralDashboard: React.FC = () => {
                       <div className="flex items-center gap-2 shrink-0">
                         <button
                           type="submit"
-                          className="px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold rounded-xl transition cursor-pointer"
+                          className="px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold rounded-xl transition cursor-pointer"
                         >
                           Guardar
                         </button>
@@ -3742,7 +3742,7 @@ export const GeneralDashboard: React.FC = () => {
           <div className="flex items-center justify-between pb-4 border-b border-[#ECE2E4]">
             <div className="flex items-center space-x-3.5">
               <div>
-                <h2 className="font-serif text-2xl font-bold text-[#332A28]">Catálogos Lazo Studio</h2>
+                <h2 className="font-serif text-2xl font-bold text-[#4E3841]">Catálogos Lazo Studio</h2>
                 <p className="text-xs text-[#8C767E] mt-0.5">Especialidades de proveedores y paquetes de reuniones de novios.</p>
               </div>
             </div>
@@ -3768,7 +3768,7 @@ export const GeneralDashboard: React.FC = () => {
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#C48B81] text-white text-xs font-semibold rounded-xl hover:bg-[#A86B60] shadow-xs transition cursor-pointer"
+                  className="px-4 py-2 bg-[#8F606A] text-white text-xs font-semibold rounded-xl hover:bg-[#A86B60] shadow-xs transition cursor-pointer"
                 >
                   Agregar
                 </button>
@@ -3873,7 +3873,7 @@ export const GeneralDashboard: React.FC = () => {
                   <div className="sm:col-span-3">
                     <button
                       type="submit"
-                      className="w-full px-3 py-2 bg-[#C48B81] text-white text-xs font-semibold rounded-xl hover:bg-[#A86B60] shadow-xs transition cursor-pointer"
+                      className="w-full px-3 py-2 bg-[#8F606A] text-white text-xs font-semibold rounded-xl hover:bg-[#A86B60] shadow-xs transition cursor-pointer"
                     >
                       + Añadir Paquete
                     </button>
@@ -3973,7 +3973,7 @@ export const GeneralDashboard: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleSaveEditPackage(idx)}
-                            className="px-4 py-1.5 rounded-xl bg-[#C48B81] text-white hover:bg-[#A86B60] text-xs font-semibold shadow-xs transition cursor-pointer"
+                            className="px-4 py-1.5 rounded-xl bg-[#8F606A] text-white hover:bg-[#A86B60] text-xs font-semibold shadow-xs transition cursor-pointer"
                           >
                             Guardar Cambios
                           </button>
@@ -4036,7 +4036,7 @@ export const GeneralDashboard: React.FC = () => {
           <div className="flex items-center justify-between pb-4 border-b border-[#ECE2E4]">
             <div className="flex items-center space-x-3.5">
               <div>
-                <h2 className="font-serif text-2xl font-bold text-[#332A28]">Ajustes y Copias de Seguridad</h2>
+                <h2 className="font-serif text-2xl font-bold text-[#4E3841]">Ajustes y Copias de Seguridad</h2>
                 <p className="text-xs text-[#8C767E] mt-0.5">Respaldo general del sistema, restauración de base de datos y auditoría global.</p>
               </div>
             </div>
@@ -4075,7 +4075,7 @@ export const GeneralDashboard: React.FC = () => {
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   onClick={handleDownloadBackup}
-                  className="inline-flex items-center space-x-2 px-4 py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer"
+                  className="inline-flex items-center space-x-2 px-4 py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>Descargar Copia de Seguridad</span>
@@ -4318,7 +4318,7 @@ export const GeneralDashboard: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-semibold bg-[#C48B81] hover:bg-[#A86B60] text-white rounded-xl shadow-xs transition cursor-pointer"
+                  className="px-5 py-2 text-xs font-semibold bg-[#8F606A] hover:bg-[#7B505A] text-white rounded-xl shadow-xs transition cursor-pointer"
                 >
                   Guardar Usuario
                 </button>
@@ -4896,7 +4896,7 @@ export const GeneralDashboard: React.FC = () => {
                 <button
                   type="submit"
                   disabled={creating}
-                  className="px-6 py-2.5 text-xs font-semibold bg-[#C48B81] hover:bg-[#A86B60] text-white rounded-xl shadow-xs transition disabled:opacity-50 cursor-pointer"
+                  className="px-6 py-2.5 text-xs font-semibold bg-[#8F606A] hover:bg-[#7B505A] text-white rounded-xl shadow-xs transition disabled:opacity-50 cursor-pointer"
                 >
                   {creating ? 'Guardando...' : 'Crear Evento'}
                 </button>
@@ -5278,7 +5278,7 @@ export const GeneralDashboard: React.FC = () => {
                 <button
                   type="submit"
                   disabled={savingEdit}
-                  className="px-6 py-2.5 text-xs font-semibold bg-[#C48B81] hover:bg-[#A86B60] text-white rounded-xl shadow-xs transition disabled:opacity-50 cursor-pointer"
+                  className="px-6 py-2.5 text-xs font-semibold bg-[#8F606A] hover:bg-[#7B505A] text-white rounded-xl shadow-xs transition disabled:opacity-50 cursor-pointer"
                 >
                   {savingEdit ? 'Guardando...' : 'Guardar Cambios'}
                 </button>

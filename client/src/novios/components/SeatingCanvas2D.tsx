@@ -1393,7 +1393,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
           <button
             type="button"
             onClick={onOpenNewTable}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-[11px] font-medium transition cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-[11px] font-medium transition cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Mesa</span>
@@ -3230,7 +3230,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium cursor-pointer"
+                className="px-5 py-2 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium cursor-pointer"
               >
                 Agregar al Plano
               </button>

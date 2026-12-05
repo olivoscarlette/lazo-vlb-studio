@@ -884,7 +884,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
               60% Empresa · 40% Socias (50/50)
             </span>
           </div>
-          <h1 className="font-serif text-2xl font-bold text-[#332A28] flex items-center space-x-2">
+          <h1 className="font-serif text-2xl font-bold text-[#4E3841] flex items-center space-x-2">
             <span>Nómina, Gastos & Reparto de Utilidades</span>
           </h1>
           <p className="text-xs text-[#8C767E]">
@@ -895,7 +895,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
         <div className="flex items-center flex-wrap gap-2.5 self-start md:self-auto">
           <button
             onClick={handleOpenNew}
-            className="px-3.5 py-2 rounded-xl bg-[#332A28] hover:bg-[#58352F] text-[#FFFFFF] text-xs font-bold transition flex items-center space-x-1.5 shadow-2xs cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-[#8F606A] hover:bg-[#58352F] text-[#FFFFFF] text-xs font-bold transition flex items-center space-x-1.5 shadow-2xs cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5 text-[#CCDACC]" />
             <span>Nuevo Evento</span>
@@ -937,7 +937,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
             <span className="text-[11px] font-bold uppercase tracking-wider">Ingreso Total Venta</span>
             <TrendingUp className="w-4 h-4 text-[#1EBE5D]" />
           </div>
-          <div className="text-xl sm:text-2xl font-bold font-serif text-[#332A28]">
+          <div className="text-xl sm:text-2xl font-bold font-serif text-[#4E3841]">
             {fmt(globalKpis.totalRevenue)}
           </div>
           <div className="text-[10px] text-[#8C767E] flex flex-wrap items-center justify-between gap-1 pt-0.5 border-t border-[#F7F3EE]">
@@ -980,7 +980,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
             <span className="text-[11px] font-bold uppercase tracking-wider">Insumos y Materiales</span>
             <DollarSign className="w-4 h-4 text-[#8C767E]" />
           </div>
-          <div className="text-xl sm:text-2xl font-bold font-serif text-[#332A28]">
+          <div className="text-xl sm:text-2xl font-bold font-serif text-[#4E3841]">
             {fmt(globalKpis.totalSupplies)}
           </div>
           <div className="text-[10px] text-[#8C767E] flex flex-wrap items-center justify-between gap-1 pt-0.5 border-t border-[#F7F3EE]">
@@ -1002,14 +1002,14 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
               </span>
             </div>
           </div>
-          <h3 className="font-serif text-lg font-bold text-[#332A28]">Scarlette Olivo</h3>
+          <h3 className="font-serif text-lg font-bold text-[#4E3841]">Scarlette Olivo</h3>
           <div className="text-2xl font-bold font-serif text-[#70443D]">
             {fmt(globalKpis.totalScarletteOp)}
           </div>
           <div className="space-y-1 text-[11px] pt-1.5 border-t border-[#EAE3DA]">
             <div className="flex justify-between text-[#8C767E]">
               <span>• Turnos, Carro & Taller:</span>
-              <span className="font-semibold text-[#332A28]">{fmt(globalKpis.totalScarletteOp)}</span>
+              <span className="font-semibold text-[#4E3841]">{fmt(globalKpis.totalScarletteOp)}</span>
             </div>
             <button
               type="button"
@@ -1032,14 +1032,14 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
               </span>
             </div>
           </div>
-          <h3 className="font-serif text-lg font-bold text-[#332A28]">Victoria</h3>
+          <h3 className="font-serif text-lg font-bold text-[#4E3841]">Victoria</h3>
           <div className="text-2xl font-bold font-serif text-[#70443D]">
             {fmt(globalKpis.totalVictoriaOp)}
           </div>
           <div className="space-y-1 text-[11px] pt-1.5 border-t border-[#EAE3DA]">
             <div className="flex justify-between text-[#8C767E]">
               <span>• Turnos, Carro & Taller:</span>
-              <span className="font-semibold text-[#332A28]">{fmt(globalKpis.totalVictoriaOp)}</span>
+              <span className="font-semibold text-[#4E3841]">{fmt(globalKpis.totalVictoriaOp)}</span>
             </div>
             <button
               type="button"
@@ -1062,8 +1062,8 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
               </span>
             </div>
           </div>
-          <h3 className="font-serif text-lg font-bold text-[#332A28]">Apoyo Operativo</h3>
-          <div className="text-2xl font-bold font-serif text-[#332A28]">
+          <h3 className="font-serif text-lg font-bold text-[#4E3841]">Apoyo Operativo</h3>
+          <div className="text-2xl font-bold font-serif text-[#4E3841]">
             {fmt(globalKpis.totalExternal)}
           </div>
           <p className="text-[11px] text-[#8C767E] leading-tight">
@@ -1080,7 +1080,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
             className={`px-4 py-2 rounded-2xl text-xs font-bold transition flex items-center space-x-2 cursor-pointer ${
               activeSubView === 'events'
                 ? 'bg-[#70443D] text-[#FCFAF7] shadow-xs'
-                : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#332A28] border border-[#EAE3DA]'
+                : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#4E3841] border border-[#EAE3DA]'
             }`}
           >
             <Calendar className="w-3.5 h-3.5" />
@@ -1092,7 +1092,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
             className={`px-4 py-2 rounded-2xl text-xs font-bold transition flex items-center space-x-2 cursor-pointer relative ${
               activeSubView === 'payroll'
                 ? 'bg-[#E84E6D] text-white shadow-xs'
-                : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#332A28] border border-[#EAE3DA]'
+                : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#4E3841] border border-[#EAE3DA]'
             }`}
           >
             <Banknote className="w-3.5 h-3.5" />
@@ -1111,7 +1111,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
             className={`px-4 py-2 rounded-2xl text-xs font-bold transition flex items-center space-x-2 cursor-pointer ${
               activeSubView === 'profits'
                 ? 'bg-[#9C665C] text-white shadow-xs'
-                : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#332A28] border border-[#EAE3DA]'
+                : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#4E3841] border border-[#EAE3DA]'
             }`}
           >
             <PieChart className="w-3.5 h-3.5" />
@@ -1134,7 +1134,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
             <select
               value={selectedMonth}
               onChange={e => setSelectedMonth(e.target.value)}
-              className="px-3 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:ring-1 focus:ring-[#9C665C] cursor-pointer"
+              className="px-3 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:ring-1 focus:ring-[#9C665C] cursor-pointer"
             >
               <option value="ALL">📅 Todos los Meses</option>
               {availableMonths.map(m => (
@@ -1147,7 +1147,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
           <select
             value={selectedStatus}
             onChange={e => setSelectedStatus(e.target.value as any)}
-            className="px-3 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:ring-1 focus:ring-[#9C665C] cursor-pointer"
+            className="px-3 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:ring-1 focus:ring-[#9C665C] cursor-pointer"
           >
             <option value="ALL">⚡ Todos los Estados</option>
             <option value="PENDIENTE">⏳ Pendientes de Liquidar</option>
@@ -1162,12 +1162,12 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
             placeholder="Buscar por cliente o venue..."
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            className="w-full pl-3 pr-8 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:ring-1 focus:ring-[#9C665C]"
+            className="w-full pl-3 pr-8 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:ring-1 focus:ring-[#9C665C]"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-2 top-2 text-[#8C767E] hover:text-[#332A28]"
+              className="absolute right-2 top-2 text-[#8C767E] hover:text-[#4E3841]"
             >
               <X className="w-3 h-3" />
             </button>
@@ -1200,7 +1200,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                   <td colSpan={11} className="py-12 text-center text-[#8C767E]">
                     <div className="max-w-xs mx-auto space-y-2">
                       <HelpCircle className="w-8 h-8 mx-auto text-[#B88A82]" />
-                      <p className="font-bold text-sm text-[#332A28]">No hay eventos registrados en este periodo</p>
+                      <p className="font-bold text-sm text-[#4E3841]">No hay eventos registrados en este periodo</p>
                       <p className="text-xs">
                         Haz clic en <strong>"Nuevo Evento"</strong> o en <strong>"Sincronizar Pedidos"</strong> para vincular automáticamente los pedidos de Viva la Bride.
                       </p>
@@ -1213,7 +1213,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                     {/* Fecha & Evento */}
                     <td className="py-3.5 px-3.5 space-y-0.5">
                       <div className="flex items-center space-x-1.5">
-                        <span className="font-serif font-bold text-sm text-[#332A28]">
+                        <span className="font-serif font-bold text-sm text-[#4E3841]">
                           {item.event_name}
                         </span>
                         {item.status === 'LIQUIDADO' ? (
@@ -1247,7 +1247,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
 
                     {/* Ingreso Venta */}
                     <td className="py-3.5 px-3 text-right">
-                      <div className="font-bold text-sm text-[#332A28]">{fmt(calc.totalRevenue)}</div>
+                      <div className="font-bold text-sm text-[#4E3841]">{fmt(calc.totalRevenue)}</div>
                       <div className="text-[10px] text-[#8C767E] flex flex-col items-end gap-0.5 mt-0.5">
                         {calc.standsAmount > 0 && <span>Stands: {fmt(calc.standsAmount)}</span>}
                         {calc.stationeryAmount > 0 && <span className="text-[#E84E6D]">Papel: {fmt(calc.stationeryAmount)}</span>}
@@ -1257,7 +1257,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
 
                     {/* Insumos */}
                     <td className="py-3.5 px-3 text-right">
-                      <div className={calc.suppliesExpense > 0 ? 'text-[#332A28] font-semibold text-xs' : 'text-[#A69995] text-xs'}>
+                      <div className={calc.suppliesExpense > 0 ? 'text-[#4E3841] font-semibold text-xs' : 'text-[#A69995] text-xs'}>
                         {fmt(calc.suppliesExpense)}
                       </div>
                       {(calc.suppliesServicesExpense > 0 || calc.suppliesStationeryExpense > 0) && (
@@ -1543,8 +1543,8 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                 onClick={() => setPayrollRecipientFilter('ALL')}
                 className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer ${
                   payrollRecipientFilter === 'ALL'
-                    ? 'bg-[#332A28] text-white'
-                    : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#332A28] border border-[#EAE3DA]'
+                    ? 'bg-[#8F606A] text-white'
+                    : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#4E3841] border border-[#EAE3DA]'
                 }`}
               >
                 Todos ({payrollDisbursements.length})
@@ -1554,7 +1554,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                 className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer ${
                   payrollRecipientFilter === 'SCARLETTE'
                     ? 'bg-[#E84E6D] text-white'
-                    : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#332A28] border border-[#EAE3DA]'
+                    : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#4E3841] border border-[#EAE3DA]'
                 }`}
               >
                 Scarlette Olivo
@@ -1564,7 +1564,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                 className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer ${
                   payrollRecipientFilter === 'VICTORIA'
                     ? 'bg-[#70443D] text-white'
-                    : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#332A28] border border-[#EAE3DA]'
+                    : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#4E3841] border border-[#EAE3DA]'
                 }`}
               >
                 Victoria
@@ -1574,7 +1574,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                 className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer ${
                   payrollRecipientFilter === 'EXTERNAL'
                     ? 'bg-gray-800 text-white'
-                    : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#332A28] border border-[#EAE3DA]'
+                    : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#4E3841] border border-[#EAE3DA]'
                 }`}
               >
                 Staff Externo
@@ -1589,7 +1589,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                   className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer flex items-center space-x-1 ${
                     payrollStatusFilter === 'PENDING'
                       ? 'bg-[#FFF6F8] text-[#E84E6D] border-2 border-[#F5C2CD]'
-                      : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#332A28] border border-[#EAE3DA]'
+                      : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#4E3841] border border-[#EAE3DA]'
                   }`}
                 >
                   <Clock className="w-3 h-3" />
@@ -1600,7 +1600,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                   className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer flex items-center space-x-1 ${
                     payrollStatusFilter === 'PAID'
                       ? 'bg-[#E8F8EE] text-[#1EBE5D] border-2 border-[#BCE8CB]'
-                      : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#332A28] border border-[#EAE3DA]'
+                      : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#4E3841] border border-[#EAE3DA]'
                   }`}
                 >
                   <CheckCircle2 className="w-3 h-3" />
@@ -1610,8 +1610,8 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                   onClick={() => setPayrollStatusFilter('ALL')}
                   className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer ${
                     payrollStatusFilter === 'ALL'
-                      ? 'bg-[#332A28] text-white'
-                      : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#332A28] border border-[#EAE3DA]'
+                      ? 'bg-[#8F606A] text-white'
+                      : 'bg-[#FCFAF7] text-[#8C767E] hover:text-[#4E3841] border border-[#EAE3DA]'
                   }`}
                 >
                   Ver Todos
@@ -1624,12 +1624,12 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                   placeholder="Buscar evento..."
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  className="w-full pl-3 pr-7 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:ring-1 focus:ring-[#9C665C]"
+                  className="w-full pl-3 pr-7 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:ring-1 focus:ring-[#9C665C]"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-2 top-2 text-[#8C767E] hover:text-[#332A28]"
+                    className="absolute right-2 top-2 text-[#8C767E] hover:text-[#4E3841]"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -1657,7 +1657,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                     <tr>
                       <td colSpan={6} className="py-12 text-center text-[#8C767E]">
                         <CheckCircle2 className="w-8 h-8 mx-auto text-[#1EBE5D] mb-2" />
-                        <p className="font-bold text-sm text-[#332A28]">
+                        <p className="font-bold text-sm text-[#4E3841]">
                           {payrollStatusFilter === 'PENDING'
                             ? '¡Todo liquidado! No hay pagos pendientes para este filtro.'
                             : 'No se encontraron pagos con los filtros aplicados.'}
@@ -1669,7 +1669,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                       <tr key={d.id} className="hover:bg-[#FCFAF7] transition">
                         {/* Evento */}
                         <td className="py-3.5 px-4 space-y-0.5">
-                          <span className="font-serif font-bold text-sm text-[#332A28] block">
+                          <span className="font-serif font-bold text-sm text-[#4E3841] block">
                             {d.eventName}
                           </span>
                           <span className="text-[11px] text-[#8C767E] flex items-center space-x-1">
@@ -1710,7 +1710,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
 
                         {/* Monto */}
                         <td className="py-3.5 px-4 text-right">
-                          <span className="font-bold font-mono text-base text-[#332A28]">
+                          <span className="font-bold font-mono text-base text-[#4E3841]">
                             {fmt(d.amount)}
                           </span>
                         </td>
@@ -1829,11 +1829,11 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
           <div className="bg-[#FFFFFF] p-3.5 rounded-2xl border border-[#EAE3DA] shadow-xs flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center space-x-2 text-xs text-[#8C767E]">
               <Calendar className="w-3.5 h-3.5 text-[#9C665C]" />
-              <span className="font-bold text-[#332A28]">Periodo:</span>
+              <span className="font-bold text-[#4E3841]">Periodo:</span>
               <select
                 value={selectedMonth}
                 onChange={e => setSelectedMonth(e.target.value)}
-                className="px-3 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:ring-1 focus:ring-[#9C665C] cursor-pointer"
+                className="px-3 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:ring-1 focus:ring-[#9C665C] cursor-pointer"
               >
                 <option value="ALL">📅 Todos los Meses</option>
                 {availableMonths.map(m => (
@@ -1873,12 +1873,12 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                     settlementsWithCalc.map(({ item, calc }) => (
                       <tr key={item.id} className="hover:bg-[#FCFAF7] transition">
                         <td className="py-3 px-4">
-                          <div className="font-serif font-bold text-sm text-[#332A28]">{item.event_name}</div>
+                          <div className="font-serif font-bold text-sm text-[#4E3841]">{item.event_name}</div>
                           <div className="text-[11px] text-[#8C767E]">
                             {item.event_date}{item.venue ? ` · ${item.venue}` : ''}
                           </div>
                         </td>
-                        <td className="py-3 px-3 text-right font-mono text-[#332A28]">{fmt(calc.totalRevenue)}</td>
+                        <td className="py-3 px-3 text-right font-mono text-[#4E3841]">{fmt(calc.totalRevenue)}</td>
                         <td className="py-3 px-3 text-right font-mono text-[#8C767E]">{fmt(calc.totalExpenses)}</td>
                         <td className="py-3 px-3 text-right font-mono font-bold text-[#C83460]">{fmt(calc.netProfit)}</td>
                         <td className="py-3 px-3 text-right font-mono font-semibold text-[#9C665C]">{fmt(calc.companyFundAmount)}</td>
@@ -1900,8 +1900,8 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                 {settlementsWithCalc.length > 0 && (
                   <tfoot>
                     <tr className="bg-[#FAF6F2] border-t-2 border-[#EAE3DA] font-bold">
-                      <td className="py-3.5 px-4 font-serif text-sm text-[#332A28]">Total del Periodo</td>
-                      <td className="py-3.5 px-3 text-right font-mono text-[#332A28]">{fmt(globalKpis.totalRevenue)}</td>
+                      <td className="py-3.5 px-4 font-serif text-sm text-[#4E3841]">Total del Periodo</td>
+                      <td className="py-3.5 px-3 text-right font-mono text-[#4E3841]">{fmt(globalKpis.totalRevenue)}</td>
                       <td className="py-3.5 px-3 text-right font-mono text-[#8C767E]">{fmt(globalKpis.totalExpenses)}</td>
                       <td className="py-3.5 px-3 text-right font-mono text-[#C83460]">{fmt(globalKpis.totalNetProfit)}</td>
                       <td className="py-3.5 px-3 text-right font-mono text-[#9C665C]">{fmt(globalKpis.totalCompanyFund)}</td>
@@ -1944,14 +1944,14 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                       {item.event_date}
                     </span>
                   </div>
-                  <h3 className="font-serif text-xl font-bold text-[#332A28]">
+                  <h3 className="font-serif text-xl font-bold text-[#4E3841]">
                     {item.event_name}
                   </h3>
                   {item.venue && <p className="text-xs text-[#8C767E]">Sede: {item.venue}</p>}
                 </div>
                 <button
                   onClick={() => setDetailModalSettlement(null)}
-                  className="p-2 rounded-xl text-[#8C767E] hover:text-[#332A28] hover:bg-[#FAF6F2] transition cursor-pointer"
+                  className="p-2 rounded-xl text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF6F2] transition cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1961,7 +1961,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="bg-[#FCFAF7] p-3.5 rounded-2xl border border-[#EAE3DA]">
                   <span className="text-[10px] font-bold uppercase text-[#8C767E] block">Ingreso Total</span>
-                  <span className="text-lg font-bold font-serif text-[#332A28] block mt-0.5">
+                  <span className="text-lg font-bold font-serif text-[#4E3841] block mt-0.5">
                     {fmt(calc.totalRevenue)}
                   </span>
                   <span className="text-[10px] text-[#8C767E]">
@@ -2004,7 +2004,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                   </div>
 
                   <div className="bg-white p-3 rounded-xl border border-[#EAE3DA]">
-                    <div className="flex justify-between items-center font-bold text-[#332A28]">
+                    <div className="flex justify-between items-center font-bold text-[#4E3841]">
                       <span>Bolsa Utilidad Socias ({settings.partners_profit_pct}%):</span>
                       <span>{fmt(calc.partnersProfitPool)}</span>
                     </div>
@@ -2017,7 +2017,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
 
               {/* BLOQUE 3: RECIBO DETALLADO POR BENEFICIARIO */}
               <div className="space-y-3">
-                <span className="text-xs font-bold text-[#332A28] uppercase tracking-wider block">
+                <span className="text-xs font-bold text-[#4E3841] uppercase tracking-wider block">
                   2. Liquidación Final a Pagar por Persona
                 </span>
 
@@ -2043,7 +2043,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                     <div className="space-y-1 text-[#8C767E]">
                       <div className="flex justify-between">
                         <span>• Turno Staff ({item.staff_scarlette ? 'Asistió' : 'No asistió'}):</span>
-                        <span className="font-semibold text-[#332A28]">{fmt(calc.scarletteShiftPayout)}</span>
+                        <span className="font-semibold text-[#4E3841]">{fmt(calc.scarletteShiftPayout)}</span>
                       </div>
                       <div className="flex justify-between">
                         <span>• Flete / Carro ({
@@ -2055,14 +2055,14 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                             ? 'Ambas (flete 50/50)'
                             : 'No'
                         }):</span>
-                        <span className="font-semibold text-[#332A28]">
+                        <span className="font-semibold text-[#4E3841]">
                           {fmt(calc.scarletteFreightPayout)}
                         </span>
                       </div>
                       {calc.stationeryAmount > 0 && (
                         <div className="flex justify-between">
                           <span>• Elaboración Papelería ({item.stationery_provider === 'SCARLETTE' ? 'Elaboró 100%' : item.stationery_provider === 'AMBAS' ? 'Ambas (50%)' : 'No'}):</span>
-                          <span className="font-semibold text-[#332A28]">
+                          <span className="font-semibold text-[#4E3841]">
                             {fmt(calc.scarletteStationeryPayout)}
                           </span>
                         </div>
@@ -2099,7 +2099,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                     <div className="space-y-1 text-[#8C767E]">
                       <div className="flex justify-between">
                         <span>• Turno Staff ({item.staff_victoria ? 'Asistió' : 'No asistió'}):</span>
-                        <span className="font-semibold text-[#332A28]">{fmt(calc.victoriaShiftPayout)}</span>
+                        <span className="font-semibold text-[#4E3841]">{fmt(calc.victoriaShiftPayout)}</span>
                       </div>
                       <div className="flex justify-between">
                         <span>• Flete / Carro ({
@@ -2111,14 +2111,14 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                             ? 'Ambas (flete 50/50)'
                             : 'No'
                         }):</span>
-                        <span className="font-semibold text-[#332A28]">
+                        <span className="font-semibold text-[#4E3841]">
                           {fmt(calc.victoriaFreightPayout)}
                         </span>
                       </div>
                       {calc.stationeryAmount > 0 && (
                         <div className="flex justify-between">
                           <span>• Elaboración Papelería ({item.stationery_provider === 'VICTORIA' ? 'Elaboró 100%' : item.stationery_provider === 'AMBAS' ? 'Ambas (50%)' : 'No'}):</span>
-                          <span className="font-semibold text-[#332A28]">
+                          <span className="font-semibold text-[#4E3841]">
                             {fmt(calc.victoriaStationeryPayout)}
                           </span>
                         </div>
@@ -2142,7 +2142,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="p-3 bg-[#FCFAF7] rounded-xl border border-[#EAE3DA] flex justify-between items-center">
                     <div>
-                      <div className="font-bold text-[#332A28]">Staff Externo ({calc.externalStaffCount} turnos):</div>
+                      <div className="font-bold text-[#4E3841]">Staff Externo ({calc.externalStaffCount} turnos):</div>
                       <div className="text-[11px] text-[#8C767E]">${settings.staff_rate} MXN c/u</div>
                       {item.external_staff_names && (
                         <div className="text-[11px] text-[#70443D] font-medium mt-1">
@@ -2151,7 +2151,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                       )}
                     </div>
                     <div className="flex items-center space-x-2">
-                      <div className="font-bold font-serif text-sm text-[#332A28]">
+                      <div className="font-bold font-serif text-sm text-[#4E3841]">
                         {fmt(calc.externalStaffPayout)}
                       </div>
                       {calc.externalStaffPayout > 0 && (
@@ -2196,7 +2196,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                             {items.map((it: any, idx: number) => (
                               <div key={idx} className="flex justify-between items-center bg-white px-3 py-2 rounded-xl border border-[#EAE3DA]">
-                                <span className="font-medium text-[#332A28]">{it.name}</span>
+                                <span className="font-medium text-[#4E3841]">{it.name}</span>
                                 <span className="font-mono font-bold text-[#70443D]">{fmt(it.amount)}</span>
                               </div>
                             ))}
@@ -2215,7 +2215,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                       <span>📝</span>
                       <span>Notas y Observaciones:</span>
                     </span>
-                    <p className="text-[#332A28] whitespace-pre-wrap leading-relaxed">{item.notes}</p>
+                    <p className="text-[#4E3841] whitespace-pre-wrap leading-relaxed">{item.notes}</p>
                   </div>
                 )}
               </div>
@@ -2234,7 +2234,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                 <button
                   type="button"
                   onClick={() => setDetailModalSettlement(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#8C767E] hover:text-[#332A28] cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#8C767E] hover:text-[#4E3841] cursor-pointer"
                 >
                   Cerrar
                 </button>
@@ -2263,7 +2263,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                 <span className="text-[10px] font-bold text-[#E84E6D] uppercase tracking-wider">
                   {isNewEventModal ? 'Registro Nuevo' : 'Edición Operativa'}
                 </span>
-                <h3 className="font-serif text-xl font-bold text-[#332A28]">
+                <h3 className="font-serif text-xl font-bold text-[#4E3841]">
                   {isNewEventModal ? 'Registrar Evento para Liquidación' : 'Editar Datos del Evento'}
                 </h3>
               </div>
@@ -2272,7 +2272,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                   setIsNewEventModal(false);
                   setEditModalSettlement(null);
                 }}
-                className="p-2 rounded-xl text-[#8C767E] hover:text-[#332A28] hover:bg-[#FAF6F2] transition cursor-pointer"
+                className="p-2 rounded-xl text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF6F2] transition cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2304,7 +2304,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                           }));
                         }
                       }}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-xs text-[#332A28] cursor-pointer"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-xs text-[#4E3841] cursor-pointer"
                     >
                       <option value="">Selecciona una boda para autocompletar nombre, fecha y sede...</option>
                       {availableWeddings.map(w => {
@@ -2332,7 +2332,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                     placeholder="Ej. Boda Mariana & Carlos"
                     value={eventForm.event_name || ''}
                     onChange={e => setEventForm({ ...eventForm, event_name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                    className="w-full px-3.5 py-2.5 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                   />
                 </div>
 
@@ -2345,7 +2345,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                     required
                     value={eventForm.event_date || ''}
                     onChange={e => setEventForm({ ...eventForm, event_date: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                    className="w-full px-3.5 py-2.5 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                   />
                 </div>
 
@@ -2358,7 +2358,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                     placeholder="Ej. Parque Fundidora"
                     value={eventForm.venue || ''}
                     onChange={e => setEventForm({ ...eventForm, venue: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                    className="w-full px-3.5 py-2.5 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                   />
                 </div>
               </div>
@@ -2392,7 +2392,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                     className={`px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5 cursor-pointer ${
                       modalServiceMode === 'PAPELERIA'
                         ? 'bg-[#E84E6D] text-white shadow-xs'
-                        : 'bg-white text-[#8C767E] hover:text-[#332A28] border border-[#EAE3DA]'
+                        : 'bg-white text-[#8C767E] hover:text-[#4E3841] border border-[#EAE3DA]'
                     }`}
                   >
                     <span>💌</span>
@@ -2414,7 +2414,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                     className={`px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5 cursor-pointer ${
                       modalServiceMode === 'STANDS'
                         ? 'bg-[#70443D] text-white shadow-xs'
-                        : 'bg-white text-[#8C767E] hover:text-[#332A28] border border-[#EAE3DA]'
+                        : 'bg-white text-[#8C767E] hover:text-[#4E3841] border border-[#EAE3DA]'
                     }`}
                   >
                     <span>🍸</span>
@@ -2427,7 +2427,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                     className={`px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5 cursor-pointer ${
                       modalServiceMode === 'MIXTO'
                         ? 'bg-[#9C665C] text-white shadow-xs'
-                        : 'bg-white text-[#8C767E] hover:text-[#332A28] border border-[#EAE3DA]'
+                        : 'bg-white text-[#8C767E] hover:text-[#4E3841] border border-[#EAE3DA]'
                     }`}
                   >
                     <span>✨</span>
@@ -2442,7 +2442,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                   <span className="font-bold text-[#70443D] uppercase tracking-wider block">
                     1. Ingresos del Pedido
                   </span>
-                  <span className="text-[11px] font-bold text-[#332A28] bg-white px-2 py-0.5 rounded-lg border border-[#EAE3DA]">
+                  <span className="text-[11px] font-bold text-[#4E3841] bg-white px-2 py-0.5 rounded-lg border border-[#EAE3DA]">
                     Total Ingresos: {fmt((Number(eventForm.stands_amount) || 0) + (Number(eventForm.stationery_amount) || 0) + (Number(eventForm.freight_charged) || 0) + (Number(eventForm.extra_services) || 0))}
                   </span>
                 </div>
@@ -2467,7 +2467,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                             service_amount: val + (Number(eventForm.stationery_amount) || 0)
                           });
                         }}
-                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono font-semibold"
+                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono font-semibold"
                       />
                       <span className="text-[10px] text-[#8C767E]">Shot bar, stands, audio, experiencias</span>
                     </div>
@@ -2492,7 +2492,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                             service_amount: (Number(eventForm.stands_amount) || 0) + val
                           });
                         }}
-                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono font-semibold"
+                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono font-semibold"
                       />
                       <span className="text-[10px] text-[#8C767E]">Invitaciones, menús, capitanes, fotos, cajitas snacks, misales</span>
                     </div>
@@ -2510,7 +2510,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                         placeholder="0.00"
                         value={eventForm.freight_charged || ''}
                         onChange={e => setEventForm({ ...eventForm, freight_charged: parseFloat(e.target.value) || 0 })}
-                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono"
+                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono"
                       />
                       <span className="text-[10px] text-[#8C767E]">Traslado y montaje de mobiliario pesado</span>
                     </div>
@@ -2527,7 +2527,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                       placeholder="0.00"
                       value={eventForm.extra_services || ''}
                       onChange={e => setEventForm({ ...eventForm, extra_services: parseFloat(e.target.value) || 0 })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono"
                     />
                     <span className="text-[10px] text-[#8C767E]">Horas extras, paquetería especial o adicionales</span>
                   </div>
@@ -2590,7 +2590,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                             supplies_expense: val + (Number(eventForm.supplies_stationery_expense) || 0)
                           });
                         }}
-                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono"
+                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono"
                       />
                       <span className="text-[10px] text-[#8C767E]">
                         Consumibles del bar y stands {standsExpenseItems.length > 0 ? `(${standsExpenseItems.length} conceptos guardados)` : ''}
@@ -2627,7 +2627,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                             supplies_expense: (Number(eventForm.supplies_services_expense) || 0) + val
                           });
                         }}
-                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono"
+                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono"
                       />
                       <span className="text-[10px] text-[#8C767E]">Costo total de materiales (hojas, cartulinas, tinta, revelado, listón)</span>
                     </div>
@@ -2662,7 +2662,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                       <select
                         value={eventForm.car_provider || 'NINGUNA_EXTERNO'}
                         onChange={e => setEventForm({ ...eventForm, car_provider: e.target.value as VlbCarProvider })}
-                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] cursor-pointer"
+                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] cursor-pointer"
                       >
                         <option value="NINGUNA_EXTERNO">Ninguna / Flete Externo ($0)</option>
                         <option value="SCARLETTE">🚗 Solo Scarlette ({fmt(eventForm.freight_charged && eventForm.freight_charged > 0 ? eventForm.freight_charged : settings.freight_rate)})</option>
@@ -2690,7 +2690,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                             stationery_labor_payout: prov === 'NINGUNA' ? 0 : (eventForm.stationery_labor_payout || suggested || settings.stationery_rate)
                           });
                         }}
-                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] cursor-pointer"
+                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] cursor-pointer"
                       >
                         <option value="NINGUNA">Ninguna ($0)</option>
                         <option value="SCARLETTE">💌 Scarlette</option>
@@ -2708,7 +2708,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                     return (
                       <div className="sm:col-span-2 p-3 bg-white rounded-xl border border-[#EAE3DA] space-y-2">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                          <label className="block font-semibold text-[#332A28]">
+                          <label className="block font-semibold text-[#4E3841]">
                             Pago Mano de Obra Papelería (Corte, armado, acabados):
                           </label>
                           <div className="flex items-center space-x-2">
@@ -2730,7 +2730,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                           step="any"
                           value={eventForm.stationery_labor_payout ?? ''}
                           onChange={e => setEventForm({ ...eventForm, stationery_labor_payout: parseFloat(e.target.value) || 0 })}
-                          className="w-full px-3 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono text-sm font-bold"
+                          className="w-full px-3 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono text-sm font-bold"
                           placeholder="Monto a pagar por mano de obra"
                         />
                         <span className="text-[10px] text-[#8C767E] block">
@@ -2762,7 +2762,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                             placeholder="0 personas"
                             value={eventForm.external_staff_count || ''}
                             onChange={e => setEventForm({ ...eventForm, external_staff_count: parseInt(e.target.value, 10) || 0 })}
-                            className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                            className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                           />
                         </div>
                         <div>
@@ -2774,7 +2774,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                             placeholder="Ej. Mariana López, Carlos Pérez..."
                             value={eventForm.external_staff_names || ''}
                             onChange={e => setEventForm({ ...eventForm, external_staff_names: e.target.value })}
-                            className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                            className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                           />
                         </div>
                       </div>
@@ -2799,7 +2799,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                           onChange={e => setEventForm({ ...eventForm, staff_scarlette: e.target.checked })}
                           className="w-4 h-4 accent-[#E84E6D] rounded"
                         />
-                        <span className="font-semibold text-[#332A28]">¿Asistió Scarlette?</span>
+                        <span className="font-semibold text-[#4E3841]">¿Asistió Scarlette?</span>
                       </label>
 
                       <label className="flex items-center space-x-2 cursor-pointer">
@@ -2809,7 +2809,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                           onChange={e => setEventForm({ ...eventForm, staff_victoria: e.target.checked })}
                           className="w-4 h-4 accent-[#70443D] rounded"
                         />
-                        <span className="font-semibold text-[#332A28]">¿Asistió Victoria?</span>
+                        <span className="font-semibold text-[#4E3841]">¿Asistió Victoria?</span>
                       </label>
                     </div>
                   </div>
@@ -2825,7 +2825,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                     placeholder="Detalles sobre insumos, acuerdos especiales, adelantos en efectivo, etc."
                     value={eventForm.notes || ''}
                     onChange={e => setEventForm({ ...eventForm, notes: e.target.value })}
-                    className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] text-xs resize-none"
+                    className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] text-xs resize-none"
                   />
                 </div>
 
@@ -2837,7 +2837,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                   <select
                     value={eventForm.status || 'PENDIENTE'}
                     onChange={e => setEventForm({ ...eventForm, status: e.target.value as any })}
-                    className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] cursor-pointer"
+                    className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] cursor-pointer"
                   >
                     <option value="PENDIENTE">⏳ Pendiente de Liquidación</option>
                     <option value="LIQUIDADO">✅ Liquidado Formalmente</option>
@@ -2853,13 +2853,13 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                     setIsNewEventModal(false);
                     setEditModalSettlement(null);
                   }}
-                  className="px-4 py-2.5 rounded-xl border border-[#EAE3DA] text-[#8C767E] hover:text-[#332A28] font-semibold cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-[#EAE3DA] text-[#8C767E] hover:text-[#4E3841] font-semibold cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-[#332A28] hover:bg-[#58352F] text-[#FFFFFF] font-bold shadow-xs transition cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#8F606A] hover:bg-[#58352F] text-[#FFFFFF] font-bold shadow-xs transition cursor-pointer"
                 >
                   {isNewEventModal ? 'Crear Evento' : 'Guardar Cambios'}
                 </button>
@@ -2887,13 +2887,13 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                 <span className="text-[10px] font-bold text-[#70443D] bg-[#FAF6F2] px-2 py-0.5 rounded-full border border-[#EAE3DA] uppercase tracking-wider">
                   Parámetros Globales
                 </span>
-                <h3 className="font-serif text-xl font-bold text-[#332A28]">
+                <h3 className="font-serif text-xl font-bold text-[#4E3841]">
                   Configuración de Tarifas & Reparto
                 </h3>
               </div>
               <button
                 onClick={() => setShowSettingsModal(false)}
-                className="p-2 rounded-xl text-[#8C767E] hover:text-[#332A28] hover:bg-[#FAF6F2] transition cursor-pointer"
+                className="p-2 rounded-xl text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF6F2] transition cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2915,7 +2915,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                       min={0}
                       value={settingsForm.staff_rate}
                       onChange={e => setSettingsForm({ ...settingsForm, staff_rate: parseFloat(e.target.value) || 0 })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono"
                     />
                     <span className="text-[10px] text-[#8C767E]">Aplica para socias y externos</span>
                   </div>
@@ -2930,7 +2930,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                       min={0}
                       value={settingsForm.freight_rate}
                       onChange={e => setSettingsForm({ ...settingsForm, freight_rate: parseFloat(e.target.value) || 0 })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono"
                     />
                     <span className="text-[10px] text-[#8C767E]">Base si no hay cobro al cliente</span>
                   </div>
@@ -2946,7 +2946,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                       max={100}
                       value={settingsForm.stationery_labor_pct}
                       onChange={e => setSettingsForm({ ...settingsForm, stationery_labor_pct: parseFloat(e.target.value) || 0 })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono"
                     />
                     <span className="text-[10px] text-[#8C767E]">Del margen libre tras descontar gastos</span>
                   </div>
@@ -2961,7 +2961,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                       min={0}
                       value={settingsForm.stationery_rate}
                       onChange={e => setSettingsForm({ ...settingsForm, stationery_rate: parseFloat(e.target.value) || 0 })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono"
                     />
                     <span className="text-[10px] text-[#8C767E]">Mínimo para eventos históricos</span>
                   </div>
@@ -2984,7 +2984,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                       max={100}
                       value={settingsForm.company_fund_pct}
                       onChange={e => setSettingsForm({ ...settingsForm, company_fund_pct: parseFloat(e.target.value) || 0 })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono"
                     />
                   </div>
 
@@ -2999,7 +2999,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                       max={100}
                       value={settingsForm.partners_profit_pct}
                       onChange={e => setSettingsForm({ ...settingsForm, partners_profit_pct: parseFloat(e.target.value) || 0 })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono"
                     />
                   </div>
                 </div>
@@ -3012,13 +3012,13 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                 <button
                   type="button"
                   onClick={() => setShowSettingsModal(false)}
-                  className="px-4 py-2.5 rounded-xl border border-[#EAE3DA] text-[#8C767E] hover:text-[#332A28] font-semibold cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-[#EAE3DA] text-[#8C767E] hover:text-[#4E3841] font-semibold cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-[#332A28] hover:bg-[#58352F] text-[#FFFFFF] font-bold shadow-xs transition cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#8F606A] hover:bg-[#58352F] text-[#FFFFFF] font-bold shadow-xs transition cursor-pointer"
                 >
                   Guardar Parámetros
                 </button>
@@ -3048,7 +3048,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                   🧮
                 </div>
                 <div>
-                  <h3 className="font-serif text-lg font-bold text-[#332A28]">
+                  <h3 className="font-serif text-lg font-bold text-[#4E3841]">
                     Calculadora de Insumos de Papelería
                   </h3>
                   <p className="text-xs text-[#8C767E]">
@@ -3059,7 +3059,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
               <button
                 type="button"
                 onClick={() => setShowWorkshopCostCalc(false)}
-                className="w-8 h-8 rounded-full bg-[#FAF6F2] hover:bg-[#F2ECE7] text-[#8C767E] hover:text-[#332A28] flex items-center justify-center text-sm transition cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#FAF6F2] hover:bg-[#F2ECE7] text-[#8C767E] hover:text-[#4E3841] flex items-center justify-center text-sm transition cursor-pointer"
                 title="Cerrar (Esc o clic afuera)"
               >
                 ✕
@@ -3192,7 +3192,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                                 updated[idx].name = e.target.value;
                                 setWorkshopCostItems(updated);
                               }}
-                              className="w-full px-2.5 py-1 bg-white border border-[#EAE3DA] focus:border-[#C48B81] rounded-lg text-xs font-semibold text-[#332A28]"
+                              className="w-full px-2.5 py-1 bg-white border border-[#EAE3DA] focus:border-[#C48B81] rounded-lg text-xs font-semibold text-[#4E3841]"
                               placeholder="Ej. Menús de mesa..."
                             />
                           </td>
@@ -3226,7 +3226,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                               />
                             </div>
                           </td>
-                          <td className="py-2 px-3 text-right font-mono font-bold text-[#332A28]">
+                          <td className="py-2 px-3 text-right font-mono font-bold text-[#4E3841]">
                             {fmt(Math.round((item.pieces * item.unitCost) * 100) / 100)}
                           </td>
                           <td className="py-2 px-2 text-center">
@@ -3329,7 +3329,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                   🧊
                 </div>
                 <div>
-                  <h3 className="font-serif text-lg font-bold text-[#332A28]">
+                  <h3 className="font-serif text-lg font-bold text-[#4E3841]">
                     Calculadora & Desglose de Insumos de Barra
                   </h3>
                   <p className="text-xs text-[#8C767E]">
@@ -3340,7 +3340,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
               <button
                 type="button"
                 onClick={() => setShowStandsExpenseCalc(false)}
-                className="w-8 h-8 rounded-full bg-[#FAF6F2] hover:bg-[#F2ECE7] text-[#8C767E] hover:text-[#332A28] flex items-center justify-center text-sm transition cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#FAF6F2] hover:bg-[#F2ECE7] text-[#8C767E] hover:text-[#4E3841] flex items-center justify-center text-sm transition cursor-pointer"
                 title="Cerrar (Esc o clic afuera)"
               >
                 ✕
@@ -3471,7 +3471,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                                 updated[idx].name = e.target.value;
                                 setStandsExpenseItems(updated);
                               }}
-                              className="w-full px-2.5 py-1 bg-white border border-[#EAE3DA] focus:border-[#70443D] rounded-lg text-xs font-semibold text-[#332A28]"
+                              className="w-full px-2.5 py-1 bg-white border border-[#EAE3DA] focus:border-[#70443D] rounded-lg text-xs font-semibold text-[#4E3841]"
                               placeholder="Ej. Hielo 5 bolsas..."
                             />
                           </td>
@@ -3488,7 +3488,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                                   updated[idx].amount = parseFloat(e.target.value) || 0;
                                   setStandsExpenseItems(updated);
                                 }}
-                                className="w-24 px-2 py-1 text-right bg-white border border-[#EAE3DA] focus:border-[#70443D] rounded-lg text-xs font-mono font-bold text-[#332A28]"
+                                className="w-24 px-2 py-1 text-right bg-white border border-[#EAE3DA] focus:border-[#70443D] rounded-lg text-xs font-mono font-bold text-[#4E3841]"
                               />
                             </div>
                           </td>
@@ -3559,7 +3559,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
                         setShowStandsExpenseCalc(false);
                         showToast(`Insumos de barra actualizados: ${fmt(roundedTotal)} ✨`);
                       }}
-                      className="px-5 py-2.5 bg-[#332A28] hover:bg-[#58352F] text-white rounded-xl text-xs font-bold shadow-sm transition cursor-pointer flex items-center space-x-1.5"
+                      className="px-5 py-2.5 bg-[#8F606A] hover:bg-[#58352F] text-white rounded-xl text-xs font-bold shadow-sm transition cursor-pointer flex items-center space-x-1.5"
                     >
                       <span>✨ Guardar e Insertar Total</span>
                       <span className="font-mono">({fmt(roundedTotal)})</span>

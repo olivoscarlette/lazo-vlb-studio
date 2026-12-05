@@ -300,7 +300,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                       )}
                       <button
                         onClick={() => setIsRepositioning(false)}
-                        className="ml-1 px-2.5 py-0.5 rounded-full bg-[#C48B81] text-white font-medium cursor-pointer"
+                        className="ml-1 px-2.5 py-0.5 rounded-full bg-[#8F606A] text-white font-medium cursor-pointer"
                       >
                         Listo
                       </button>
@@ -992,7 +992,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
             </button>
             <button
               type="submit"
-              className="px-6 py-2 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium cursor-pointer"
+              className="px-6 py-2 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium cursor-pointer"
             >
               Guardar Cambios
             </button>

@@ -385,7 +385,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
             <button
               type="button"
               onClick={openAddModal}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium shadow-2xs transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium shadow-2xs transition cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Agregar</span>
@@ -484,7 +484,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
           <button
             type="button"
             onClick={openAddModal}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C48B81] text-white text-xs font-medium cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#8F606A] text-white text-xs font-medium cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Agregar para {stageFilter}</span>
@@ -662,7 +662,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => openEditModal(exactDuplicate)}
-                  className="px-2.5 py-1 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-[11px] font-medium shrink-0 cursor-pointer transition"
+                  className="px-2.5 py-1 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-[11px] font-medium shrink-0 cursor-pointer transition"
                 >
                   Editar
                 </button>
@@ -709,7 +709,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
                     onClick={() => toggleFormStage(st)}
                     className={`py-2 px-2.5 rounded-xl text-[11px] font-semibold tracking-wider border transition cursor-pointer ${
                       active
-                        ? 'bg-[#C48B81] text-white border-[#C48B81] shadow-2xs'
+                        ? 'bg-[#8F606A] text-white border-[#C48B81] shadow-2xs'
                         : 'bg-[#FAF7F6] text-[#6E605C] border-[#ECE2E4] hover:border-[#C48B81]'
                     }`}
                   >
@@ -866,7 +866,7 @@ export const HandoverSection: React.FC<HandoverSectionProps> = ({
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium shadow-2xs transition cursor-pointer"
+              className="px-6 py-2.5 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium shadow-2xs transition cursor-pointer"
             >
               {editingId ? 'Guardar cambios' : 'Agregar artículo'}
             </button>

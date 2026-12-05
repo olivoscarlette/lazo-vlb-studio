@@ -552,7 +552,7 @@ export const TimelineModule: React.FC = () => {
           {canEditTimeline && (
             <button
               onClick={handleOpenAdd}
-              className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Agregar Actividad</span>
@@ -601,7 +601,7 @@ export const TimelineModule: React.FC = () => {
             <span className="text-xs font-medium text-[#5A524C]">{currentTimeStr}</span>
             <button
               onClick={() => setViewMode(viewMode === 'operation' ? 'planning' : 'operation')}
-              className="px-4 py-2 rounded-xl text-xs font-medium bg-[#EFECE6] hover:bg-[#E5DFD5] text-[#332C2A] border border-[#ECE2E4] transition"
+              className="px-4 py-2 rounded-xl text-xs font-medium bg-[#EFECE6] hover:bg-[#E5DFD5] text-[#4E3841] border border-[#ECE2E4] transition"
             >
               {viewMode === 'operation' ? 'Ver cronograma de planeación' : 'Ir a Modo Operación'}
             </button>
@@ -625,12 +625,12 @@ export const TimelineModule: React.FC = () => {
                       <span className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#856A72]">
                         {inProgressEvent ? 'EN CURSO AHORA' : 'LISTOS PARA COMENZAR'}
                       </span>
-                      <span className="px-3 py-1 rounded-full bg-white/80 text-[#332C2A] font-mono text-xs font-bold border border-[#DFC9D0]">
+                      <span className="px-3 py-1 rounded-full bg-white/80 text-[#4E3841] font-mono text-xs font-bold border border-[#DFC9D0]">
                         {activeOrReadyEvent.time} hrs
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-3xl sm:text-4xl text-[#332C2A] mt-4 leading-tight">
+                    <h3 className="font-serif text-3xl sm:text-4xl text-[#4E3841] mt-4 leading-tight">
                       {activeOrReadyEvent.activity}
                     </h3>
 
@@ -668,7 +668,7 @@ export const TimelineModule: React.FC = () => {
                         </button>
                         <button
                           onClick={() => handleCompleteAndAdvance(activeOrReadyEvent, afterEvent)}
-                          className="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-white/80 hover:bg-white text-[#332C2A] text-xs font-semibold rounded-xl border border-[#DFC9D0] transition"
+                          className="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-white/80 hover:bg-white text-[#4E3841] text-xs font-semibold rounded-xl border border-[#DFC9D0] transition"
                         >
                           <Check className="w-3.5 h-3.5 text-[#384C3A]" />
                           <span>Marcar completada</span>
@@ -733,10 +733,10 @@ export const TimelineModule: React.FC = () => {
 
                 {afterEvent ? (
                   <div className="mt-4">
-                    <span className="inline-block px-2.5 py-0.5 rounded-lg bg-white/80 text-[#332C2A] font-mono text-xs font-bold border border-[#ECE2E4] mb-2">
+                    <span className="inline-block px-2.5 py-0.5 rounded-lg bg-white/80 text-[#4E3841] font-mono text-xs font-bold border border-[#ECE2E4] mb-2">
                       {afterEvent.time} hrs
                     </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl text-[#332C2A] leading-snug">
+                    <h3 className="font-serif text-2xl sm:text-3xl text-[#4E3841] leading-snug">
                       {afterEvent.activity}
                     </h3>
                     <div className="flex flex-wrap items-center gap-3 text-xs text-[#6E655F] mt-2.5">
@@ -764,7 +764,7 @@ export const TimelineModule: React.FC = () => {
               <div className="mt-6 pt-4 text-center">
                 <button
                   onClick={() => setShowFullProgramInOp(!showFullProgramInOp)}
-                  className="inline-flex items-center space-x-1.5 text-xs font-medium text-[#6E655F] hover:text-[#332C2A] transition"
+                  className="inline-flex items-center space-x-1.5 text-xs font-medium text-[#6E655F] hover:text-[#4E3841] transition"
                 >
                   <span>{showFullProgramInOp ? 'Ocultar todo el programa' : 'Ver todo el programa'}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -785,13 +785,13 @@ export const TimelineModule: React.FC = () => {
                   <span className="text-[10px] uppercase font-bold tracking-widest text-[#A86B60]">
                     Programa Minuto a Minuto ({completedCount}/{activeTimeline.length} completadas)
                   </span>
-                  <h3 className="font-serif text-2xl font-bold text-[#332C2A]">
+                  <h3 className="font-serif text-2xl font-bold text-[#4E3841]">
                     Control de Actividades en Vivo
                   </h3>
                 </div>
                 <button
                   onClick={handleResetProgram}
-                  className="text-xs text-[#786C68] hover:text-[#332C2A] inline-flex items-center space-x-1"
+                  className="text-xs text-[#786C68] hover:text-[#4E3841] inline-flex items-center space-x-1"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Reiniciar todo</span>
@@ -811,11 +811,11 @@ export const TimelineModule: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-start sm:items-center gap-3">
-                      <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#EFE8DE] text-[#332C2A] border border-[#ECE2E4] shrink-0">
+                      <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#EFE8DE] text-[#4E3841] border border-[#ECE2E4] shrink-0">
                         {item.time}
                       </span>
                       <div>
-                        <div className={`font-serif text-lg font-bold ${item.status === 'COMPLETADO' ? 'line-through text-[#786C68]' : 'text-[#332C2A]'}`}>
+                        <div className={`font-serif text-lg font-bold ${item.status === 'COMPLETADO' ? 'line-through text-[#786C68]' : 'text-[#4E3841]'}`}>
                           {item.activity}
                         </div>
                         <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#786C68]">
@@ -847,7 +847,7 @@ export const TimelineModule: React.FC = () => {
                       {item.status !== 'COMPLETADO' ? (
                         <button
                           onClick={() => handleSetStatus(item, 'COMPLETADO')}
-                          className="px-3 py-1.5 rounded-xl bg-[#C48B81] text-white text-[11px] font-semibold hover:bg-[#A86B60] transition inline-flex items-center space-x-1"
+                          className="px-3 py-1.5 rounded-xl bg-[#8F606A] text-white text-[11px] font-semibold hover:bg-[#A86B60] transition inline-flex items-center space-x-1"
                         >
                           <Check className="w-3.5 h-3.5" />
                           <span>Completar</span>
@@ -862,7 +862,7 @@ export const TimelineModule: React.FC = () => {
                       )}
                       <button
                         onClick={() => handleOpenEdit(item)}
-                        className="p-1.5 text-[#786C68] hover:text-[#332C2A] rounded-lg"
+                        className="p-1.5 text-[#786C68] hover:text-[#4E3841] rounded-lg"
                         title="Editar actividad"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -881,7 +881,7 @@ export const TimelineModule: React.FC = () => {
                 <span className="text-[10px] uppercase font-bold tracking-widest text-[#A86B60]">
                   Recepción de Proveedores en Campo
                 </span>
-                <h3 className="font-serif text-2xl font-bold text-[#332C2A] mt-0.5">
+                <h3 className="font-serif text-2xl font-bold text-[#4E3841] mt-0.5">
                   Check-in de Llegada de Proveedores
                 </h3>
                 <p className="text-xs text-[#786C68] mt-0.5">
@@ -946,7 +946,7 @@ export const TimelineModule: React.FC = () => {
                             ))}
                         </div>
 
-                        <div className="font-serif text-lg font-bold text-[#332C2A] mt-1 truncate">
+                        <div className="font-serif text-lg font-bold text-[#4E3841] mt-1 truncate">
                           {v.name}
                         </div>
 
@@ -979,7 +979,7 @@ export const TimelineModule: React.FC = () => {
                           className={`px-3.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 shadow-2xs ${
                             isArrived
                               ? 'bg-[#3B6E45] text-white hover:bg-[#2F5937]'
-                              : 'bg-[#EFE8DE] text-[#332C2A] hover:bg-[#363432] hover:text-white border border-[#ECE2E4]'
+                              : 'bg-[#EFE8DE] text-[#4E3841] hover:bg-[#363432] hover:text-white border border-[#ECE2E4]'
                           }`}
                         >
                           <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -1004,19 +1004,19 @@ export const TimelineModule: React.FC = () => {
               <span className="text-[10px] uppercase font-bold tracking-widest text-[#A86B60]">
                 Sedes y Horarios Clave
               </span>
-              <h4 className="font-serif text-xl font-bold text-[#332C2A]">
+              <h4 className="font-serif text-xl font-bold text-[#4E3841]">
                 Ceremonias y Recepción
               </h4>
               <div className="space-y-2.5 text-xs text-[#5A524C] pt-1">
                 <div className="p-3 rounded-xl bg-[#F9F6F2] border border-[#EFE8DE]">
-                  <div className="font-bold text-[#332C2A]">Ceremonia Religiosa</div>
+                  <div className="font-bold text-[#4E3841]">Ceremonia Religiosa</div>
                   <div>Sede: {religiousData?.temple_name || weddingDetails?.ceremony_venue || 'Por definir'}</div>
                   <div>Hora: {religiousData?.time || weddingDetails?.ceremony_time || 'Por definir'} hrs</div>
                   {religiousData?.officiant && <div>Oficiante: {religiousData.officiant}</div>}
                 </div>
                 <div className={`p-3 rounded-xl border ${isCivilSeparateDay ? 'bg-[#FFF7ED] border-[#FED7AA]' : 'bg-[#F9F6F2] border border-[#EFE8DE]'}`}>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-[#332C2A]">Ceremonia Civil</span>
+                    <span className="font-bold text-[#4E3841]">Ceremonia Civil</span>
                     <span
                       className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
                         isCivilSeparateDay
@@ -1032,7 +1032,7 @@ export const TimelineModule: React.FC = () => {
                   {civilData?.juez_oficial && <div>Juez: {civilData.juez_oficial}</div>}
                 </div>
                 <div className="p-3 rounded-xl bg-[#F9F6F2] border border-[#EFE8DE]">
-                  <div className="font-bold text-[#332C2A]">Recepción</div>
+                  <div className="font-bold text-[#4E3841]">Recepción</div>
                   <div>Sede: {weddingDetails?.reception_venue || 'Por definir'}</div>
                   <div>Hora: {weddingDetails?.reception_time || 'Por definir'} hrs</div>
                 </div>
@@ -1044,20 +1044,20 @@ export const TimelineModule: React.FC = () => {
               <span className="text-[10px] uppercase font-bold tracking-widest text-[#A86B60]">
                 Aforo en Sitio
               </span>
-              <h4 className="font-serif text-xl font-bold text-[#332C2A]">
+              <h4 className="font-serif text-xl font-bold text-[#4E3841]">
                 Invitados y Mesas
               </h4>
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <div className="p-4 rounded-2xl bg-[#EFE2DF]/50 border border-[#DFC9C4]">
                   <div className="text-[10px] uppercase font-bold text-[#82524D]">Confirmados (+1)</div>
-                  <div className="text-3xl font-serif font-bold text-[#332C2A] mt-1">
+                  <div className="text-3xl font-serif font-bold text-[#4E3841] mt-1">
                     {weddingDetails?.stats?.guests?.confirmed_total_seats || 0}
                   </div>
                   <div className="text-[11px] text-[#786C68]">Lugares seguros</div>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#EFE8DE]/70 border border-[#ECE2E4]">
                   <div className="text-[10px] uppercase font-bold text-[#6D5A43]">Mesas Activas</div>
-                  <div className="text-3xl font-serif font-bold text-[#332C2A] mt-1">
+                  <div className="text-3xl font-serif font-bold text-[#4E3841] mt-1">
                     {tablesCount}
                   </div>
                   <div className="text-[11px] text-[#786C68]">En layout oficial</div>
@@ -1065,7 +1065,7 @@ export const TimelineModule: React.FC = () => {
               </div>
               {weddingDetails?.notes && (
                 <div className="p-3 rounded-xl bg-[#F9F6F2] border border-[#EFE8DE] text-xs text-[#5A524C] mt-2">
-                  <div className="font-bold text-[#332C2A] mb-0.5">Notas Generales de Boda:</div>
+                  <div className="font-bold text-[#4E3841] mb-0.5">Notas Generales de Boda:</div>
                   <div>{weddingDetails.notes}</div>
                 </div>
               )}
@@ -1076,7 +1076,7 @@ export const TimelineModule: React.FC = () => {
               <span className="text-[10px] uppercase font-bold tracking-widest text-[#A86B60]">
                 Coordinación en Campo
               </span>
-              <h4 className="font-serif text-xl font-bold text-[#332C2A]">
+              <h4 className="font-serif text-xl font-bold text-[#4E3841]">
                 Equipo {teamBrand} en Sitio
               </h4>
               <div className="space-y-2 pt-1">
@@ -1087,7 +1087,7 @@ export const TimelineModule: React.FC = () => {
                       className="p-3 rounded-xl bg-[#F9F6F2] border border-[#EFE8DE] flex items-center justify-between text-xs"
                     >
                       <div>
-                        <div className="font-bold text-[#332C2A]">{member.name}</div>
+                        <div className="font-bold text-[#4E3841]">{member.name}</div>
                         <div className="text-[11px] text-[#786C68]">{member.assigned_role || member.role}</div>
                       </div>
                       {member.phone && (
@@ -1319,7 +1319,7 @@ export const TimelineModule: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-semibold bg-[#C48B81] hover:bg-[#A86B60] text-white rounded-xl shadow-xs transition cursor-pointer"
+                  className="px-5 py-2 text-xs font-semibold bg-[#8F606A] hover:bg-[#7B505A] text-white rounded-xl shadow-xs transition cursor-pointer"
                 >
                   Guardar
                 </button>
@@ -1382,7 +1382,7 @@ export const TimelineModule: React.FC = () => {
                   href={`https://wa.me/528128663440?text=${encodeURIComponent(`¡Hola Clara! Estoy planeando mi boda en Lazo Studio (${currentWedding?.name || 'mi boda'}) y me gustaría agendar mi Asesoría 1 a 1 de Minuto a Minuto ($1,800 MXN).`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-3 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-xs flex items-center space-x-2 cursor-pointer"
+                  className="px-5 py-3 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-xs flex items-center space-x-2 cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Agendar con Clara por WhatsApp</span>

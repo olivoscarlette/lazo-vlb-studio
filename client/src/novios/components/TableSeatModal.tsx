@@ -710,7 +710,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleSwapSeats(swapFromIdx, idx)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#C48B81] text-white text-[11px] font-medium cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#8F606A] text-white text-[11px] font-medium cursor-pointer"
                           >
                             <Check className="w-3 h-3" />
                             <span>Mover aquí</span>
@@ -722,7 +722,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
                               onClick={() => setSwapFromIdx(isSwapSource ? null : idx)}
                               className={`p-1.5 rounded-full transition cursor-pointer ${
                                 isSwapSource
-                                  ? 'bg-[#C48B81] text-white'
+                                  ? 'bg-[#8F606A] text-white'
                                   : 'text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF7F6]'
                               }`}
                               title="Intercambiar de asiento"

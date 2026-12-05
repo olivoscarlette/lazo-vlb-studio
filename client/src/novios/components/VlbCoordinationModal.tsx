@@ -181,7 +181,7 @@ export const VlbCoordinationModal: React.FC<VlbCoordinationModalProps> = ({
                 rel="noreferrer"
                 className={`w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full text-xs font-medium transition ${
                   pkg.dark
-                    ? 'bg-[#C48B81] hover:bg-[#8F606A] text-white'
+                    ? 'bg-[#8F606A] hover:bg-[#7B505A] text-white'
                     : 'bg-white hover:bg-[#F2E8EA] text-[#4E3841] border border-[#ECE2E4]'
                 }`}
               >

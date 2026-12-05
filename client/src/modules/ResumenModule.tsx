@@ -805,7 +805,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
             <button
               type="button"
               onClick={() => onNavigateTab('invitados')}
-              className="px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-2xs flex items-center space-x-1.5 cursor-pointer"
+              className="px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-2xs flex items-center space-x-1.5 cursor-pointer"
             >
               <span>Enviar a Invitados</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -961,7 +961,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
                     <p className="text-[11px] text-[#8C767E] mt-0.5 mb-3">
                       Sube el PDF diseñado de la boda (máximo 25 MB).
                     </p>
-                    <label className="inline-flex items-center space-x-2 px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-bold rounded-xl cursor-pointer transition shadow-2xs">
+                    <label className="inline-flex items-center space-x-2 px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold rounded-xl cursor-pointer transition shadow-2xs">
                       {uploadingPdf ? (
                         <>
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1116,7 +1116,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
             <button
               type="button"
               onClick={() => setShowBroadcastModal(true)}
-              className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-2xs cursor-pointer shrink-0"
+              className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-2xs cursor-pointer shrink-0"
             >
               <Clock className="w-4 h-4" />
               <span>Configurar & Programar</span>
@@ -1136,7 +1136,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
                     <span>7 Días Antes ({weddingData?.reminder_7days_time || '11:00'} hrs)</span>
                   </span>
                 </div>
-                <h4 className="font-serif text-lg font-bold text-[#332A28] mt-2">
+                <h4 className="font-serif text-lg font-bold text-[#4E3841] mt-2">
                   Ubicación, Dress Code y Horarios
                 </h4>
                 <p className="text-xs text-[#8C767E] mt-1 leading-relaxed">
@@ -1147,7 +1147,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
               <div className="pt-3 border-t border-[#ECE2E4]/60 flex items-center justify-between">
                 <span className="text-[11px] text-[#8C767E]">
                   Estatus:{' '}
-                  <strong className="text-[#332A28]">
+                  <strong className="text-[#4E3841]">
                     {weddingData?.reminder_7days_status === 'SENT' ? 'Enviado ✓' : 'Programado'}
                   </strong>
                 </span>
@@ -1173,7 +1173,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
                     <span>Día del Evento ({weddingData?.dayof_seating_time || '12:00'} hrs)</span>
                   </span>
                 </div>
-                <h4 className="font-serif text-lg font-bold text-[#332A28] mt-2">
+                <h4 className="font-serif text-lg font-bold text-[#4E3841] mt-2">
                   Asignación de Mesa y Bienvenida
                 </h4>
                 <p className="text-xs text-[#8C767E] mt-1 leading-relaxed">
@@ -1184,7 +1184,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
               <div className="pt-3 border-t border-[#ECE2E4]/60 flex items-center justify-between">
                 <span className="text-[11px] text-[#8C767E]">
                   Estatus:{' '}
-                  <strong className="text-[#332A28]">
+                  <strong className="text-[#4E3841]">
                     {weddingData?.dayof_seating_status === 'SENT' ? 'Enviado ✓' : 'Programado'}
                   </strong>
                 </span>
@@ -1243,7 +1243,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
                 <ShieldCheck className="w-4 h-4 text-[#C48B81]" />
                 <span>Gestión Operativa {coordinationBrand}</span>
               </div>
-              <h3 className="font-serif text-2xl font-bold text-[#332A28] mt-1">
+              <h3 className="font-serif text-2xl font-bold text-[#4E3841] mt-1">
                 Equipo {coordinationBrand} / Staff Asignado
               </h3>
               <p className="text-xs text-[#8C767E] mt-0.5 leading-relaxed">
@@ -1279,7 +1279,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
                   )}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1">
-                      <span className="font-semibold text-sm text-[#332A28] truncate">{member.name}</span>
+                      <span className="font-semibold text-sm text-[#4E3841] truncate">{member.name}</span>
                       <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#EFE2DF] text-[#A86B60] font-medium shrink-0">
                         {member.assigned_role || member.role}
                       </span>
@@ -1308,12 +1308,12 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
 
       {/* Modal: Editar Boda */}
       {showEditWeddingModal && (
-        <div className="fixed inset-0 bg-[#332A28]/50 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+        <div className="fixed inset-0 bg-[#8F606A]/50 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
           <div className="bg-[#FFFFFF] rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-[#ECE2E4] max-h-[90vh] overflow-y-auto">
-            <h3 className="font-serif text-2xl font-bold text-[#332A28] mb-4">Editar Datos Operativos</h3>
+            <h3 className="font-serif text-2xl font-bold text-[#4E3841] mb-4">Editar Datos Operativos</h3>
             <form onSubmit={handleSaveWeddingEdit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#332A28] mb-1">Nombre de la Boda</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1">Nombre de la Boda</label>
                 <input
                   type="text"
                   required
@@ -1324,7 +1324,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#332A28] mb-1">Novia / Contrayente 1</label>
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1">Novia / Contrayente 1</label>
                   <input
                     type="text"
                     required
@@ -1334,7 +1334,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#332A28] mb-1">Novio / Contrayente 2</label>
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1">Novio / Contrayente 2</label>
                   <input
                     type="text"
                     required
@@ -1346,7 +1346,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#332A28] mb-1">Fecha</label>
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1">Fecha</label>
                   <input
                     type="date"
                     required
@@ -1356,7 +1356,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#332A28] mb-1">Invitados Estimados</label>
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1">Invitados Estimados</label>
                   <input
                     type="number"
                     value={editForm.estimated_guests || ''}
@@ -1367,7 +1367,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#332A28] mb-1">Lugar Ceremonia</label>
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1">Lugar Ceremonia</label>
                   <input
                     type="text"
                     value={editForm.ceremony_venue || ''}
@@ -1376,7 +1376,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#332A28] mb-1">Lugar Recepción</label>
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1">Lugar Recepción</label>
                   <input
                     type="text"
                     value={editForm.reception_venue || ''}
@@ -1387,7 +1387,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#332A28] mb-1">Paquete Contratado</label>
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1">Paquete Contratado</label>
                   <select
                     value={editForm.package_type || 'Integral'}
                     onChange={e => setEditForm({ ...editForm, package_type: e.target.value })}
@@ -1412,7 +1412,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#332A28] mb-1">Estatus del Evento</label>
+                  <label className="block text-xs font-bold text-[#4E3841] mb-1">Estatus del Evento</label>
                   <select
                     value={editForm.status || 'PLANNING'}
                     onChange={e => setEditForm({ ...editForm, status: e.target.value })}
@@ -1436,7 +1436,7 @@ export const ResumenModule: React.FC<ResumenProps> = ({ onNavigateTab }) => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider bg-[#C48B81] text-[#FFFFFF] rounded-xl hover:bg-[#A86B60]"
+                  className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider bg-[#8F606A] text-[#FFFFFF] rounded-xl hover:bg-[#A86B60]"
                 >
                   Guardar Cambios
                 </button>

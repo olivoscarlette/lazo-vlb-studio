@@ -445,7 +445,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin }) => {
                 <button
                   type="button"
                   onClick={() => openCheckout('pro')}
-                  className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#C48B81] hover:bg-[#8F606A] text-white text-xs font-medium transition cursor-pointer"
+                  className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium transition cursor-pointer"
                 >
                   <span>Quiero Lazo Pro · $1,990 MXN</span>
                   <ArrowRight className="w-4 h-4" />
@@ -604,7 +604,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin }) => {
             <button
               type="button"
               onClick={() => openCheckout('pro')}
-              className="relative z-10 mt-8 w-full py-3.5 rounded-full bg-[#C48B81] hover:bg-[#8F606A] text-white text-xs font-semibold tracking-wide shadow-md transition cursor-pointer"
+              className="relative z-10 mt-8 w-full py-3.5 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold tracking-wide shadow-md transition cursor-pointer"
             >
               Adquirir Lazo Pro · $1,990
             </button>
@@ -849,7 +849,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenLogin }) => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full mt-2 py-3 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold uppercase tracking-wider shadow-2xs transition cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-2"
+            className="w-full mt-2 py-3 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold uppercase tracking-wider shadow-2xs transition cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-2"
           >
             <Lock className="w-3.5 h-3.5" />
             <span>

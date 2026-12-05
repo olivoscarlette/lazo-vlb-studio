@@ -541,7 +541,7 @@ export const WhatsAppHubModule: React.FC = () => {
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <h2 className="font-serif text-lg font-bold text-[#332A28]">
+              <h2 className="font-serif text-lg font-bold text-[#4E3841]">
                 WhatsApp Hub
               </h2>
               <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#E4ECE5] text-[#2B5235] border border-[#BDD4C1]">
@@ -550,7 +550,7 @@ export const WhatsAppHubModule: React.FC = () => {
               </span>
             </div>
             <p className="text-[11px] text-[#8C767E]">
-              Línea Oficial: <span className="font-mono font-semibold text-[#332A28]">+52 81 2866 3440</span> (Viva la Bride)
+              Línea Oficial: <span className="font-mono font-semibold text-[#4E3841]">+52 81 2866 3440</span> (Viva la Bride)
             </p>
           </div>
         </div>
@@ -575,7 +575,7 @@ export const WhatsAppHubModule: React.FC = () => {
                 placeholder="Buscar por nombre, boda o teléfono..."
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-xs bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#332A28] placeholder:text-[#8C767E]/60 focus:outline-none focus:border-[#C48B81]"
+                className="w-full pl-9 pr-3 py-2 text-xs bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#4E3841] placeholder:text-[#8C767E]/60 focus:outline-none focus:border-[#C48B81]"
               />
             </div>
 
@@ -583,7 +583,7 @@ export const WhatsAppHubModule: React.FC = () => {
             <select
               value={selectedWeddingId}
               onChange={e => setSelectedWeddingId(e.target.value)}
-              className="w-full px-3 py-1.5 text-xs font-semibold bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#332A28] focus:outline-none focus:border-[#C48B81] cursor-pointer truncate"
+              className="w-full px-3 py-1.5 text-xs font-semibold bg-[#FFFFFF] border border-[#ECE2E4] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#C48B81] cursor-pointer truncate"
             >
               <option value="all">Todos los Eventos</option>
               {weddings.map(w => (
@@ -607,7 +607,7 @@ export const WhatsAppHubModule: React.FC = () => {
                   onClick={() => setFilterType(f.id as any)}
                   className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg transition whitespace-nowrap cursor-pointer ${
                     filterType === f.id
-                      ? 'bg-[#C48B81] text-white shadow-2xs'
+                      ? 'bg-[#8F606A] text-white shadow-2xs'
                       : 'bg-[#FFFFFF] text-[#8C767E] hover:bg-[#F3ECE2] border border-[#ECE2E4]'
                   }`}
                 >
@@ -657,7 +657,7 @@ export const WhatsAppHubModule: React.FC = () => {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
                         <h4 className={`text-xs truncate ${
-                          (conv.unread_count || 0) > 0 ? 'font-bold text-[#111B21]' : 'font-semibold text-[#332A28]'
+                          (conv.unread_count || 0) > 0 ? 'font-bold text-[#111B21]' : 'font-semibold text-[#4E3841]'
                         }`}>
                           {conv.guest_name}
                         </h4>
@@ -752,7 +752,7 @@ export const WhatsAppHubModule: React.FC = () => {
                   </div>
                   <div>
                     <div className="flex items-center space-x-2">
-                      <h3 className="font-semibold text-sm text-[#332A28]">
+                      <h3 className="font-semibold text-sm text-[#4E3841]">
                         {activeConversation.guest_name}
                       </h3>
                       {activeConversation.contact_type === 'EQUIPO' && (
@@ -796,11 +796,11 @@ export const WhatsAppHubModule: React.FC = () => {
                 <div className="flex items-center space-x-2 text-xs">
                   {(!activeConversation.contact_type || activeConversation.contact_type === 'INVITADO') ? (
                     <>
-                      <span className="bg-[#FAF7F6] text-[#332A28] px-2.5 py-1 rounded-lg border border-[#ECE2E4] font-medium text-[11px] flex items-center gap-1">
+                      <span className="bg-[#FAF7F6] text-[#4E3841] px-2.5 py-1 rounded-lg border border-[#ECE2E4] font-medium text-[11px] flex items-center gap-1">
                         <Utensils className="w-3 h-3 text-[#C48B81]" />
                         <span>Mesa: {activeConversation.table_name || 'Sin mesa'}</span>
                       </span>
-                      <span className="bg-[#FAF7F6] text-[#332A28] px-2.5 py-1 rounded-lg border border-[#ECE2E4] font-medium text-[11px] flex items-center gap-1">
+                      <span className="bg-[#FAF7F6] text-[#4E3841] px-2.5 py-1 rounded-lg border border-[#ECE2E4] font-medium text-[11px] flex items-center gap-1">
                         <Users className="w-3 h-3 text-[#C48B81]" />
                         <span>Pases: {1 + (activeConversation.companion_count || 0)}</span>
                       </span>
@@ -836,7 +836,7 @@ export const WhatsAppHubModule: React.FC = () => {
                       className={`p-1.5 rounded-lg transition border cursor-pointer ${
                         activeConversation.is_archived
                           ? 'bg-[#F9F3F1] text-[#C48B81] border-[#ECD9D5] hover:bg-[#F3ECE2]'
-                          : 'bg-[#FFFFFF] text-[#8C767E] border-[#ECE2E4] hover:bg-[#F3ECE2] hover:text-[#332A28]'
+                          : 'bg-[#FFFFFF] text-[#8C767E] border-[#ECE2E4] hover:bg-[#F3ECE2] hover:text-[#4E3841]'
                       }`}
                     >
                       {activeConversation.is_archived ? (
@@ -878,8 +878,8 @@ export const WhatsAppHubModule: React.FC = () => {
                         <div
                           className={`relative group max-w-md px-4 py-3 rounded-2xl shadow-xs text-xs leading-relaxed ${
                             isOutbound
-                              ? 'bg-[#C48B81] text-white rounded-br-xs'
-                              : 'bg-[#FFFFFF] text-[#332A28] border border-[#ECE2E4] rounded-bl-xs'
+                              ? 'bg-[#8F606A] text-white rounded-br-xs'
+                              : 'bg-[#FFFFFF] text-[#4E3841] border border-[#ECE2E4] rounded-bl-xs'
                           }`}
                         >
                           {/* Hover action: Delete single message */}
@@ -979,8 +979,8 @@ export const WhatsAppHubModule: React.FC = () => {
                   onClick={() => handleApplyTemplate(1)}
                   className={`px-2.5 py-1 rounded-lg border text-xs font-semibold whitespace-nowrap transition cursor-pointer shadow-2xs ${
                     selectedTemplate === 1
-                      ? 'bg-[#C48B81] text-white border-[#C48B81]'
-                      : 'bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#332A28] border-[#ECE2E4]'
+                      ? 'bg-[#8F606A] text-white border-[#C48B81]'
+                      : 'bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#4E3841] border-[#ECE2E4]'
                   }`}
                   title="Cargar invitación interactiva oficial RSVP aprobada por Meta (Viva La Bride)"
                 >
@@ -991,8 +991,8 @@ export const WhatsAppHubModule: React.FC = () => {
                   onClick={() => handleApplyTemplate(2)}
                   className={`px-2.5 py-1 rounded-lg border text-xs font-semibold whitespace-nowrap transition cursor-pointer shadow-2xs ${
                     selectedTemplate === 2
-                      ? 'bg-[#C48B81] text-white border-[#C48B81]'
-                      : 'bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#332A28] border-[#ECE2E4]'
+                      ? 'bg-[#8F606A] text-white border-[#C48B81]'
+                      : 'bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#4E3841] border-[#ECE2E4]'
                   }`}
                   title="Cargar recordatorio editorial de 7 días antes (Ubicación, Dress Code y Horarios)"
                 >
@@ -1003,8 +1003,8 @@ export const WhatsAppHubModule: React.FC = () => {
                   onClick={() => handleApplyTemplate(3)}
                   className={`px-2.5 py-1 rounded-lg border text-xs font-semibold whitespace-nowrap transition cursor-pointer shadow-2xs ${
                     selectedTemplate === 3
-                      ? 'bg-[#C48B81] text-white border-[#C48B81]'
-                      : 'bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#332A28] border-[#ECE2E4]'
+                      ? 'bg-[#8F606A] text-white border-[#C48B81]'
+                      : 'bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#4E3841] border-[#ECE2E4]'
                   }`}
                   title="Cargar asignación de mesa para el Día del Evento"
                 >
@@ -1029,7 +1029,7 @@ export const WhatsAppHubModule: React.FC = () => {
                         handleSendMessageMeta();
                       }
                     }}
-                    className="flex-1 px-3.5 py-2 text-xs bg-[#FAF7F6] border border-[#ECE2E4] rounded-xl text-[#332A28] placeholder:text-[#8C767E]/60 focus:outline-none focus:border-[#C48B81] leading-relaxed resize-none"
+                    className="flex-1 px-3.5 py-2 text-xs bg-[#FAF7F6] border border-[#ECE2E4] rounded-xl text-[#4E3841] placeholder:text-[#8C767E]/60 focus:outline-none focus:border-[#C48B81] leading-relaxed resize-none"
                   />
 
                   {/* Send Button: Luxury Editorial Concierge Style */}
@@ -1037,7 +1037,7 @@ export const WhatsAppHubModule: React.FC = () => {
                     type="button"
                     onClick={() => handleSendMessageMeta()}
                     disabled={sending || !newMessage.trim()}
-                    className="px-5 py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-bold rounded-xl transition shadow-2xs cursor-pointer disabled:opacity-40 flex items-center space-x-2 shrink-0"
+                    className="px-5 py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold rounded-xl transition shadow-2xs cursor-pointer disabled:opacity-40 flex items-center space-x-2 shrink-0"
                     title="Enviar mensaje (Enter)"
                   >
                     <Send className="w-3.5 h-3.5" />
@@ -1076,7 +1076,7 @@ export const WhatsAppHubModule: React.FC = () => {
               <div className="w-14 h-14 rounded-2xl bg-[#FAF7F6] flex items-center justify-center mb-3 text-[#C48B81] border border-[#ECE2E4]">
                 <MessageSquare className="w-7 h-7" />
               </div>
-              <h3 className="font-serif text-xl font-bold text-[#332A28] mb-1">
+              <h3 className="font-serif text-xl font-bold text-[#4E3841] mb-1">
                 Selecciona una conversación
               </h3>
               <p className="text-xs text-[#8C767E] max-w-xs leading-relaxed">
@@ -1096,13 +1096,13 @@ export const WhatsAppHubModule: React.FC = () => {
                 <Trash2 className="w-5 h-5 text-rose-600" />
               </div>
               <div>
-                <h4 className="font-semibold text-sm text-[#332A28]">¿Eliminar esta conversación?</h4>
+                <h4 className="font-semibold text-sm text-[#4E3841]">¿Eliminar esta conversación?</h4>
                 <p className="text-xs text-[#8C767E]">Esta acción no se puede deshacer.</p>
               </div>
             </div>
 
             <p className="text-xs text-[#8C767E] leading-relaxed">
-              Se eliminará permanentemente todo el historial de mensajes con <strong className="text-[#332A28]">{activeConversation.guest_name}</strong> ({activeConversation.phone}) en Lazo Studio.
+              Se eliminará permanentemente todo el historial de mensajes con <strong className="text-[#4E3841]">{activeConversation.guest_name}</strong> ({activeConversation.phone}) en Lazo Studio.
             </p>
 
             <div className="flex items-center justify-end space-x-2 pt-2">

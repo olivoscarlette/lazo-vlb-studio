@@ -309,7 +309,7 @@ export const CivilModule: React.FC = () => {
               <button
                 type="button"
                 onClick={handleSaveDetails}
-                className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium transition shadow-2xs cursor-pointer"
+                className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium transition shadow-2xs cursor-pointer"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>Guardar Cambios</span>
@@ -408,7 +408,7 @@ export const CivilModule: React.FC = () => {
                   }}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition border cursor-pointer ${
                     detailsDraft.date !== currentWedding?.wedding_date
-                      ? 'bg-[#C48B81] text-white border-[#C48B81]'
+                      ? 'bg-[#8F606A] text-white border-[#C48B81]'
                       : 'bg-white text-[#4E3841] border-[#ECE2E4] hover:border-[#C48B81]'
                   }`}
                 >
@@ -532,7 +532,7 @@ export const CivilModule: React.FC = () => {
                   onClick={() => setWitnessInputMode('guest')}
                   className={`px-2 py-0.5 rounded-lg font-medium transition cursor-pointer ${
                     witnessInputMode === 'guest'
-                      ? 'bg-[#C48B81] text-white'
+                      ? 'bg-[#8F606A] text-white'
                       : 'text-[#786C68] hover:text-[#4E3841]'
                   }`}
                 >
@@ -543,7 +543,7 @@ export const CivilModule: React.FC = () => {
                   onClick={() => setWitnessInputMode('custom')}
                   className={`px-2 py-0.5 rounded-lg font-medium transition cursor-pointer ${
                     witnessInputMode === 'custom'
-                      ? 'bg-[#C48B81] text-white'
+                      ? 'bg-[#8F606A] text-white'
                       : 'text-[#786C68] hover:text-[#4E3841]'
                   }`}
                 >
@@ -578,7 +578,7 @@ export const CivilModule: React.FC = () => {
               <button
                 type="submit"
                 disabled={witnessInputMode === 'guest' ? !selectedWitnessGuest : !customWitnessName.trim()}
-                className="px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold rounded-xl shadow-xs disabled:opacity-40 transition cursor-pointer shrink-0"
+                className="px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold rounded-xl shadow-xs disabled:opacity-40 transition cursor-pointer shrink-0"
               >
                 Agregar
               </button>
@@ -658,7 +658,7 @@ export const CivilModule: React.FC = () => {
               />
               <button
                 type="submit"
-                className="px-4 py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer"
+                className="px-4 py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer"
               >
                 Agregar
               </button>
@@ -699,7 +699,7 @@ export const CivilModule: React.FC = () => {
               onClick={() => handleToggleMusic(true)}
               className={`px-4 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                 civil.has_music
-                  ? 'bg-[#C48B81] text-white shadow-xs'
+                  ? 'bg-[#8F606A] text-white shadow-xs'
                   : 'text-[#786C68] hover:text-[#4E3841]'
               }`}
             >
@@ -819,7 +819,7 @@ export const CivilModule: React.FC = () => {
                 />
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold rounded-xl transition shadow-xs cursor-pointer shrink-0"
+                  className="w-full sm:w-auto px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold rounded-xl transition shadow-xs cursor-pointer shrink-0"
                 >
                   Agregar Canción
                 </button>

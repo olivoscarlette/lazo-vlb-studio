@@ -247,7 +247,7 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h2 className="font-serif text-xl font-bold text-[#332A28]">
+                <h2 className="font-serif text-xl font-bold text-[#4E3841]">
                   Programación de Envíos WhatsApp
                 </h2>
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F2E8EA] text-[#695D59]">
@@ -262,7 +262,7 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full hover:bg-[#F2E8EA]/60 text-[#8C767E] hover:text-[#332A28] flex items-center justify-center transition cursor-pointer"
+            className="w-8 h-8 rounded-full hover:bg-[#F2E8EA]/60 text-[#8C767E] hover:text-[#4E3841] flex items-center justify-center transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -314,7 +314,7 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
             className={`pb-3 text-xs font-bold uppercase tracking-wider transition border-b-2 flex items-center space-x-2 cursor-pointer ${
               activeTab === 'REMINDER'
                 ? 'border-[#C48B81] text-[#C48B81]'
-                : 'border-transparent text-[#8C767E] hover:text-[#332A28]'
+                : 'border-transparent text-[#8C767E] hover:text-[#4E3841]'
             }`}
           >
             <span>📍 2. Recordatorio 7 Días Antes</span>
@@ -330,7 +330,7 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
             className={`pb-3 text-xs font-bold uppercase tracking-wider transition border-b-2 flex items-center space-x-2 cursor-pointer ${
               activeTab === 'SEATING'
                 ? 'border-[#C48B81] text-[#C48B81]'
-                : 'border-transparent text-[#8C767E] hover:text-[#332A28]'
+                : 'border-transparent text-[#8C767E] hover:text-[#4E3841]'
             }`}
           >
             <span>🍽️ 3. Asignación de Mesa (Día Evento)</span>
@@ -361,12 +361,12 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
                     <Calendar className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-[#332A28] uppercase tracking-wide">
+                    <h4 className="text-xs font-bold text-[#4E3841] uppercase tracking-wide">
                       Disparo Automático (7 Días Antes)
                     </h4>
                     <p className="text-xs text-[#8C767E] mt-0.5">
                       Fecha calculada:{' '}
-                      <strong className="text-[#332A28]">
+                      <strong className="text-[#4E3841]">
                         {scheduleData?.reminder7Days?.targetFormattedDate || 'Por calcular'}
                       </strong>
                     </p>
@@ -374,7 +374,7 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
                       <Users className="w-3 h-3 text-[#C48B81]" />
                       <span>
                         Destinatarios elegibles:{' '}
-                        <strong className="text-[#332A28]">
+                        <strong className="text-[#4E3841]">
                           {scheduleData?.reminder7Days?.eligibleCount || 0} invitados confirmados
                         </strong>
                       </span>
@@ -389,7 +389,7 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
                       type="time"
                       value={reminderTime}
                       onChange={e => setReminderTime(e.target.value)}
-                      className="px-2.5 py-1 text-xs bg-white border border-[#ECE2E4] rounded-lg font-mono text-[#332A28] focus:outline-none focus:border-[#C48B81]"
+                      className="px-2.5 py-1 text-xs bg-white border border-[#ECE2E4] rounded-lg font-mono text-[#4E3841] focus:outline-none focus:border-[#C48B81]"
                     />
                   </div>
 
@@ -401,7 +401,7 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
                       className="sr-only peer"
                     />
                     <div className="w-9 h-5 bg-[#F2E8EA] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#C48B81]"></div>
-                    <span className="text-xs font-semibold text-[#332A28]">
+                    <span className="text-xs font-semibold text-[#4E3841]">
                       {reminderEnabled ? 'Activo' : 'Pausado'}
                     </span>
                   </label>
@@ -470,7 +470,7 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
                   rows={9}
                   value={reminderText}
                   onChange={e => setReminderText(e.target.value)}
-                  className="w-full px-3.5 py-3 text-xs bg-[#FAF7F6] border border-[#ECE2E4] rounded-xl text-[#332A28] leading-relaxed font-sans focus:outline-none focus:border-[#C48B81] focus:bg-white resize-none"
+                  className="w-full px-3.5 py-3 text-xs bg-[#FAF7F6] border border-[#ECE2E4] rounded-xl text-[#4E3841] leading-relaxed font-sans focus:outline-none focus:border-[#C48B81] focus:bg-white resize-none"
                   placeholder="Escribe el texto de la plantilla..."
                 />
               </div>
@@ -486,14 +486,14 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
                       placeholder="Tel. de prueba (10 dígitos)"
                       value={testPhone}
                       onChange={e => setTestPhone(e.target.value)}
-                      className="pl-8 pr-2.5 py-1.5 text-xs bg-[#FAF7F6] border border-[#ECE2E4] rounded-lg text-[#332A28] placeholder:text-[#8C767E]/60 focus:outline-none focus:border-[#C48B81] w-48"
+                      className="pl-8 pr-2.5 py-1.5 text-xs bg-[#FAF7F6] border border-[#ECE2E4] rounded-lg text-[#4E3841] placeholder:text-[#8C767E]/60 focus:outline-none focus:border-[#C48B81] w-48"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={() => handleSendTest('REMINDER')}
                     disabled={testing || !testPhone.trim()}
-                    className="px-3 py-1.5 bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#332A28] text-xs font-semibold rounded-lg transition border border-[#ECE2E4] cursor-pointer disabled:opacity-40 flex items-center space-x-1.5"
+                    className="px-3 py-1.5 bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#4E3841] text-xs font-semibold rounded-lg transition border border-[#ECE2E4] cursor-pointer disabled:opacity-40 flex items-center space-x-1.5"
                   >
                     {testing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#C48B81]" />}
                     <span>Probar en mi celular</span>
@@ -535,12 +535,12 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
                     <Calendar className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-[#332A28] uppercase tracking-wide">
+                    <h4 className="text-xs font-bold text-[#4E3841] uppercase tracking-wide">
                       Disparo Automático (Día del Evento)
                     </h4>
                     <p className="text-xs text-[#8C767E] mt-0.5">
                       Fecha de la boda:{' '}
-                      <strong className="text-[#332A28]">
+                      <strong className="text-[#4E3841]">
                         {scheduleData?.dayOfSeating?.targetFormattedDate || 'Por calcular'}
                       </strong>
                     </p>
@@ -548,7 +548,7 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
                       <Users className="w-3 h-3 text-[#C48B81]" />
                       <span>
                         Destinatarios elegibles:{' '}
-                        <strong className="text-[#332A28]">
+                        <strong className="text-[#4E3841]">
                           {scheduleData?.dayOfSeating?.eligibleCount || 0} confirmados con mesa asignada
                         </strong>
                       </span>
@@ -563,7 +563,7 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
                       type="time"
                       value={seatingTime}
                       onChange={e => setSeatingTime(e.target.value)}
-                      className="px-2.5 py-1 text-xs bg-white border border-[#ECE2E4] rounded-lg font-mono text-[#332A28] focus:outline-none focus:border-[#C48B81]"
+                      className="px-2.5 py-1 text-xs bg-white border border-[#ECE2E4] rounded-lg font-mono text-[#4E3841] focus:outline-none focus:border-[#C48B81]"
                     />
                   </div>
 
@@ -575,7 +575,7 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
                       className="sr-only peer"
                     />
                     <div className="w-9 h-5 bg-[#F2E8EA] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#C48B81]"></div>
-                    <span className="text-xs font-semibold text-[#332A28]">
+                    <span className="text-xs font-semibold text-[#4E3841]">
                       {seatingEnabled ? 'Activo' : 'Pausado'}
                     </span>
                   </label>
@@ -635,7 +635,7 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
                   rows={9}
                   value={seatingText}
                   onChange={e => setSeatingText(e.target.value)}
-                  className="w-full px-3.5 py-3 text-xs bg-[#FAF7F6] border border-[#ECE2E4] rounded-xl text-[#332A28] leading-relaxed font-sans focus:outline-none focus:border-[#C48B81] focus:bg-white resize-none"
+                  className="w-full px-3.5 py-3 text-xs bg-[#FAF7F6] border border-[#ECE2E4] rounded-xl text-[#4E3841] leading-relaxed font-sans focus:outline-none focus:border-[#C48B81] focus:bg-white resize-none"
                   placeholder="Escribe el texto de la plantilla..."
                 />
               </div>
@@ -651,14 +651,14 @@ export const BroadcastScheduleModal: React.FC<BroadcastScheduleModalProps> = ({
                       placeholder="Tel. de prueba (10 dígitos)"
                       value={testPhone}
                       onChange={e => setTestPhone(e.target.value)}
-                      className="pl-8 pr-2.5 py-1.5 text-xs bg-[#FAF7F6] border border-[#ECE2E4] rounded-lg text-[#332A28] placeholder:text-[#8C767E]/60 focus:outline-none focus:border-[#C48B81] w-48"
+                      className="pl-8 pr-2.5 py-1.5 text-xs bg-[#FAF7F6] border border-[#ECE2E4] rounded-lg text-[#4E3841] placeholder:text-[#8C767E]/60 focus:outline-none focus:border-[#C48B81] w-48"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={() => handleSendTest('SEATING')}
                     disabled={testing || !testPhone.trim()}
-                    className="px-3 py-1.5 bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#332A28] text-xs font-semibold rounded-lg transition border border-[#ECE2E4] cursor-pointer disabled:opacity-40 flex items-center space-x-1.5"
+                    className="px-3 py-1.5 bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#4E3841] text-xs font-semibold rounded-lg transition border border-[#ECE2E4] cursor-pointer disabled:opacity-40 flex items-center space-x-1.5"
                   >
                     {testing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-[#C48B81]" />}
                     <span>Probar en mi celular</span>

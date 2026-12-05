@@ -552,7 +552,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
           </button>
           <button
             onClick={() => setShowVendorModal(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium shadow-2xs transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium shadow-2xs transition cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Proveedor</span>
@@ -690,20 +690,19 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 </div>
               </div>
 
-              <div className="bg-[#8F606A] text-white rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
-                <div className="pointer-events-none absolute -top-12 -right-12 w-32 h-32 rounded-full bg-[#C48B81]/15 blur-2xl" />
-                <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#E5B7AE]">
+              <div className="bg-[#F2E8EA] text-[#4E3841] rounded-3xl p-5 sm:p-6 border border-[#E3D1D5] shadow-2xs flex flex-col justify-between relative overflow-hidden">
+                <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#855C65]">
                   Saldo Por Liquidar
                 </span>
-                <div className="font-editorial text-3xl text-white mt-1.5">{formatMXN(totalRemaining)}</div>
-                <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-[11px] text-white/75">
+                <div className="font-editorial text-3xl text-[#4E3841] mt-1.5">{formatMXN(totalRemaining)}</div>
+                <div className="mt-4 pt-3 border-t border-[#E3D1D5] flex items-center justify-between text-[11px] text-[#7A5866]">
                   <span>
                     {pendingVendors.length} de {vendors.length} proveedores con saldo
                   </span>
                   <button
                     type="button"
                     onClick={() => setSubTab('proveedores')}
-                    className="inline-flex items-center gap-1 text-[#E5B7AE] hover:text-white font-medium cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[#C48B81] hover:text-[#8F606A] font-semibold cursor-pointer"
                   >
                     <span>Ver</span>
                     <ArrowRight className="w-3 h-3" />
@@ -881,7 +880,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               </p>
               <button
                 onClick={() => setShowQuoteModal(true)}
-                className="mt-2 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#C48B81] text-white text-xs font-medium cursor-pointer"
+                className="mt-2 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#8F606A] text-white text-xs font-medium cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Agregar primera cotización</span>
@@ -950,7 +949,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               </p>
               <button
                 onClick={() => setShowVendorModal(true)}
-                className="mt-2 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#C48B81] text-white text-xs font-medium cursor-pointer"
+                className="mt-2 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#8F606A] text-white text-xs font-medium cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Agregar primer proveedor</span>
@@ -1332,7 +1331,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               <h3 className="font-editorial text-2xl text-[#4E3841]">Contratos & Comprobantes</h3>
               <p className="text-xs text-[#8C767E] font-light">Guarda tus contratos y recibos de pago en orden.</p>
             </div>
-            <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium cursor-pointer shrink-0 transition">
+            <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium cursor-pointer shrink-0 transition">
               <Upload className="w-3.5 h-3.5" />
               <span>Subir</span>
               <input type="file" onChange={handleUploadFileRef} className="hidden" />
@@ -1585,7 +1584,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 rounded-full bg-[#C48B81] text-white text-xs font-medium cursor-pointer"
+                    className="px-5 py-2 rounded-full bg-[#8F606A] text-white text-xs font-medium cursor-pointer"
                   >
                     Guardar Cambios
                   </button>
@@ -1692,7 +1691,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                     <button
                       type="button"
                       onClick={() => setShowAddPaymentForm(!showAddPaymentForm)}
-                      className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium transition cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium transition cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Registrar Pago</span>
@@ -1877,7 +1876,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
             <button type="button" onClick={() => setShowQuoteModal(false)} className="px-4 py-2 text-xs text-[#8C767E] cursor-pointer">
               Cancelar
             </button>
-            <button type="submit" className="px-5 py-2 rounded-full bg-[#C48B81] text-white text-xs font-medium cursor-pointer">
+            <button type="submit" className="px-5 py-2 rounded-full bg-[#8F606A] text-white text-xs font-medium cursor-pointer">
               Guardar
             </button>
           </div>
@@ -1997,7 +1996,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
             <button type="button" onClick={() => setShowVendorModal(false)} className="px-4 py-2 text-xs text-[#8C767E] cursor-pointer">
               Cancelar
             </button>
-            <button type="submit" className="px-5 py-2 rounded-full bg-[#C48B81] text-white text-xs font-medium cursor-pointer">
+            <button type="submit" className="px-5 py-2 rounded-full bg-[#8F606A] text-white text-xs font-medium cursor-pointer">
               Guardar Proveedor
             </button>
           </div>

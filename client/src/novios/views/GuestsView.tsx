@@ -1040,7 +1040,7 @@ export const GuestsView: React.FC<{
                 <button
                   type="button"
                   onClick={() => setShowTableModal(true)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium shadow-2xs transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium shadow-2xs transition cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Nueva Mesa</span>
@@ -1170,7 +1170,7 @@ export const GuestsView: React.FC<{
               <button
                 type="button"
                 onClick={openAddGuest}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium shadow-2xs transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium shadow-2xs transition cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Nuevo Invitado</span>
@@ -1302,7 +1302,7 @@ export const GuestsView: React.FC<{
               </p>
               <button
                 onClick={openAddGuest}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#C48B81] text-white text-xs font-medium cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#8F606A] text-white text-xs font-medium cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Agregar primer invitado</span>
@@ -1484,7 +1484,7 @@ export const GuestsView: React.FC<{
                   href={buildVlbWhatsAppUrl(profile, 'Subir a Lazo Pro (Plano 2D + Envío Automatizado RSVP)')}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium transition"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium transition"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>Activar Lazo Pro por WhatsApp</span>
@@ -1578,7 +1578,7 @@ export const GuestsView: React.FC<{
                               }}
                               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition cursor-pointer ${
                                 active
-                                  ? 'bg-[#C48B81] text-white border-[#C48B81]'
+                                  ? 'bg-[#8F606A] text-white border-[#C48B81]'
                                   : 'bg-[#FAF7F6] text-[#4E3841] border-[#ECE2E4] hover:border-[#C48B81]'
                               }`}
                             >
@@ -1883,7 +1883,7 @@ export const GuestsView: React.FC<{
             </button>
             <button
               type="submit"
-              className="px-7 py-2.5 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold uppercase tracking-widest shadow-2xs transition cursor-pointer"
+              className="px-7 py-2.5 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold uppercase tracking-widest shadow-2xs transition cursor-pointer"
             >
               Guardar
             </button>
@@ -1938,7 +1938,7 @@ export const GuestsView: React.FC<{
             <button type="button" onClick={() => setShowTableModal(false)} className="px-4 py-2 text-xs text-[#8C767E] cursor-pointer">
               Cancelar
             </button>
-            <button type="submit" className="px-5 py-2 rounded-full bg-[#C48B81] text-white text-xs font-medium cursor-pointer">
+            <button type="submit" className="px-5 py-2 rounded-full bg-[#8F606A] text-white text-xs font-medium cursor-pointer">
               Crear Mesa
             </button>
           </div>

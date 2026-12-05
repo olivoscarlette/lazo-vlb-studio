@@ -353,7 +353,7 @@ export const ProveedoresPagosModule: React.FC = () => {
           </button>
           <button
             onClick={handleOpenAddVendor}
-            className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
+            className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Nuevo Proveedor</span>
@@ -548,7 +548,7 @@ export const ProveedoresPagosModule: React.FC = () => {
             </p>
             <button
               onClick={handleOpenAddVendor}
-              className="mt-6 inline-flex items-center space-x-2 px-5 py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
+              className="mt-6 inline-flex items-center space-x-2 px-5 py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Agregar Primer Proveedor</span>
@@ -890,7 +890,7 @@ export const ProveedoresPagosModule: React.FC = () => {
                         onClick={() => handleToggleLocation(loc)}
                         className={`py-2 px-3 rounded-xl text-xs font-semibold border flex items-center justify-between transition cursor-pointer ${
                           checked
-                            ? 'bg-[#C48B81] text-white border-[#C48B81] shadow-xs'
+                            ? 'bg-[#8F606A] text-white border-[#C48B81] shadow-xs'
                             : 'bg-white text-[#5A524C] border-[#ECE2E4] hover:bg-[#FAF7F6]'
                         }`}
                       >
@@ -952,7 +952,7 @@ export const ProveedoresPagosModule: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-sm font-bold uppercase tracking-wider bg-[#C48B81] text-white rounded-xl hover:bg-[#A86B60] shadow-xs transition"
+                  className="px-5 py-2.5 text-sm font-bold uppercase tracking-wider bg-[#8F606A] text-white rounded-xl hover:bg-[#A86B60] shadow-xs transition"
                 >
                   {editingVendor ? 'Actualizar Proveedor' : 'Guardar Proveedor'}
                 </button>
@@ -1070,7 +1070,7 @@ export const ProveedoresPagosModule: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-sm font-bold uppercase tracking-wider bg-[#C48B81] text-white rounded-xl hover:bg-[#A86B60] shadow-xs transition"
+                  className="px-5 py-2.5 text-sm font-bold uppercase tracking-wider bg-[#8F606A] text-white rounded-xl hover:bg-[#A86B60] shadow-xs transition"
                 >
                   Registrar Pago
                 </button>

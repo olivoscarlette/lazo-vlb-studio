@@ -262,7 +262,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FCFAF7] flex flex-col items-center justify-center p-4 text-[#332A28]">
+      <div className="min-h-screen bg-[#FCFAF7] flex flex-col items-center justify-center p-4 text-[#4E3841]">
         <div className="w-10 h-10 rounded-full border-2 border-[#ECE2E4] border-t-[#C83460] animate-spin mb-4" />
         <span className="font-serif text-2xl font-bold tracking-tight">Viva la Bride</span>
         <span className="text-xs text-[#8C767E] uppercase tracking-widest mt-1">Cargando propuesta digital...</span>
@@ -272,7 +272,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
 
   if (error || !quote) {
     return (
-      <div className="min-h-screen bg-[#FCFAF7] flex flex-col items-center justify-center p-4 text-[#332A28]">
+      <div className="min-h-screen bg-[#FCFAF7] flex flex-col items-center justify-center p-4 text-[#4E3841]">
         <div className="bg-[#FFFFFF] p-8 rounded-3xl border border-[#ECE2E4] max-w-md w-full text-center space-y-4 shadow-sm">
           <AlertCircle className="w-12 h-12 text-[#C83460] mx-auto" />
           <h2 className="font-serif text-2xl font-bold">Propuesta No Encontrada</h2>
@@ -668,7 +668,7 @@ export const PublicProposalView: React.FC<PublicProposalViewProps> = ({ token })
                   <h4 className="text-xs font-bold text-[#C83460] uppercase tracking-wider">
                     {cl.title}
                   </h4>
-                  <p className="text-xs text-[#332A28] leading-relaxed text-justify">
+                  <p className="text-xs text-[#4E3841] leading-relaxed text-justify">
                     {cl.text}
                   </p>
                 </div>

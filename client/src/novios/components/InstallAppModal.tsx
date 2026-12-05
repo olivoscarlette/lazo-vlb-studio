@@ -59,7 +59,7 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
           <button
             type="button"
             onClick={onTriggerNativeInstall}
-            className="w-full py-3 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold uppercase tracking-wider shadow-2xs transition cursor-pointer inline-flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold uppercase tracking-wider shadow-2xs transition cursor-pointer inline-flex items-center justify-center gap-2"
           >
             <Download className="w-4 h-4" />
             <span>Instalar Lazo ahora</span>

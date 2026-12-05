@@ -540,7 +540,7 @@ export const ChecklistModule: React.FC = () => {
 
           <button
             onClick={handleOpenNewModal}
-            className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
+            className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Nueva Actividad</span>
@@ -686,7 +686,7 @@ export const ChecklistModule: React.FC = () => {
               <button
                 type="button"
                 onClick={handleOpenMasterModal}
-                className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
+                className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
               >
                 <Layers className="w-3.5 h-3.5" />
                 <span>Asignar desde Plantilla Maestra</span>
@@ -966,7 +966,7 @@ export const ChecklistModule: React.FC = () => {
                     onClick={() => setMasterMonthSubFilter('ALL')}
                     className={`px-2.5 py-1 rounded-lg font-medium whitespace-nowrap transition cursor-pointer ${
                       masterMonthSubFilter === 'ALL'
-                        ? 'bg-[#C48B81] text-white'
+                        ? 'bg-[#8F606A] text-white'
                         : 'bg-[#FAF7F6] text-[#5A524C] hover:bg-[#F3ECE2]'
                     }`}
                   >
@@ -979,7 +979,7 @@ export const ChecklistModule: React.FC = () => {
                       onClick={() => setMasterMonthSubFilter(s)}
                       className={`px-2.5 py-1 rounded-lg font-medium whitespace-nowrap transition cursor-pointer ${
                         masterMonthSubFilter === s
-                          ? 'bg-[#C48B81] text-white'
+                          ? 'bg-[#8F606A] text-white'
                           : 'bg-[#FAF7F6] text-[#5A524C] hover:bg-[#F3ECE2]'
                       }`}
                     >
@@ -1101,7 +1101,7 @@ export const ChecklistModule: React.FC = () => {
                   type="button"
                   disabled={countSelectedInModal === 0 || importingTemplate}
                   onClick={handleConfirmAssignMaster}
-                  className="px-5 py-2 text-xs font-semibold bg-[#C48B81] hover:bg-[#A86B60] text-white rounded-xl shadow-xs transition cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 text-xs font-semibold bg-[#8F606A] hover:bg-[#7B505A] text-white rounded-xl shadow-xs transition cursor-pointer disabled:opacity-50"
                 >
                   {importingTemplate ? 'Asignando...' : `Asignar ${countSelectedInModal} Actividades`}
                 </button>
@@ -1273,7 +1273,7 @@ export const ChecklistModule: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-medium bg-[#C48B81] hover:bg-[#A86B60] text-white rounded-full shadow-2xs transition cursor-pointer"
+                  className="px-5 py-2 text-xs font-medium bg-[#8F606A] hover:bg-[#7B505A] text-white rounded-full shadow-2xs transition cursor-pointer"
                 >
                   {editingTaskId ? (isNovios ? 'Guardar Nota' : 'Guardar Cambios') : 'Guardar Actividad'}
                 </button>

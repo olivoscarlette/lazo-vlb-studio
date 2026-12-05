@@ -254,7 +254,7 @@ export const DirectorioModule: React.FC = () => {
               onClick={() => setFilterType(t)}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
                 filterType === t
-                  ? 'bg-[#C48B81] text-white shadow-xs'
+                  ? 'bg-[#8F606A] text-white shadow-xs'
                   : 'bg-white text-[#5A524C] hover:bg-[#FAF7F6] border border-[#ECE2E4]'
               }`}
             >
@@ -265,7 +265,7 @@ export const DirectorioModule: React.FC = () => {
           {isAdmin && (
             <button
               onClick={handleOpenAddModal}
-              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#C48B81] hover:bg-[#A86B60] text-white transition shadow-xs"
+              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#8F606A] hover:bg-[#7B505A] text-white transition shadow-xs"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>+ Asignar Miembro</span>
@@ -410,7 +410,7 @@ export const DirectorioModule: React.FC = () => {
                 type="button"
                 onClick={() => setAddMode('EXISTING')}
                 className={`flex-1 py-2 text-xs font-bold rounded-lg transition ${
-                  addMode === 'EXISTING' ? 'bg-[#C48B81] text-white shadow-xs' : 'text-[#5A524C]'
+                  addMode === 'EXISTING' ? 'bg-[#8F606A] text-white shadow-xs' : 'text-[#5A524C]'
                 }`}
               >
                 Asignar Existente ({unassignedUsers.length})
@@ -419,7 +419,7 @@ export const DirectorioModule: React.FC = () => {
                 type="button"
                 onClick={() => setAddMode('NEW')}
                 className={`flex-1 py-2 text-xs font-bold rounded-lg transition ${
-                  addMode === 'NEW' ? 'bg-[#C48B81] text-white shadow-xs' : 'text-[#5A524C]'
+                  addMode === 'NEW' ? 'bg-[#8F606A] text-white shadow-xs' : 'text-[#5A524C]'
                 }`}
               >
                 + Crear Nuevo Miembro
@@ -556,7 +556,7 @@ export const DirectorioModule: React.FC = () => {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-5 py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-sm font-bold uppercase tracking-wider rounded-xl shadow-xs transition"
+                    className="px-5 py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-sm font-bold uppercase tracking-wider rounded-xl shadow-xs transition"
                   >
                     {saving ? 'Guardando...' : 'Guardar en Equipo'}
                   </button>
@@ -648,7 +648,7 @@ export const DirectorioModule: React.FC = () => {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-sm font-bold uppercase tracking-wider rounded-xl shadow-xs transition"
+                  className="px-5 py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-sm font-bold uppercase tracking-wider rounded-xl shadow-xs transition"
                 >
                   {saving ? 'Guardando...' : 'Guardar Cambios'}
                 </button>

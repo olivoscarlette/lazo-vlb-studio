@@ -340,7 +340,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
         {/* Top Header */}
         <div className="px-6 py-4 border-b border-[#ECE2E4] bg-[#FAF7F6] flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center space-x-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-[#C48B81] text-white flex items-center justify-center shadow-xs">
+            <div className="w-11 h-11 rounded-2xl bg-[#8F606A] text-white flex items-center justify-center shadow-xs">
               <CalendarIcon className="w-6 h-6" />
             </div>
             <div>
@@ -370,7 +370,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
 
             <button
               onClick={() => handleOpenAdd()}
-              className="px-3 py-1.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold rounded-lg transition shadow-2xs cursor-pointer inline-flex items-center space-x-1.5"
+              className="px-3 py-1.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold rounded-lg transition shadow-2xs cursor-pointer inline-flex items-center space-x-1.5"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Agendar Cita</span>
@@ -477,7 +477,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                   >
                     <div className="flex items-center justify-between">
                       <span className={`text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center ${
-                        isToday ? 'bg-[#C48B81] text-white shadow-xs' : 'text-[#4E3841]'
+                        isToday ? 'bg-[#8F606A] text-white shadow-xs' : 'text-[#4E3841]'
                       }`}>
                         {dayNum}
                       </span>
@@ -845,7 +845,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-xs"
+                    className="px-5 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-xs"
                   >
                     {editingEventId ? 'Actualizar Evento' : 'Agendar en Calendario'}
                   </button>
@@ -983,7 +983,7 @@ export const GeneralCalendarModal: React.FC<GeneralCalendarModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowGoogleSyncModal(false)}
-                  className="px-5 py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-xs cursor-pointer"
+                  className="px-5 py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-xs cursor-pointer"
                 >
                   Entendido
                 </button>

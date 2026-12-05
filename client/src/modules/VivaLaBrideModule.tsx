@@ -1740,7 +1740,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
         <div
           className={`fixed bottom-6 right-6 z-50 px-5 py-3.5 rounded-2xl shadow-xl flex items-center space-x-3 text-sm font-medium transition-all transform animate-bounce-subtle ${
             feedback.type === 'success'
-              ? 'bg-[#332A28] text-[#FFFFFF] border border-[#B88A82]'
+              ? 'bg-[#8F606A] text-[#FFFFFF] border border-[#B88A82]'
               : 'bg-[#70443D] text-[#FFFFFF]'
           }`}
         >
@@ -1764,7 +1764,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
             />
             <div>
               <div className="flex items-center space-x-2">
-                <h1 className="font-serif text-xl sm:text-2xl text-[#332A28] font-bold tracking-tight">
+                <h1 className="font-serif text-xl sm:text-2xl text-[#4E3841] font-bold tracking-tight">
                   Viva la Bride
                 </h1>
                 <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-[#EFE2DF] text-[#70443D] text-[10px] font-semibold uppercase tracking-wider">
@@ -1793,7 +1793,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer border shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#9C665C]/30 ${
                   activeTab === 'quotes' || activeTab === 'orders'
                     ? 'bg-[#9C665C] text-[#FFFFFF] border-[#8B564C]'
-                    : 'bg-[#FFFFFF]/95 text-[#8C767E] hover:text-[#332A28] border-[#EAE3DA] hover:bg-[#FAF6F2]'
+                    : 'bg-[#FFFFFF]/95 text-[#8C767E] hover:text-[#4E3841] border-[#EAE3DA] hover:bg-[#FAF6F2]'
                 }`}
                 title="Menú Comercial: Cotizador y CRM Parejas"
               >
@@ -1840,7 +1840,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     className={`w-full flex items-center justify-between p-2 rounded-xl text-left transition cursor-pointer ${
                       activeTab === 'quotes'
                         ? 'bg-[#FAF6F2] text-[#9C665C] font-semibold'
-                        : 'text-[#332A28] hover:bg-[#FAF6F2]'
+                        : 'text-[#4E3841] hover:bg-[#FAF6F2]'
                     }`}
                   >
                     <div className="flex items-center space-x-2.5">
@@ -1864,7 +1864,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     className={`w-full flex items-center justify-between p-2 rounded-xl text-left transition cursor-pointer mt-0.5 ${
                       activeTab === 'orders'
                         ? 'bg-[#FAF6F2] text-[#9C665C] font-semibold'
-                        : 'text-[#332A28] hover:bg-[#FAF6F2]'
+                        : 'text-[#4E3841] hover:bg-[#FAF6F2]'
                     }`}
                   >
                     <div className="flex items-center space-x-2.5">
@@ -1897,7 +1897,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer border shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#9C665C]/30 ${
                   activeTab === 'packing' || activeTab === 'templates'
                     ? 'bg-[#9C665C] text-[#FFFFFF] border-[#8B564C]'
-                    : 'bg-[#FFFFFF]/95 text-[#8C767E] hover:text-[#332A28] border-[#EAE3DA] hover:bg-[#FAF6F2]'
+                    : 'bg-[#FFFFFF]/95 text-[#8C767E] hover:text-[#4E3841] border-[#EAE3DA] hover:bg-[#FAF6F2]'
                 }`}
                 title="Menú Operaciones: Carga al Auto y Mis Actividades"
               >
@@ -1951,7 +1951,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     className={`w-full flex items-center justify-between p-2 rounded-xl text-left transition cursor-pointer ${
                       activeTab === 'packing'
                         ? 'bg-[#FAF6F2] text-[#9C665C] font-semibold'
-                        : 'text-[#332A28] hover:bg-[#FAF6F2]'
+                        : 'text-[#4E3841] hover:bg-[#FAF6F2]'
                     }`}
                   >
                     <div className="flex items-center space-x-2.5">
@@ -1982,7 +1982,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     className={`w-full flex items-center justify-between p-2 rounded-xl text-left transition cursor-pointer mt-0.5 ${
                       activeTab === 'templates'
                         ? 'bg-[#FAF6F2] text-[#9C665C] font-semibold'
-                        : 'text-[#332A28] hover:bg-[#FAF6F2]'
+                        : 'text-[#4E3841] hover:bg-[#FAF6F2]'
                     }`}
                   >
                     <div className="flex items-center space-x-2.5">
@@ -2008,7 +2008,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 className={`flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer border shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#9C665C]/30 ${
                   activeTab === 'catalog' || activeTab === 'finances'
                     ? 'bg-[#9C665C] text-[#FFFFFF] border-[#8B564C]'
-                    : 'bg-[#FFFFFF]/95 text-[#8C767E] hover:text-[#332A28] border-[#EAE3DA] hover:bg-[#FAF6F2]'
+                    : 'bg-[#FFFFFF]/95 text-[#8C767E] hover:text-[#4E3841] border-[#EAE3DA] hover:bg-[#FAF6F2]'
                 }`}
                 title="Menú Gestión: Catálogo y Finanzas"
               >
@@ -2049,7 +2049,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     className={`w-full flex items-center justify-between p-2 rounded-xl text-left transition cursor-pointer ${
                       activeTab === 'catalog'
                         ? 'bg-[#FAF6F2] text-[#9C665C] font-semibold'
-                        : 'text-[#332A28] hover:bg-[#FAF6F2]'
+                        : 'text-[#4E3841] hover:bg-[#FAF6F2]'
                     }`}
                   >
                     <div className="flex items-center space-x-2.5">
@@ -2074,7 +2074,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       className={`w-full flex items-center justify-between p-2 rounded-xl text-left transition cursor-pointer mt-0.5 ${
                         activeTab === 'finances'
                           ? 'bg-[#FAF6F2] text-[#9C665C] font-semibold'
-                          : 'text-[#332A28] hover:bg-[#FAF6F2]'
+                          : 'text-[#4E3841] hover:bg-[#FAF6F2]'
                       }`}
                     >
                       <div className="flex items-center space-x-2.5">
@@ -2115,7 +2115,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       <span className="text-xs font-bold text-[#E84E6D] uppercase tracking-wider block">
                         Modo Edición Activo · {editingQuoteFolio}
                       </span>
-                      <p className="text-xs text-[#332A28]">
+                      <p className="text-xs text-[#4E3841]">
                         Puedes agregar o quitar artículos, cambiar cantidades, fecha o datos. Al finalizar haz clic en <strong>Actualizar Cotización</strong>.
                       </p>
                     </div>
@@ -2136,7 +2136,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 <div className="flex items-center justify-between pb-3 border-b border-[#F7F3EE]">
                   <div className="flex items-center space-x-2">
                     <FileText className="w-5 h-5 text-[#B88A82]" />
-                    <h2 className="font-serif text-lg font-bold text-[#332A28]">
+                    <h2 className="font-serif text-lg font-bold text-[#4E3841]">
                       Datos de la Pareja & Evento
                     </h2>
                   </div>
@@ -2168,7 +2168,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       placeholder="Ej. Sofía Villaseñor"
                       value={quoteForm.client_name}
                       onChange={e => setQuoteForm({ ...quoteForm, client_name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                     />
                   </div>
                   <div>
@@ -2180,7 +2180,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       placeholder="Ej. Alejandro Moreno"
                       value={quoteForm.partner_name}
                       onChange={e => setQuoteForm({ ...quoteForm, partner_name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                     />
                   </div>
                   <div>
@@ -2192,7 +2192,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       placeholder="sofia@ejemplo.com"
                       value={quoteForm.client_email}
                       onChange={e => setQuoteForm({ ...quoteForm, client_email: e.target.value })}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                     />
                   </div>
                   <div>
@@ -2205,7 +2205,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       placeholder="+52 33 1234 5678"
                       value={quoteForm.client_phone}
                       onChange={e => setQuoteForm({ ...quoteForm, client_phone: e.target.value })}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                     />
                   </div>
                   <div>
@@ -2216,7 +2216,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       type="date"
                       value={quoteForm.event_date}
                       onChange={e => setQuoteForm({ ...quoteForm, event_date: e.target.value })}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                     />
                   </div>
                   {!isDeliveryOnly && (
@@ -2256,7 +2256,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       placeholder={isDeliveryOnly ? 'Ej. Casa de la Novia, Hacienda...' : 'Hacienda San José del Carmen'}
                       value={quoteForm.event_venue}
                       onChange={e => setQuoteForm({ ...quoteForm, event_venue: e.target.value })}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                     />
                   </div>
                 </div>
@@ -2267,7 +2267,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#F7F3EE] gap-2">
                   <div className="flex items-center space-x-2">
                     <Layers className="w-5 h-5 text-[#B88A82]" />
-                    <h2 className="font-serif text-lg font-bold text-[#332A28]">
+                    <h2 className="font-serif text-lg font-bold text-[#4E3841]">
                       Artículos & Experiencias en la Propuesta
                     </h2>
                   </div>
@@ -2283,7 +2283,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 {quoteItems.length === 0 ? (
                   <div className="text-center py-10 px-4 bg-[#FCFAF7] rounded-2xl border border-dashed border-[#EAE3DA]">
                     <Sparkles className="w-8 h-8 text-[#B88A82] mx-auto mb-2 opacity-60" />
-                    <p className="text-sm font-serif font-bold text-[#332A28]">
+                    <p className="text-sm font-serif font-bold text-[#4E3841]">
                       Aún no has añadido artículos a esta propuesta
                     </p>
                     <p className="text-xs text-[#8C767E] mt-1 max-w-md mx-auto">
@@ -2312,7 +2312,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                               {item.pricing_type === 'PER_PIECE' ? 'Cobro por Pieza' : 'Tarifa por Evento'}
                             </span>
                           </div>
-                          <h4 className="font-serif text-base font-bold text-[#332A28] mt-1 truncate">
+                          <h4 className="font-serif text-base font-bold text-[#4E3841] mt-1 truncate">
                             {item.item_name}
                           </h4>
                           {item.description && (
@@ -2332,7 +2332,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                                 min={1}
                                 value={item.quantity}
                                 onChange={e => updateQuoteItemQty(idx, parseInt(e.target.value) || 1)}
-                                className="w-16 px-2 py-1 text-xs text-center font-bold bg-[#FFFFFF] border border-[#EAE3DA] rounded-lg text-[#332A28]"
+                                className="w-16 px-2 py-1 text-xs text-center font-bold bg-[#FFFFFF] border border-[#EAE3DA] rounded-lg text-[#4E3841]"
                               />
                             </div>
                           ) : (
@@ -2345,7 +2345,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                             <div className="text-xs font-semibold text-[#8C767E]">
                               ${item.unit_price.toLocaleString('es-MX')} c/u
                             </div>
-                            <div className="text-sm font-bold text-[#332A28]">
+                            <div className="text-sm font-bold text-[#4E3841]">
                               ${item.total_price.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
                             </div>
                           </div>
@@ -2371,7 +2371,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 <div className="flex items-center justify-between pb-3 border-b border-[#F7F3EE]">
                   <div className="flex items-center space-x-2">
                     <CreditCard className="w-5 h-5 text-[#B88A82]" />
-                    <h3 className="font-serif text-lg font-bold text-[#332A28]">
+                    <h3 className="font-serif text-lg font-bold text-[#4E3841]">
                       Desglose Financiero
                     </h3>
                   </div>
@@ -2389,7 +2389,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between text-[#8C767E]">
                     <span>Subtotal Artículos:</span>
-                    <span className="font-semibold text-[#332A28]">
+                    <span className="font-semibold text-[#4E3841]">
                       ${quoteSubtotal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
                     </span>
                   </div>
@@ -2402,7 +2402,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       max={100}
                       value={quoteDiscountPct === 0 ? '' : quoteDiscountPct}
                       onChange={e => setQuoteDiscountPct(Math.min(100, Math.max(0, parseFloat(e.target.value) || 0)))}
-                      className="w-24 px-2 py-1 text-right text-xs font-semibold bg-[#FCFAF7] border border-[#EAE3DA] rounded-lg text-[#332A28]"
+                      className="w-24 px-2 py-1 text-right text-xs font-semibold bg-[#FCFAF7] border border-[#EAE3DA] rounded-lg text-[#4E3841]"
                       placeholder="0"
                     />
                   </div>
@@ -2417,10 +2417,10 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   )}
 
                   <div className="pt-3 border-t border-[#F7F3EE] flex justify-between items-baseline">
-                    <span className="font-serif font-bold text-[#332A28] text-base">
+                    <span className="font-serif font-bold text-[#4E3841] text-base">
                       Total Contratado:
                     </span>
-                    <span className="font-serif font-bold text-[#332A28] text-xl">
+                    <span className="font-serif font-bold text-[#4E3841] text-xl">
                       ${quoteTotal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
                     </span>
                   </div>
@@ -2435,7 +2435,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     </div>
                     <div className="flex justify-between items-center text-[11px] text-[#8C767E]">
                       <span>Saldo Pendiente:</span>
-                      <span className="font-semibold text-[#332A28]">
+                      <span className="font-semibold text-[#4E3841]">
                         ${quoteBalanceDue.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
                       </span>
                     </div>
@@ -2465,7 +2465,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     <select
                       value={selectedContractType}
                       onChange={e => setSelectedContractType(e.target.value as any)}
-                      className="w-full px-2.5 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:ring-1 focus:ring-[#9C665C] cursor-pointer"
+                      className="w-full px-2.5 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:ring-1 focus:ring-[#9C665C] cursor-pointer"
                     >
                       <option value="AUTO">✨ Automático según artículos ({contractDisplayNames[detectedContract]})</option>
                       <option value="SNACKS">🍿 Snacks, Favores & Cajas de Agradecimiento</option>
@@ -2483,7 +2483,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   <button
                     onClick={() => handleExportPdfCurrent(true)}
                     disabled={quoteItems.length === 0}
-                    className={`w-full py-3.5 px-4 bg-[#332A28] hover:bg-[#58352F] text-[#FFFFFF] text-xs font-bold uppercase tracking-widest rounded-2xl shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer ${
+                    className={`w-full py-3.5 px-4 bg-[#8F606A] hover:bg-[#58352F] text-[#FFFFFF] text-xs font-bold uppercase tracking-widest rounded-2xl shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer ${
                       quoteItems.length === 0 ? 'opacity-50 cursor-not-allowed' : ''
                     }`}
                   >
@@ -2569,7 +2569,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
             <div className="flex items-center justify-between pb-3 border-b border-[#F7F3EE]">
               <div className="flex items-center space-x-2">
                 <FileText className="w-5 h-5 text-[#B88A82]" />
-                <h3 className="font-serif text-lg font-bold text-[#332A28]">
+                <h3 className="font-serif text-lg font-bold text-[#4E3841]">
                   Historial de Cotizaciones Emitidas
                 </h3>
               </div>
@@ -2606,7 +2606,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                             {q.quote_number}
                           </td>
                           <td className="py-3.5 px-3">
-                            <div className="font-serif font-bold text-sm text-[#332A28]">
+                            <div className="font-serif font-bold text-sm text-[#4E3841]">
                               {q.client_name} {q.partner_name ? `& ${q.partner_name}` : ''}
                             </div>
                             <div className="text-[11px] text-[#8C767E]">
@@ -2616,7 +2616,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                           <td className="py-3.5 px-3 text-[#8C767E]">
                             {formatDateMX(q.event_date)}
                           </td>
-                          <td className="py-3.5 px-3 font-bold text-[#332A28]">
+                          <td className="py-3.5 px-3 font-bold text-[#4E3841]">
                             ${q.total.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3.5 px-3 font-semibold text-[#70443D]">
@@ -2683,11 +2683,11 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                                     setPdfMenuQuoteId(null);
                                     handleExportSavedQuotePdf(q, false);
                                   }}
-                                  className="w-full text-left p-2 rounded-xl text-[#332A28] hover:bg-[#FAF6F2] flex items-center space-x-2 transition cursor-pointer"
+                                  className="w-full text-left p-2 rounded-xl text-[#4E3841] hover:bg-[#FAF6F2] flex items-center space-x-2 transition cursor-pointer"
                                 >
                                   <span className="text-base">📄</span>
                                   <div>
-                                    <div className="font-bold text-[#332A28]">Solo Cotización (1 pág)</div>
+                                    <div className="font-bold text-[#4E3841]">Solo Cotización (1 pág)</div>
                                     <div className="text-[10px] text-[#8C767E]">Ideal para precio inicial</div>
                                   </div>
                                 </button>
@@ -2696,7 +2696,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                                     setPdfMenuQuoteId(null);
                                     handleExportSavedQuotePdf(q, true);
                                   }}
-                                  className="w-full text-left p-2 rounded-xl text-[#332A28] hover:bg-[#FAF6F2] flex items-center space-x-2 transition cursor-pointer border-t border-[#F7F3EE]"
+                                  className="w-full text-left p-2 rounded-xl text-[#4E3841] hover:bg-[#FAF6F2] flex items-center space-x-2 transition cursor-pointer border-t border-[#F7F3EE]"
                                 >
                                   <span className="text-base">📑</span>
                                   <div>
@@ -2747,7 +2747,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
               <span className="text-[11px] font-semibold text-[#8C767E] uppercase tracking-wider">
                 Proyectos Activos
               </span>
-              <div className="text-2xl font-serif font-bold text-[#332A28] mt-1">
+              <div className="text-2xl font-serif font-bold text-[#4E3841] mt-1">
                 {orders.length}
               </div>
               <span className="text-xs text-[#9C665C]">Parejas en atelier</span>
@@ -2757,7 +2757,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
               <span className="text-[11px] font-semibold text-[#8C767E] uppercase tracking-wider">
                 Total Contratado
               </span>
-              <div className="text-2xl font-serif font-bold text-[#332A28] mt-1">
+              <div className="text-2xl font-serif font-bold text-[#4E3841] mt-1">
                 ${totalRevenueContracted.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
               </div>
               <span className="text-xs text-[#8C767E]">Valor de cartera</span>
@@ -2793,7 +2793,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 placeholder="Buscar por nombre de novia, novio, folio o venue..."
                 value={ordersSearch}
                 onChange={e => setOrdersSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 text-xs bg-[#FFFFFF] border border-[#EAE3DA] rounded-2xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                className="w-full pl-10 pr-4 py-2.5 text-xs bg-[#FFFFFF] border border-[#EAE3DA] rounded-2xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
               />
             </div>
 
@@ -2808,7 +2808,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
               </button>
               <button
                 onClick={() => loadData()}
-                className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#EAE3DA] text-[#8C767E] hover:text-[#332A28] transition cursor-pointer"
+                className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#EAE3DA] text-[#8C767E] hover:text-[#4E3841] transition cursor-pointer"
                 title="Actualizar datos"
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -2860,7 +2860,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   </div>
 
                   <div>
-                    <h3 className="font-serif text-xl font-bold text-[#332A28] group-hover:text-[#9C665C] transition">
+                    <h3 className="font-serif text-xl font-bold text-[#4E3841] group-hover:text-[#9C665C] transition">
                       {order.client_name} {order.partner_name ? `& ${order.partner_name}` : ''}
                     </h3>
                     <div className="flex items-center space-x-1.5 text-xs text-[#8C767E] mt-1">
@@ -2923,7 +2923,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     return (
                       <div className="p-3 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4] space-y-1.5 text-[11px]">
                         <div className="flex items-center justify-between text-[#8C767E] pb-1 border-b border-[#F0EAE4]">
-                          <div className="flex items-center space-x-1 font-semibold text-[#332A28]">
+                          <div className="flex items-center space-x-1 font-semibold text-[#4E3841]">
                             <ListTodo className="w-3.5 h-3.5 text-[#B88A82]" />
                             <span>Tareas & Logística</span>
                           </div>
@@ -2935,7 +2935,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                         <div className="space-y-1">
                           {cardTasks.slice(0, 3).map(task => (
                             <div key={task.id} className="flex items-center justify-between text-[11px]">
-                              <span className={`truncate max-w-[170px] ${task.completed ? 'line-through text-[#8C767E]' : 'text-[#332A28] font-medium'}`}>
+                              <span className={`truncate max-w-[170px] ${task.completed ? 'line-through text-[#8C767E]' : 'text-[#4E3841] font-medium'}`}>
                                 {task.completed ? '✓ ' : '• '}{task.title}
                               </span>
                               <span className="text-[10px] font-bold text-[#9C665C] shrink-0 ml-1">
@@ -2953,7 +2953,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 <div className="pt-3 border-t border-[#F7F3EE] flex items-center justify-between text-xs">
                   <div>
                     <span className="text-[10px] text-[#8C767E] block">Total Contratado</span>
-                    <span className="font-bold text-[#332A28]">
+                    <span className="font-bold text-[#4E3841]">
                       ${order.total_amount.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
                     </span>
                   </div>
@@ -2972,7 +2972,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
           {filteredOrders.length === 0 && (
             <div className="text-center py-12 bg-[#FFFFFF] rounded-3xl border border-[#ECE2E4]">
               <Users className="w-10 h-10 text-[#B88A82] mx-auto mb-2 opacity-50" />
-              <p className="font-serif text-lg font-bold text-[#332A28]">
+              <p className="font-serif text-lg font-bold text-[#4E3841]">
                 No se encontraron proyectos activos
               </p>
               <p className="text-xs text-[#8C767E] mt-1">
@@ -2994,7 +2994,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 onClick={() => setCatalogCategoryFilter('ALL')}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                   catalogCategoryFilter === 'ALL'
-                    ? 'bg-[#332A28] text-[#FFFFFF]'
+                    ? 'bg-[#8F606A] text-[#FFFFFF]'
                     : 'bg-[#FFFFFF] text-[#8C767E] border border-[#EAE3DA]'
                 }`}
               >
@@ -3030,8 +3030,8 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   onClick={() => setCatalogImageFit('contain')}
                   className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
                     catalogImageFit === 'contain'
-                      ? 'bg-[#FFFFFF] text-[#332A28] shadow-xs font-semibold'
-                      : 'hover:text-[#332A28]'
+                      ? 'bg-[#FFFFFF] text-[#4E3841] shadow-xs font-semibold'
+                      : 'hover:text-[#4E3841]'
                   }`}
                   title="Mostrar foto completa sin recortar en las tarjetas"
                 >
@@ -3042,8 +3042,8 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   onClick={() => setCatalogImageFit('cover')}
                   className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
                     catalogImageFit === 'cover'
-                      ? 'bg-[#FFFFFF] text-[#332A28] shadow-xs font-semibold'
-                      : 'hover:text-[#332A28]'
+                      ? 'bg-[#FFFFFF] text-[#4E3841] shadow-xs font-semibold'
+                      : 'hover:text-[#4E3841]'
                   }`}
                   title="Llenar recuadro"
                 >
@@ -3058,7 +3058,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   placeholder="Buscar artículo..."
                   value={catalogSearch}
                   onChange={e => setCatalogSearch(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 text-xs bg-[#FFFFFF] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                  className="pl-8 pr-3 py-1.5 text-xs bg-[#FFFFFF] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                 />
               </div>
 
@@ -3136,7 +3136,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       className={`absolute top-3 left-3 z-30 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider backdrop-blur-md shadow-xs pointer-events-none ${
                         item.category === 'PAPELERIA'
                           ? 'bg-[#FFFFFF]/90 text-[#70443D]'
-                          : 'bg-[#332A28]/90 text-[#FFFFFF]'
+                          : 'bg-[#8F606A]/90 text-[#FFFFFF]'
                       }`}
                     >
                       {item.subcategory || (item.category === 'PAPELERIA' ? 'Papelería' : 'Stand')}
@@ -3151,7 +3151,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       )}
                     </div>
 
-                    <h3 className="font-serif text-lg font-bold text-[#332A28] leading-snug">
+                    <h3 className="font-serif text-lg font-bold text-[#4E3841] leading-snug">
                       {item.name}
                     </h3>
 
@@ -3167,7 +3167,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     <span className="text-[10px] text-[#8C767E] uppercase tracking-wider block">
                       Precio Base
                     </span>
-                    <span className="font-serif text-xl font-bold text-[#332A28]">
+                    <span className="font-serif text-xl font-bold text-[#4E3841]">
                       ${item.base_price.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
                       {item.pricing_type === 'PER_PIECE' ? (
                         <span className="text-xs font-normal text-[#8C767E] font-sans"> / pza</span>
@@ -3195,7 +3195,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                         });
                         setShowCatalogModal(true);
                       }}
-                      className="p-2 text-[#8C767E] hover:text-[#332A28] hover:bg-[#FAF6F2] rounded-xl transition cursor-pointer"
+                      className="p-2 text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF6F2] rounded-xl transition cursor-pointer"
                       title="Editar artículo"
                     >
                       <Edit3 className="w-4 h-4" />
@@ -3228,7 +3228,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   <Truck className="w-6 h-6 text-[#9C665C]" />
                 </div>
                 <div>
-                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#332A28]">
+                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#4E3841]">
                     Checklist de Carga al Auto · Día D
                   </h2>
                   <p className="text-xs text-[#8C767E] mt-0.5">
@@ -3248,7 +3248,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     setSelectedPackingOrderId(e.target.value);
                     loadOrderPackingList(e.target.value);
                   }}
-                  className="px-3 py-2 text-xs font-semibold bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C] max-w-xs"
+                  className="px-3 py-2 text-xs font-semibold bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C] max-w-xs"
                 >
                   {serviceOrders.length === 0 ? (
                     <option value="">No hay eventos de servicios activos</option>
@@ -3267,7 +3267,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
             {serviceOrders.length === 0 ? (
               <div className="p-8 text-center bg-[#FAF6F2] rounded-2xl border border-[#EAE3DA] space-y-2">
                 <Truck className="w-8 h-8 text-[#9C665C] mx-auto opacity-60" />
-                <h4 className="font-serif font-bold text-sm text-[#332A28]">
+                <h4 className="font-serif font-bold text-sm text-[#4E3841]">
                   No hay eventos de servicios o stands activos
                 </h4>
                 <p className="text-xs text-[#8C767E] max-w-md mx-auto">
@@ -3286,7 +3286,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   {currentPackingOrder && (
                     <div className="flex flex-wrap items-center justify-between text-xs text-[#8C767E] gap-2">
                       <div className="flex items-center space-x-2">
-                        <span className="font-bold text-[#332A28] font-serif text-base">
+                        <span className="font-bold text-[#4E3841] font-serif text-base">
                           {currentPackingOrder.client_name} {currentPackingOrder.partner_name ? `& ${currentPackingOrder.partner_name}` : ''}
                         </span>
                         <span>·</span>
@@ -3321,7 +3321,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   {/* Progress Card */}
                   <div className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#EAE3DA] space-y-2">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="font-bold text-[#332A28]">
+                      <span className="font-bold text-[#4E3841]">
                         Estado del Cargamento: {packedCount} de {totalCount} cosas en el auto
                       </span>
                       <span className={`font-bold ${isAllPacked ? 'text-[#1EBE5D]' : 'text-[#9C665C]'}`}>
@@ -3352,7 +3352,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
           {serviceOrders.length > 0 && (
           <div className="bg-[#FFFFFF] p-6 rounded-3xl border border-[#ECE2E4] shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <h3 className="font-serif text-lg font-bold text-[#332A28]">
+              <h3 className="font-serif text-lg font-bold text-[#4E3841]">
                 Material, Estructuras & Herramientas a Subir
               </h3>
               <div className="flex flex-wrap items-center gap-2">
@@ -3404,7 +3404,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       item.packed
                         ? 'bg-[#F2FAF4] border-[#BCE8CB] text-[#384C3A]'
-                        : 'bg-[#FCFAF7] border-[#EAE3DA] hover:border-[#9C665C] text-[#332A28]'
+                        : 'bg-[#FCFAF7] border-[#EAE3DA] hover:border-[#9C665C] text-[#4E3841]'
                     }`}
                   >
                     <div className="flex items-center space-x-3 min-w-0 flex-1">
@@ -3416,7 +3416,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                         )}
                       </div>
                       <div className="min-w-0">
-                        <span className={`text-sm font-bold block ${item.packed ? 'line-through text-[#8C767E]' : 'text-[#332A28]'}`}>
+                        <span className={`text-sm font-bold block ${item.packed ? 'line-through text-[#8C767E]' : 'text-[#4E3841]'}`}>
                           {item.name || item.item_name}
                         </span>
                         {item.notes && (
@@ -3454,12 +3454,12 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 placeholder="Ej. Banquito, 2 manteles extras, Hielera grande..."
                 value={newPackingItemName}
                 onChange={e => setNewPackingItemName(e.target.value)}
-                className="flex-1 px-3.5 py-2.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                className="flex-1 px-3.5 py-2.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
               />
               <select
                 value={newPackingItemCategory}
                 onChange={e => setNewPackingItemCategory(e.target.value)}
-                className="px-3 py-2 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                className="px-3 py-2 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
               >
                 <option value="Mobiliario / Stand">Mobiliario / Stand</option>
                 <option value="Papelería">Papelería</option>
@@ -3493,7 +3493,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   <ListTodo className="w-6 h-6 text-[#9C665C]" />
                 </div>
                 <div>
-                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#332A28]">
+                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#4E3841]">
                     Mis Actividades Maestras
                   </h2>
                   <p className="text-xs text-[#8C767E] mt-0.5">
@@ -3509,7 +3509,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                     templateFilterCategory === 'PAPELERIA'
                       ? 'bg-[#9C665C] text-[#FFFFFF] shadow-2xs'
-                      : 'text-[#8C767E] hover:text-[#332A28]'
+                      : 'text-[#8C767E] hover:text-[#4E3841]'
                   }`}
                 >
                   📦 Papelería Social
@@ -3519,7 +3519,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                     templateFilterCategory === 'SERVICIO'
                       ? 'bg-[#9C665C] text-[#FFFFFF] shadow-2xs'
-                      : 'text-[#8C767E] hover:text-[#332A28]'
+                      : 'text-[#8C767E] hover:text-[#4E3841]'
                   }`}
                 >
                   ✨ Stands & Servicios
@@ -3542,7 +3542,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                         <button
                           type="button"
                           onClick={() => setEditingTemplateId(null)}
-                          className="text-[#8C767E] hover:text-[#332A28] p-1 cursor-pointer"
+                          className="text-[#8C767E] hover:text-[#4E3841] p-1 cursor-pointer"
                         >
                           <X className="w-4 h-4" />
                         </button>
@@ -3558,7 +3558,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                             required
                             value={editingTemplateForm.title}
                             onChange={e => setEditingTemplateForm({ ...editingTemplateForm, title: e.target.value })}
-                            className="w-full px-3 py-2 text-xs bg-[#FAF7F5] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C] focus:bg-[#FFFFFF]"
+                            className="w-full px-3 py-2 text-xs bg-[#FAF7F5] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C] focus:bg-[#FFFFFF]"
                             placeholder="Nombre de la actividad..."
                           />
                         </div>
@@ -3572,14 +3572,14 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                               min={0}
                               value={editingTemplateForm.days_before_event}
                               onChange={e => setEditingTemplateForm({ ...editingTemplateForm, days_before_event: parseInt(e.target.value, 10) || 0 })}
-                              className="w-full px-3 py-2 text-xs bg-[#FAF7F5] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                              className="w-full px-3 py-2 text-xs bg-[#FAF7F5] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                               placeholder="Días"
                             />
                             <input
                               type="time"
                               value={editingTemplateForm.default_time}
                               onChange={e => setEditingTemplateForm({ ...editingTemplateForm, default_time: e.target.value })}
-                              className="w-28 px-2 py-2 text-xs bg-[#FAF7F5] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                              className="w-28 px-2 py-2 text-xs bg-[#FAF7F5] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                             />
                           </div>
                         </div>
@@ -3593,7 +3593,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                           type="text"
                           value={editingTemplateForm.notes}
                           onChange={e => setEditingTemplateForm({ ...editingTemplateForm, notes: e.target.value })}
-                          className="w-full px-3 py-2 text-xs bg-[#FAF7F5] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C] focus:bg-[#FFFFFF]"
+                          className="w-full px-3 py-2 text-xs bg-[#FAF7F5] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C] focus:bg-[#FFFFFF]"
                           placeholder="Notas opcionales..."
                         />
                       </div>
@@ -3626,7 +3626,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                           {idx + 1}
                         </span>
                         <div className="min-w-0">
-                          <span className="font-bold text-[#332A28] text-sm block">
+                          <span className="font-bold text-[#4E3841] text-sm block">
                             {t.title}
                           </span>
                           {t.notes && (
@@ -3679,7 +3679,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       setNewTemplateTitle(e.target.value);
                       setNewTemplateCategory(templateFilterCategory);
                     }}
-                    className="w-full px-3 py-2 text-xs bg-[#FFFFFF] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                    className="w-full px-3 py-2 text-xs bg-[#FFFFFF] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                   />
                 </div>
                 <div className="flex items-center space-x-2">
@@ -3689,14 +3689,14 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     placeholder="Días antes (ej. 7)"
                     value={newTemplateDays}
                     onChange={e => setNewTemplateDays(parseInt(e.target.value, 10) || 0)}
-                    className="w-full px-3 py-2 text-xs bg-[#FFFFFF] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                    className="w-full px-3 py-2 text-xs bg-[#FFFFFF] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                   />
                   <input
                     type="time"
                     placeholder="14:00"
                     value={newTemplateTime}
                     onChange={e => setNewTemplateTime(e.target.value)}
-                    className="w-28 px-2 py-2 text-xs bg-[#FFFFFF] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                    className="w-28 px-2 py-2 text-xs bg-[#FFFFFF] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                   />
                 </div>
               </div>
@@ -3707,7 +3707,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   placeholder="Notas u observaciones (opcional)"
                   value={newTemplateNotes}
                   onChange={e => setNewTemplateNotes(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-[#FFFFFF] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                  className="w-full px-3 py-2 text-xs bg-[#FFFFFF] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                 />
                 <button
                   type="submit"
@@ -3736,7 +3736,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
       {/* ======================================================== */}
       {selectedOrder && (
         <div
-          className="fixed inset-0 z-50 bg-[#332A28]/60 backdrop-blur-xs flex justify-end"
+          className="fixed inset-0 z-50 bg-[#8F606A]/60 backdrop-blur-xs flex justify-end"
           onClick={() => setSelectedOrder(null)}
         >
           <div
@@ -3761,7 +3761,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       {selectedOrder.payment_status}
                     </span>
                   </div>
-                  <h2 className="font-serif text-2xl font-bold text-[#332A28] mt-2">
+                  <h2 className="font-serif text-2xl font-bold text-[#4E3841] mt-2">
                     {selectedOrder.client_name} {selectedOrder.partner_name ? `& ${selectedOrder.partner_name}` : ''}
                   </h2>
                   <p className="text-xs text-[#8C767E] mt-0.5">
@@ -3778,7 +3778,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   </button>
                   <button
                     onClick={() => setSelectedOrder(null)}
-                    className="p-2 text-[#8C767E] hover:text-[#332A28] hover:bg-[#FAF6F2] rounded-xl transition cursor-pointer"
+                    className="p-2 text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF6F2] rounded-xl transition cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -3841,7 +3841,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <Tag className="w-4 h-4 text-[#B88A82]" />
-                    <h4 className="font-serif text-base font-bold text-[#332A28]">
+                    <h4 className="font-serif text-base font-bold text-[#4E3841]">
                       Artículos & Servicios Contratados
                     </h4>
                   </div>
@@ -3883,14 +3883,14 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     selectedOrder.items.map((it, idx) => (
                       <div key={idx} className="p-3 flex items-center justify-between text-xs hover:bg-[#FCFAF7] transition">
                         <div>
-                          <div className="font-semibold text-[#332A28]">
+                          <div className="font-semibold text-[#4E3841]">
                             {it.item_name}
                           </div>
                           <div className="text-[11px] text-[#8C767E]">
                             {it.category === 'PAPELERIA' ? 'Papelería Social' : 'Stand / Servicio'} · {it.pricing_type === 'PER_PIECE' ? `${it.quantity} piezas a $${it.unit_price.toLocaleString('es-MX')} c/u` : 'Tarifa por evento'}
                           </div>
                         </div>
-                        <span className="font-bold text-[#332A28] text-sm">
+                        <span className="font-bold text-[#4E3841] text-sm">
                           ${it.total_price.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
                         </span>
                       </div>
@@ -3908,7 +3908,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <CreditCard className="w-4 h-4 text-[#B88A82]" />
-                    <h4 className="font-serif text-base font-bold text-[#332A28]">
+                    <h4 className="font-serif text-base font-bold text-[#4E3841]">
                       Control de Anticipos (50%) y Liquidación
                     </h4>
                   </div>
@@ -3924,7 +3924,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                   <div className="bg-[#FFFFFF] p-3 rounded-2xl border border-[#EAE3DA]">
                     <span className="text-[10px] text-[#8C767E] uppercase block">Total</span>
-                    <span className="font-bold text-[#332A28] text-sm">
+                    <span className="font-bold text-[#4E3841] text-sm">
                       ${selectedOrder.total_amount.toLocaleString('es-MX')}
                     </span>
                   </div>
@@ -3962,7 +3962,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                         className="p-3 bg-[#FFFFFF] rounded-xl border border-[#ECE2E4] flex items-center justify-between text-xs"
                       >
                         <div>
-                          <div className="font-semibold text-[#332A28]">
+                          <div className="font-semibold text-[#4E3841]">
                             {p.payment_type === 'ANTICIPO_50' ? 'Anticipo 50%' : p.payment_type} · {p.payment_method}
                           </div>
                           <div className="text-[11px] text-[#8C767E]">
@@ -3993,7 +3993,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center space-x-2">
                     <ListTodo className="w-4 h-4 text-[#B88A82]" />
-                    <h4 className="font-serif text-base font-bold text-[#332A28]">
+                    <h4 className="font-serif text-base font-bold text-[#4E3841]">
                       Tareas & Fechas Críticas
                     </h4>
                     {selectedOrder.tasks && selectedOrder.tasks.length > 0 && (
@@ -4041,7 +4041,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                         placeholder="Ej. Compra de bebidas, Armado de vinil..."
                         value={newTaskTitle}
                         onChange={e => setNewTaskTitle(e.target.value)}
-                        className="px-3 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                        className="px-3 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                         required
                       />
                       <div className="flex items-center space-x-2">
@@ -4049,12 +4049,12 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                           type="date"
                           value={newTaskDate}
                           onChange={e => setNewTaskDate(e.target.value)}
-                          className="px-2.5 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] focus:outline-none focus:border-[#9C665C] flex-1"
+                          className="px-2.5 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] focus:outline-none focus:border-[#9C665C] flex-1"
                         />
                         <select
                           value={newTaskCategory}
                           onChange={e => setNewTaskCategory(e.target.value as any)}
-                          className="px-2 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                          className="px-2 py-1.5 text-xs bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                         >
                           <option value="SERVICIO">Servicio</option>
                           <option value="PAPELERIA">Papelería</option>
@@ -4065,7 +4065,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       <button
                         type="button"
                         onClick={() => setShowNewTaskRow(false)}
-                        className="px-2.5 py-1 text-xs text-[#8C767E] hover:text-[#332A28] cursor-pointer"
+                        className="px-2.5 py-1 text-xs text-[#8C767E] hover:text-[#4E3841] cursor-pointer"
                       >
                         Cancelar
                       </button>
@@ -4088,7 +4088,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                         className={`p-3 rounded-2xl border transition flex items-center justify-between text-xs ${
                           task.completed
                             ? 'bg-[#F9FAF9] border-[#E2E8E2] text-[#8C767E]'
-                            : 'bg-[#FFFFFF] border-[#EAE3DA] text-[#332A28]'
+                            : 'bg-[#FFFFFF] border-[#EAE3DA] text-[#4E3841]'
                         }`}
                       >
                         <div className="flex items-center space-x-2.5 min-w-0 flex-1">
@@ -4105,7 +4105,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                             )}
                           </button>
                           <div className="min-w-0">
-                            <span className={`block font-medium truncate ${task.completed ? 'line-through text-[#8C767E]' : 'text-[#332A28]'}`}>
+                            <span className={`block font-medium truncate ${task.completed ? 'line-through text-[#8C767E]' : 'text-[#4E3841]'}`}>
                               {task.title}
                             </span>
                             {task.notes && (
@@ -4151,13 +4151,13 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <Shield className="w-4 h-4 text-[#B88A82]" />
-                    <h4 className="font-serif text-base font-bold text-[#332A28]">
+                    <h4 className="font-serif text-base font-bold text-[#4E3841]">
                       Bóveda de Documentos Protegida
                     </h4>
                   </div>
                   <button
                     onClick={() => setShowDocUploadModal(true)}
-                    className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#332A28] hover:bg-[#58352F] text-[#FFFFFF] text-xs font-bold rounded-xl shadow-xs transition cursor-pointer"
+                    className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-[#8F606A] hover:bg-[#58352F] text-[#FFFFFF] text-xs font-bold rounded-xl shadow-xs transition cursor-pointer"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>Subir Documento</span>
@@ -4194,7 +4194,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                           </span>
                         </div>
 
-                        <div className="font-semibold text-[#332A28] truncate">
+                        <div className="font-semibold text-[#4E3841] truncate">
                           {doc.original_name}
                         </div>
 
@@ -4272,7 +4272,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
             <div className="pt-4 border-t border-[#ECE2E4] flex justify-end">
               <button
                 onClick={() => setSelectedOrder(null)}
-                className="px-5 py-2.5 bg-[#FAF6F2] hover:bg-[#F6ECE8] text-[#332A28] text-xs font-bold rounded-xl transition cursor-pointer"
+                className="px-5 py-2.5 bg-[#FAF6F2] hover:bg-[#F6ECE8] text-[#4E3841] text-xs font-bold rounded-xl transition cursor-pointer"
               >
                 Cerrar Detalle
               </button>
@@ -4291,19 +4291,19 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
               setShowPaymentModal(false);
             }
           }}
-          className="fixed inset-0 z-50 bg-[#332A28]/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 bg-[#8F606A]/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
         >
           <div className="bg-[#FFFFFF] w-full max-w-md rounded-3xl p-6 sm:p-8 space-y-4 shadow-2xl border border-[#ECE2E4]">
             <div className="flex items-center justify-between pb-3 border-b border-[#F7F3EE]">
               <div className="flex items-center space-x-2">
                 <CreditCard className="w-5 h-5 text-[#B88A82]" />
-                <h3 className="font-serif text-lg font-bold text-[#332A28]">
+                <h3 className="font-serif text-lg font-bold text-[#4E3841]">
                   Registrar Pago / Anticipo SPEI
                 </h3>
               </div>
               <button
                 onClick={() => setShowPaymentModal(false)}
-                className="p-1.5 text-[#8C767E] hover:text-[#332A28] rounded-lg"
+                className="p-1.5 text-[#8C767E] hover:text-[#4E3841] rounded-lg"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -4322,7 +4322,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   placeholder={String(selectedOrder.balance_pending || selectedOrder.down_payment_required)}
                   value={paymentForm.amount}
                   onChange={e => setPaymentForm({ ...paymentForm, amount: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl font-bold text-[#332A28] focus:outline-none focus:border-[#9C665C]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl font-bold text-[#4E3841] focus:outline-none focus:border-[#9C665C]"
                 />
               </div>
 
@@ -4334,7 +4334,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   <select
                     value={paymentForm.payment_type}
                     onChange={e => setPaymentForm({ ...paymentForm, payment_type: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                    className="w-full px-3 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                   >
                     <option value="ANTICIPO_50">Anticipo 50%</option>
                     <option value="ABONO">Abono a Cuenta</option>
@@ -4348,7 +4348,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   <select
                     value={paymentForm.payment_method}
                     onChange={e => setPaymentForm({ ...paymentForm, payment_method: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                    className="w-full px-3 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                   >
                     <option value="SPEI">Transferencia SPEI</option>
                     <option value="TARJETA">Tarjeta de Crédito</option>
@@ -4367,7 +4367,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   required
                   value={paymentForm.payment_date}
                   onChange={e => setPaymentForm({ ...paymentForm, payment_date: e.target.value })}
-                  className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                  className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                 />
               </div>
 
@@ -4380,7 +4380,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   placeholder="Ej. BBVA-8392183"
                   value={paymentForm.reference_num}
                   onChange={e => setPaymentForm({ ...paymentForm, reference_num: e.target.value })}
-                  className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                  className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                 />
               </div>
 
@@ -4414,19 +4414,19 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
               setShowDocUploadModal(false);
             }
           }}
-          className="fixed inset-0 z-50 bg-[#332A28]/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 bg-[#8F606A]/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
         >
           <div className="bg-[#FFFFFF] w-full max-w-md rounded-3xl p-6 sm:p-8 space-y-4 shadow-2xl border border-[#ECE2E4]">
             <div className="flex items-center justify-between pb-3 border-b border-[#F7F3EE]">
               <div className="flex items-center space-x-2">
                 <Shield className="w-5 h-5 text-[#B88A82]" />
-                <h3 className="font-serif text-lg font-bold text-[#332A28]">
+                <h3 className="font-serif text-lg font-bold text-[#4E3841]">
                   Subir a Bóveda Protegida
                 </h3>
               </div>
               <button
                 onClick={() => setShowDocUploadModal(false)}
-                className="p-1.5 text-[#8C767E] hover:text-[#332A28] rounded-lg"
+                className="p-1.5 text-[#8C767E] hover:text-[#4E3841] rounded-lg"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -4440,7 +4440,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 <select
                   value={docUploadCategory}
                   onChange={e => setDocUploadCategory(e.target.value as any)}
-                  className="w-full px-3 py-2.5 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                  className="w-full px-3 py-2.5 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                 >
                   <option value="CONTRATO_FIRMADO">Contrato Firmado</option>
                   <option value="COMPROBANTE_SPEI">Comprobante de Pago / SPEI</option>
@@ -4471,7 +4471,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   placeholder="Detalles del archivo o versión..."
                   value={docUploadNotes}
                   onChange={e => setDocUploadNotes(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                  className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                 />
               </div>
 
@@ -4486,7 +4486,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 <button
                   type="submit"
                   disabled={!selectedFile}
-                  className="px-5 py-2.5 bg-[#332A28] hover:bg-[#58352F] text-[#FFFFFF] text-xs font-bold rounded-xl shadow-xs transition disabled:opacity-50"
+                  className="px-5 py-2.5 bg-[#8F606A] hover:bg-[#58352F] text-[#FFFFFF] text-xs font-bold rounded-xl shadow-xs transition disabled:opacity-50"
                 >
                   Cargar a Bóveda
                 </button>
@@ -4506,19 +4506,19 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
               setShowDatesEditModal(false);
             }
           }}
-          className="fixed inset-0 z-50 bg-[#332A28]/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 bg-[#8F606A]/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
         >
           <div className="bg-[#FFFFFF] w-full max-w-md rounded-3xl p-6 sm:p-8 space-y-4 shadow-2xl border border-[#ECE2E4]">
             <div className="flex items-center justify-between pb-3 border-b border-[#F7F3EE]">
               <div className="flex items-center space-x-2">
                 <Clock className="w-5 h-5 text-[#B88A82]" />
-                <h3 className="font-serif text-lg font-bold text-[#332A28]">
+                <h3 className="font-serif text-lg font-bold text-[#4E3841]">
                   Logística de Fechas Críticas
                 </h3>
               </div>
               <button
                 onClick={() => setShowDatesEditModal(false)}
-                className="p-1.5 text-[#8C767E] hover:text-[#332A28] rounded-lg"
+                className="p-1.5 text-[#8C767E] hover:text-[#4E3841] rounded-lg"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -4533,7 +4533,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   type="date"
                   value={datesForm.vobo_design_deadline}
                   onChange={e => setDatesForm({ ...datesForm, vobo_design_deadline: e.target.value })}
-                  className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                  className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                 />
               </div>
 
@@ -4545,7 +4545,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   type="date"
                   value={datesForm.physical_delivery_date}
                   onChange={e => setDatesForm({ ...datesForm, physical_delivery_date: e.target.value })}
-                  className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                  className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                 />
               </div>
 
@@ -4558,7 +4558,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     type="date"
                     value={datesForm.stand_setup_date}
                     onChange={e => setDatesForm({ ...datesForm, stand_setup_date: e.target.value })}
-                    className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                    className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                   />
                 </div>
                 <div>
@@ -4722,19 +4722,19 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
               setShowCatalogModal(false);
             }
           }}
-          className="fixed inset-0 z-50 bg-[#332A28]/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 bg-[#8F606A]/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
         >
           <div className="bg-[#FFFFFF] w-full max-w-lg rounded-3xl p-6 sm:p-8 space-y-4 shadow-2xl border border-[#ECE2E4]">
             <div className="flex items-center justify-between pb-3 border-b border-[#F7F3EE]">
               <div className="flex items-center space-x-2">
                 <Package className="w-5 h-5 text-[#B88A82]" />
-                <h3 className="font-serif text-lg font-bold text-[#332A28]">
+                <h3 className="font-serif text-lg font-bold text-[#4E3841]">
                   {editingCatalogItem ? 'Editar Artículo' : 'Nuevo Artículo en Catálogo'}
                 </h3>
               </div>
               <button
                 onClick={() => setShowCatalogModal(false)}
-                className="p-1.5 text-[#8C767E] hover:text-[#332A28] rounded-lg"
+                className="p-1.5 text-[#8C767E] hover:text-[#4E3841] rounded-lg"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -4749,7 +4749,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   <select
                     value={catalogForm.category}
                     onChange={e => setCatalogForm({ ...catalogForm, category: e.target.value as any })}
-                    className="w-full px-3 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                    className="w-full px-3 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                   >
                     <option value="PAPELERIA">Papelería Social</option>
                     <option value="STANDS_EXPERIENCIAS">Stands & Experiencias</option>
@@ -4764,7 +4764,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     placeholder="Ej. Invitaciones, Menús, Audio Guestbook"
                     value={catalogForm.subcategory}
                     onChange={e => setCatalogForm({ ...catalogForm, subcategory: e.target.value })}
-                    className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                    className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                   />
                 </div>
               </div>
@@ -4779,7 +4779,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   placeholder="Ej. Invitaciones de Algodón Artesanal & Lacre"
                   value={catalogForm.name}
                   onChange={e => setCatalogForm({ ...catalogForm, name: e.target.value })}
-                  className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl font-medium text-[#332A28]"
+                  className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl font-medium text-[#4E3841]"
                 />
               </div>
 
@@ -4791,7 +4791,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   <select
                     value={catalogForm.pricing_type}
                     onChange={e => setCatalogForm({ ...catalogForm, pricing_type: e.target.value as any })}
-                    className="w-full px-3 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                    className="w-full px-3 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                   >
                     <option value="PER_PIECE">Por Pieza</option>
                     <option value="FIXED_EVENT">Por Evento (Fijo)</option>
@@ -4808,7 +4808,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     step="0.01"
                     value={catalogForm.base_price}
                     onChange={e => setCatalogForm({ ...catalogForm, base_price: parseFloat(e.target.value) || 0 })}
-                    className="w-full px-3 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28] font-bold"
+                    className="w-full px-3 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841] font-bold"
                   />
                 </div>
                 <div>
@@ -4820,7 +4820,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     min={1}
                     value={catalogForm.min_pieces}
                     onChange={e => setCatalogForm({ ...catalogForm, min_pieces: parseInt(e.target.value) || 1 })}
-                    className="w-full px-3 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                    className="w-full px-3 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                   />
                 </div>
               </div>
@@ -4834,7 +4834,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   placeholder="Detalles de papel, gramaje, caligrafía, acabados..."
                   value={catalogForm.description}
                   onChange={e => setCatalogForm({ ...catalogForm, description: e.target.value })}
-                  className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                  className="w-full px-3.5 py-2 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                 />
               </div>
 
@@ -4924,7 +4924,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                         </div>
                       </div>
                       <div className="flex-1 min-w-0 space-y-1.5">
-                        <p className="text-xs font-semibold text-[#332A28] truncate">
+                        <p className="text-xs font-semibold text-[#4E3841] truncate">
                           {isDraggingCatalogImage ? '¡Suelta la nueva imagen para reemplazarla!' : 'Imagen cargada'}
                         </p>
                         <p className="text-[11px] text-[#8C767E] truncate">
@@ -4997,7 +4997,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                             <Upload className="w-5 h-5" />
                           </div>
                           <div>
-                            <p className="text-xs font-bold text-[#332A28]">
+                            <p className="text-xs font-bold text-[#4E3841]">
                               Arrastra una foto aquí o haz clic para seleccionarla
                             </p>
                             <p className="text-[11px] text-[#8C767E] mt-0.5">
@@ -5046,7 +5046,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                         placeholder="https://..."
                         value={catalogForm.image_url}
                         onChange={e => setCatalogForm({ ...catalogForm, image_url: e.target.value })}
-                        className="w-full px-3.5 py-1.5 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-xs text-[#332A28]"
+                        className="w-full px-3.5 py-1.5 bg-[#FCFAF7] border border-[#EAE3DA] rounded-xl text-xs text-[#4E3841]"
                       />
                     </div>
                   ) : null}
@@ -5114,7 +5114,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                   💍
                 </div>
                 <div>
-                  <h3 className="font-serif text-lg font-bold text-[#332A28]">
+                  <h3 className="font-serif text-lg font-bold text-[#4E3841]">
                     Registrar Evento / Compra Directa
                   </h3>
                   <p className="text-xs text-[#8C767E]">
@@ -5125,7 +5125,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
               <button
                 type="button"
                 onClick={() => setShowNewOrderModal(false)}
-                className="p-2 rounded-xl text-[#8C767E] hover:text-[#332A28] hover:bg-[#FAF6F2] transition cursor-pointer"
+                className="p-2 rounded-xl text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF6F2] transition cursor-pointer"
                 title="Cerrar (Esc o clic afuera)"
               >
                 <X className="w-5 h-5" />
@@ -5149,7 +5149,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       placeholder="Ej. Valeria López"
                       value={newOrderForm.client_name}
                       onChange={e => setNewOrderForm({ ...newOrderForm, client_name: e.target.value })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                     />
                   </div>
 
@@ -5162,7 +5162,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       placeholder="Ej. Santiago Ramos"
                       value={newOrderForm.partner_name}
                       onChange={e => setNewOrderForm({ ...newOrderForm, partner_name: e.target.value })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                     />
                   </div>
 
@@ -5175,7 +5175,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       required
                       value={newOrderForm.event_date}
                       onChange={e => setNewOrderForm({ ...newOrderForm, event_date: e.target.value })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                     />
                   </div>
 
@@ -5188,7 +5188,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       placeholder="Ej. Hacienda San Carlos"
                       value={newOrderForm.event_venue}
                       onChange={e => setNewOrderForm({ ...newOrderForm, event_venue: e.target.value })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                     />
                   </div>
 
@@ -5201,7 +5201,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       placeholder="Ej. 33 1234 5678"
                       value={newOrderForm.client_phone}
                       onChange={e => setNewOrderForm({ ...newOrderForm, client_phone: e.target.value })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                     />
                   </div>
 
@@ -5285,7 +5285,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                           }
                           e.target.value = '';
                         }}
-                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-medium text-xs cursor-pointer shadow-2xs"
+                        className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-medium text-xs cursor-pointer shadow-2xs"
                       >
                         <option value="">➕ Seleccionar del Catálogo de VLB...</option>
                         <optgroup label="🍸 Stands & Experiencias">
@@ -5380,7 +5380,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     <div className="w-8 h-8 rounded-full bg-[#FAF6F2] text-[#70443D] flex items-center justify-center mx-auto text-sm">
                       📝
                     </div>
-                    <p className="text-xs font-semibold text-[#332A28]">
+                    <p className="text-xs font-semibold text-[#4E3841]">
                       Aún no has agregado partidas a este pedido
                     </p>
                     <p className="text-[11px] text-[#8C767E] max-w-md mx-auto">
@@ -5404,7 +5404,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                             down_payment_required: Math.round(tot * 0.5 * 100) / 100
                           });
                         }}
-                        className="w-full px-3 py-1.5 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono font-bold text-center"
+                        className="w-full px-3 py-1.5 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono font-bold text-center"
                       />
                     </div>
                   </div>
@@ -5444,7 +5444,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                             value={item.item_name}
                             onChange={e => updateDirectItemName(idx, e.target.value)}
                             placeholder="Nombre del servicio / concepto..."
-                            className="w-full px-2 py-1 text-xs font-semibold bg-[#FAF6F2] border border-transparent hover:border-[#EAE3DA] focus:border-[#70443D] rounded-lg text-[#332A28]"
+                            className="w-full px-2 py-1 text-xs font-semibold bg-[#FAF6F2] border border-transparent hover:border-[#EAE3DA] focus:border-[#70443D] rounded-lg text-[#4E3841]"
                           />
                         </div>
 
@@ -5455,7 +5455,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                             <button
                               type="button"
                               onClick={() => updateDirectItemQty(idx, Math.max(1, item.quantity - 1))}
-                              className="w-6 h-6 rounded-md bg-[#FAF6F2] hover:bg-[#EAE3DA] text-[#332A28] font-bold flex items-center justify-center cursor-pointer text-xs"
+                              className="w-6 h-6 rounded-md bg-[#FAF6F2] hover:bg-[#EAE3DA] text-[#4E3841] font-bold flex items-center justify-center cursor-pointer text-xs"
                             >
                               -
                             </button>
@@ -5464,12 +5464,12 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                               min={1}
                               value={item.quantity}
                               onChange={e => updateDirectItemQty(idx, parseInt(e.target.value) || 1)}
-                              className="w-12 px-1 py-1 text-xs text-center font-bold bg-[#FAF6F2] border border-[#EAE3DA] rounded-lg text-[#332A28]"
+                              className="w-12 px-1 py-1 text-xs text-center font-bold bg-[#FAF6F2] border border-[#EAE3DA] rounded-lg text-[#4E3841]"
                             />
                             <button
                               type="button"
                               onClick={() => updateDirectItemQty(idx, item.quantity + 1)}
-                              className="w-6 h-6 rounded-md bg-[#FAF6F2] hover:bg-[#EAE3DA] text-[#332A28] font-bold flex items-center justify-center cursor-pointer text-xs"
+                              className="w-6 h-6 rounded-md bg-[#FAF6F2] hover:bg-[#EAE3DA] text-[#4E3841] font-bold flex items-center justify-center cursor-pointer text-xs"
                             >
                               +
                             </button>
@@ -5484,14 +5484,14 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                               step="any"
                               value={item.unit_price}
                               onChange={e => updateDirectItemPrice(idx, parseFloat(e.target.value) || 0)}
-                              className="w-20 px-1.5 py-1 text-xs text-right font-mono font-semibold bg-[#FAF6F2] border border-[#EAE3DA] rounded-lg text-[#332A28]"
+                              className="w-20 px-1.5 py-1 text-xs text-right font-mono font-semibold bg-[#FAF6F2] border border-[#EAE3DA] rounded-lg text-[#4E3841]"
                               title="Precio Unitario"
                             />
                           </div>
 
                           {/* Total Partida */}
                           <div className="text-right min-w-[80px]">
-                            <div className="text-xs font-bold font-mono text-[#332A28]">
+                            <div className="text-xs font-bold font-mono text-[#4E3841]">
                               ${(item.total_price || 0).toLocaleString('es-MX', { minimumFractionDigits: 2 })}
                             </div>
                             <div className="text-[9px] text-[#8C767E]">subtotal</div>
@@ -5531,7 +5531,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
 
                     <div className="p-2 rounded-lg bg-[#FCFAF7] border border-[#F2ECE5]">
                       <span className="text-[10px] text-[#70443D] font-bold block">TOTAL CONTRATADO:</span>
-                      <span className="text-sm font-bold text-[#332A28] font-mono">
+                      <span className="text-sm font-bold text-[#4E3841] font-mono">
                         ${effectiveDirectTotal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
                       </span>
                     </div>
@@ -5552,7 +5552,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                         onChange={e => setNewOrderForm({ ...newOrderForm, down_payment_covered: e.target.checked })}
                         className="w-4 h-4 accent-[#1EBE5D] rounded cursor-pointer"
                       />
-                      <span className="font-semibold text-[#332A28] text-xs">
+                      <span className="font-semibold text-[#4E3841] text-xs">
                         ¿El anticipo del 50% (${effectiveDownPayment.toLocaleString('es-MX', { minimumFractionDigits: 2 })}) ya fue cubierto y transferido por la pareja?
                       </span>
                     </label>
@@ -5577,7 +5577,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       placeholder="0.00"
                       value={newOrderForm.supplies_expense || ''}
                       onChange={e => setNewOrderForm({ ...newOrderForm, supplies_expense: parseFloat(e.target.value) || 0 })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] font-mono"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] font-mono"
                     />
                   </div>
 
@@ -5588,7 +5588,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     <select
                       value={newOrderForm.car_provider}
                       onChange={e => setNewOrderForm({ ...newOrderForm, car_provider: e.target.value })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] cursor-pointer"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] cursor-pointer"
                     >
                       <option value="NINGUNA_EXTERNO">Ninguna / Flete Externo ($0)</option>
                       <option value="SCARLETTE">🚗 Solo Scarlette ($500)</option>
@@ -5609,7 +5609,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       placeholder="0 personas"
                       value={newOrderForm.external_staff_count || ''}
                       onChange={e => setNewOrderForm({ ...newOrderForm, external_staff_count: parseInt(e.target.value, 10) || 0 })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                     />
                   </div>
 
@@ -5622,7 +5622,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                       placeholder="Ej. Mariana López, Carlos Pérez"
                       value={newOrderForm.external_staff_names}
                       onChange={e => setNewOrderForm({ ...newOrderForm, external_staff_names: e.target.value })}
-                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28]"
+                      className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841]"
                     />
                   </div>
                 </div>
@@ -5636,7 +5636,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                     placeholder="Artículos solicitados, requerimientos especiales o notas..."
                     value={newOrderForm.notes}
                     onChange={e => setNewOrderForm({ ...newOrderForm, notes: e.target.value })}
-                    className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#332A28] text-xs resize-none"
+                    className="w-full px-3 py-2 bg-white border border-[#EAE3DA] rounded-xl text-[#4E3841] text-xs resize-none"
                   />
                 </div>
               </div>
@@ -5646,7 +5646,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
                 <button
                   type="button"
                   onClick={() => setShowNewOrderModal(false)}
-                  className="px-4 py-2.5 rounded-xl border border-[#EAE3DA] text-[#8C767E] hover:text-[#332A28] font-semibold cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-[#EAE3DA] text-[#8C767E] hover:text-[#4E3841] font-semibold cursor-pointer"
                 >
                   Cancelar (Esc)
                 </button>

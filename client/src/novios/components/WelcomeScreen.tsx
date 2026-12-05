@@ -156,7 +156,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           <button
             type="button"
             onClick={handleEnter}
-            className="group inline-flex items-center justify-center gap-3 px-10 py-3.5 rounded-full bg-white/60 hover:bg-[#C48B81] text-[#4E3841] hover:text-white backdrop-blur-md border border-[#C48B81]/75 text-[11.5px] sm:text-xs font-medium uppercase tracking-[0.22em] transition-all duration-300 cursor-pointer shadow-[0_12px_30px_-14px_rgba(43,40,38,0.18)]"
+            className="group inline-flex items-center justify-center gap-3 px-10 py-3.5 rounded-full bg-white/60 hover:bg-[#8F606A] text-[#4E3841] hover:text-white backdrop-blur-md border border-[#C48B81]/75 text-[11.5px] sm:text-xs font-medium uppercase tracking-[0.22em] transition-all duration-300 cursor-pointer shadow-[0_12px_30px_-14px_rgba(43,40,38,0.18)]"
           >
             <span>{isNonWedding ? 'Entrar a mi evento' : 'Entrar a mi boda'}</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#C48B81] group-hover:text-white transition-all duration-300 group-hover:translate-x-1" />

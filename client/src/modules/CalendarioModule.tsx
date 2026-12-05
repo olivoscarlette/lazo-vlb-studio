@@ -716,7 +716,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
   const getMobileChipColor = (type: string) => {
     switch (type) {
       case 'PLANNING':
-        return 'bg-[#C48B81] text-white';
+        return 'bg-[#8F606A] text-white';
       case 'BODA':
       case 'EVENTO':
         return 'bg-[#059669] text-white';
@@ -747,7 +747,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
               <CalendarIcon className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#332A28] leading-tight flex items-center space-x-2">
+              <h2 className="text-base font-bold text-[#4E3841] leading-tight flex items-center space-x-2">
                 <span>{monthNames[month]} {year}</span>
               </h2>
               <span className="text-[11px] text-[#8C767E] font-medium">
@@ -759,20 +759,20 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
           <div className="flex items-center space-x-1 pl-2">
             <button
               onClick={handleToday}
-              className="px-2.5 py-1 text-xs font-semibold rounded-lg border border-[#ECE2E4] bg-[#FFFFFF] hover:bg-[#FAF7F6] text-[#332A28] transition shadow-2xs cursor-pointer"
+              className="px-2.5 py-1 text-xs font-semibold rounded-lg border border-[#ECE2E4] bg-[#FFFFFF] hover:bg-[#FAF7F6] text-[#4E3841] transition shadow-2xs cursor-pointer"
             >
               Hoy
             </button>
             <button
               onClick={handlePrevMonth}
-              className="p-1 rounded-lg border border-[#ECE2E4] bg-[#FFFFFF] hover:bg-[#FAF7F6] text-[#8C767E] hover:text-[#332A28] transition shadow-2xs cursor-pointer"
+              className="p-1 rounded-lg border border-[#ECE2E4] bg-[#FFFFFF] hover:bg-[#FAF7F6] text-[#8C767E] hover:text-[#4E3841] transition shadow-2xs cursor-pointer"
               title="Mes Anterior"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
             <button
               onClick={handleNextMonth}
-              className="p-1 rounded-lg border border-[#ECE2E4] bg-[#FFFFFF] hover:bg-[#FAF7F6] text-[#8C767E] hover:text-[#332A28] transition shadow-2xs cursor-pointer"
+              className="p-1 rounded-lg border border-[#ECE2E4] bg-[#FFFFFF] hover:bg-[#FAF7F6] text-[#8C767E] hover:text-[#4E3841] transition shadow-2xs cursor-pointer"
               title="Mes Siguiente"
             >
               <ChevronRight className="w-3.5 h-3.5" />
@@ -788,12 +788,12 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
             placeholder="Buscar eventos o tareas..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full pl-8 pr-3 py-1 text-xs bg-[#FFFFFF] border border-[#ECE2E4] rounded-lg text-[#332A28] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
+            className="w-full pl-8 pr-3 py-1 text-xs bg-[#FFFFFF] border border-[#ECE2E4] rounded-lg text-[#4E3841] placeholder-[#7D6F6B]/60 focus:outline-none focus:border-[#C48B81]"
           />
           {search && (
             <button
               onClick={() => setSearch('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8C767E] hover:text-[#332A28]"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8C767E] hover:text-[#4E3841]"
             >
               <X className="w-3 h-3" />
             </button>
@@ -809,7 +809,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
               className={`px-2.5 py-0.5 text-xs font-semibold rounded-md transition ${
                 viewMode === 'month'
                   ? 'bg-[#FFFFFF] text-[#C48B81] shadow-2xs'
-                  : 'text-[#8C767E] hover:text-[#332A28]'
+                  : 'text-[#8C767E] hover:text-[#4E3841]'
               }`}
             >
               Mes
@@ -819,7 +819,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
               className={`px-2.5 py-0.5 text-xs font-semibold rounded-md transition ${
                 viewMode === 'week'
                   ? 'bg-[#FFFFFF] text-[#C48B81] shadow-2xs'
-                  : 'text-[#8C767E] hover:text-[#332A28]'
+                  : 'text-[#8C767E] hover:text-[#4E3841]'
               }`}
             >
               Semana
@@ -829,7 +829,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
               className={`px-2.5 py-0.5 text-xs font-semibold rounded-md transition ${
                 viewMode === 'agenda'
                   ? 'bg-[#FFFFFF] text-[#C48B81] shadow-2xs'
-                  : 'text-[#8C767E] hover:text-[#332A28]'
+                  : 'text-[#8C767E] hover:text-[#4E3841]'
               }`}
             >
               Agenda
@@ -839,7 +839,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
           {/* Sync Button */}
           <button
             onClick={() => setShowGoogleSyncModal(true)}
-            className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg border border-[#ECE2E4] bg-[#FFFFFF] hover:bg-[#FAF7F6] text-xs font-semibold text-[#332A28] transition shadow-2xs cursor-pointer"
+            className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg border border-[#ECE2E4] bg-[#FFFFFF] hover:bg-[#FAF7F6] text-xs font-semibold text-[#4E3841] transition shadow-2xs cursor-pointer"
             title="Vincular con Google Calendar / iCal"
           >
             <CalendarDays className="w-3.5 h-3.5 text-[#2563EB]" />
@@ -864,19 +864,19 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
           {/* MINI CALENDAR (Google Calendar style) */}
           <div className="bg-[#FFFFFF] p-3 rounded-2xl border border-[#ECE2E4] shadow-2xs">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold text-[#332A28]">
+              <span className="text-xs font-bold text-[#4E3841]">
                 {monthNames[month]} {year}
               </span>
               <div className="flex items-center space-x-1">
                 <button
                   onClick={handlePrevMonth}
-                  className="p-1 text-[#8C767E] hover:text-[#332A28] rounded hover:bg-[#FAF7F6]"
+                  className="p-1 text-[#8C767E] hover:text-[#4E3841] rounded hover:bg-[#FAF7F6]"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={handleNextMonth}
-                  className="p-1 text-[#8C767E] hover:text-[#332A28] rounded hover:bg-[#FAF7F6]"
+                  className="p-1 text-[#8C767E] hover:text-[#4E3841] rounded hover:bg-[#FAF7F6]"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -898,9 +898,9 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                     }}
                     className={`h-6 w-6 mx-auto rounded-full flex items-center justify-center transition cursor-pointer relative ${
                       d.isToday
-                        ? 'bg-[#C48B81] text-white font-bold'
+                        ? 'bg-[#8F606A] text-white font-bold'
                         : d.isCurrentMonth
-                        ? 'text-[#332A28] hover:bg-[#F3ECE2]'
+                        ? 'text-[#4E3841] hover:bg-[#F3ECE2]'
                         : 'text-stone-300'
                     }`}
                   >
@@ -919,7 +919,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-1.5">
                 <ListTodo className="w-4 h-4 text-[#C48B81]" />
-                <h3 className="text-xs font-bold text-[#332A28] uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-[#4E3841] uppercase tracking-wider">
                   Listas & Tareas
                 </h3>
               </div>
@@ -970,14 +970,14 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                   <button
                     type="button"
                     onClick={() => setShowTaskAddForm(false)}
-                    className="px-2.5 py-1 text-[11px] text-[#8C767E] hover:text-[#332A28]"
+                    className="px-2.5 py-1 text-[11px] text-[#8C767E] hover:text-[#4E3841]"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
                     disabled={savingTask}
-                    className="px-3 py-1 text-[11px] font-semibold bg-[#C48B81] text-white rounded-lg hover:bg-[#85534A]"
+                    className="px-3 py-1 text-[11px] font-semibold bg-[#8F606A] text-white rounded-lg hover:bg-[#85534A]"
                   >
                     Guardar
                   </button>
@@ -990,7 +990,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
               <button
                 onClick={() => setTaskFilter('all')}
                 className={`px-2 py-0.5 rounded-md font-medium transition ${
-                  taskFilter === 'all' ? 'bg-[#C48B81] text-white' : 'text-[#8C767E] hover:bg-[#FAF7F6]'
+                  taskFilter === 'all' ? 'bg-[#8F606A] text-white' : 'text-[#8C767E] hover:bg-[#FAF7F6]'
                 }`}
               >
                 Todas ({tasks.length})
@@ -998,7 +998,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
               <button
                 onClick={() => setTaskFilter('pending')}
                 className={`px-2 py-0.5 rounded-md font-medium transition ${
-                  taskFilter === 'pending' ? 'bg-[#C48B81] text-white' : 'text-[#8C767E] hover:bg-[#FAF7F6]'
+                  taskFilter === 'pending' ? 'bg-[#8F606A] text-white' : 'text-[#8C767E] hover:bg-[#FAF7F6]'
                 }`}
               >
                 Pendientes ({tasks.filter(t => !t.completed).length})
@@ -1006,7 +1006,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
               <button
                 onClick={() => setTaskFilter('completed')}
                 className={`px-2 py-0.5 rounded-md font-medium transition ${
-                  taskFilter === 'completed' ? 'bg-[#C48B81] text-white' : 'text-[#8C767E] hover:bg-[#FAF7F6]'
+                  taskFilter === 'completed' ? 'bg-[#8F606A] text-white' : 'text-[#8C767E] hover:bg-[#FAF7F6]'
                 }`}
               >
                 Hechas ({tasks.filter(t => t.completed).length})
@@ -1036,7 +1036,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                       )}
                     </button>
                     <div className="flex-1 min-w-0">
-                      <div className={`font-medium ${task.completed ? 'line-through text-stone-400' : 'text-[#332A28]'}`}>
+                      <div className={`font-medium ${task.completed ? 'line-through text-stone-400' : 'text-[#4E3841]'}`}>
                         {task.title}
                       </div>
                       {task.due_date && (
@@ -1079,7 +1079,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
           {/* LISTAS DE CALENDARIO (Categories Filter with Color Checkboxes) */}
           <div className="space-y-2 pt-2 border-t border-[#ECE2E4]">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold text-[#332A28] uppercase tracking-wider">
+              <h3 className="text-xs font-bold text-[#4E3841] uppercase tracking-wider">
                 Listas de Calendario
               </h3>
               {user?.role === 'ADMINISTRADOR' && (
@@ -1105,7 +1105,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
               <select
                 value={selectedWeddingFilter}
                 onChange={e => setSelectedWeddingFilter(e.target.value)}
-                className="w-full text-xs px-2.5 py-1.5 bg-[#FFFFFF] border border-[#ECE2E4] rounded-lg text-[#332A28] focus:outline-none"
+                className="w-full text-xs px-2.5 py-1.5 bg-[#FFFFFF] border border-[#ECE2E4] rounded-lg text-[#4E3841] focus:outline-none"
               >
                 <option value="TODAS">🌟 Todas las Bodas</option>
                 {assignedWeddings.map(w => (
@@ -1122,7 +1122,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                 return (
                   <label
                     key={cat.type}
-                    className="flex items-center space-x-2 text-[#332A28] cursor-pointer hover:bg-[#FAF7F6] p-1.5 rounded-lg transition"
+                    className="flex items-center space-x-2 text-[#4E3841] cursor-pointer hover:bg-[#FAF7F6] p-1.5 rounded-lg transition"
                     title={cat.description}
                   >
                     <input
@@ -1185,9 +1185,9 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                         <span
                           className={`text-xs font-semibold inline-flex items-center justify-center rounded-full ${
                             d.isToday
-                              ? 'w-6 h-6 bg-[#C48B81] text-white font-bold shadow-2xs'
+                              ? 'w-6 h-6 bg-[#8F606A] text-white font-bold shadow-2xs'
                               : d.isCurrentMonth
-                              ? 'text-[#332A28] px-1'
+                              ? 'text-[#4E3841] px-1'
                               : 'text-stone-300 px-1'
                           }`}
                         >
@@ -1265,7 +1265,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                       {/* Week Day Header */}
                       <div
                         className={`p-2.5 text-center border-b border-[#ECE2E4] ${
-                          day.isToday ? 'bg-[#C48B81] text-white' : 'bg-[#FFFFFF] text-[#332A28]'
+                          day.isToday ? 'bg-[#8F606A] text-white' : 'bg-[#FFFFFF] text-[#4E3841]'
                         }`}
                       >
                         <div className="text-[11px] font-semibold uppercase">
@@ -1300,7 +1300,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                                 <span>{evt.time || 'Todo el día'}</span>
                                 <span className="text-[10px] uppercase font-semibold">{badge.label}</span>
                               </div>
-                              <div className="text-xs font-bold leading-tight text-[#332A28]">
+                              <div className="text-xs font-bold leading-tight text-[#4E3841]">
                                 {evt.title}
                               </div>
                               {evt.location && (
@@ -1345,7 +1345,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
             <div className="flex-1 p-6 max-w-4xl mx-auto w-full space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-[#ECE2E4]">
                 <div>
-                  <h3 className="text-lg font-serif font-bold text-[#332A28]">
+                  <h3 className="text-lg font-serif font-bold text-[#4E3841]">
                     Agenda Completa de Eventos
                   </h3>
                   <p className="text-xs text-[#8C767E]">
@@ -1364,7 +1364,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
               {filteredEvents.length === 0 ? (
                 <div className="text-center py-16 bg-[#FCFAF7] rounded-2xl border border-[#ECE2E4]">
                   <CalendarIcon className="w-10 h-10 text-stone-300 mx-auto mb-3" />
-                  <h4 className="text-sm font-semibold text-[#332A28]">No hay eventos programados</h4>
+                  <h4 className="text-sm font-semibold text-[#4E3841]">No hay eventos programados</h4>
                   <p className="text-xs text-[#8C767E] mt-1">Crea un evento o ajusta los filtros de búsqueda.</p>
                 </div>
               ) : (
@@ -1408,7 +1408,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                                   </span>
                                 )}
                               </div>
-                              <h4 className="text-base font-bold text-[#332A28] mt-0.5">
+                              <h4 className="text-base font-bold text-[#4E3841] mt-0.5">
                                 {evt.title}
                               </h4>
                             </div>
@@ -1501,7 +1501,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                         {/* Notes */}
                         {evt.notes && (
                           <div className="text-xs text-[#8C767E] bg-[#FCFAF7] p-2.5 rounded-xl border border-[#ECE2E4]">
-                            <span className="font-semibold text-[#332A28]">Notas: </span>
+                            <span className="font-semibold text-[#4E3841]">Notas: </span>
                             {evt.notes}
                           </div>
                         )}
@@ -1523,7 +1523,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                                   ) : (
                                     <Square className="w-3.5 h-3.5 text-stone-400 shrink-0" />
                                   )}
-                                  <span className={item.done ? 'line-through text-stone-400' : 'text-[#332A28]'}>
+                                  <span className={item.done ? 'line-through text-stone-400' : 'text-[#4E3841]'}>
                                     {item.text}
                                   </span>
                                 </div>
@@ -1547,7 +1547,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
         {/* Card Header: Mes / Año + Navegación (Hoy, Flechas, Buscar) */}
         <div className="flex items-center justify-between px-3.5 py-3 bg-[#FAF7F6] border-b border-[#ECE2E4]">
           <div className="flex items-center space-x-2">
-            <h2 className="font-serif text-lg font-bold text-[#332A28] capitalize">
+            <h2 className="font-serif text-lg font-bold text-[#4E3841] capitalize">
               {monthNames[month]} {year}
             </h2>
           </div>
@@ -1555,7 +1555,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
           <div className="flex items-center space-x-1.5">
             <button
               onClick={handleToday}
-              className="px-2.5 py-1 text-xs font-semibold rounded-xl border border-[#ECE2E4] bg-white text-[#332A28] hover:bg-[#FAF7F6] transition shadow-2xs cursor-pointer"
+              className="px-2.5 py-1 text-xs font-semibold rounded-xl border border-[#ECE2E4] bg-white text-[#4E3841] hover:bg-[#FAF7F6] transition shadow-2xs cursor-pointer"
               title="Ir a Hoy"
             >
               Hoy
@@ -1563,14 +1563,14 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
             <div className="flex items-center space-x-0.5">
               <button
                 onClick={handlePrevMonth}
-                className="p-1 rounded-lg border border-[#ECE2E4] bg-white text-[#8C767E] hover:text-[#332A28] transition cursor-pointer"
+                className="p-1 rounded-lg border border-[#ECE2E4] bg-white text-[#8C767E] hover:text-[#4E3841] transition cursor-pointer"
                 title="Mes anterior"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 onClick={handleNextMonth}
-                className="p-1 rounded-lg border border-[#ECE2E4] bg-white text-[#8C767E] hover:text-[#332A28] transition cursor-pointer"
+                className="p-1 rounded-lg border border-[#ECE2E4] bg-white text-[#8C767E] hover:text-[#4E3841] transition cursor-pointer"
                 title="Mes siguiente"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -1579,7 +1579,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
             <button
               onClick={() => setShowMobileSearch(prev => !prev)}
               className={`p-1.5 rounded-lg border transition cursor-pointer ${
-                showMobileSearch ? 'bg-[#C48B81] text-white border-[#C48B81]' : 'border-[#ECE2E4] bg-white text-[#8C767E] hover:text-[#332A28]'
+                showMobileSearch ? 'bg-[#8F606A] text-white border-[#C48B81]' : 'border-[#ECE2E4] bg-white text-[#8C767E] hover:text-[#4E3841]'
               }`}
               title="Buscar eventos"
             >
@@ -1609,7 +1609,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
               placeholder="Buscar eventos o tareas..."
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="flex-1 bg-[#FAF7F6] border border-[#ECE2E4] rounded-lg px-2.5 py-1.5 text-xs text-[#332A28] focus:outline-none"
+              className="flex-1 bg-[#FAF7F6] border border-[#ECE2E4] rounded-lg px-2.5 py-1.5 text-xs text-[#4E3841] focus:outline-none"
               autoFocus
             />
             {search && (
@@ -1637,8 +1637,8 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                 onClick={() => setCurrentDate(new Date(item.year, item.month, 1))}
                 className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer shrink-0 ${
                   isSelected
-                    ? 'bg-[#C48B81] text-white font-bold shadow-2xs'
-                    : 'border border-[#ECE2E4] bg-white text-[#8C767E] hover:text-[#332A28] hover:bg-white'
+                    ? 'bg-[#8F606A] text-white font-bold shadow-2xs'
+                    : 'border border-[#ECE2E4] bg-white text-[#8C767E] hover:text-[#4E3841] hover:bg-white'
                 }`}
               >
                 {item.label}
@@ -1680,13 +1680,13 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                 {/* Day number */}
                 <div className="text-center mb-0.5">
                   {d.isToday ? (
-                    <div className="w-5 h-5 rounded-full bg-[#C48B81] text-white font-bold text-[11px] flex items-center justify-center mx-auto shadow-2xs">
+                    <div className="w-5 h-5 rounded-full bg-[#8F606A] text-white font-bold text-[11px] flex items-center justify-center mx-auto shadow-2xs">
                       {d.dayNum}
                     </div>
                   ) : (
                     <span
                       className={`text-[11px] font-medium inline-block ${
-                        d.isCurrentMonth ? 'text-[#332A28]' : 'text-stone-300'
+                        d.isCurrentMonth ? 'text-[#4E3841]' : 'text-stone-300'
                       }`}
                     >
                       {d.dayNum}
@@ -1729,7 +1729,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
         <div className="fixed bottom-6 right-5 z-40">
           <button
             onClick={() => handleOpenAddEvent()}
-            className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#C48B81] hover:bg-[#A86B60] text-white shadow-xl flex items-center justify-center transition active:scale-90 cursor-pointer"
+            className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#8F606A] hover:bg-[#7B505A] text-white shadow-xl flex items-center justify-center transition active:scale-90 cursor-pointer"
             title="Crear Evento"
             aria-label="Crear Evento"
           >
@@ -1766,7 +1766,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                     handleOpenAddEvent(selectedMobileDay);
                     setSelectedMobileDay(null);
                   }}
-                  className="p-2 rounded-xl bg-[#C48B81] text-white hover:bg-[#85534A] transition cursor-pointer"
+                  className="p-2 rounded-xl bg-[#8F606A] text-white hover:bg-[#85534A] transition cursor-pointer"
                   title="Añadir evento a este día"
                 >
                   <Plus className="w-4 h-4" />
@@ -1790,7 +1790,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                         handleOpenAddEvent(selectedMobileDay);
                         setSelectedMobileDay(null);
                       }}
-                      className="px-3.5 py-1.5 rounded-xl bg-[#C48B81] text-white text-xs font-semibold cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-xl bg-[#8F606A] text-white text-xs font-semibold cursor-pointer"
                     >
                       + Agendar Evento
                     </button>
@@ -1838,13 +1838,13 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
             <div className="px-6 py-4 border-b border-[#ECE2E4] bg-[#FCFAF7] flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <CalendarIcon className="w-5 h-5 text-[#C48B81]" />
-                <h3 className="font-bold text-[#332A28] text-base">
+                <h3 className="font-bold text-[#4E3841] text-base">
                   {editingEventId ? 'Editar Evento' : 'Nuevo Evento en Calendario'}
                 </h3>
               </div>
               <button
                 onClick={() => setShowEventModal(false)}
-                className="p-1 rounded-lg text-[#8C767E] hover:text-[#332A28]"
+                className="p-1 rounded-lg text-[#8C767E] hover:text-[#4E3841]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1866,7 +1866,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
               )}
 
               <div>
-                <label className="block font-semibold text-[#332A28] mb-1">Título del Evento *</label>
+                <label className="block font-semibold text-[#4E3841] mb-1">Título del Evento *</label>
                 <input
                   type="text"
                   required
@@ -1879,7 +1879,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#332A28] mb-1">Tipo de Evento / Lista *</label>
+                  <label className="block font-semibold text-[#4E3841] mb-1">Tipo de Evento / Lista *</label>
                   <select
                     value={formData.event_type}
                     onChange={e => setFormData({ ...formData, event_type: e.target.value as any })}
@@ -1896,7 +1896,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#332A28] mb-1">Boda Asociada (opcional)</label>
+                  <label className="block font-semibold text-[#4E3841] mb-1">Boda Asociada (opcional)</label>
                   <select
                     value={formData.wedding_id}
                     onChange={e => setFormData({ ...formData, wedding_id: e.target.value })}
@@ -1914,7 +1914,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#332A28] mb-1">Fecha *</label>
+                  <label className="block font-semibold text-[#4E3841] mb-1">Fecha *</label>
                   <input
                     type="date"
                     required
@@ -1927,7 +1927,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-[#332A28] mb-1">Hora Inicio</label>
+                  <label className="block font-semibold text-[#4E3841] mb-1">Hora Inicio</label>
                   <input
                     type="time"
                     value={formData.time}
@@ -1939,7 +1939,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-[#332A28] mb-1">Hora Fin</label>
+                  <label className="block font-semibold text-[#4E3841] mb-1">Hora Fin</label>
                   <input
                     type="time"
                     value={formData.end_time}
@@ -1951,7 +1951,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#332A28] mb-1">Ubicación / Lugar</label>
+                  <label className="block font-semibold text-[#4E3841] mb-1">Ubicación / Lugar</label>
                   <div className="relative">
                     <MapPin className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#8C767E]" />
                     <input
@@ -1965,7 +1965,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#332A28] mb-1">Responsable</label>
+                  <label className="block font-semibold text-[#4E3841] mb-1">Responsable</label>
                   <input
                     type="text"
                     value={formData.responsible}
@@ -1976,7 +1976,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
               </div>
 
               <div>
-                <label className="block font-semibold text-[#332A28] mb-1">Notas y Observaciones</label>
+                <label className="block font-semibold text-[#4E3841] mb-1">Notas y Observaciones</label>
                 <textarea
                   rows={2}
                   placeholder="Detalles sobre la sesión, materiales a llevar, acuerdos..."
@@ -1988,7 +1988,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
 
               {/* CHECKLIST / SUBTAREAS INTERNAS */}
               <div className="space-y-2 pt-2 border-t border-[#ECE2E4]">
-                <label className="block font-bold text-[#332A28]">
+                <label className="block font-bold text-[#4E3841]">
                   Subtareas y Pendientes del Evento (Lista)
                 </label>
                 <div className="flex space-x-1.5">
@@ -2052,7 +2052,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                             }}
                             className="rounded text-[#C48B81]"
                           />
-                          <span className={`truncate text-xs ${item.done ? 'line-through text-stone-400' : 'text-[#332A28]'}`}>
+                          <span className={`truncate text-xs ${item.done ? 'line-through text-stone-400' : 'text-[#4E3841]'}`}>
                             {item.text}
                           </span>
                         </label>
@@ -2094,7 +2094,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                 <button
                   type="button"
                   onClick={() => setShowEventModal(false)}
-                  className="px-4 py-2 rounded-xl border border-[#ECE2E4] text-xs font-semibold text-[#8C767E] hover:text-[#332A28]"
+                  className="px-4 py-2 rounded-xl border border-[#ECE2E4] text-xs font-semibold text-[#8C767E] hover:text-[#4E3841]"
                 >
                   Cancelar
                 </button>
@@ -2117,13 +2117,13 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
             <div className="flex items-center justify-between pb-3 border-b border-[#ECE2E4]">
               <div className="flex items-center space-x-2 text-[#2563EB]">
                 <CalendarDays className="w-5 h-5" />
-                <h3 className="font-bold text-[#332A28] text-base">
+                <h3 className="font-bold text-[#4E3841] text-base">
                   Vincular con Google Calendar
                 </h3>
               </div>
               <button
                 onClick={() => setShowGoogleSyncModal(false)}
-                className="p-1 rounded-lg text-[#8C767E] hover:text-[#332A28]"
+                className="p-1 rounded-lg text-[#8C767E] hover:text-[#4E3841]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2134,7 +2134,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
             </p>
 
             <div className="bg-[#FAF7F6] p-3 rounded-2xl border border-[#ECE2E4] space-y-2">
-              <label className="block text-[11px] font-bold text-[#332A28] uppercase tracking-wider">
+              <label className="block text-[11px] font-bold text-[#4E3841] uppercase tracking-wider">
                 URL de Suscripción en Vivo (.ics)
               </label>
               <div className="flex items-center space-x-1.5">
@@ -2159,7 +2159,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
             </div>
 
             <div className="text-xs text-[#8C767E] space-y-1.5 bg-[#FCFAF7] p-3 rounded-xl border border-[#ECE2E4]">
-              <span className="font-bold text-[#332A28]">¿Cómo agregarlo en Google Calendar?</span>
+              <span className="font-bold text-[#4E3841]">¿Cómo agregarlo en Google Calendar?</span>
               <ol className="list-decimal list-inside space-y-1 text-[11px]">
                 <li>Abre Google Calendar en tu computadora.</li>
                 <li>En la barra lateral izquierda, busca <strong>Otros calendarios</strong> y haz clic en <strong>+</strong>.</li>
@@ -2180,7 +2180,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
               </a>
               <button
                 onClick={() => setShowGoogleSyncModal(false)}
-                className="px-4 py-1.5 bg-[#FAF7F6] border border-[#ECE2E4] text-xs font-semibold text-[#332A28] rounded-xl hover:bg-[#F3ECE2]"
+                className="px-4 py-1.5 bg-[#FAF7F6] border border-[#ECE2E4] text-xs font-semibold text-[#4E3841] rounded-xl hover:bg-[#F3ECE2]"
               >
                 Listo
               </button>
@@ -2206,7 +2206,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl font-bold text-[#332A28]">
+                  <h3 className="font-serif text-xl font-bold text-[#4E3841]">
                     Permisos de Visualización del Calendario
                   </h3>
                   <p className="text-xs text-[#8C767E] mt-0.5">
@@ -2224,7 +2224,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
 
             {/* Quick preset banner */}
             <div className="p-3 bg-[#FAF7F6] border border-[#ECE2E4] rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-              <div className="text-[#332A28] leading-relaxed">
+              <div className="text-[#4E3841] leading-relaxed">
                 <span className="font-bold">Regla recomendada:</span> El <strong>Staff</strong> sólo visualiza eventos de <strong>Servicios</strong> (beerstand, memorial, mimosas, etc.) y los <strong>Coordinadores</strong> visualizan todas las listas.
               </div>
               <button
@@ -2309,7 +2309,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                           style={{ accentColor: cat.color }}
                         />
                         <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: cat.color }} />
-                        <span className="font-medium text-[#332A28] truncate">{cat.label}</span>
+                        <span className="font-medium text-[#4E3841] truncate">{cat.label}</span>
                       </label>
                     );
                   })}
@@ -2320,7 +2320,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
               <div className="border border-[#ECE2E4] rounded-2xl p-4 bg-white space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F7F3EE] text-[#332A28] border border-[#ECE2E4]">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F7F3EE] text-[#4E3841] border border-[#ECE2E4]">
                       STAFF
                     </span>
                     <span className="text-xs text-[#8C767E] hidden sm:inline">
@@ -2382,7 +2382,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                           style={{ accentColor: cat.color }}
                         />
                         <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: cat.color }} />
-                        <span className="font-medium text-[#332A28] truncate">{cat.label}</span>
+                        <span className="font-medium text-[#4E3841] truncate">{cat.label}</span>
                       </label>
                     );
                   })}
@@ -2430,7 +2430,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                           style={{ accentColor: cat.color }}
                         />
                         <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: cat.color }} />
-                        <span className="font-medium text-[#332A28] truncate">{cat.label}</span>
+                        <span className="font-medium text-[#4E3841] truncate">{cat.label}</span>
                       </label>
                     );
                   })}
@@ -2469,7 +2469,7 @@ export const CalendarioModule: React.FC<CalendarioModuleProps> = ({ onToggleSide
                 <button
                   onClick={handleSavePermissions}
                   disabled={savingPermissions}
-                  className="px-5 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer disabled:opacity-50"
                 >
                   {savingPermissions ? 'Guardando...' : 'Guardar Permisos'}
                 </button>

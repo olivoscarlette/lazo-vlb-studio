@@ -63,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
   const getRoleBadgeStyle = (role: UserRole) => {
     switch (role) {
       case 'ADMINISTRADOR':
-        return 'bg-[#C48B81] text-[#FFFFFF] border-[#C48B81] shadow-2xs';
+        return 'bg-[#8F606A] text-[#FFFFFF] border-[#C48B81] shadow-2xs';
       case 'COORDINADOR':
         return 'bg-[#F7EDEB] text-[#A86B60] border-[#EEDAD6]';
       case 'STAFF':
@@ -139,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
                           setShowWeddingMenu(false);
                         }}
                         className={`w-full text-left px-4 py-2.5 text-sm hover:bg-[#FAF7F6] flex items-center justify-between ${
-                          !currentWedding ? 'bg-[#EFE2DF]/70 text-[#A86B60] font-semibold' : 'text-[#332A28]'
+                          !currentWedding ? 'bg-[#EFE2DF]/70 text-[#A86B60] font-semibold' : 'text-[#4E3841]'
                         }`}
                       >
                         <span>Dashboard General (Todas)</span>
@@ -153,11 +153,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
                           setShowWeddingMenu(false);
                         }}
                         className={`w-full text-left px-4 py-2.5 text-sm hover:bg-[#FAF7F6] flex items-center justify-between ${
-                          currentWedding?.id === w.id ? 'bg-[#EFE2DF]/80 text-[#A86B60] font-semibold' : 'text-[#332A28]'
+                          currentWedding?.id === w.id ? 'bg-[#EFE2DF]/80 text-[#A86B60] font-semibold' : 'text-[#4E3841]'
                         }`}
                       >
                         <div>
-                          <div className="font-medium text-[#332A28]">{w.name}</div>
+                          <div className="font-medium text-[#4E3841]">{w.name}</div>
                           <div className="text-xs text-[#8C767E]">{w.wedding_date}</div>
                         </div>
                         {currentWedding?.id === w.id && (
@@ -208,8 +208,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
                   }}
                   className={`flex items-center space-x-1 sm:space-x-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                     activeModule === 'lazo'
-                      ? 'bg-[#FFFFFF] text-[#332A28] shadow-xs'
-                      : 'text-[#8C767E] hover:text-[#332A28]'
+                      ? 'bg-[#FFFFFF] text-[#4E3841] shadow-xs'
+                      : 'text-[#8C767E] hover:text-[#4E3841]'
                   }`}
                   title="Ir al inicio de Lazo Planning (Home)"
                 >
@@ -224,7 +224,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
                   className={`flex items-center space-x-1 sm:space-x-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                     activeModule === 'vlb'
                       ? 'bg-[#9C665C] text-[#FFFFFF] shadow-xs'
-                      : 'text-[#8C767E] hover:text-[#332A28]'
+                      : 'text-[#8C767E] hover:text-[#4E3841]'
                   }`}
                   title="Atelier Viva la Bride (Papelería & Stands)"
                 >
@@ -248,7 +248,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
             <div className="relative shrink-0">
               <button
                 onClick={() => setShowNotifMenu(!showNotifMenu)}
-                className="relative p-1.5 sm:p-2.5 text-[#8C767E] hover:text-[#332A28] hover:bg-[#F7F3EE] rounded-full transition cursor-pointer"
+                className="relative p-1.5 sm:p-2.5 text-[#8C767E] hover:text-[#4E3841] hover:bg-[#F7F3EE] rounded-full transition cursor-pointer"
                 title="Notificaciones"
               >
                 <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -260,7 +260,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
               {showNotifMenu && (
                 <div className="absolute right-0 mt-2 w-72 sm:w-80 bg-[#FFFFFF] rounded-2xl shadow-xl border border-[#ECE2E4] py-2 z-50">
                   <div className="px-4 py-2.5 border-b border-[#F7F3EE] flex items-center justify-between">
-                    <span className="font-serif text-lg font-semibold text-[#332A28]">Notificaciones</span>
+                    <span className="font-serif text-lg font-semibold text-[#4E3841]">Notificaciones</span>
                     {unreadCount > 0 && (
                       <span className="text-xs bg-[#EFE2DF] text-[#A86B60] px-2.5 py-0.5 rounded-full font-medium">
                         {unreadCount} nuevas
@@ -276,7 +276,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
                           <BellRing className="w-4 h-4 text-[#C83460]" />
                         </div>
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-[#332A28] truncate">
+                          <div className="text-xs font-bold text-[#4E3841] truncate">
                             Alertas en tu pantalla
                           </div>
                           <div className="text-[10px] text-[#8C767E] leading-tight">
@@ -341,7 +341,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
                           className={`p-3.5 text-sm cursor-pointer hover:bg-[#FAF7F6] transition group ${!n.read ? 'bg-[#EFE2DF]/40' : ''}`}
                         >
                           <div className="flex items-center justify-between gap-1">
-                            <div className="font-semibold text-[#332A28] mb-0.5 group-hover:text-[#C48B81] transition">
+                            <div className="font-semibold text-[#4E3841] mb-0.5 group-hover:text-[#C48B81] transition">
                               {n.title}
                             </div>
                             <span className="text-[10px] text-[#C48B81] font-semibold opacity-0 group-hover:opacity-100 transition shrink-0">
@@ -390,14 +390,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
                 className="hidden lg:block text-right cursor-pointer group"
                 title="Editar mi perfil y contraseña"
               >
-                <div className="text-sm font-semibold text-[#332A28] leading-tight group-hover:text-[#C48B81] transition">{user.name}</div>
+                <div className="text-sm font-semibold text-[#4E3841] leading-tight group-hover:text-[#C48B81] transition">{user.name}</div>
                 <div className="text-xs text-[#8C767E] leading-tight">{user.email}</div>
               </div>
 
               <button
                 onClick={logout}
                 title="Cerrar sesión"
-                className="p-1.5 sm:p-2.5 text-[#8C767E] hover:text-[#332A28] hover:bg-[#F7F3EE] rounded-full transition cursor-pointer shrink-0"
+                className="p-1.5 sm:p-2.5 text-[#8C767E] hover:text-[#4E3841] hover:bg-[#F7F3EE] rounded-full transition cursor-pointer shrink-0"
               >
                 <LogOut className="w-4 h-4" />
               </button>

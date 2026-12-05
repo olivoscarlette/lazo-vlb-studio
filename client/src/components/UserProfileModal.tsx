@@ -182,14 +182,14 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
               <UserIcon className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-serif font-bold text-[#332A28] text-base leading-tight">Mi Perfil y Contraseña</h3>
+              <h3 className="font-serif font-bold text-[#4E3841] text-base leading-tight">Mi Perfil y Contraseña</h3>
               <p className="text-[11px] text-[#8C767E]">Configuración de tu cuenta en LAZO</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full text-[#8C767E] hover:text-[#332A28] hover:bg-[#FAF7F6] transition cursor-pointer"
+            className="p-1.5 rounded-full text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF7F6] transition cursor-pointer"
             title="Cerrar"
           >
             <X className="w-5 h-5" />
@@ -282,7 +282,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
             {/* BASIC INFO */}
             <div className="space-y-3.5">
               <div>
-                <label className="block font-semibold text-[#332A28] mb-1">Nombre Completo *</label>
+                <label className="block font-semibold text-[#4E3841] mb-1">Nombre Completo *</label>
                 <div className="relative">
                   <UserIcon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8C767E]" />
                   <input
@@ -297,7 +297,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#332A28] mb-1">Correo Electrónico</label>
+                  <label className="block font-semibold text-[#4E3841] mb-1">Correo Electrónico</label>
                   <div className="relative">
                     <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8C767E]" />
                     <input
@@ -311,7 +311,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#332A28] mb-1">Teléfono / WhatsApp</label>
+                  <label className="block font-semibold text-[#4E3841] mb-1">Teléfono / WhatsApp</label>
                   <div className="relative">
                     <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8C767E]" />
                     <input
@@ -327,13 +327,13 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
 
               <div className="flex items-center space-x-2 text-xs text-[#8C767E] bg-[#FCFAF7] p-2.5 rounded-xl border border-[#ECE2E4]">
                 <ShieldCheck className="w-4 h-4 text-[#C48B81] shrink-0" />
-                <span>Rol en la plataforma: <strong className="text-[#332A28] uppercase">{user.role}</strong></span>
+                <span>Rol en la plataforma: <strong className="text-[#4E3841] uppercase">{user.role}</strong></span>
               </div>
             </div>
 
             {/* PASSWORD CHANGE */}
             <div className="space-y-3 pt-3 border-t border-[#ECE2E4]">
-              <div className="flex items-center space-x-1.5 text-[#332A28]">
+              <div className="flex items-center space-x-1.5 text-[#4E3841]">
                 <Lock className="w-4 h-4 text-[#C48B81]" />
                 <span className="font-bold text-xs uppercase tracking-wider">
                   Cambiar Contraseña
@@ -345,7 +345,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
 
               {user.role !== 'ADMINISTRADOR' && (
                 <div>
-                  <label className="block font-semibold text-[#332A28] mb-1">Contraseña Actual *</label>
+                  <label className="block font-semibold text-[#4E3841] mb-1">Contraseña Actual *</label>
                   <div className="relative">
                     <input
                       type={showCurrentPassword ? 'text' : 'password'}
@@ -357,7 +357,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
                     <button
                       type="button"
                       onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8C767E] hover:text-[#332A28] cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8C767E] hover:text-[#4E3841] cursor-pointer"
                     >
                       {showCurrentPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -367,7 +367,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#332A28] mb-1">Nueva Contraseña</label>
+                  <label className="block font-semibold text-[#4E3841] mb-1">Nueva Contraseña</label>
                   <div className="relative">
                     <input
                       type={showNewPassword ? 'text' : 'password'}
@@ -379,7 +379,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
                     <button
                       type="button"
                       onClick={() => setShowNewPassword(!showNewPassword)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8C767E] hover:text-[#332A28] cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8C767E] hover:text-[#4E3841] cursor-pointer"
                     >
                       {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -387,7 +387,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#332A28] mb-1">Confirmar Contraseña</label>
+                  <label className="block font-semibold text-[#4E3841] mb-1">Confirmar Contraseña</label>
                   <div className="relative">
                     <input
                       type={showConfirmPassword ? 'text' : 'password'}
@@ -399,7 +399,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8C767E] hover:text-[#332A28] cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8C767E] hover:text-[#4E3841] cursor-pointer"
                     >
                       {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -414,7 +414,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl border border-[#ECE2E4] text-xs font-semibold text-[#8C767E] hover:text-[#332A28] hover:bg-[#FAF7F6] transition cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-[#ECE2E4] text-xs font-semibold text-[#8C767E] hover:text-[#4E3841] hover:bg-[#FAF7F6] transition cursor-pointer"
             >
               Cancelar
             </button>

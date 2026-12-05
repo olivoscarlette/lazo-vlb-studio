@@ -1395,7 +1395,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                     setShowDownloadsMenu(false);
                     handleDownloadAttendanceTablesExcel();
                   }}
-                  className="w-full text-left px-4 py-2 text-xs text-[#332C2A] hover:bg-[#FAF7F6] flex items-center space-x-2.5 cursor-pointer"
+                  className="w-full text-left px-4 py-2 text-xs text-[#4E3841] hover:bg-[#FAF7F6] flex items-center space-x-2.5 cursor-pointer"
                 >
                   <FileSpreadsheet className="w-4 h-4 text-[#C48B81] shrink-0" />
                   <div>
@@ -1410,7 +1410,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                     setShowDownloadsMenu(false);
                     handleExportGuestList();
                   }}
-                  className="w-full text-left px-4 py-2 text-xs text-[#332C2A] hover:bg-[#FAF7F6] flex items-center space-x-2.5 cursor-pointer border-t border-[#F5EFEB]"
+                  className="w-full text-left px-4 py-2 text-xs text-[#4E3841] hover:bg-[#FAF7F6] flex items-center space-x-2.5 cursor-pointer border-t border-[#F5EFEB]"
                 >
                   <Download className="w-4 h-4 text-[#786C68] shrink-0" />
                   <div>
@@ -1425,7 +1425,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                     setShowDownloadsMenu(false);
                     handleDownloadTemplate();
                   }}
-                  className="w-full text-left px-4 py-2 text-xs text-[#332C2A] hover:bg-[#FAF7F6] flex items-center space-x-2.5 cursor-pointer border-t border-[#F5EFEB]"
+                  className="w-full text-left px-4 py-2 text-xs text-[#4E3841] hover:bg-[#FAF7F6] flex items-center space-x-2.5 cursor-pointer border-t border-[#F5EFEB]"
                 >
                   <Download className="w-4 h-4 text-[#C48B81] shrink-0" />
                   <div>
@@ -1440,7 +1440,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                     setShowDownloadsMenu(false);
                     setShowQrPassesModal(true);
                   }}
-                  className="w-full text-left px-4 py-2 text-xs text-[#332C2A] hover:bg-[#FAF7F6] flex items-center space-x-2.5 cursor-pointer border-t border-[#F5EFEB]"
+                  className="w-full text-left px-4 py-2 text-xs text-[#4E3841] hover:bg-[#FAF7F6] flex items-center space-x-2.5 cursor-pointer border-t border-[#F5EFEB]"
                 >
                   <QrCode className="w-4 h-4 text-[#C48B81] shrink-0" />
                   <div>
@@ -1457,7 +1457,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                     setImportRows([]);
                     setImportErrors([]);
                   }}
-                  className="w-full text-left px-4 py-2 text-xs text-[#332C2A] hover:bg-[#FAF7F6] flex items-center space-x-2.5 cursor-pointer border-t border-[#F5EFEB]"
+                  className="w-full text-left px-4 py-2 text-xs text-[#4E3841] hover:bg-[#FAF7F6] flex items-center space-x-2.5 cursor-pointer border-t border-[#F5EFEB]"
                 >
                   <Upload className="w-4 h-4 text-[#C48B81] shrink-0" />
                   <div>
@@ -1479,7 +1479,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                         setShowDownloadsMenu(false);
                         setShowInvitationModal(true);
                       }}
-                      className="w-full text-left px-4 py-2 text-xs text-[#332C2A] hover:bg-[#FAF7F6] flex items-center space-x-2.5 cursor-pointer"
+                      className="w-full text-left px-4 py-2 text-xs text-[#4E3841] hover:bg-[#FAF7F6] flex items-center space-x-2.5 cursor-pointer"
                     >
                       <Sparkles className="w-4 h-4 text-[#C48B81] shrink-0" />
                       <div className="flex-1 min-w-0">
@@ -1503,7 +1503,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                         setShowDownloadsMenu(false);
                         setShowBroadcastModal(true);
                       }}
-                      className="w-full text-left px-4 py-2 text-xs text-[#332C2A] hover:bg-[#FAF7F6] flex items-center space-x-2.5 cursor-pointer border-t border-[#F5EFEB]"
+                      className="w-full text-left px-4 py-2 text-xs text-[#4E3841] hover:bg-[#FAF7F6] flex items-center space-x-2.5 cursor-pointer border-t border-[#F5EFEB]"
                     >
                       <Clock className="w-4 h-4 text-[#C48B81] shrink-0" />
                       <div>
@@ -1579,7 +1579,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
               className={`inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl transition shadow-2xs focus:outline-none ${
                 isSendingBlocked
                   ? 'bg-[#FAF7F5] text-[#A39690] cursor-not-allowed border border-[#ECE2E4]'
-                  : 'bg-[#C48B81] hover:bg-[#A86B60] text-white cursor-pointer shadow-xs'
+                  : 'bg-[#8F606A] hover:bg-[#7B505A] text-white cursor-pointer shadow-xs'
               }`}
               title={
                 isSendingBlocked
@@ -1637,7 +1637,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
           {/* Botón Principal: + Nuevo Invitado */}
           <button
             onClick={handleOpenAdd}
-            className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium rounded-full transition shadow-2xs cursor-pointer shrink-0"
+            className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium rounded-full transition shadow-2xs cursor-pointer shrink-0"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>Nuevo Invitado</span>
@@ -1671,7 +1671,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
               onClick={() => { setEventTarget('civil'); setStatusFilter(weddingDayMode ? 'Confirmado' : ''); setTableFilter(''); setPage(1); }}
               className={`px-4 py-2 rounded-xl text-xs font-serif font-bold transition flex items-center space-x-2 cursor-pointer ${
                 eventTarget === 'civil'
-                  ? 'bg-[#C48B81] text-white shadow-xs'
+                  ? 'bg-[#8F606A] text-white shadow-xs'
                   : 'bg-white text-[#6D5A43] border border-[#ECE2E4] hover:bg-[#F3EDE6]'
               }`}
             >
@@ -1874,7 +1874,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                   type="button"
                   onClick={() => setCheckinFilter('all')}
                   className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
-                    checkinFilter === 'all' ? 'bg-[#C48B81] text-white' : 'text-[#6E605C] hover:text-[#4E3841]'
+                    checkinFilter === 'all' ? 'bg-[#8F606A] text-white' : 'text-[#6E605C] hover:text-[#4E3841]'
                   }`}
                 >
                   Todos
@@ -1883,7 +1883,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                   type="button"
                   onClick={() => setCheckinFilter('pending')}
                   className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
-                    checkinFilter === 'pending' ? 'bg-[#C48B81] text-white' : 'text-[#6E605C] hover:text-[#4E3841]'
+                    checkinFilter === 'pending' ? 'bg-[#8F606A] text-white' : 'text-[#6E605C] hover:text-[#4E3841]'
                   }`}
                 >
                   Por llegar
@@ -2449,7 +2449,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                           ) : (
                             <button
                               onClick={() => handleSendSingleWhatsapp(guest)}
-                              className="inline-flex items-center space-x-1.5 px-2.5 py-1 text-[11px] font-semibold text-white bg-[#C48B81] hover:bg-[#A86B60] rounded-lg transition shadow-2xs"
+                              className="inline-flex items-center space-x-1.5 px-2.5 py-1 text-[11px] font-semibold text-white bg-[#8F606A] hover:bg-[#7B505A] rounded-lg transition shadow-2xs"
                               title="Enviar plantilla oficial de WhatsApp RSVP"
                             >
                               <Send className="w-3 h-3 text-white" />
@@ -2647,7 +2647,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                             onChange={e => setFormData({ ...formData, is_invited_principal: e.target.checked })}
                             className="rounded text-[#C48B81] focus:ring-[#C48B81] w-4 h-4 cursor-pointer"
                           />
-                          <span className="font-serif font-bold text-xs text-[#332C2A]">Boda Principal</span>
+                          <span className="font-serif font-bold text-xs text-[#4E3841]">Boda Principal</span>
                         </label>
                         {formData.is_invited_principal && (
                           <div className="space-y-1.5 mt-2 pt-2 border-t border-[#ECE2E4]">
@@ -2691,7 +2691,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                             onChange={e => setFormData({ ...formData, is_invited_civil: e.target.checked })}
                             className="rounded text-[#C48B81] focus:ring-[#C48B81] w-4 h-4 cursor-pointer"
                           />
-                          <span className="font-serif font-bold text-xs text-[#332C2A]">Boda Civil</span>
+                          <span className="font-serif font-bold text-xs text-[#4E3841]">Boda Civil</span>
                         </label>
                         {formData.is_invited_civil && (
                           <div className="space-y-1.5 mt-2 pt-2 border-t border-[#ECE2E4]">
@@ -3270,7 +3270,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                       <p className="text-[10px] text-[#8C767E] mt-0.5 mb-2.5">
                         El bot de WhatsApp lo enviará como archivo nativo descargable.
                       </p>
-                      <label className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-bold rounded-xl cursor-pointer transition shadow-2xs">
+                      <label className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold rounded-xl cursor-pointer transition shadow-2xs">
                         {uploadingPdfModal ? (
                           <>
                             <Loader2 className="w-3 h-3 animate-spin" />
@@ -3418,7 +3418,7 @@ export const InvitadosModule: React.FC<{ weddingDayMode?: boolean }> = ({ weddin
                 href={`https://wa.me/528128663440?text=${encodeURIComponent(`¡Hola Clara! Soy cliente de Lazo Studio (${currentWedding?.name || 'mi boda'}) y me gustaría cotizar y activar el Add-on de invitaciones y confirmación RSVP por WhatsApp.`)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-semibold rounded-full shadow-md shadow-[#C48B81]/20 transition cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-semibold rounded-full shadow-md shadow-[#C48B81]/20 transition cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Cotizar con Clara vía WhatsApp</span>

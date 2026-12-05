@@ -201,7 +201,7 @@ export const MyDayView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMo
               <button
                 type="button"
                 onClick={openAddEvent}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium shadow-2xs transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium shadow-2xs transition cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Agregar Momento</span>
@@ -219,7 +219,7 @@ export const MyDayView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMo
               type="button"
               onClick={() => setSubTab('ceremonias')}
               className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition cursor-pointer ${
-                activeSubTab === 'ceremonias' ? 'bg-[#C48B81] text-white' : 'text-[#6E605C] hover:text-[#4E3841]'
+                activeSubTab === 'ceremonias' ? 'bg-[#8F606A] text-white' : 'text-[#6E605C] hover:text-[#4E3841]'
               }`}
             >
               Ceremonias
@@ -229,7 +229,7 @@ export const MyDayView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMo
             type="button"
             onClick={() => setSubTab('itinerario')}
             className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition cursor-pointer ${
-              activeSubTab === 'itinerario' ? 'bg-[#C48B81] text-white' : 'text-[#6E605C] hover:text-[#4E3841]'
+              activeSubTab === 'itinerario' ? 'bg-[#8F606A] text-white' : 'text-[#6E605C] hover:text-[#4E3841]'
             }`}
           >
             Minuto a Minuto ({hasCivilTimeline ? timeline.length + civilTimeline.length : timeline.length})
@@ -238,7 +238,7 @@ export const MyDayView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMo
             type="button"
             onClick={() => setSubTab('entregas')}
             className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition cursor-pointer ${
-              activeSubTab === 'entregas' ? 'bg-[#C48B81] text-white' : 'text-[#6E605C] hover:text-[#4E3841]'
+              activeSubTab === 'entregas' ? 'bg-[#8F606A] text-white' : 'text-[#6E605C] hover:text-[#4E3841]'
             }`}
           >
             Artículos &amp; Entregas ({handoverItems.length})
@@ -398,7 +398,7 @@ export const MyDayView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMo
               <button
                 type="button"
                 onClick={openAddEvent}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#C48B81] text-white text-xs font-medium cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#8F606A] text-white text-xs font-medium cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Agregar primer momento</span>
@@ -627,7 +627,7 @@ export const MyDayView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMo
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium cursor-pointer"
+                className="px-5 py-2 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium cursor-pointer"
               >
                 Guardar
               </button>

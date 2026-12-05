@@ -152,7 +152,7 @@ export const DocumentosModule: React.FC = () => {
 
         <button
           onClick={() => { setShowUploadModal(true); setSelectedFile(null); setUploadError(''); }}
-          className="inline-flex items-center space-x-2 px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer shrink-0"
+          className="inline-flex items-center space-x-2 px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer shrink-0"
         >
           <Upload className="w-3.5 h-3.5" />
           <span>Subir Documento</span>
@@ -207,7 +207,7 @@ export const DocumentosModule: React.FC = () => {
             </p>
             <button
               onClick={() => { setShowUploadModal(true); setSelectedFile(null); setUploadError(''); }}
-              className="mt-5 inline-flex items-center space-x-1.5 px-5 py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
+              className="mt-5 inline-flex items-center space-x-1.5 px-5 py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5" />
               <span>Subir Primer Documento</span>
@@ -416,7 +416,7 @@ export const DocumentosModule: React.FC = () => {
                 <button
                   type="submit"
                   disabled={uploading}
-                  className="px-5 py-2 text-xs font-medium bg-[#C48B81] hover:bg-[#A86B60] text-white rounded-full shadow-2xs disabled:opacity-40 transition cursor-pointer"
+                  className="px-5 py-2 text-xs font-medium bg-[#8F606A] hover:bg-[#7B505A] text-white rounded-full shadow-2xs disabled:opacity-40 transition cursor-pointer"
                 >
                   {uploading ? 'Subiendo...' : 'Subir y Resguardar'}
                 </button>

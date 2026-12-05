@@ -307,7 +307,7 @@ export const ReunionesModule: React.FC = () => {
           {(!isNovios || (packageInfo && packageInfo.maxMeetings > 0)) && (
             <button
               onClick={() => setShowScheduleModal(true)}
-              className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{isNovios ? 'Solicitar Reunión' : 'Agendar Reunión'}</span>
@@ -544,7 +544,7 @@ export const ReunionesModule: React.FC = () => {
               {(!isNovios || (packageInfo && packageInfo.maxMeetings > 0)) ? (
                 <button
                   onClick={() => setShowScheduleModal(true)}
-                  className="inline-flex items-center space-x-1.5 px-5 py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 px-5 py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium rounded-full shadow-2xs transition cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{isNovios ? 'Solicitar Reunión' : 'Agendar Reunión'}</span>
@@ -744,7 +744,7 @@ export const ReunionesModule: React.FC = () => {
                           {isNovios && (
                             <button
                               onClick={() => handleSelectSlot(m.id, slot)}
-                              className="px-3.5 py-1.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-bold rounded-lg transition"
+                              className="px-3.5 py-1.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold rounded-lg transition"
                             >
                               Seleccionar
                             </button>
@@ -882,7 +882,7 @@ export const ReunionesModule: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-sm font-bold uppercase tracking-wider bg-[#C48B81] hover:bg-[#A86B60] text-white rounded-xl shadow-xs transition"
+                  className="px-5 py-2.5 text-sm font-bold uppercase tracking-wider bg-[#8F606A] hover:bg-[#7B505A] text-white rounded-xl shadow-xs transition"
                 >
                   {isNovios ? 'Enviar Solicitud' : 'Agendar'}
                 </button>
@@ -961,7 +961,7 @@ export const ReunionesModule: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-sm font-bold uppercase tracking-wider bg-[#C48B81] hover:bg-[#A86B60] text-white rounded-xl shadow-xs transition"
+                  className="px-5 py-2.5 text-sm font-bold uppercase tracking-wider bg-[#8F606A] hover:bg-[#7B505A] text-white rounded-xl shadow-xs transition"
                 >
                   Enviar 2 Opciones a Novios
                 </button>
@@ -1070,7 +1070,7 @@ export const ReunionesModule: React.FC = () => {
                       type="button"
                       disabled={isAiProcessing || !rawTranscript.trim()}
                       onClick={handleGenerateAiMinuta}
-                      className="px-3.5 py-1.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-bold rounded-xl shadow-2xs transition inline-flex items-center space-x-1.5 disabled:opacity-50 cursor-pointer"
+                      className="px-3.5 py-1.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold rounded-xl shadow-2xs transition inline-flex items-center space-x-1.5 disabled:opacity-50 cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>{isAiProcessing ? 'Analizando grabación...' : 'Generar Acuerdos y Minuta con IA'}</span>
@@ -1122,7 +1122,7 @@ export const ReunionesModule: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleSaveNotes}
-                    className="px-5 py-2.5 text-sm font-bold uppercase tracking-wider bg-[#C48B81] hover:bg-[#A86B60] text-white rounded-xl shadow-xs transition"
+                    className="px-5 py-2.5 text-sm font-bold uppercase tracking-wider bg-[#8F606A] hover:bg-[#7B505A] text-white rounded-xl shadow-xs transition"
                   >
                     Guardar Minuta
                   </button>

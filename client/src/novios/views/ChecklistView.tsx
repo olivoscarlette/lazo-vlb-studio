@@ -249,7 +249,7 @@ export const ChecklistView: React.FC = () => {
         <button
           type="button"
           onClick={() => setShowNewModal(true)}
-          className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs sm:text-[13px] font-medium shadow-2xs transition cursor-pointer shrink-0 focus:outline-none"
+          className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs sm:text-[13px] font-medium shadow-2xs transition cursor-pointer shrink-0 focus:outline-none"
         >
           <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           <span>Nueva Tarea</span>
@@ -355,7 +355,7 @@ export const ChecklistView: React.FC = () => {
                   onClick={() => setFilter(tab.id as any)}
                   className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition cursor-pointer focus:outline-none ${
                     filter === tab.id
-                      ? 'bg-[#C48B81] text-white shadow-2xs'
+                      ? 'bg-[#8F606A] text-white shadow-2xs'
                       : 'text-[#6E605C] hover:text-[#4E3841]'
                   }`}
                 >
@@ -618,7 +618,7 @@ export const ChecklistView: React.FC = () => {
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium cursor-pointer focus:outline-none"
+                className="px-5 py-2 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium cursor-pointer focus:outline-none"
               >
                 Guardar
               </button>
@@ -676,7 +676,7 @@ export const ChecklistView: React.FC = () => {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium cursor-pointer focus:outline-none"
+              className="px-5 py-2 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium cursor-pointer focus:outline-none"
             >
               Agregar
             </button>

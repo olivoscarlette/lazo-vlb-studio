@@ -257,7 +257,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onBa
                 >
                   <img src={photo.url} alt={photo.label} className="w-full h-full object-cover" />
                   {coverPhoto === photo.url && (
-                    <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#C48B81] text-white flex items-center justify-center">
+                    <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#8F606A] text-white flex items-center justify-center">
                       <Check className="w-2.5 h-2.5" />
                     </span>
                   )}
@@ -274,7 +274,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onBa
             <button
               type="button"
               onClick={handleFinish}
-              className="w-full py-3.5 rounded-full bg-[#C48B81] hover:bg-[#A86B60] text-white text-xs font-medium inline-flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
+              className="w-full py-3.5 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium inline-flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               <span>Crear mi espacio de boda</span>

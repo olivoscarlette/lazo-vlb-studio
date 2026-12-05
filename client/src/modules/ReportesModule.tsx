@@ -59,7 +59,7 @@ export const ReportesModule: React.FC = () => {
 
         <button
           onClick={handlePrint}
-          className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#C48B81] hover:bg-[#A86B60] text-white text-sm font-semibold rounded-xl shadow-xs transition cursor-pointer"
+          className="inline-flex items-center space-x-2 px-5 py-2.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-sm font-semibold rounded-xl shadow-xs transition cursor-pointer"
         >
           <Printer className="w-4 h-4" />
           <span>Imprimir Reporte</span>
