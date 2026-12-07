@@ -927,6 +927,7 @@ export function initDatabase() {
     { title: 'Mandar a hacer invitaciones para la despedida de soltera', category: '6 - 7 meses', priority: 'Media', responsible: 'Novia' },
     { title: 'Agendar cita con maquillista para prueba - mismo día del save the date', category: '6 - 7 meses', priority: 'Media', responsible: 'Novia' },
     { title: 'Sesión Save the Date', category: '6 - 7 meses', priority: 'Media', responsible: 'Novios' },
+    { title: 'Definir ropa y accesorios para sesión Save the Date', category: '6 - 7 meses', priority: 'Media', responsible: 'Novios' },
     { title: 'Ir viendo vestido para las mamás - para despedida de soltera', category: '6 - 7 meses', priority: 'Media', responsible: 'Novios' },
     { title: 'Comprar arras con su cofre', category: '6 - 7 meses', priority: 'Alta', responsible: 'Novios' },
     { title: 'Comprar el lazo', category: '6 - 7 meses', priority: 'Alta', responsible: 'Novios' },
@@ -948,6 +949,7 @@ export function initDatabase() {
     { title: 'Degustación para despedida formal novia', category: '4 - 5 meses', priority: 'Media', responsible: 'Novia' },
     { title: 'Definir lugar y logística para First Look (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'Novios & VLB' },
     { title: 'Confirmar servicio de valet parking (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'VLB Studio & Novios' },
+    { title: 'Definir audio, música y votos o ritual para ceremonia civil (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'Novios & VLB' },
     { title: 'Sesión seguimiento VLB - 8', category: '4 - 5 meses', priority: 'Alta', responsible: 'VLB Studio' },
     { title: 'Sesión seguimiento VLB - 9', category: '4 - 5 meses', priority: 'Alta', responsible: 'VLB Studio' },
 
@@ -961,6 +963,8 @@ export function initDatabase() {
     { title: 'Definir canción de entrada de novios y canción de cierre de fiesta', category: '2 - 3 meses', priority: 'Alta', responsible: 'Novios' },
     { title: 'Definir accesorios de salida de ceremonia, álbum de firmas y caja de sobres', category: '2 - 3 meses', priority: 'Media', responsible: 'Novios & VLB' },
     { title: 'Definir botella y copas de brindis para novios y getting ready', category: '2 - 3 meses', priority: 'Media', responsible: 'Novios' },
+    { title: 'Definir artículos de animación y capitanes de mesa (si aplica)', category: '2 - 3 meses', priority: 'Media', responsible: 'Novios & VLB' },
+    { title: 'Definir ramo para la Virgen y boutonniere del novio (si aplica)', category: '2 - 3 meses', priority: 'Media', responsible: 'Novios & VLB' },
     { title: 'Prueba de maquillaje y peinado', category: '2 - 3 meses', priority: 'Alta', responsible: 'Novia' },
     { title: 'Pedir agenda para la prueba del vestido de novia', category: '2 - 3 meses', priority: 'Alta', responsible: 'Novia' },
     { title: 'Comprar la liga (si aplica)', category: '2 - 3 meses', priority: 'Media', responsible: 'Novia' },
@@ -986,7 +990,7 @@ export function initDatabase() {
     { title: 'Agendar facial', category: '1 mes', priority: 'Media', responsible: 'Novia' },
     { title: 'Rentar traje de novio', category: '1 mes', priority: 'Alta', responsible: 'Novio' },
     { title: 'Comprar accesorios del novio (zapatos, mancuernillas, calcetas y perfume)', category: '1 mes', priority: 'Media', responsible: 'Novio' },
-    { title: 'Comprar zapatos cómodos extras y batas de getting ready para novia', category: '1 mes', priority: 'Media', responsible: 'Novia' },
+    { title: 'Comprar zapatos cómodos extras, perfume y batas de getting ready para novia', category: '1 mes', priority: 'Media', responsible: 'Novia' },
     { title: 'Entregar documentos en iglesia', category: '1 mes', priority: 'Alta', responsible: 'Novios' },
     { title: 'Sesión seguimiento VLB - 12 / (Integral 4)', category: '1 mes', priority: 'Alta', responsible: 'VLB Studio' },
 
@@ -1007,6 +1011,7 @@ export function initDatabase() {
     { title: 'Pisar los zapatos de la novia y amoldarlos', category: '15 días', priority: 'Media', responsible: 'Novia' },
     { title: 'Preparar canastas y kit de tocadores para damas y caballeros', category: '15 días', priority: 'Media', responsible: 'Novios' },
     { title: 'Confirmar con la florista la hora de envío o pick up de los ramos', category: '15 días', priority: 'Alta', responsible: 'VLB Studio' },
+    { title: 'Confirmar con fotógrafo hora de llegada, sesión familiar y hora de inicio con maquillista', category: '15 días', priority: 'Alta', responsible: 'VLB Studio & Novios' },
     { title: 'Acudir a la iglesia a entregar carta de traslado y acta de matrimonio o información de testigos', category: '15 días', priority: 'Alta', responsible: 'Novios' },
     { title: 'Sesión seguimiento VLB - 13', category: '15 días', priority: 'Alta', responsible: 'VLB Studio' },
 
@@ -1022,8 +1027,9 @@ export function initDatabase() {
     { title: 'Confirmar hora un día antes de: Maquillaje', category: '1 semana', priority: 'Alta', responsible: 'Novia' },
     { title: 'Confirmar hora un día antes de: Peinado', category: '1 semana', priority: 'Alta', responsible: 'Novia' },
     { title: 'Tener listo kit de emergencia de novia', category: '1 semana', priority: 'Alta', responsible: 'Novia' },
-    { title: 'Preparar maleta de los novios para la boda y noche de bodas', category: '1 semana', priority: 'Alta', responsible: 'Novios' },
+    { title: 'Preparar maleta de los novios, kit SOS y kit de retoque para la boda', category: '1 semana', priority: 'Alta', responsible: 'Novios' },
     { title: 'Preparar sobres con el resto de las contrataciones a liquidar ese día', category: '1 semana', priority: 'Alta', responsible: 'Novios' },
+    { title: 'Preparar sobre de gratificación para el sacerdote (si aplica)', category: '1 semana', priority: 'Alta', responsible: 'Novios' },
     { title: 'Hacer sobres para las propinas de meseros, alimento staff y valet parking (si aplica)', category: '1 semana', priority: 'Alta', responsible: 'Novios' },
     { title: 'Sesión final de planeación y revisión de minuto a minuto', category: '1 semana', priority: 'Alta', responsible: 'Lazo Studio' },
     { title: 'Entrega de artículos y detalles para el evento a Lazo Studio', category: '1 semana', priority: 'Alta', responsible: 'Lazo Studio' }
@@ -1131,7 +1137,24 @@ export function initDatabase() {
       db.prepare('DELETE FROM users WHERE id IN (?, ?)').run('usr_novios_valeria', 'usr_coord_b');
       db.prepare('DELETE FROM weddings WHERE id = ?').run('wed_valeria_mateo');
 
-      // Ensure master_checklist catalog exists, remove deprecated "Checklist General" duplicates, and ensure the 8 reassigned monthly tasks exist
+      // Ensure master_checklist catalog exists, remove deprecated "Checklist General" duplicates, and ensure all 14 reassigned/detail monthly tasks exist in catalog + existing weddings
+      const reassignedTasks = [
+        { title: 'Definir ropa y accesorios para sesión Save the Date', category: '6 - 7 meses', priority: 'Media', responsible: 'Novios', event_type: 'Boda Completa' },
+        { title: 'Definir lugar y logística para First Look (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'Novios & VLB', event_type: 'Boda Completa' },
+        { title: 'Confirmar servicio de valet parking (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'VLB Studio & Novios', event_type: 'Boda Completa' },
+        { title: 'Definir audio, música y votos o ritual para ceremonia civil (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'Novios & VLB', event_type: 'Boda Completa' },
+        { title: 'Definir canción de entrada de novios y canción de cierre de fiesta', category: '2 - 3 meses', priority: 'Alta', responsible: 'Novios', event_type: 'Boda Completa' },
+        { title: 'Definir accesorios de salida de ceremonia, álbum de firmas y caja de sobres', category: '2 - 3 meses', priority: 'Media', responsible: 'Novios & VLB', event_type: 'Boda Completa' },
+        { title: 'Definir botella y copas de brindis para novios y getting ready', category: '2 - 3 meses', priority: 'Media', responsible: 'Novios', event_type: 'Boda Completa' },
+        { title: 'Definir artículos de animación y capitanes de mesa (si aplica)', category: '2 - 3 meses', priority: 'Media', responsible: 'Novios & VLB', event_type: 'Boda Completa' },
+        { title: 'Definir ramo para la Virgen y boutonniere del novio (si aplica)', category: '2 - 3 meses', priority: 'Media', responsible: 'Novios & VLB', event_type: 'Boda Completa' },
+        { title: 'Comprar accesorios del novio (zapatos, mancuernillas, calcetas y perfume)', category: '1 mes', priority: 'Media', responsible: 'Novio', event_type: 'Boda Completa' },
+        { title: 'Comprar zapatos cómodos extras, perfume y batas de getting ready para novia', category: '1 mes', priority: 'Media', responsible: 'Novia', event_type: 'Boda Completa', legacyTitle: 'Comprar zapatos cómodos extras y batas de getting ready para novia' },
+        { title: 'Confirmar con fotógrafo hora de llegada, sesión familiar y hora de inicio con maquillista', category: '15 días', priority: 'Alta', responsible: 'VLB Studio & Novios', event_type: 'Boda Completa' },
+        { title: 'Preparar maleta de los novios, kit SOS y kit de retoque para la boda', category: '1 semana', priority: 'Alta', responsible: 'Novios', event_type: 'Boda Completa', legacyTitle: 'Preparar maleta de los novios para la boda y noche de bodas' },
+        { title: 'Preparar sobre de gratificación para el sacerdote (si aplica)', category: '1 semana', priority: 'Alta', responsible: 'Novios', event_type: 'Boda Completa' }
+      ];
+
       const mc = db.prepare('SELECT values_json FROM catalogs WHERE key = ?').get('master_checklist') as any;
       if (!mc) {
         db.prepare('INSERT OR REPLACE INTO catalogs (key, values_json) VALUES (?, ?)').run('master_checklist', JSON.stringify(allDefaultMasterChecklist));
@@ -1145,20 +1168,18 @@ export function initDatabase() {
               if (isGeneral) changed = true;
               return !isGeneral;
             });
+            // Upgrade legacy titles in catalog if present
+            for (const item of cleanedMc) {
+              const matchLegacy = reassignedTasks.find(rt => rt.legacyTitle && String(item?.title || '').trim().toLowerCase() === rt.legacyTitle.toLowerCase());
+              if (matchLegacy) {
+                item.title = matchLegacy.title;
+                changed = true;
+              }
+            }
             const existingTitles = new Set(cleanedMc.map((t: any) => String(t?.title || '').trim().toLowerCase()));
-            const reassignedTasks = [
-              { title: 'Definir lugar y logística para First Look (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'Novios & VLB', event_type: 'Boda Completa' },
-              { title: 'Confirmar servicio de valet parking (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'VLB Studio & Novios', event_type: 'Boda Completa' },
-              { title: 'Definir canción de entrada de novios y canción de cierre de fiesta', category: '2 - 3 meses', priority: 'Alta', responsible: 'Novios', event_type: 'Boda Completa' },
-              { title: 'Definir accesorios de salida de ceremonia, álbum de firmas y caja de sobres', category: '2 - 3 meses', priority: 'Media', responsible: 'Novios & VLB', event_type: 'Boda Completa' },
-              { title: 'Definir botella y copas de brindis para novios y getting ready', category: '2 - 3 meses', priority: 'Media', responsible: 'Novios', event_type: 'Boda Completa' },
-              { title: 'Comprar accesorios del novio (zapatos, mancuernillas, calcetas y perfume)', category: '1 mes', priority: 'Media', responsible: 'Novio', event_type: 'Boda Completa' },
-              { title: 'Comprar zapatos cómodos extras y batas de getting ready para novia', category: '1 mes', priority: 'Media', responsible: 'Novia', event_type: 'Boda Completa' },
-              { title: 'Preparar maleta de los novios para la boda y noche de bodas', category: '1 semana', priority: 'Alta', responsible: 'Novios', event_type: 'Boda Completa' }
-            ];
             for (const rt of reassignedTasks) {
               if (!existingTitles.has(rt.title.toLowerCase())) {
-                cleanedMc.push(rt);
+                cleanedMc.push({ title: rt.title, category: rt.category, priority: rt.priority, responsible: rt.responsible, event_type: rt.event_type });
                 existingTitles.add(rt.title.toLowerCase());
                 changed = true;
               }
@@ -1168,6 +1189,79 @@ export function initDatabase() {
             }
           }
         } catch {}
+      }
+
+      // Backfill these 14 monthly tasks into existing 'Boda Completa' weddings (tasks table + novios_state_json) without duplicating
+      try {
+        const nowIso = new Date().toISOString();
+        const existingWeddings = db.prepare("SELECT id, event_type, novios_state_json FROM weddings").all() as any[];
+        const insertTaskStmt = db.prepare(`
+          INSERT INTO tasks (id, wedding_id, title, category, responsible, priority, status, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, 'Pendiente', ?, ?)
+        `);
+        const updateLegacyTaskStmt = db.prepare(`
+          UPDATE tasks SET title = ?, updated_at = ? WHERE wedding_id = ? AND LOWER(TRIM(title)) = LOWER(?)
+        `);
+        for (const w of existingWeddings) {
+          const evType = String(w.event_type || 'Boda Completa').trim();
+          if (evType !== 'Boda Completa' && evType !== '') continue;
+
+          // 1. tasks table
+          const wTasks = db.prepare('SELECT title FROM tasks WHERE wedding_id = ?').all(w.id) as any[];
+          const wTitleSet = new Set(wTasks.map(t => String(t.title || '').trim().toLowerCase()));
+          reassignedTasks.forEach((rt, idx) => {
+            if (rt.legacyTitle && wTitleSet.has(rt.legacyTitle.toLowerCase())) {
+              updateLegacyTaskStmt.run(rt.title, nowIso, w.id, rt.legacyTitle);
+              wTitleSet.add(rt.title.toLowerCase());
+              return;
+            }
+            if (!wTitleSet.has(rt.title.toLowerCase())) {
+              const tid = `tsk_re_${w.id}_${idx}_${Date.now()}`;
+              insertTaskStmt.run(tid, w.id, rt.title, rt.category, rt.responsible, rt.priority, nowIso, nowIso);
+              wTitleSet.add(rt.title.toLowerCase());
+            }
+          });
+
+          // 2. novios_state_json (if checklist array exists)
+          if (w.novios_state_json) {
+            try {
+              const state = JSON.parse(w.novios_state_json);
+              if (Array.isArray(state.checklist)) {
+                let stateChanged = false;
+                const sTitleSet = new Set(state.checklist.map((c: any) => String(c?.title || '').trim().toLowerCase()));
+                reassignedTasks.forEach((rt, idx) => {
+                  if (rt.legacyTitle && sTitleSet.has(rt.legacyTitle.toLowerCase())) {
+                    for (const item of state.checklist) {
+                      if (String(item?.title || '').trim().toLowerCase() === rt.legacyTitle.toLowerCase()) {
+                        item.title = rt.title;
+                        stateChanged = true;
+                      }
+                    }
+                    sTitleSet.add(rt.title.toLowerCase());
+                    return;
+                  }
+                  if (!sTitleSet.has(rt.title.toLowerCase())) {
+                    state.checklist.push({
+                      id: `chk_re_${idx}_${Date.now()}`,
+                      title: rt.title,
+                      category: rt.category,
+                      dueDate: '',
+                      completed: false,
+                      owner: rt.responsible === 'Novia' ? 'Novia' : rt.responsible === 'Novio' ? 'Novio' : 'Ambos'
+                    });
+                    sTitleSet.add(rt.title.toLowerCase());
+                    stateChanged = true;
+                  }
+                });
+                if (stateChanged) {
+                  db.prepare('UPDATE weddings SET novios_state_json = ? WHERE id = ?').run(JSON.stringify(state), w.id);
+                }
+              }
+            } catch {}
+          }
+        }
+      } catch (e) {
+        console.error('Error backfilling reassigned checklist tasks:', e);
       }
 
       // Merge separate 'Fotografía' and 'Video' into 'Fotografía y Video' in vendor_types catalog
