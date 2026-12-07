@@ -15,6 +15,48 @@ import { CHECKLIST_STAGE_ORDER, formatShortDate } from '../data/seedWedding';
 import { ChecklistItem } from '../types/lazo';
 import { Modal } from '../components/Modal';
 
+const EXTRA_TASK_PATTERNS = [
+  '(si aplica)',
+  'save the date',
+  'pantuflas',
+  'termos',
+  'happenings',
+  'mesa de postres',
+  'despedida',
+  'comprar la liga',
+  'carro para los novios',
+  'valet parking',
+  'first look',
+  'facial',
+  'masaje',
+  'luna de miel',
+  'regalos para',
+  'regalos a testigos',
+  'canasta',
+  'tocador',
+  'anillo de compromiso',
+  'pajecitos',
+  'botella y copas',
+  'accesorios de salida',
+  'batas de getting ready',
+  'zapatos cómodos',
+  'mesa de regalos',
+  'iluminación',
+  'compartir decoración',
+  'depilación',
+  'manicura',
+  'manicure',
+  'pedicure',
+  'pedicura'
+];
+
+function isExtraTask(task: ChecklistItem): boolean {
+  if (task.importance === 'extra') return true;
+  if (task.importance === 'esencial') return false;
+  const title = (task.title || '').toLowerCase();
+  return EXTRA_TASK_PATTERNS.some(p => title.includes(p));
+}
+
 function detectCurrentStage(weddingDate?: string): string {
   if (!weddingDate) return '12 - 16 meses';
   const target = new Date(weddingDate + 'T12:00:00').getTime();
@@ -40,6 +82,7 @@ export const ChecklistView: React.FC = () => {
   );
 
   const [filter, setFilter] = useState<'PENDIENTES' | 'PRONTO' | 'LISTAS'>('PENDIENTES');
+  const [importanceFilter, setImportanceFilter] = useState<'ALL' | 'ESENCIAL' | 'EXTRA'>('ALL');
   const [selectedStage, setSelectedStage] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [expandedStages, setExpandedStages] = useState<Record<string, boolean>>(() => ({
@@ -68,6 +111,8 @@ export const ChecklistView: React.FC = () => {
   const checklist = (wedding?.checklist ?? []).filter(
     t => (t.category || '').trim().toLowerCase() !== 'checklist general'
   );
+  const essentialCount = checklist.filter(t => !isExtraTask(t)).length;
+  const extraCount = checklist.length - essentialCount;
   const completedCount = checklist.filter(t => t.completed).length;
   const pendingCount = checklist.length - completedCount;
   const pct = checklist.length > 0 ? Math.round((completedCount / checklist.length) * 100) : 0;
@@ -112,6 +157,8 @@ export const ChecklistView: React.FC = () => {
 
   const filteredTasks = useMemo(() => {
     const base = checklist.filter(t => {
+      if (importanceFilter === 'ESENCIAL' && isExtraTask(t)) return false;
+      if (importanceFilter === 'EXTRA' && !isExtraTask(t)) return false;
       if (selectedStage && (t.category || 'Mis Tareas') !== selectedStage) return false;
       if (filter === 'LISTAS' && !t.completed) return false;
       if (filter === 'PENDIENTES' && t.completed) return false;
@@ -125,11 +172,11 @@ export const ChecklistView: React.FC = () => {
       return true;
     });
 
-    if (filter === 'PRONTO' && base.length === 0 && !search.trim() && !selectedStage) {
+    if (filter === 'PRONTO' && base.length === 0 && !search.trim() && !selectedStage && importanceFilter === 'ALL') {
       return checklist.filter(t => !t.completed).slice(0, 10);
     }
     return base;
-  }, [checklist, filter, search, soonCutoff, selectedStage]);
+  }, [checklist, filter, importanceFilter, search, soonCutoff, selectedStage]);
 
   const groupedByStage = useMemo(() => {
     const map = new Map<string, ChecklistItem[]>();
@@ -344,37 +391,61 @@ export const ChecklistView: React.FC = () => {
         {/* RIGHT MAIN EDITORIAL TASK LIST (8 cols) */}
         <div className="lg:col-span-8 space-y-4">
           {/* Clean Filter & Search Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-1 p-1 bg-white rounded-full border border-[#ECE2E4] shadow-2xs w-fit">
-              {[
-                { id: 'PENDIENTES', label: `Pendientes (${pendingCount})` },
-                { id: 'PRONTO', label: `Este Mes (${thisMonthCount})` },
-                { id: 'LISTAS', label: `Listas (${completedCount})` }
-              ].map(tab => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setFilter(tab.id as any)}
-                  className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition cursor-pointer focus:outline-none ${
-                    filter === tab.id
-                      ? 'bg-[#8F606A] text-white shadow-2xs'
-                      : 'text-[#6E605C] hover:text-[#4E3841]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+          <div className="space-y-2.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-1 p-1 bg-white rounded-full border border-[#ECE2E4] shadow-2xs w-fit">
+                {[
+                  { id: 'PENDIENTES', label: `Pendientes (${pendingCount})` },
+                  { id: 'PRONTO', label: `Este Mes (${thisMonthCount})` },
+                  { id: 'LISTAS', label: `Listas (${completedCount})` }
+                ].map(tab => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setFilter(tab.id as any)}
+                    className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition cursor-pointer focus:outline-none ${
+                      filter === tab.id
+                        ? 'bg-[#8F606A] text-white shadow-2xs'
+                        : 'text-[#6E605C] hover:text-[#4E3841]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="relative w-full sm:w-64">
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9A8B84]" />
+                <input
+                  type="text"
+                  placeholder="Buscar tarea..."
+                  value={search}
+                  onChange={e => setSearch(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2 rounded-full bg-white border border-[#ECE2E4] text-[13px] focus:outline-none focus:border-[#C48B81]"
+                />
+              </div>
             </div>
 
-            <div className="relative w-full sm:w-64">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9A8B84]" />
-              <input
-                type="text"
-                placeholder="Buscar tarea..."
-                value={search}
-                onChange={e => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 rounded-full bg-white border border-[#ECE2E4] text-[13px] focus:outline-none focus:border-[#C48B81]"
-              />
+            {/* Subtle Esenciales vs Extras Filter */}
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+              {[
+                { id: 'ALL', label: `Todas (${checklist.length})` },
+                { id: 'ESENCIAL', label: `Solo esenciales (${essentialCount})` },
+                { id: 'EXTRA', label: `Extras / Opcionales (${extraCount})` }
+              ].map(opt => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setImportanceFilter(opt.id as any)}
+                  className={`px-3 py-1 rounded-full transition cursor-pointer border ${
+                    importanceFilter === opt.id
+                      ? 'bg-[#F2E8EA] text-[#4E3841] border-[#DFCED6] font-semibold'
+                      : 'bg-white text-[#8C767E] border-[#ECE2E4] hover:text-[#4E3841]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -474,15 +545,22 @@ export const ChecklistView: React.FC = () => {
                                 onClick={() => openEditTask(task)}
                                 className="min-w-0 flex-1 cursor-pointer"
                               >
-                                <p
-                                  className={`text-[14.5px] leading-snug transition-colors ${
-                                    task.completed
-                                      ? 'line-through text-[#8E817C]'
-                                      : 'text-[#4E3841] group-hover:text-[#A86B60]'
-                                  }`}
-                                >
-                                  {task.title}
-                                </p>
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <p
+                                    className={`text-[14.5px] leading-snug transition-colors ${
+                                      task.completed
+                                        ? 'line-through text-[#8E817C]'
+                                        : 'text-[#4E3841] group-hover:text-[#A86B60]'
+                                    }`}
+                                  >
+                                    {task.title}
+                                  </p>
+                                  {isExtraTask(task) && (
+                                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#F5ECEE] text-[#8C767E] border border-[#ECE2E4] shrink-0">
+                                      Extra
+                                    </span>
+                                  )}
+                                </div>
                                 {task.notes && (
                                   <p className="text-xs text-[#A86B60] italic mt-1 font-light">
                                     {task.notes}

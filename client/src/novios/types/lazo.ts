@@ -123,6 +123,7 @@ export interface ChecklistItem {
   dueDate: string; // YYYY-MM-DD calculated from weddingDate
   completed: boolean;
   owner: 'Novia' | 'Novio' | 'Ambos';
+  importance?: 'esencial' | 'extra';
   notes?: string;
 }
 
