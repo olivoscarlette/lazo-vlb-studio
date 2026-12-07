@@ -42,6 +42,33 @@ const DEFAULT_VENDOR_CATEGORIES = sortVendorCategories([
 
 const VENDOR_LOCATIONS = ['IGLESIA', 'CIVIL', 'RECEPCIÓN', 'OTRO'] as const;
 
+const BUDGET_GUIDE_BUCKETS = [
+  { id: 'recepcion', label: 'Recepción', hint: 'Venue, banquete, bar, mobiliario', min: 45, max: 50 },
+  { id: 'flores', label: 'Flores y Decoración', hint: 'Diseño floral y ambientación', min: 8, max: 10 },
+  { id: 'foto_video', label: 'Fotografía y Video', hint: 'Cobertura del evento', min: 8, max: 10 },
+  { id: 'entretenimiento', label: 'Entretenimiento', hint: 'DJ, banda, audio e iluminación', min: 8, max: 10 },
+  { id: 'planning', label: 'Planning / Coordinación', hint: 'Wedding planner y equipo', min: 8, max: 10 },
+  { id: 'vestimenta', label: 'Vestimenta y Alianzas', hint: 'Vestido, traje y joyería', min: 5, max: 8 },
+  { id: 'ceremonia', label: 'Ceremonia', hint: 'Iglesia, ensamble o juez civil', min: 2, max: 3 },
+  { id: 'maquillaje', label: 'Maquillaje y Peinado', hint: 'Prueba y arreglo del día', min: 2, max: 3 },
+  { id: 'papeleria', label: 'Papelería y Extras', hint: 'Invitaciones, repostería, snacks', min: 2, max: 3 },
+  { id: 'imprevistos', label: 'Imprevistos / Colchón', hint: 'Reserva sugerida', min: 4, max: 5 }
+] as const;
+
+const matchVendorToGuideBucket = (category?: string): string => {
+  const c = (category || '').toLowerCase();
+  if (/imprevist|emergenc/.test(c)) return 'imprevistos';
+  if (/venue|sal[oó]n|jard[ií]n|banquete|catering|bar|coctel|mobiliario|locaci[oó]n/.test(c)) return 'recepcion';
+  if (/flor|decor|ambient/.test(c)) return 'flores';
+  if (/foto|video/.test(c)) return 'foto_video';
+  if (/dj|m[uú]sica|banda|grupo|audio|ilumin|ensamble|pista|happen/.test(c)) return 'entretenimiento';
+  if (/planner|coordinac|planning/.test(c)) return 'planning';
+  if (/vestido|traje|joyer|alianz|anillo|vestimenta/.test(c)) return 'vestimenta';
+  if (/iglesia|juez|civil|ceremonia|templo|coro/.test(c)) return 'ceremonia';
+  if (/maquill|peinad|belleza/.test(c)) return 'maquillaje';
+  return 'papeleria';
+};
+
 const getLocationBadgeClass = (loc: string) => {
   const upper = loc.toUpperCase();
   if (upper === 'CIVIL') return 'bg-[#F7EDEB] text-[#A86B60] border border-[#ECD9D5]';
@@ -56,6 +83,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
   const isInternalTeam = user?.role === 'ADMINISTRADOR' || user?.role === 'COORDINADOR' || user?.role === 'STAFF';
   const [vendorCategories, setVendorCategories] = useState<string[]>(DEFAULT_VENDOR_CATEGORIES);
   const [subTab, setSubTab] = useState<'resumen' | 'comparador' | 'proveedores' | 'archivos'>('resumen');
+  const [breakdownMode, setBreakdownMode] = useState<'actual' | 'guia'>('actual');
   const [dayVendorSearch, setDayVendorSearch] = useState('');
   const [vendorsViewMode, setVendorsViewMode] = useState<'cards' | 'list'>(() => {
     try {
@@ -775,23 +803,129 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
 
             {/* 2-Column Studio Financial Insights */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-              {/* Left: Category Breakdown */}
+              {/* Left: Category Breakdown + Subtle Recommended % Guide */}
               <div className="lg:col-span-6 bg-white rounded-3xl p-6 border border-[#ECE2E4] shadow-2xs space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex items-start justify-between gap-3">
                   <div>
                     <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#C48B81]">
-                      Inversión por Rubro
+                      {breakdownMode === 'actual' ? 'Inversión por Rubro' : 'Referencia Sugerida'}
                     </span>
                     <h3 className="font-editorial text-2xl text-[#4E3841] mt-0.5">
-                      Desglose por Categoría
+                      {breakdownMode === 'actual' ? 'Desglose por Categoría' : 'Guía de Distribución'}
                     </h3>
                   </div>
-                  <span className="text-[11px] text-[#8C767E] font-light">
-                    {categoryBreakdown.length} {categoryBreakdown.length === 1 ? 'rubro' : 'rubros'}
-                  </span>
+                  <div className="inline-flex items-center p-0.5 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setBreakdownMode('actual')}
+                      className={`px-3 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
+                        breakdownMode === 'actual'
+                          ? 'bg-[#8F606A] text-white'
+                          : 'text-[#8C767E] hover:text-[#4E3841]'
+                      }`}
+                    >
+                      Actual
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setBreakdownMode('guia')}
+                      className={`px-3 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
+                        breakdownMode === 'guia'
+                          ? 'bg-[#8F606A] text-white'
+                          : 'text-[#8C767E] hover:text-[#4E3841]'
+                      }`}
+                    >
+                      Guía %
+                    </button>
+                  </div>
                 </div>
 
-                {categoryBreakdown.length === 0 ? (
+                {breakdownMode === 'guia' ? (
+                  (() => {
+                    const goal = profile.budgetGoal || 0;
+                    const bucketTotals: Record<string, number> = {};
+                    vendors.forEach(v => {
+                      const bId = matchVendorToGuideBucket(v.category);
+                      bucketTotals[bId] = (bucketTotals[bId] || 0) + (v.totalCost || 0);
+                    });
+                    return (
+                      <div className="space-y-2.5">
+                        {goal <= 0 && (
+                          <p className="text-[11px] text-[#8C767E] bg-[#FAF7F6] px-3 py-2 rounded-xl border border-[#ECE2E4]">
+                            Define tu <strong>Presupuesto Meta</strong> arriba para ver los montos sugeridos en MXN.
+                          </p>
+                        )}
+                        <div className="divide-y divide-[#FAF7F6]">
+                          {BUDGET_GUIDE_BUCKETS.map(b => {
+                            const spent = bucketTotals[b.id] || 0;
+                            const minAmt = goal * (b.min / 100);
+                            const maxAmt = goal * (b.max / 100);
+                            const isOver = goal > 0 && spent > maxAmt;
+                            const isInRange = spent > 0 && !isOver;
+                            const dotClass = isOver
+                              ? 'bg-[#C48B81]'
+                              : isInRange
+                              ? 'bg-[#577355]'
+                              : 'bg-[#DFD4D7]';
+
+                            return (
+                              <div
+                                key={b.id}
+                                className="py-2 flex items-center justify-between gap-3 text-xs"
+                                title={b.hint}
+                              >
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}`} />
+                                  <div className="min-w-0">
+                                    <span className="font-medium text-[#4E3841] truncate block leading-tight">
+                                      {b.label}{' '}
+                                      <span className="text-[11px] text-[#C48B81] font-normal">
+                                        {b.min}–{b.max}%
+                                      </span>
+                                    </span>
+                                    <span className="text-[10px] text-[#8C767E] truncate block">
+                                      {b.hint}
+                                    </span>
+                                  </div>
+                                </div>
+                                <div className="text-right shrink-0 tabular-nums">
+                                  {goal > 0 ? (
+                                    <>
+                                      <div className={`text-[11px] font-medium ${isOver ? 'text-[#A86B60]' : spent > 0 ? 'text-[#455C44]' : 'text-[#8C767E]'}`}>
+                                        {spent > 0 ? formatMXN(spent) : '—'}
+                                      </div>
+                                      <div className="text-[10px] text-[#8C767E] font-light">
+                                        {formatMXN(minAmt)} – {formatMXN(maxAmt)}
+                                      </div>
+                                    </>
+                                  ) : (
+                                    <span className="text-[11px] text-[#8C767E]">
+                                      {spent > 0 ? formatMXN(spent) : `${b.min}–${b.max}%`}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                        <div className="pt-2 border-t border-[#FAF7F6] flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#8C767E]">
+                          <span>Referencia orientativa (100% total)</span>
+                          <div className="flex items-center gap-3">
+                            <span className="inline-flex items-center gap-1">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#577355]" /> En rango
+                            </span>
+                            <span className="inline-flex items-center gap-1">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#C48B81]" /> Por encima
+                            </span>
+                            <span className="inline-flex items-center gap-1">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#DFD4D7]" /> Pendiente
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })()
+                ) : categoryBreakdown.length === 0 ? (
                   <div className="py-10 text-center space-y-2 bg-[#FAF7F6] rounded-2xl border border-dashed border-[#ECE2E4]">
                     <p className="text-xs text-[#8C767E]">Aún no tienes proveedores contratados.</p>
                     <button
