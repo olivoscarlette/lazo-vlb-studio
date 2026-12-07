@@ -57,6 +57,36 @@ function isExtraTask(task: ChecklistItem): boolean {
   return EXTRA_TASK_PATTERNS.some(p => title.includes(p));
 }
 
+function isUrgentTask(
+  task: ChecklistItem,
+  currentStage: string,
+  weddingDate?: string,
+  todayIso?: string
+): boolean {
+  if (task.completed) return false;
+  if (isExtraTask(task)) return false;
+  if (!weddingDate) return false;
+
+  const targetMs = new Date(weddingDate + 'T12:00:00').getTime();
+  if (Number.isNaN(targetMs)) return false;
+  const diffDays = (targetMs - Date.now()) / 86400000;
+  // Don't flag overdue alerts on weddings that already took place
+  if (diffDays < -1) return false;
+
+  const stageIdx = CHECKLIST_STAGE_ORDER.indexOf(task.category || '');
+  const currentStageIdx = CHECKLIST_STAGE_ORDER.indexOf(currentStage);
+  if (stageIdx >= 0 && currentStageIdx >= 0 && stageIdx < currentStageIdx) {
+    return true;
+  }
+
+  const today = todayIso || new Date().toISOString().split('T')[0];
+  if (task.dueDate && task.dueDate < today && (stageIdx === -1 || stageIdx <= currentStageIdx)) {
+    return true;
+  }
+
+  return false;
+}
+
 function detectCurrentStage(weddingDate?: string): string {
   if (!weddingDate) return '12 - 16 meses';
   const target = new Date(weddingDate + 'T12:00:00').getTime();
@@ -81,7 +111,7 @@ export const ChecklistView: React.FC = () => {
     [wedding?.profile.weddingDate]
   );
 
-  const [filter, setFilter] = useState<'PENDIENTES' | 'PRONTO' | 'LISTAS'>('PENDIENTES');
+  const [filter, setFilter] = useState<'PENDIENTES' | 'URGENTES' | 'PRONTO' | 'LISTAS'>('PENDIENTES');
   const [importanceFilter, setImportanceFilter] = useState<'ALL' | 'ESENCIAL' | 'EXTRA'>('ALL');
   const [selectedStage, setSelectedStage] = useState<string | null>(null);
   const [search, setSearch] = useState('');
@@ -117,6 +147,14 @@ export const ChecklistView: React.FC = () => {
   const pendingCount = checklist.length - completedCount;
   const pct = checklist.length > 0 ? Math.round((completedCount / checklist.length) * 100) : 0;
 
+  const todayIso = useMemo(() => new Date().toISOString().split('T')[0], []);
+
+  const urgentCount = useMemo(
+    () =>
+      checklist.filter(t => isUrgentTask(t, currentStage, wedding?.profile.weddingDate, todayIso)).length,
+    [checklist, currentStage, wedding?.profile.weddingDate, todayIso]
+  );
+
   const soonCutoff = useMemo(() => {
     const d = new Date();
     d.setDate(d.getDate() + 45);
@@ -129,12 +167,13 @@ export const ChecklistView: React.FC = () => {
   );
 
   const allStagesSummary = useMemo(() => {
-    const map = new Map<string, { total: number; done: number }>();
+    const map = new Map<string, { total: number; done: number; urgent: number }>();
     checklist.forEach(t => {
       const cat = t.category || 'Mis Tareas';
-      const entry = map.get(cat) || { total: 0, done: 0 };
+      const entry = map.get(cat) || { total: 0, done: 0, urgent: 0 };
       entry.total += 1;
       if (t.completed) entry.done += 1;
+      if (isUrgentTask(t, currentStage, wedding?.profile.weddingDate, todayIso)) entry.urgent += 1;
       map.set(cat, entry);
     });
     const ordered: string[] = [];
@@ -150,10 +189,11 @@ export const ChecklistView: React.FC = () => {
         stage,
         total: stats.total,
         done: stats.done,
+        urgent: stats.urgent,
         pct: stats.total > 0 ? Math.round((stats.done / stats.total) * 100) : 0
       };
     });
-  }, [checklist]);
+  }, [checklist, currentStage, wedding?.profile.weddingDate, todayIso]);
 
   const filteredTasks = useMemo(() => {
     const base = checklist.filter(t => {
@@ -162,6 +202,7 @@ export const ChecklistView: React.FC = () => {
       if (selectedStage && (t.category || 'Mis Tareas') !== selectedStage) return false;
       if (filter === 'LISTAS' && !t.completed) return false;
       if (filter === 'PENDIENTES' && t.completed) return false;
+      if (filter === 'URGENTES' && !isUrgentTask(t, currentStage, wedding?.profile.weddingDate, todayIso)) return false;
       if (filter === 'PRONTO' && (t.completed || t.dueDate > soonCutoff)) return false;
       if (search.trim()) {
         const q = search.toLowerCase();
@@ -210,7 +251,12 @@ export const ChecklistView: React.FC = () => {
 
   if (!wedding) return null;
 
-  const autoExpandAll = Boolean(search.trim()) || Boolean(selectedStage) || filter === 'PRONTO' || filter === 'LISTAS';
+  const autoExpandAll =
+    Boolean(search.trim()) ||
+    Boolean(selectedStage) ||
+    filter === 'URGENTES' ||
+    filter === 'PRONTO' ||
+    filter === 'LISTAS';
 
   const toggleTask = (id: string) => {
     updateWedding(prev => ({
@@ -370,16 +416,28 @@ export const ChecklistView: React.FC = () => {
                           className={`w-2 h-2 rounded-full shrink-0 ${
                             isDone
                               ? 'bg-[#577355]'
-                              : isActive || isCurrent
-                                ? 'bg-[#C48B81]'
-                                : 'bg-[#DDD2C9]'
+                              : item.urgent > 0
+                                ? 'bg-[#C45C4E]'
+                                : isActive || isCurrent
+                                  ? 'bg-[#C48B81]'
+                                  : 'bg-[#DDD2C9]'
                           }`}
                         />
                         <span className="text-[13px] truncate">{item.stage}</span>
                       </div>
-                      <span className="text-[11px] text-[#8C767E] shrink-0">
-                        {item.done}/{item.total}
-                      </span>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {item.urgent > 0 && (
+                          <span
+                            className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#FAF0EE] text-[#A85549] border border-[#EBCBC5]"
+                            title={`${item.urgent} tarea(s) esencial(es) atrasada(s)`}
+                          >
+                            {item.urgent}
+                          </span>
+                        )}
+                        <span className="text-[11px] text-[#8C767E]">
+                          {item.done}/{item.total}
+                        </span>
+                      </div>
                     </button>
                   );
                 })}
@@ -393,9 +451,10 @@ export const ChecklistView: React.FC = () => {
           {/* Clean Filter & Search Bar */}
           <div className="space-y-2.5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-1 p-1 bg-white rounded-full border border-[#ECE2E4] shadow-2xs w-fit">
+              <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-white rounded-full border border-[#ECE2E4] shadow-2xs w-fit">
                 {[
                   { id: 'PENDIENTES', label: `Pendientes (${pendingCount})` },
+                  ...(urgentCount > 0 ? [{ id: 'URGENTES', label: `Urgentes (${urgentCount})` }] : []),
                   { id: 'PRONTO', label: `Este Mes (${thisMonthCount})` },
                   { id: 'LISTAS', label: `Listas (${completedCount})` }
                 ].map(tab => (
@@ -405,8 +464,12 @@ export const ChecklistView: React.FC = () => {
                     onClick={() => setFilter(tab.id as any)}
                     className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition cursor-pointer focus:outline-none ${
                       filter === tab.id
-                        ? 'bg-[#8F606A] text-white shadow-2xs'
-                        : 'text-[#6E605C] hover:text-[#4E3841]'
+                        ? tab.id === 'URGENTES'
+                          ? 'bg-[#A85549] text-white shadow-2xs'
+                          : 'bg-[#8F606A] text-white shadow-2xs'
+                        : tab.id === 'URGENTES'
+                          ? 'text-[#A85549] hover:bg-[#FAF0EE]'
+                          : 'text-[#6E605C] hover:text-[#4E3841]'
                     }`}
                   >
                     {tab.label}
@@ -473,6 +536,9 @@ export const ChecklistView: React.FC = () => {
               {groupedByStage.map(group => {
                 const isCurrent = group.stage === currentStage;
                 const isOpen = autoExpandAll || Boolean(expandedStages[group.stage]);
+                const urgentInStage = group.tasks.filter(t =>
+                  isUrgentTask(t, currentStage, wedding?.profile.weddingDate, todayIso)
+                ).length;
 
                 return (
                   <div
@@ -502,6 +568,11 @@ export const ChecklistView: React.FC = () => {
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F7EDEB] border border-[#EEDAD6] text-[#A86B60] text-[10px] font-semibold uppercase tracking-wider">
                             <Sparkles className="w-2.5 h-2.5" />
                             Etapa actual
+                          </span>
+                        )}
+                        {urgentInStage > 0 && (
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FAF0EE] border border-[#EBCBC5] text-[#A85549] text-[10px] font-semibold">
+                            {urgentInStage} {urgentInStage === 1 ? 'urgente' : 'urgentes'}
                           </span>
                         )}
                       </div>
@@ -555,6 +626,14 @@ export const ChecklistView: React.FC = () => {
                                   >
                                     {task.title}
                                   </p>
+                                  {isUrgentTask(task, currentStage, wedding?.profile.weddingDate, todayIso) && (
+                                    <span
+                                      className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#FAF0EE] text-[#A85549] border border-[#EBCBC5] shrink-0"
+                                      title="Tiempo estimado vencido — tarea esencial pendiente"
+                                    >
+                                      Urgente
+                                    </span>
+                                  )}
                                   {isExtraTask(task) && (
                                     <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#F5ECEE] text-[#8C767E] border border-[#ECE2E4] shrink-0">
                                       Extra
