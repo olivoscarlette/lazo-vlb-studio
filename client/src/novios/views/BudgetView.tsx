@@ -90,6 +90,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [vendorForm, setVendorForm] = useState({
     name: '',
+    contactName: '',
     category: DEFAULT_VENDOR_CATEGORIES[0],
     phone: '',
     totalCost: '',
@@ -105,6 +106,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
   const [isEditingVendor, setIsEditingVendor] = useState(false);
   const [editVendorDraft, setEditVendorDraft] = useState({
     name: '',
+    contactName: '',
     category: DEFAULT_VENDOR_CATEGORIES[0],
     phone: '',
     totalCost: '',
@@ -175,6 +177,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
         const q = dayVendorSearch.toLowerCase();
         return (
           v.name.toLowerCase().includes(q) ||
+          (v.contactName || '').toLowerCase().includes(q) ||
           v.category.toLowerCase().includes(q) ||
           (v.notes || '').toLowerCase().includes(q) ||
           (v.teamResponsible || '').toLowerCase().includes(q)
@@ -274,6 +277,9 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                       <h3 className="font-editorial text-xl text-[#4E3841] leading-snug">
                         {v.name}
                       </h3>
+                      {v.contactName && (
+                        <p className="text-xs text-[#6B5A60] mt-0.5">Contacto: <span className="font-medium text-[#4E3841]">{v.contactName}</span></p>
+                      )}
                       {v.phone && (
                         <p className="text-xs font-mono text-[#8C767E] mt-0.5">{v.phone}</p>
                       )}
@@ -458,6 +464,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
     const newV: VendorItem = {
       id: `v_${Date.now()}`,
       name: vendorForm.name.trim(),
+      contactName: vendorForm.contactName.trim() || undefined,
       category: vendorForm.category,
       phone: vendorForm.phone.trim(),
       totalCost: Number(vendorForm.totalCost) || 0,
@@ -469,7 +476,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
       payments: initialPayments
     };
     updateWedding(prev => ({ ...prev, vendors: [newV, ...prev.vendors] }));
-    setVendorForm({ name: '', category: vendorCategories[0] || DEFAULT_VENDOR_CATEGORIES[0], phone: '', totalCost: '', paidAmount: '', nextDueDate: '', locations: ['RECEPCIÓN'], teamResponsible: '', notes: '' });
+    setVendorForm({ name: '', contactName: '', category: vendorCategories[0] || DEFAULT_VENDOR_CATEGORIES[0], phone: '', totalCost: '', paidAmount: '', nextDueDate: '', locations: ['RECEPCIÓN'], teamResponsible: '', notes: '' });
     setShowVendorModal(false);
     setSubTab('proveedores');
   };
@@ -495,6 +502,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
         : selectedVendor.category;
     setEditVendorDraft({
       name: selectedVendor.name,
+      contactName: selectedVendor.contactName || '',
       category: normalizedCategory,
       phone: selectedVendor.phone || '',
       totalCost: String(selectedVendor.totalCost || ''),
@@ -517,6 +525,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
           ? {
               ...v,
               name: editVendorDraft.name.trim(),
+              contactName: editVendorDraft.contactName.trim() || undefined,
               category: editVendorDraft.category,
               phone: editVendorDraft.phone.trim(),
               totalCost: Number(editVendorDraft.totalCost) || 0,
@@ -1092,6 +1101,11 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                           <h4 className="font-editorial text-xl text-[#4E3841] group-hover:text-[#A86B60] transition-colors">
                             {v.name}
                           </h4>
+                          {v.contactName && (
+                            <p className="text-xs text-[#8C767E] mt-0.5">
+                              Contacto: <span className="text-[#4E3841] font-medium">{v.contactName}</span>
+                            </p>
+                          )}
                           <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
                             {(v.locations && v.locations.length > 0 ? v.locations : ['RECEPCIÓN']).map(loc => (
                               <span
@@ -1216,6 +1230,11 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                                 <span className="text-[10px] uppercase tracking-wider text-[#8C767E] font-medium">
                                   {v.category}
                                 </span>
+                                {v.contactName && (
+                                  <span className="text-[11px] text-[#6B5A60]">
+                                    · {v.contactName}
+                                  </span>
+                                )}
                                 {isInternalTeam && v.teamResponsible && (
                                   <div
                                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F7EDEB] text-[#8A4D43] border border-[#ECD9D5] text-[10px] font-medium max-w-[220px]"
@@ -1513,7 +1532,13 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
           setShowAddPaymentForm(false);
         }}
         title={selectedVendor?.name || ''}
-        subtitle={selectedVendor?.category}
+        subtitle={
+          selectedVendor
+            ? selectedVendor.contactName
+              ? `${selectedVendor.category} · Contacto: ${selectedVendor.contactName}`
+              : selectedVendor.category
+            : undefined
+        }
         maxWidthClass="max-w-lg"
       >
         {selectedVendor && (
@@ -1529,6 +1554,16 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                     value={editVendorDraft.name}
                     onChange={e => setEditVendorDraft({ ...editVendorDraft, name: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="text-[11px] text-[#8C767E] block mb-1">Nombre de contacto (opcional)</label>
+                  <input
+                    type="text"
+                    placeholder="Ej. Ana Sofía"
+                    value={editVendorDraft.contactName}
+                    onChange={e => setEditVendorDraft({ ...editVendorDraft, contactName: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -1953,6 +1988,13 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
             value={vendorForm.name}
             onChange={e => setVendorForm({ ...vendorForm, name: e.target.value })}
             className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm"
+          />
+          <input
+            type="text"
+            placeholder="Nombre de contacto (ej. Ana Sofía — opcional)"
+            value={vendorForm.contactName}
+            onChange={e => setVendorForm({ ...vendorForm, contactName: e.target.value })}
+            className="w-full px-3.5 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
           />
           <div className="grid grid-cols-2 gap-3">
             <select

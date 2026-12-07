@@ -52,6 +52,7 @@ export interface PaymentRecord {
 export interface VendorItem {
   id: string;
   name: string;
+  contactName?: string;
   category: string;
   phone: string;
   totalCost: number;
