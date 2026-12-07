@@ -775,7 +775,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                   <div className="h-full bg-[#577355] rounded-full transition-all" style={{ width: `${paidPct}%` }} />
                 </div>
                 <div className="mt-2 flex items-center justify-between text-[11px] text-[#577355] font-light">
-                  <span>{paidPct}% pagado</span>
+                  <span>{paidPct}% de lo contratado</span>
                   <span>Contratado: {formatMXN(totalContracted)}</span>
                 </div>
               </div>
@@ -940,7 +940,9 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 ) : (
                   <div className="space-y-3.5 pt-1">
                     {categoryBreakdown.map(item => {
-                      const share = totalContracted > 0 ? Math.round((item.total / totalContracted) * 100) : 0;
+                      const base = profile.budgetGoal > 0 ? profile.budgetGoal : totalContracted;
+                      const share = base > 0 ? Math.round((item.total / base) * 100) : 0;
+                      const barWidth = Math.min(100, Math.max(share, 3));
                       const catPaidPct = item.total > 0 ? Math.min(100, Math.round((item.paid / item.total) * 100)) : 0;
                       return (
                         <div key={item.category} className="space-y-1.5">
@@ -951,13 +953,15 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                             </span>
                             <span className="text-[#4E3841] font-medium shrink-0">
                               {formatMXN(item.total)}{' '}
-                              <span className="text-[11px] text-[#8C767E] font-light">· {share}%</span>
+                              <span className="text-[11px] text-[#8C767E] font-light">
+                                · {share}%{profile.budgetGoal > 0 ? ' del presupuesto' : ''}
+                              </span>
                             </span>
                           </div>
                           <div className="h-2 w-full bg-[#FAF7F6] rounded-full overflow-hidden">
                             <div
                               className="h-full bg-[#C48B81] rounded-full transition-all"
-                              style={{ width: `${Math.max(share, 3)}%` }}
+                              style={{ width: `${barWidth}%` }}
                             />
                           </div>
                           <div className="flex items-center justify-between text-[10px] text-[#8C767E] font-light">
