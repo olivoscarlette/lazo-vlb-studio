@@ -11,8 +11,7 @@ import { Modal } from '../components/Modal';
 const DEFAULT_VENDOR_CATEGORIES = [
   'Venue / Salón',
   'Banquete',
-  'Fotografía',
-  'Video',
+  'Fotografía y Video',
   'Música en vivo',
   'DJ',
   'Flores y Ambientación',

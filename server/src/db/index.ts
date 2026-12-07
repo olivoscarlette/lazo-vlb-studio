@@ -1170,6 +1170,33 @@ export function initDatabase() {
         } catch {}
       }
 
+      // Merge separate 'Fotografía' and 'Video' into 'Fotografía y Video' in vendor_types catalog
+      const vtRow = db.prepare('SELECT values_json FROM catalogs WHERE key = ?').get('vendor_types') as any;
+      if (vtRow?.values_json) {
+        try {
+          const types = JSON.parse(vtRow.values_json);
+          if (Array.isArray(types)) {
+            const hasFoto = types.includes('Fotografía');
+            const hasVideo = types.includes('Video');
+            if (hasFoto || hasVideo) {
+              let insertedCombined = types.includes('Fotografía y Video');
+              const merged: string[] = [];
+              for (const t of types) {
+                if (t === 'Fotografía' || t === 'Video') {
+                  if (!insertedCombined) {
+                    merged.push('Fotografía y Video');
+                    insertedCombined = true;
+                  }
+                } else {
+                  merged.push(t);
+                }
+              }
+              db.prepare("UPDATE catalogs SET values_json = ? WHERE key = 'vendor_types'").run(JSON.stringify(merged));
+            }
+          }
+        } catch {}
+      }
+
       // Upgrade meeting_packages if Planner Virtual is missing or items don't have the includes array yet
       const mp = db.prepare('SELECT values_json FROM catalogs WHERE key = ?').get('meeting_packages') as any;
       if (!mp || !mp.values_json.includes('Planner Virtual')) {
@@ -1237,8 +1264,8 @@ export function seedInitialData() {
 
   // Default Catalogs
   const vendorTypes = [
-    'Fotografía', 'Video', 'Música en vivo', 'DJ', 'Flores y Ambientación',
-    'Decoración', 'Mobiliario', 'Banquete', 'Maquillaje y Peinado',
+    'Venue / Salón', 'Banquete', 'Fotografía y Video', 'Música en vivo', 'DJ', 'Flores y Ambientación',
+    'Decoración', 'Mobiliario', 'Maquillaje y Peinado',
     'Iluminación y Audio', 'Transporte', 'Vestido y Trajes', 'Joyería',
     'Papelería / Invitaciones', 'Repostería', 'Bar y Coctelería', 'Coordinación Externa', 'Otro'
   ];
