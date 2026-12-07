@@ -151,63 +151,62 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
   });
 
   // 2. Tables (exact columns: id, name, type, capacity, x, y, rotation)
-  const tables: TableItem[] =
-    (seed.tables || []).length > 0
-      ? seed.tables.map((t: any, idx: number) => {
-          const rawType = String(t.type || '').toLowerCase();
-          let shape: TableItem['shape'] = 'Redonda';
-          if (rawType.includes('serpent') || rawType.includes('espiral')) shape = 'Serpentina (S)';
-          else if (rawType.includes('cuadr')) shape = 'Cuadrada';
-          else if (rawType.includes('imperial') || rawType.includes('novio')) shape = 'Imperial';
-          else if (rawType.includes('rect')) shape = 'Rectangular';
-          const prevTableMeta = (existingStudio?.tables || []).find(st => String(st.id) === String(t.id));
-          return {
-            id: String(t.id),
-            name: t.name || `Mesa ${idx + 1}`,
-            shape,
-            capacity: Math.max(2, Number(t.capacity) || 10),
-            x: typeof t.x === 'number' ? t.x : 150 + (idx % 3) * 200,
-            y: typeof t.y === 'number' ? t.y : 120 + Math.floor(idx / 3) * 155,
-            rotation: Number(t.rotation) || 0,
-            scale: typeof prevTableMeta?.scale === 'number' ? prevTableMeta.scale : 1,
-            headSeats: prevTableMeta?.headSeats,
-            headSeatsLeft: prevTableMeta?.headSeatsLeft,
-            headSeatsRight: prevTableMeta?.headSeatsRight,
-            seatSides: prevTableMeta?.seatSides,
-            locked: Boolean(prevTableMeta?.locked),
-            seatAssignments: Array.isArray(prevTableMeta?.seatAssignments) ? prevTableMeta.seatAssignments : undefined
-          };
-        })
-      : base.tables;
+  // Always honor empty array from DB so deleting all tables stays deleted instead of respawning demo seed tables
+  const tables: TableItem[] = Array.isArray(seed.tables)
+    ? seed.tables.map((t: any, idx: number) => {
+        const rawType = String(t.type || '').toLowerCase();
+        let shape: TableItem['shape'] = 'Redonda';
+        if (rawType.includes('serpent') || rawType.includes('espiral')) shape = 'Serpentina (S)';
+        else if (rawType.includes('cuadr')) shape = 'Cuadrada';
+        else if (rawType.includes('imperial') || rawType.includes('novio')) shape = 'Imperial';
+        else if (rawType.includes('rect')) shape = 'Rectangular';
+        const prevTableMeta = (existingStudio?.tables || []).find(st => String(st.id) === String(t.id));
+        return {
+          id: String(t.id),
+          name: t.name || `Mesa ${idx + 1}`,
+          shape,
+          capacity: Math.max(2, Number(t.capacity) || 10),
+          x: typeof t.x === 'number' ? t.x : 150 + (idx % 3) * 200,
+          y: typeof t.y === 'number' ? t.y : 120 + Math.floor(idx / 3) * 155,
+          rotation: Number(t.rotation) || 0,
+          scale: typeof prevTableMeta?.scale === 'number' ? prevTableMeta.scale : 1,
+          headSeats: prevTableMeta?.headSeats,
+          headSeatsLeft: prevTableMeta?.headSeatsLeft,
+          headSeatsRight: prevTableMeta?.headSeatsRight,
+          seatSides: prevTableMeta?.seatSides,
+          locked: Boolean(prevTableMeta?.locked),
+          seatAssignments: Array.isArray(prevTableMeta?.seatAssignments) ? prevTableMeta.seatAssignments : undefined
+        };
+      })
+    : [];
 
   // 3. Layout Elements (exact columns: id, name, type, x, y, width, height, rotation — preserving shape/tone from existingStudio)
   const existingElMeta = new Map<string, any>(
     ((existingStudio?.floorElements as any[]) || []).map((e: any) => [String(e.id), e])
   );
-  const floorElements: FloorElement[] =
-    (seed.layoutElements || []).length > 0
-      ? seed.layoutElements.map((el: any) => {
-          const prevMeta = existingElMeta.get(String(el.id));
-          const rawType = String(el.type || '').toLowerCase();
-          let type: FloorElement['type'] = 'otro';
-          if (rawType.includes('pista') || rawType.includes('dance')) type = 'pista';
-          else if (rawType.includes('dj') || rawType.includes('escenario') || rawType.includes('stage')) type = 'dj';
-          else if (rawType.includes('barra') || rawType.includes('bar')) type = 'barra';
-          else if (rawType.includes('entrada') || rawType.includes('entry')) type = 'entrada';
-          return {
-            id: String(el.id),
-            type,
-            label: el.name || el.type || 'Elemento',
-            x: typeof el.x === 'number' ? el.x : 340,
-            y: typeof el.y === 'number' ? el.y : 260,
-            width: Number(el.width) || 130,
-            height: Number(el.height) || 52,
-            rotation: Number(el.rotation) || 0,
-            shape: prevMeta?.shape,
-            tone: prevMeta?.tone
-          };
-        })
-      : (existingStudio?.floorElements ?? base.floorElements ?? []);
+  const floorElements: FloorElement[] = Array.isArray(seed.layoutElements)
+    ? seed.layoutElements.map((el: any) => {
+        const prevMeta = existingElMeta.get(String(el.id));
+        const rawType = String(el.type || '').toLowerCase();
+        let type: FloorElement['type'] = 'otro';
+        if (rawType.includes('pista') || rawType.includes('dance')) type = 'pista';
+        else if (rawType.includes('dj') || rawType.includes('escenario') || rawType.includes('stage')) type = 'dj';
+        else if (rawType.includes('barra') || rawType.includes('bar')) type = 'barra';
+        else if (rawType.includes('entrada') || rawType.includes('entry')) type = 'entrada';
+        return {
+          id: String(el.id),
+          type,
+          label: el.name || el.type || 'Elemento',
+          x: typeof el.x === 'number' ? el.x : 340,
+          y: typeof el.y === 'number' ? el.y : 260,
+          width: Number(el.width) || 130,
+          height: Number(el.height) || 52,
+          rotation: Number(el.rotation) || 0,
+          shape: prevMeta?.shape,
+          tone: prevMeta?.tone
+        };
+      })
+    : (existingStudio?.floorElements ?? []);
 
   // 4. Vendors + Payments (exact tables: vendors.costo_real, vendors.type, vendors.payment_due_date + payments.vendor_id, payments.amount, payments.concept, payments.payment_date, payments.payment_method)
   const allPayments: any[] = seed.payments || [];

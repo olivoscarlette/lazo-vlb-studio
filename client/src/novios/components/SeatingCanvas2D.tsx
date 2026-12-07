@@ -2340,6 +2340,41 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                 </div>
               )}
 
+              {selectedElement.type === 'pista' && (
+                <div className="space-y-1.5">
+                  <label className="text-[10px] uppercase tracking-[0.16em] text-[#8C767E] font-semibold block">
+                    Forma de la pista
+                  </label>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => onUpdateElement(selectedElement.id, { shape: 'rect' })}
+                      className={`px-3 py-2 rounded-xl text-xs font-medium border transition cursor-pointer ${
+                        selectedElement.shape !== 'circle'
+                          ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                          : 'bg-[#FAF7F6] text-[#5A524C] border-[#ECE2E4] hover:border-[#C48B81]'
+                      }`}
+                    >
+                      Cuadrada / Rect.
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const diameter = Math.max(80, Math.round((selectedElement.width + selectedElement.height) / 2));
+                        onUpdateElement(selectedElement.id, { shape: 'circle', width: diameter, height: diameter });
+                      }}
+                      className={`px-3 py-2 rounded-xl text-xs font-medium border transition cursor-pointer ${
+                        selectedElement.shape === 'circle'
+                          ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                          : 'bg-[#FAF7F6] text-[#5A524C] border-[#ECE2E4] hover:border-[#C48B81]'
+                      }`}
+                    >
+                      Circular
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {selectedElement.shape === 'circle' ? (
                 <div className="flex items-center justify-between bg-[#FAF7F6] px-3.5 py-2.5 rounded-2xl border border-[#ECE2E4]">
                   <span className="text-xs font-medium text-[#5A524C]">Tamaño</span>
