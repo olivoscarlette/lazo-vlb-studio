@@ -488,9 +488,14 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
 
   const startEditSelectedVendor = () => {
     if (!selectedVendor) return;
+    const normalizedCategory =
+      (selectedVendor.category === 'Fotografía' || selectedVendor.category === 'Video') &&
+      vendorCategories.includes('Fotografía y Video')
+        ? 'Fotografía y Video'
+        : selectedVendor.category;
     setEditVendorDraft({
       name: selectedVendor.name,
-      category: selectedVendor.category,
+      category: normalizedCategory,
       phone: selectedVendor.phone || '',
       totalCost: String(selectedVendor.totalCost || ''),
       nextDueDate: selectedVendor.nextDueDate || '',

@@ -1197,6 +1197,38 @@ export function initDatabase() {
         } catch {}
       }
 
+      // Also migrate existing vendors & novios_state_json categories from separate 'Fotografía' / 'Video' to 'Fotografía y Video'
+      try {
+        db.prepare("UPDATE vendors SET type = 'Fotografía y Video' WHERE type IN ('Fotografía', 'Video')").run();
+        const weddingStates = db.prepare('SELECT id, novios_state_json FROM weddings WHERE novios_state_json IS NOT NULL').all() as any[];
+        for (const row of weddingStates) {
+          if (!row.novios_state_json) continue;
+          try {
+            const state = JSON.parse(row.novios_state_json);
+            let changed = false;
+            if (Array.isArray(state.vendors)) {
+              for (const v of state.vendors) {
+                if (v && (v.category === 'Fotografía' || v.category === 'Video')) {
+                  v.category = 'Fotografía y Video';
+                  changed = true;
+                }
+              }
+            }
+            if (Array.isArray(state.quotes)) {
+              for (const q of state.quotes) {
+                if (q && (q.category === 'Fotografía' || q.category === 'Video')) {
+                  q.category = 'Fotografía y Video';
+                  changed = true;
+                }
+              }
+            }
+            if (changed) {
+              db.prepare('UPDATE weddings SET novios_state_json = ? WHERE id = ?').run(JSON.stringify(state), row.id);
+            }
+          } catch {}
+        }
+      } catch {}
+
       // Upgrade meeting_packages if Planner Virtual is missing or items don't have the includes array yet
       const mp = db.prepare('SELECT values_json FROM catalogs WHERE key = ?').get('meeting_packages') as any;
       if (!mp || !mp.values_json.includes('Planner Virtual')) {
