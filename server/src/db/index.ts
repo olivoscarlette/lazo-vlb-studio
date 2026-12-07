@@ -893,6 +893,7 @@ export function initDatabase() {
 
     // === ETAPA: 8 - 9 meses ===
     { title: 'Definir arreglos florales de la iglesia, casa de la novia, ramos y carro', category: '8 - 9 meses', priority: 'Alta', responsible: 'VLB Studio & Novios' },
+    { title: 'Definir decoración de mesa de novios', category: '8 - 9 meses', priority: 'Media', responsible: 'VLB Studio & Novios' },
     { title: 'Junta con florista de iglesia y recepción', category: '8 - 9 meses', priority: 'Alta', responsible: 'VLB Studio & Novios' },
     { title: 'Agendar sesión Save the Date', category: '8 - 9 meses', priority: 'Media', responsible: 'Novios' },
     { title: 'Separar vestido de novia', category: '8 - 9 meses', priority: 'Alta', responsible: 'Novia' },
@@ -1139,6 +1140,7 @@ export function initDatabase() {
 
       // Ensure master_checklist catalog exists, remove deprecated "Checklist General" duplicates, and ensure all 14 reassigned/detail monthly tasks exist in catalog + existing weddings
       const reassignedTasks = [
+        { title: 'Definir decoración de mesa de novios', category: '8 - 9 meses', priority: 'Media', responsible: 'VLB Studio & Novios', event_type: 'Boda Completa' },
         { title: 'Definir ropa y accesorios para sesión Save the Date', category: '6 - 7 meses', priority: 'Media', responsible: 'Novios', event_type: 'Boda Completa' },
         { title: 'Definir lugar y logística para First Look (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'Novios & VLB', event_type: 'Boda Completa' },
         { title: 'Confirmar servicio de valet parking (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'VLB Studio & Novios', event_type: 'Boda Completa' },
