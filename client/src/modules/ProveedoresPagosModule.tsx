@@ -74,7 +74,15 @@ export const ProveedoresPagosModule: React.FC = () => {
       });
       if (res.ok) {
         const data = await res.json();
-        setCatalogTypes(data.catalogs?.vendor_types || []);
+        const rawTypes: string[] = Array.isArray(data.catalogs?.vendor_types) ? data.catalogs.vendor_types : [];
+        const sortedTypes = [...rawTypes].sort((a, b) => {
+          const aIsOther = a.toLowerCase() === 'otro' || a.toLowerCase() === 'otros';
+          const bIsOther = b.toLowerCase() === 'otro' || b.toLowerCase() === 'otros';
+          if (aIsOther && !bIsOther) return 1;
+          if (!aIsOther && bIsOther) return -1;
+          return a.localeCompare(b, 'es', { sensitivity: 'base' });
+        });
+        setCatalogTypes(sortedTypes);
       }
     } catch {}
   };

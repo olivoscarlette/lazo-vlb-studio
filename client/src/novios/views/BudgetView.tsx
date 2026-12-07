@@ -8,7 +8,18 @@ import { formatMXN, formatShortDate } from '../data/seedWedding';
 import { FileItem, PaymentRecord, QuoteOption, VendorItem } from '../types/lazo';
 import { Modal } from '../components/Modal';
 
-const DEFAULT_VENDOR_CATEGORIES = [
+const sortVendorCategories = (list: string[]) => {
+  const unique = Array.from(new Set(list.map(t => t.trim()).filter(Boolean)));
+  return unique.sort((a, b) => {
+    const aIsOther = a.toLowerCase() === 'otro' || a.toLowerCase() === 'otros';
+    const bIsOther = b.toLowerCase() === 'otro' || b.toLowerCase() === 'otros';
+    if (aIsOther && !bIsOther) return 1;
+    if (!aIsOther && bIsOther) return -1;
+    return a.localeCompare(b, 'es', { sensitivity: 'base' });
+  });
+};
+
+const DEFAULT_VENDOR_CATEGORIES = sortVendorCategories([
   'Venue / Salón',
   'Banquete',
   'Fotografía y Video',
@@ -27,7 +38,7 @@ const DEFAULT_VENDOR_CATEGORIES = [
   'Bar y Coctelería',
   'Coordinación Externa',
   'Otro'
-];
+]);
 
 const VENDOR_LOCATIONS = ['IGLESIA', 'CIVIL', 'RECEPCIÓN', 'OTRO'] as const;
 
@@ -113,7 +124,9 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
       .then(data => {
         if (cancelled || !data?.catalogs?.vendor_types) return;
         const types = Array.isArray(data.catalogs.vendor_types)
-          ? data.catalogs.vendor_types.filter((t: unknown): t is string => typeof t === 'string' && t.trim().length > 0)
+          ? sortVendorCategories(
+              data.catalogs.vendor_types.filter((t: unknown): t is string => typeof t === 'string' && t.trim().length > 0)
+            )
           : [];
         if (types.length > 0) {
           setVendorCategories(types);

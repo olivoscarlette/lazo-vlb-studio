@@ -405,7 +405,15 @@ export const GeneralDashboard: React.FC = () => {
       });
       if (res.ok) {
         const data = await res.json();
-        setVendorTypes(data.catalogs?.vendor_types || []);
+        const rawTypes: string[] = Array.isArray(data.catalogs?.vendor_types) ? data.catalogs.vendor_types : [];
+        const sortedTypes = [...rawTypes].sort((a, b) => {
+          const aIsOther = a.toLowerCase() === 'otro' || a.toLowerCase() === 'otros';
+          const bIsOther = b.toLowerCase() === 'otro' || b.toLowerCase() === 'otros';
+          if (aIsOther && !bIsOther) return 1;
+          if (!aIsOther && bIsOther) return -1;
+          return a.localeCompare(b, 'es', { sensitivity: 'base' });
+        });
+        setVendorTypes(sortedTypes);
         setMeetingPackages(data.catalogs?.meeting_packages || []);
         setMasterChecklist(data.catalogs?.master_checklist || []);
         setMasterCivilReqs(data.catalogs?.master_civil_requirements || []);
@@ -772,7 +780,13 @@ export const GeneralDashboard: React.FC = () => {
     e.preventDefault();
     if (!newVendorType.trim()) return;
     if (vendorTypes.includes(newVendorType.trim())) return;
-    const updated = [...vendorTypes, newVendorType.trim()];
+    const updated = [...vendorTypes, newVendorType.trim()].sort((a, b) => {
+      const aIsOther = a.toLowerCase() === 'otro' || a.toLowerCase() === 'otros';
+      const bIsOther = b.toLowerCase() === 'otro' || b.toLowerCase() === 'otros';
+      if (aIsOther && !bIsOther) return 1;
+      if (!aIsOther && bIsOther) return -1;
+      return a.localeCompare(b, 'es', { sensitivity: 'base' });
+    });
     setVendorTypes(updated);
     setNewVendorType('');
     saveCatalogKey('vendor_types', updated);
