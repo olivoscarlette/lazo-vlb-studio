@@ -1178,7 +1178,8 @@ export function initDatabase() {
           if (Array.isArray(types)) {
             const hasFoto = types.includes('Fotografía');
             const hasVideo = types.includes('Video');
-            if (hasFoto || hasVideo) {
+            const hasOther = types.some((t: any) => typeof t === 'string' && (t.toLowerCase() === 'otro' || t.toLowerCase() === 'otros'));
+            if (hasFoto || hasVideo || !hasOther) {
               let insertedCombined = types.includes('Fotografía y Video');
               const merged: string[] = [];
               for (const t of types) {
@@ -1190,6 +1191,9 @@ export function initDatabase() {
                 } else {
                   merged.push(t);
                 }
+              }
+              if (!hasOther) {
+                merged.push('Otros');
               }
               db.prepare("UPDATE catalogs SET values_json = ? WHERE key = 'vendor_types'").run(JSON.stringify(merged));
             }
@@ -1299,7 +1303,7 @@ export function seedInitialData() {
     'Venue / Salón', 'Banquete', 'Fotografía y Video', 'Música en vivo', 'DJ', 'Flores y Ambientación',
     'Decoración', 'Mobiliario', 'Maquillaje y Peinado',
     'Iluminación y Audio', 'Transporte', 'Vestido y Trajes', 'Joyería',
-    'Papelería / Invitaciones', 'Repostería', 'Bar y Coctelería', 'Coordinación Externa', 'Otro'
+    'Papelería / Invitaciones', 'Repostería', 'Bar y Coctelería', 'Coordinación Externa', 'Otros'
   ];
 
   const meetingPackages = defaultMeetingPackages;

@@ -10,6 +10,10 @@ import { Modal } from '../components/Modal';
 
 const sortVendorCategories = (list: string[]) => {
   const unique = Array.from(new Set(list.map(t => t.trim()).filter(Boolean)));
+  const hasOther = unique.some(t => t.toLowerCase() === 'otro' || t.toLowerCase() === 'otros');
+  if (!hasOther) {
+    unique.push('Otros');
+  }
   return unique.sort((a, b) => {
     const aIsOther = a.toLowerCase() === 'otro' || a.toLowerCase() === 'otros';
     const bIsOther = b.toLowerCase() === 'otro' || b.toLowerCase() === 'otros';
@@ -37,7 +41,7 @@ const DEFAULT_VENDOR_CATEGORIES = sortVendorCategories([
   'Repostería',
   'Bar y Coctelería',
   'Coordinación Externa',
-  'Otro'
+  'Otros'
 ]);
 
 const VENDOR_LOCATIONS = ['IGLESIA', 'CIVIL', 'RECEPCIÓN', 'OTRO'] as const;
