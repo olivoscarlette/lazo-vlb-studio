@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Plus, Trash2, Check, MessageSquare, Scale, Wallet, Sparkles, Upload, FileCheck, Edit3, Calendar, Receipt, Eye, Download, ArrowRight, UserCheck, LayoutGrid, List, Phone, Search, X
 } from 'lucide-react';
@@ -8,14 +8,25 @@ import { formatMXN, formatShortDate } from '../data/seedWedding';
 import { FileItem, PaymentRecord, QuoteOption, VendorItem } from '../types/lazo';
 import { Modal } from '../components/Modal';
 
-const VENDOR_CATEGORIES = [
-  'Locación y Banquete',
+const DEFAULT_VENDOR_CATEGORIES = [
+  'Venue / Salón',
+  'Banquete',
   'Fotografía',
   'Video',
-  'Diseño Floral',
-  'Música y DJ',
-  'Vestido',
-  'Maquillaje',
+  'Música en vivo',
+  'DJ',
+  'Flores y Ambientación',
+  'Decoración',
+  'Mobiliario',
+  'Maquillaje y Peinado',
+  'Iluminación y Audio',
+  'Transporte',
+  'Vestido y Trajes',
+  'Joyería',
+  'Papelería / Invitaciones',
+  'Repostería',
+  'Bar y Coctelería',
+  'Coordinación Externa',
   'Otro'
 ];
 
@@ -31,8 +42,9 @@ const getLocationBadgeClass = (loc: string) => {
 
 export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMode = false }) => {
   const { wedding, updateWedding } = useWedding();
-  const { user } = useAuth();
+  const { user, token } = useAuth();
   const isInternalTeam = user?.role === 'ADMINISTRADOR' || user?.role === 'COORDINADOR' || user?.role === 'STAFF';
+  const [vendorCategories, setVendorCategories] = useState<string[]>(DEFAULT_VENDOR_CATEGORIES);
   const [subTab, setSubTab] = useState<'resumen' | 'comparador' | 'proveedores' | 'archivos'>('resumen');
   const [dayVendorSearch, setDayVendorSearch] = useState('');
   const [vendorsViewMode, setVendorsViewMode] = useState<'cards' | 'list'>(() => {
@@ -55,7 +67,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
   // New Quote Modal
   const [showQuoteModal, setShowQuoteModal] = useState(false);
   const [quoteForm, setQuoteForm] = useState({
-    category: 'Fotografía',
+    category: DEFAULT_VENDOR_CATEGORIES[0],
     vendorName: '',
     price: '',
     includes: '',
@@ -68,7 +80,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
   const [showVendorModal, setShowVendorModal] = useState(false);
   const [vendorForm, setVendorForm] = useState({
     name: '',
-    category: 'Locación y Banquete',
+    category: DEFAULT_VENDOR_CATEGORIES[0],
     phone: '',
     totalCost: '',
     paidAmount: '',
@@ -83,7 +95,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
   const [isEditingVendor, setIsEditingVendor] = useState(false);
   const [editVendorDraft, setEditVendorDraft] = useState({
     name: '',
-    category: 'Locación y Banquete',
+    category: DEFAULT_VENDOR_CATEGORIES[0],
     phone: '',
     totalCost: '',
     nextDueDate: '',
@@ -91,6 +103,30 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
     teamResponsible: '',
     notes: ''
   });
+
+  useEffect(() => {
+    if (!token) return;
+    let cancelled = false;
+    fetch('/api/catalogs', {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (cancelled || !data?.catalogs?.vendor_types) return;
+        const types = Array.isArray(data.catalogs.vendor_types)
+          ? data.catalogs.vendor_types.filter((t: unknown): t is string => typeof t === 'string' && t.trim().length > 0)
+          : [];
+        if (types.length > 0) {
+          setVendorCategories(types);
+          setVendorForm(prev => (types.includes(prev.category) ? prev : { ...prev, category: types[0] }));
+          setQuoteForm(prev => (types.includes(prev.category) ? prev : { ...prev, category: types[0] }));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [token]);
 
   // Inline Add Payment inside Vendor Modal
   const [showAddPaymentForm, setShowAddPaymentForm] = useState(false);
@@ -367,7 +403,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
       phone: quoteForm.phone.trim()
     };
     updateWedding(prev => ({ ...prev, quotes: [newQ, ...prev.quotes] }));
-    setQuoteForm({ category: 'Fotografía', vendorName: '', price: '', includes: '', pros: '', cons: '', phone: '' });
+    setQuoteForm({ category: vendorCategories[0] || DEFAULT_VENDOR_CATEGORIES[0], vendorName: '', price: '', includes: '', pros: '', cons: '', phone: '' });
     setShowQuoteModal(false);
   };
 
@@ -421,7 +457,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
       payments: initialPayments
     };
     updateWedding(prev => ({ ...prev, vendors: [newV, ...prev.vendors] }));
-    setVendorForm({ name: '', category: 'Locación y Banquete', phone: '', totalCost: '', paidAmount: '', nextDueDate: '', locations: ['RECEPCIÓN'], teamResponsible: '', notes: '' });
+    setVendorForm({ name: '', category: vendorCategories[0] || DEFAULT_VENDOR_CATEGORIES[0], phone: '', totalCost: '', paidAmount: '', nextDueDate: '', locations: ['RECEPCIÓN'], teamResponsible: '', notes: '' });
     setShowVendorModal(false);
     setSubTab('proveedores');
   };
@@ -1486,8 +1522,11 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                       onChange={e => setEditVendorDraft({ ...editVendorDraft, category: e.target.value })}
                       className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
                     >
-                      {VENDOR_CATEGORIES.map(c => (
-                        <option key={c}>{c}</option>
+                      {editVendorDraft.category && !vendorCategories.includes(editVendorDraft.category) && (
+                        <option key={editVendorDraft.category} value={editVendorDraft.category}>{editVendorDraft.category}</option>
+                      )}
+                      {vendorCategories.map(c => (
+                        <option key={c} value={c}>{c}</option>
                       ))}
                     </select>
                   </div>
@@ -1826,8 +1865,8 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 onChange={e => setQuoteForm({ ...quoteForm, category: e.target.value })}
                 className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
               >
-                {VENDOR_CATEGORIES.map(c => (
-                  <option key={c}>{c}</option>
+                {vendorCategories.map(c => (
+                  <option key={c} value={c}>{c}</option>
                 ))}
               </select>
             </div>
@@ -1904,8 +1943,8 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               onChange={e => setVendorForm({ ...vendorForm, category: e.target.value })}
               className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
             >
-              {VENDOR_CATEGORIES.map(c => (
-                <option key={c}>{c}</option>
+              {vendorCategories.map(c => (
+                <option key={c} value={c}>{c}</option>
               ))}
             </select>
             <input
