@@ -195,32 +195,36 @@ export const ChecklistView: React.FC = () => {
     });
   }, [checklist, currentStage, wedding?.profile.weddingDate, todayIso]);
 
+  const normalizeSearch = (str: string) =>
+    str
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+
   const filteredTasks = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const rawQ = search.trim();
+    const terms = rawQ ? normalizeSearch(rawQ).split(/\s+/).filter(Boolean) : [];
     const base = checklist.filter(t => {
+      if (terms.length > 0) {
+        // Global accent-insensitive search across all stages, statuses, and importance levels
+        const haystack = normalizeSearch(`${t.title || ''} ${t.notes || ''} ${t.category || ''}`);
+        return terms.every(term => haystack.includes(term));
+      }
       if (importanceFilter === 'ESENCIAL' && isExtraTask(t)) return false;
       if (importanceFilter === 'EXTRA' && !isExtraTask(t)) return false;
       if (selectedStage && (t.category || 'Mis Tareas') !== selectedStage) return false;
-      // When actively searching by keyword, search across both pending and completed tasks so nothing hides
-      if (!q) {
-        if (filter === 'LISTAS' && !t.completed) return false;
-        if (filter === 'PENDIENTES' && t.completed) return false;
-        if (filter === 'URGENTES' && !isUrgentTask(t, currentStage, wedding?.profile.weddingDate, todayIso)) return false;
-        if (filter === 'PRONTO' && (t.completed || t.dueDate > soonCutoff)) return false;
-      }
-      if (q) {
-        if (!t.title.toLowerCase().includes(q) && !(t.notes || '').toLowerCase().includes(q)) {
-          return false;
-        }
-      }
+      if (filter === 'LISTAS' && !t.completed) return false;
+      if (filter === 'PENDIENTES' && t.completed) return false;
+      if (filter === 'URGENTES' && !isUrgentTask(t, currentStage, wedding?.profile.weddingDate, todayIso)) return false;
+      if (filter === 'PRONTO' && (t.completed || t.dueDate > soonCutoff)) return false;
       return true;
     });
 
-    if (filter === 'PRONTO' && base.length === 0 && !search.trim() && !selectedStage && importanceFilter === 'ALL') {
+    if (filter === 'PRONTO' && base.length === 0 && !rawQ && !selectedStage && importanceFilter === 'ALL') {
       return checklist.filter(t => !t.completed).slice(0, 10);
     }
     return base;
-  }, [checklist, filter, importanceFilter, search, soonCutoff, selectedStage]);
+  }, [checklist, filter, importanceFilter, search, soonCutoff, selectedStage, currentStage, wedding?.profile.weddingDate, todayIso]);
 
   const groupedByStage = useMemo(() => {
     const map = new Map<string, ChecklistItem[]>();
@@ -487,8 +491,18 @@ export const ChecklistView: React.FC = () => {
                   placeholder="Buscar tarea..."
                   value={search}
                   onChange={e => setSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 rounded-full bg-white border border-[#ECE2E4] text-[13px] focus:outline-none focus:border-[#C48B81]"
+                  className="w-full pl-10 pr-8 py-2 rounded-full bg-white border border-[#ECE2E4] text-[13px] focus:outline-none focus:border-[#C48B81]"
                 />
+                {search && (
+                  <button
+                    type="button"
+                    onClick={() => setSearch('')}
+                    aria-label="Limpiar búsqueda"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-[#8C767E] hover:text-[#4E3841] hover:bg-[#F2E8EA] flex items-center justify-center text-xs cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                )}
               </div>
             </div>
 
