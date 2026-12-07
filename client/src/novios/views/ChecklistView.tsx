@@ -196,16 +196,19 @@ export const ChecklistView: React.FC = () => {
   }, [checklist, currentStage, wedding?.profile.weddingDate, todayIso]);
 
   const filteredTasks = useMemo(() => {
+    const q = search.trim().toLowerCase();
     const base = checklist.filter(t => {
       if (importanceFilter === 'ESENCIAL' && isExtraTask(t)) return false;
       if (importanceFilter === 'EXTRA' && !isExtraTask(t)) return false;
       if (selectedStage && (t.category || 'Mis Tareas') !== selectedStage) return false;
-      if (filter === 'LISTAS' && !t.completed) return false;
-      if (filter === 'PENDIENTES' && t.completed) return false;
-      if (filter === 'URGENTES' && !isUrgentTask(t, currentStage, wedding?.profile.weddingDate, todayIso)) return false;
-      if (filter === 'PRONTO' && (t.completed || t.dueDate > soonCutoff)) return false;
-      if (search.trim()) {
-        const q = search.toLowerCase();
+      // When actively searching by keyword, search across both pending and completed tasks so nothing hides
+      if (!q) {
+        if (filter === 'LISTAS' && !t.completed) return false;
+        if (filter === 'PENDIENTES' && t.completed) return false;
+        if (filter === 'URGENTES' && !isUrgentTask(t, currentStage, wedding?.profile.weddingDate, todayIso)) return false;
+        if (filter === 'PRONTO' && (t.completed || t.dueDate > soonCutoff)) return false;
+      }
+      if (q) {
         if (!t.title.toLowerCase().includes(q) && !(t.notes || '').toLowerCase().includes(q)) {
           return false;
         }
