@@ -65,7 +65,9 @@ export const ChecklistView: React.FC = () => {
     dueDate: new Date(Date.now() + 14 * 86400000).toISOString().split('T')[0]
   });
 
-  const checklist = wedding?.checklist ?? [];
+  const checklist = (wedding?.checklist ?? []).filter(
+    t => (t.category || '').trim().toLowerCase() !== 'checklist general'
+  );
   const completedCount = checklist.filter(t => t.completed).length;
   const pendingCount = checklist.length - completedCount;
   const pct = checklist.length > 0 ? Math.round((completedCount / checklist.length) * 100) : 0;

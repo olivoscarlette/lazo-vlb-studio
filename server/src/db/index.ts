@@ -863,123 +863,6 @@ export function initDatabase() {
   db.prepare('INSERT OR IGNORE INTO catalogs (key, values_json) VALUES (?, ?)').run('master_religious_requirements', JSON.stringify(defaultReligiousRequirements));
 
   const defaultMasterChecklist = [
-    // === CHECKLIST GENERAL: Ceremonia Civil ===
-    { title: 'Lugar para ceremonia', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Civil' },
-    { title: 'Juez', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Civil' },
-    { title: 'Decoración', category: 'Checklist General', priority: 'Media', responsible: 'Ceremonia Civil' },
-    { title: 'Audio y música', category: 'Checklist General', priority: 'Media', responsible: 'Ceremonia Civil' },
-    { title: 'Documentación solicitada', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Civil' },
-    { title: 'Exámenes prenupciales', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Civil' },
-    { title: 'Testigos para civil', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Civil' },
-    { title: 'Votos, ceremonia o ritual (si aplica)', category: 'Checklist General', priority: 'Media', responsible: 'Ceremonia Civil' },
-
-    // === CHECKLIST GENERAL: Getting Ready y First look ===
-    { title: 'Lugar para getting ready', category: 'Checklist General', priority: 'Alta', responsible: 'Getting Ready y First look' },
-    { title: 'Confirmar con fotógrafo hora de llegada', category: 'Checklist General', priority: 'Alta', responsible: 'Getting Ready y First look' },
-    { title: 'Coordinar con maquillista hora de inicio', category: 'Checklist General', priority: 'Alta', responsible: 'Getting Ready y First look' },
-    { title: 'Botella y copa para brindis (si aplica)', category: 'Checklist General', priority: 'Media', responsible: 'Getting Ready y First look' },
-    { title: 'Lugar y logística para First look', category: 'Checklist General', priority: 'Media', responsible: 'Getting Ready y First look' },
-
-    // === CHECKLIST GENERAL: Fotografía y video ===
-    { title: 'Definir estilo de fotografía (inspo)', category: 'Checklist General', priority: 'Media', responsible: 'Fotografía y video' },
-    { title: 'Contratar fotógrafo', category: 'Checklist General', priority: 'Alta', responsible: 'Fotografía y video' },
-    { title: 'Definir fecha, horario y lugar fotos save the date', category: 'Checklist General', priority: 'Media', responsible: 'Fotografía y video' },
-    { title: 'Ropa y accesorios para save the date', category: 'Checklist General', priority: 'Media', responsible: 'Fotografía y video' },
-    { title: 'Horario y lugar para fotografía boda', category: 'Checklist General', priority: 'Alta', responsible: 'Fotografía y video' },
-    { title: 'Hora y lugar sesión de fotos familiar', category: 'Checklist General', priority: 'Alta', responsible: 'Fotografía y video' },
-
-    // === CHECKLIST GENERAL: Ceremonia Religiosa ===
-    { title: 'Iglesia', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-    { title: 'Sacerdote', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-    { title: 'Constancia de bautizo', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-    { title: 'Constancia de confirmación', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-    { title: 'Constancia de primera comunión', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-    { title: '2 testigos por novio - mayores de edad', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-    { title: 'Pláticas prematrimoniales', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-    { title: 'Presentación religiosa', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-    { title: 'Testigos presentación religiosa', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-    { title: 'Ensamble', category: 'Checklist General', priority: 'Media', responsible: 'Ceremonia Religiosa' },
-    { title: 'Decoración de iglesia', category: 'Checklist General', priority: 'Media', responsible: 'Ceremonia Religiosa' },
-    { title: 'Anillos', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-    { title: 'Arras', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-    { title: 'Lazo', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-    { title: 'Ramo para la virgen', category: 'Checklist General', priority: 'Media', responsible: 'Ceremonia Religiosa' },
-    { title: 'Accesorios para salida de los novios', category: 'Checklist General', priority: 'Media', responsible: 'Ceremonia Religiosa' },
-    { title: 'Cita con sacerdote', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-    { title: 'Gratificación sacerdote', category: 'Checklist General', priority: 'Media', responsible: 'Ceremonia Religiosa' },
-    { title: 'Carta de traslado', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-    { title: 'Definir cortejo', category: 'Checklist General', priority: 'Media', responsible: 'Ceremonia Religiosa' },
-    { title: 'Definir lecturas', category: 'Checklist General', priority: 'Media', responsible: 'Ceremonia Religiosa' },
-    { title: 'Definir canciones para el coro', category: 'Checklist General', priority: 'Media', responsible: 'Ceremonia Religiosa' },
-    { title: 'Comprobante matrimonio testigos, mandarlo a iglesia', category: 'Checklist General', priority: 'Alta', responsible: 'Ceremonia Religiosa' },
-
-    // === CHECKLIST GENERAL: Recepción ===
-    { title: 'Salón', category: 'Checklist General', priority: 'Alta', responsible: 'Recepción' },
-    { title: 'Banquete', category: 'Checklist General', priority: 'Alta', responsible: 'Recepción' },
-    { title: 'Cristalería y Loza', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Mesa de ambientación', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Álbum de firmas', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Caja de sobres, sobres y plumas', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Pastel', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Decoración', category: 'Checklist General', priority: 'Alta', responsible: 'Recepción' },
-    { title: 'Números de mesa', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Menús de mesa', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Botella de brindis novios y copas', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Decoración de mesa de novios', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Termos', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Pantuflas', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Auto para los novios y chofer', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Artículos de animación (si aplica)', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Habitación hotel post-boda', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Capitanes de mesa (si aplica)', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Bebidas adicionales', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Happenings', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Valet parking (si aplica)', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Música: DJ o Grupo', category: 'Checklist General', priority: 'Alta', responsible: 'Recepción' },
-    { title: 'Playlist/estilos de música para fiesta', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Definir pista - color y/o diseño (si aplica) - Checar ampliación', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Definir canción para entrada novios', category: 'Checklist General', priority: 'Alta', responsible: 'Recepción' },
-    { title: 'Definir canción para vals novios', category: 'Checklist General', priority: 'Alta', responsible: 'Recepción' },
-    { title: 'Definir canciones para vals con papás', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Canción de cierre de fiesta', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Preparar accesorios y detalles para el tocador', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Invitación', category: 'Checklist General', priority: 'Alta', responsible: 'Recepción' },
-    { title: 'Mesa de regalos', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Save the date', category: 'Checklist General', priority: 'Media', responsible: 'Recepción' },
-    { title: 'Lista de invitados', category: 'Checklist General', priority: 'Alta', responsible: 'Recepción' },
-    { title: 'Envío de invitaciones', category: 'Checklist General', priority: 'Alta', responsible: 'Recepción' },
-    { title: 'Cierre final de invitados', category: 'Checklist General', priority: 'Alta', responsible: 'Recepción' },
-
-    // === CHECKLIST GENERAL: Vestimenta Nupcial - Novia ===
-    { title: 'Vestido', category: 'Checklist General', priority: 'Alta', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Tocado', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Mantilla o Velo', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Zapatos novia', category: 'Checklist General', priority: 'Alta', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Accesorios (aretes y collar)', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Ramos', category: 'Checklist General', priority: 'Alta', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Perfume', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Pruebas de peinado y maquillaje', category: 'Checklist General', priority: 'Alta', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'OK a peinado y maquillaje final', category: 'Checklist General', priority: 'Alta', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Zapatos extras (cómodos, ej. tenis)', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Batas getting ready', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Pedicure y manicure', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Kit SOS: Desodorante', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Kit SOS: Maquillaje (base y polvo)', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Kit SOS: Labial', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Kit SOS: Perfume mini', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Kit SOS: Kleenex', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'KIT RETOQUE', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novia' },
-    { title: 'Maleta preparada para boda', category: 'Checklist General', priority: 'Alta', responsible: 'Vestimenta Nupcial - Novia' },
-
-    // === CHECKLIST GENERAL: Vestimenta Nupcial - Novio ===
-    { title: 'Traje novio', category: 'Checklist General', priority: 'Alta', responsible: 'Vestimenta Nupcial - Novio' },
-    { title: 'Zapatos del novio', category: 'Checklist General', priority: 'Alta', responsible: 'Vestimenta Nupcial - Novio' },
-    { title: 'Boutonniere del novio', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novio' },
-    { title: 'Mancuernillas', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novio' },
-    { title: 'Calcetas', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novio' },
-    { title: 'Corte de cabello', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novio' },
-    { title: 'Perfume', category: 'Checklist General', priority: 'Media', responsible: 'Vestimenta Nupcial - Novio' },
-
     // === ETAPA: 12 - 16 meses ===
     { title: 'Fijar fecha de la boda', category: '12 - 16 meses', priority: 'Alta', responsible: 'Novios & VLB' },
     { title: 'Separar iglesia', category: '12 - 16 meses', priority: 'Alta', responsible: 'Novios & VLB' },
@@ -1240,10 +1123,18 @@ export function initDatabase() {
       db.prepare('DELETE FROM users WHERE id IN (?, ?)').run('usr_novios_valeria', 'usr_coord_b');
       db.prepare('DELETE FROM weddings WHERE id = ?').run('wed_valeria_mateo');
 
-      // Ensure master_checklist catalog exists without overwriting user deletions
+      // Ensure master_checklist catalog exists and remove deprecated "Checklist General" duplicates
       const mc = db.prepare('SELECT values_json FROM catalogs WHERE key = ?').get('master_checklist') as any;
       if (!mc) {
         db.prepare('INSERT OR REPLACE INTO catalogs (key, values_json) VALUES (?, ?)').run('master_checklist', JSON.stringify(allDefaultMasterChecklist));
+      } else if (typeof mc.values_json === 'string' && mc.values_json.includes('Checklist General')) {
+        try {
+          const parsedMc = JSON.parse(mc.values_json);
+          if (Array.isArray(parsedMc)) {
+            const cleanedMc = parsedMc.filter((t: any) => String(t?.category || '').trim().toLowerCase() !== 'checklist general');
+            db.prepare("UPDATE catalogs SET values_json = ? WHERE key = 'master_checklist'").run(JSON.stringify(cleanedMc));
+          }
+        } catch {}
       }
 
       // Upgrade meeting_packages if Planner Virtual is missing or items don't have the includes array yet

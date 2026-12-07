@@ -34,7 +34,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
 
   if (!wedding) return null;
 
-  const { profile, guests, vendors, checklist, style } = wedding;
+  const { profile, guests, vendors, checklist: rawChecklist, style } = wedding;
+  const checklist = rawChecklist.filter(t => (t.category || '').trim().toLowerCase() !== 'checklist general');
   const isNonWedding = Boolean(profile.eventType && !profile.eventType.toLowerCase().includes('boda'));
   const hasPartner2 = Boolean(profile.partner2 && profile.partner2.trim());
 
