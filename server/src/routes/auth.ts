@@ -95,6 +95,96 @@ router.post('/login', (req, res) => {
   });
 });
 
+// Partner Code Login (second partner enters with the couple's unique code — zero extra user creation)
+router.post('/partner-login', (req, res) => {
+  const rawCode = String(req.body?.code || '').trim().toUpperCase();
+  if (!rawCode) {
+    return res.status(400).json({ error: 'Ingresa el código de pareja.' });
+  }
+
+  const rateKey = `partner_${req.ip || 'ip'}`;
+  if (process.env.NODE_ENV !== 'test') {
+    const attempt = loginAttempts.get(rateKey);
+    const nowMs = Date.now();
+    if (attempt) {
+      if (nowMs - attempt.firstAttempt > 15 * 60 * 1000) {
+        loginAttempts.delete(rateKey);
+      } else if (attempt.count >= 12) {
+        return res.status(429).json({
+          error: 'Demasiados intentos fallidos. Espera 15 minutos antes de volver a intentar.'
+        });
+      }
+    }
+  }
+
+  const wedding = db
+    .prepare("SELECT * FROM weddings WHERE UPPER(TRIM(partner_invite_code)) = ? AND COALESCE(status, 'ACTIVE') = 'ACTIVE'")
+    .get(rawCode) as any;
+
+  if (!wedding) {
+    if (process.env.NODE_ENV !== 'test') {
+      const prev = loginAttempts.get(rateKey);
+      loginAttempts.set(rateKey, { count: (prev?.count || 0) + 1, firstAttempt: prev?.firstAttempt || Date.now() });
+    }
+    return res.status(401).json({ error: 'Código de pareja no válido o expirado.' });
+  }
+
+  // Locate primary NOVIOS user linked to this wedding
+  let primaryUser = db
+    .prepare("SELECT * FROM users WHERE role = 'NOVIOS' AND wedding_id = ? LIMIT 1")
+    .get(wedding.id) as any;
+
+  if (!primaryUser) {
+    primaryUser = db
+      .prepare(`
+        SELECT u.* FROM users u
+        INNER JOIN wedding_assignments wa ON wa.user_id = u.id
+        WHERE wa.wedding_id = ? AND u.role = 'NOVIOS'
+        LIMIT 1
+      `)
+      .get(wedding.id) as any;
+  }
+
+  if (!primaryUser) {
+    return res.status(404).json({ error: 'Esta boda aún no tiene cuenta de novios activa.' });
+  }
+
+  loginAttempts.delete(rateKey);
+
+  const partnerDisplayName =
+    (wedding.partner_2_name && String(wedding.partner_2_name).trim()) ||
+    `Pareja de ${wedding.partner_1_name || primaryUser.name}`;
+
+  const tokenPayload = {
+    id: primaryUser.id,
+    name: partnerDisplayName,
+    email: primaryUser.email,
+    role: 'NOVIOS',
+    phone: primaryUser.phone,
+    wedding_id: wedding.id,
+    vlb_access: 0,
+    is_partner_code_login: true
+  };
+
+  const token = jwt.sign(tokenPayload, JWT_SECRET, { expiresIn: '7d' });
+
+  res.cookie('token', token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge: 7 * 24 * 60 * 60 * 1000
+  });
+
+  return res.json({
+    message: '¡Bienvenidos a su boda!',
+    token,
+    user: {
+      ...tokenPayload,
+      avatar_url: null
+    }
+  });
+});
+
 // Quick access 1-tap direct login for administrator
 router.get('/quick-access', (req, res) => {
   const key = req.query.key as string;

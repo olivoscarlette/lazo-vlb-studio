@@ -32,15 +32,16 @@ import {
 } from 'lucide-react';
 
 const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
-  const { login } = useAuth();
+  const { login, loginWithPartnerCode } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [partnerCodeInput, setPartnerCodeInput] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  // Password Recovery States
-  const [viewMode, setViewMode] = useState<'login' | 'forgot' | 'reset'>('login');
+  // Password Recovery & Partner Code States
+  const [viewMode, setViewMode] = useState<'login' | 'partner' | 'forgot' | 'reset'>('login');
   const [forgotEmail, setForgotEmail] = useState('');
   const [forgotFeedback, setForgotFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [forgotSubmitting, setForgotSubmitting] = useState(false);
@@ -282,7 +283,100 @@ const LoginView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </form>
+
+              <div className="mt-5 pt-4 border-t border-[#F2E8EA] text-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError('');
+                    setViewMode('partner');
+                  }}
+                  className="text-xs text-[#8C767E] hover:text-[#8F606A] transition cursor-pointer"
+                >
+                  ¿Tienes <strong className="font-semibold text-[#8F606A]">código de pareja</strong>? Entrar aquí
+                </button>
+              </div>
             </>
+          )}
+
+          {/* MODO 1B: ENTRAR CON CÓDIGO DE PAREJA */}
+          {viewMode === 'partner' && (
+            <div className="space-y-4">
+              <div className="flex items-center space-x-2 mb-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError('');
+                    setViewMode('login');
+                  }}
+                  className="p-1.5 -ml-1.5 text-[#8C767E] hover:text-[#4E3841] rounded-lg hover:bg-[#FAF7F6] transition cursor-pointer"
+                  title="Volver al inicio de sesión"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                </button>
+                <div className="flex items-center space-x-2">
+                  <Sparkles className="w-4 h-4 text-[#C48B81]" />
+                  <h2 className="font-serif text-lg font-bold text-[#4E3841]">
+                    Acceso con Código de Pareja
+                  </h2>
+                </div>
+              </div>
+
+              <p className="text-xs text-[#8C767E] leading-relaxed">
+                Ingresa el código que te compartió tu pareja desde su cuenta de LAZO para entrar directo a planear juntos.
+              </p>
+
+              {error && (
+                <div className="p-3.5 rounded-xl bg-[#FBF4F3] border border-[#EAD2D0] text-[#70443D] text-xs flex items-center space-x-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <form
+                onSubmit={async e => {
+                  e.preventDefault();
+                  setError('');
+                  const clean = partnerCodeInput.trim().toUpperCase();
+                  if (!clean) {
+                    setError('Ingresa el código de pareja.');
+                    return;
+                  }
+                  setSubmitting(true);
+                  try {
+                    await loginWithPartnerCode(clean);
+                  } catch (err: any) {
+                    setError(err.message || 'Código no válido.');
+                  } finally {
+                    setSubmitting(false);
+                  }
+                }}
+                className="space-y-4"
+              >
+                <div>
+                  <label className="block text-xs font-semibold text-[#4E3841] uppercase tracking-wider mb-1.5">
+                    Código de pareja
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    autoFocus
+                    placeholder="Ej. LAZO-7K4M"
+                    value={partnerCodeInput}
+                    onChange={e => setPartnerCodeInput(e.target.value.toUpperCase())}
+                    className="w-full px-4 py-3 text-center font-mono text-base tracking-[0.18em] uppercase bg-[#FAF7F6] border border-[#ECE2E4] rounded-xl text-[#4E3841] placeholder-[#7D6F6B]/50 focus:outline-none focus:border-[#C48B81]"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full py-3.5 px-4 bg-[#8F606A] hover:bg-[#7B505A] text-[#FFFFFF] text-xs font-bold uppercase tracking-widest rounded-xl shadow-xs transition flex items-center justify-center space-x-2 disabled:opacity-50 cursor-pointer"
+                >
+                  <span>{submitting ? 'Verificando...' : 'Entrar a nuestra boda'}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </form>
+            </div>
           )}
 
           {/* MODO 2: RECUPERAR CONTRASEÑA */}

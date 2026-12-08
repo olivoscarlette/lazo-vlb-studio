@@ -205,13 +205,8 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                   <div className="absolute right-0 mt-2 w-72 bg-white rounded-2xl border border-[#ECE2E4] shadow-xl py-2 z-50">
                     <div className="px-3.5 py-1.5 border-b border-[#F5EFEB] flex items-center justify-between">
                       <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8C767E]">
-                        {flags.isVirtualNovios ? 'Mis Eventos' : 'Mi Evento'}
+                        {assignedWeddings.length > 1 ? 'Mis Eventos' : 'Mi Evento'}
                       </span>
-                      {flags.isVirtualNovios && (
-                        <span className="text-[10px] font-medium text-[#C48B81]">
-                          {assignedWeddings.length} de {MAX_NOVIOS_EVENTS}
-                        </span>
-                      )}
                     </div>
                     <div className="py-1 max-h-64 overflow-y-auto">
                       {assignedWeddings.map(ev => {
@@ -242,32 +237,6 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
                         );
                       })}
                     </div>
-
-                    {flags.isVirtualNovios && (
-                      <div className="pt-1.5 px-2.5 border-t border-[#F5EFEB]">
-                        {remainingEvents > 0 ? (
-                          <button
-                            type="button"
-                            onClick={openCreateEventModal}
-                            className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] hover:bg-[#F3ECE6] text-left flex items-center gap-2 transition cursor-pointer"
-                          >
-                            <span className="w-6 h-6 rounded-full bg-[#C48B81]/15 text-[#C48B81] flex items-center justify-center shrink-0">
-                              <Plus className="w-3.5 h-3.5" />
-                            </span>
-                            <div className="min-w-0">
-                              <div className="text-xs font-semibold text-[#4E3841]">Crear otro evento</div>
-                              <div className="text-[10px] text-[#8C767E]">
-                                Te {remainingEvents === 1 ? 'queda 1 evento incluido' : `quedan ${remainingEvents} eventos incluidos`}
-                              </div>
-                            </div>
-                          </button>
-                        ) : (
-                          <div className="px-2 py-1.5 text-[11px] text-[#8C767E] text-center">
-                            Has utilizado tus {MAX_NOVIOS_EVENTS} eventos incluidos.
-                          </div>
-                        )}
-                      </div>
-                    )}
 
                     <div className="pt-1.5 mt-1.5 px-2.5 border-t border-[#F5EFEB] space-y-1">
                       <button

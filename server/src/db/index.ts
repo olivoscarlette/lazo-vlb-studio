@@ -78,6 +78,15 @@ export const defaultMeetingPackages = [
   }
 ];
 
+export function generatePartnerInviteCode(): string {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let suffix = '';
+  for (let i = 0; i < 4; i++) {
+    suffix += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return `LAZO-${suffix}`;
+}
+
 export function initDatabase() {
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
@@ -596,6 +605,18 @@ export function initDatabase() {
   } catch {}
   try {
     db.exec("ALTER TABLE weddings ADD COLUMN whatsapp_group_url TEXT;");
+  } catch {}
+  try {
+    db.exec("ALTER TABLE weddings ADD COLUMN partner_invite_code TEXT;");
+  } catch {}
+  try {
+    const missingCodeWeddings = db
+      .prepare("SELECT id FROM weddings WHERE partner_invite_code IS NULL OR TRIM(partner_invite_code) = ''")
+      .all() as any[];
+    const setCodeStmt = db.prepare('UPDATE weddings SET partner_invite_code = ? WHERE id = ?');
+    for (const w of missingCodeWeddings) {
+      setCodeStmt.run(generatePartnerInviteCode(), w.id);
+    }
   } catch {}
   try {
     db.exec("ALTER TABLE guests ADD COLUMN pass_token TEXT;");

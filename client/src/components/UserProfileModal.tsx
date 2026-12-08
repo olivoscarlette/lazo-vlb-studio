@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   X, Camera, Lock, User as UserIcon, Phone, Mail,
-  Check, AlertCircle, Eye, EyeOff, ShieldCheck, Trash2
+  Check, AlertCircle, Eye, EyeOff, ShieldCheck, Trash2, Copy, RefreshCw, MessageSquare, Heart
 } from 'lucide-react';
 import { convertHeicToJpeg } from '../utils/heicConverter';
 
@@ -13,7 +13,10 @@ interface UserProfileModalProps {
 }
 
 export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onClose }) => {
-  const { user, token, refreshUserData } = useAuth();
+  const { user, token, currentWedding, refreshUserData } = useAuth();
+  const [partnerCode, setPartnerCode] = useState(currentWedding?.partner_invite_code || '');
+  const [copiedCode, setCopiedCode] = useState(false);
+  const [regeneratingCode, setRegeneratingCode] = useState(false);
 
   const [name, setName] = useState(user?.name || '');
   const [phone, setPhone] = useState(user?.phone || '');
@@ -38,6 +41,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
       setName(user.name || '');
       setPhone(user.phone || '');
       setAvatarUrl(user.avatar_url || null);
+      setPartnerCode(currentWedding?.partner_invite_code || '');
+      setCopiedCode(false);
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
@@ -329,6 +334,81 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
                 <ShieldCheck className="w-4 h-4 text-[#C48B81] shrink-0" />
                 <span>Rol en la plataforma: <strong className="text-[#4E3841] uppercase">{user.role}</strong></span>
               </div>
+
+              {/* CÓDIGO DE PAREJA */}
+              {currentWedding && (
+                <div className="rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] p-3.5 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <Heart className="w-3.5 h-3.5 text-[#C48B81]" />
+                      <span className="text-xs font-semibold text-[#4E3841]">Código de Pareja</span>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={regeneratingCode}
+                      onClick={async () => {
+                        if (!token || !currentWedding?.id) return;
+                        setRegeneratingCode(true);
+                        try {
+                          const res = await fetch(`/api/weddings/${currentWedding.id}/partner-code/regenerate`, {
+                            method: 'POST',
+                            headers: { Authorization: `Bearer ${token}` }
+                          });
+                          const data = await res.json().catch(() => ({}));
+                          if (res.ok && data.partner_invite_code) {
+                            setPartnerCode(data.partner_invite_code);
+                            await refreshUserData();
+                          }
+                        } finally {
+                          setRegeneratingCode(false);
+                        }
+                      }}
+                      className="inline-flex items-center gap-1 text-[10px] text-[#8C767E] hover:text-[#8F606A] font-medium cursor-pointer disabled:opacity-50"
+                      title="Revocar código anterior y generar uno nuevo"
+                    >
+                      <RefreshCw className={`w-3 h-3 ${regeneratingCode ? 'animate-spin' : ''}`} />
+                      <span>Nuevo código</span>
+                    </button>
+                  </div>
+                  <p className="text-[11px] text-[#8C767E] leading-relaxed">
+                    Compártelo con tu pareja para que entre directo a planear juntos desde <strong>“Entrar con código de pareja”</strong> en el login, sin crear otra cuenta.
+                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                    <span className="font-mono text-sm font-bold tracking-[0.14em] text-[#8F606A] bg-white px-3 py-1.5 rounded-xl border border-[#E3D1D5]">
+                      {partnerCode || 'Sin código'}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={!partnerCode}
+                        onClick={() => {
+                          if (!partnerCode) return;
+                          navigator.clipboard?.writeText(partnerCode);
+                          setCopiedCode(true);
+                          setTimeout(() => setCopiedCode(false), 2000);
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#F2E8EA] text-[#4E3841] border border-[#ECE2E4] text-[11px] font-medium cursor-pointer transition"
+                      >
+                        {copiedCode ? <Check className="w-3 h-3 text-[#577355]" /> : <Copy className="w-3 h-3 text-[#C48B81]" />}
+                        <span>{copiedCode ? 'Copiado' : 'Copiar'}</span>
+                      </button>
+                      {partnerCode && (
+                        <a
+                          href={`https://wa.me/?text=${encodeURIComponent(
+                            `✨ ¡Hola! Aquí tienes nuestro código de pareja para entrar juntos a LAZO (${window.location.origin}):\n\n🔑 *${partnerCode}*\n\nSolo entra y dale en "Entrar con código de pareja".`
+                          )}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#E8F1E9] hover:bg-[#D8E7DA] text-[#354B38] border border-[#D3E3D5] text-[11px] font-medium transition"
+                        >
+                          <MessageSquare className="w-3 h-3" />
+                          <span>WhatsApp</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* PASSWORD CHANGE */}

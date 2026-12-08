@@ -2,7 +2,7 @@ import { Router } from 'express';
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
-import { db } from '../db/index.js';
+import { db, generatePartnerInviteCode } from '../db/index.js';
 import { authenticateToken, requireRole, requireWeddingAccess, logAudit } from '../middleware/auth.js';
 
 const router = Router();
@@ -159,8 +159,32 @@ router.get('/', authenticateToken, (req, res) => {
   return res.json({ weddings });
 });
 
-// POST /api/weddings/novios-create - Novios pueden crear hasta 3 eventos en su cuenta (no eliminables)
-router.post('/novios-create', authenticateToken, requireRole(['NOVIOS']), (req, res) => {
+// POST /api/weddings/novios-create - Disabled: 1 event per Novios account (extra events activated by Admin)
+router.post('/novios-create', authenticateToken, requireRole(['NOVIOS']), (_req, res) => {
+  return res.status(403).json({
+    error: 'Tu cuenta incluye tu evento principal. Si deseas activar un evento adicional (como Despedida de Soltera), escríbenos y lo activamos por ti.'
+  });
+});
+
+// POST /api/weddings/:weddingId/partner-code/regenerate - Generate a new unique couple invite code
+router.post('/:weddingId/partner-code/regenerate', authenticateToken, requireWeddingAccess, (req, res) => {
+  const { weddingId } = req.params;
+  let newCode = generatePartnerInviteCode();
+  for (let i = 0; i < 6; i++) {
+    const clash = db.prepare('SELECT id FROM weddings WHERE UPPER(partner_invite_code) = ?').get(newCode);
+    if (!clash) break;
+    newCode = generatePartnerInviteCode();
+  }
+  db.prepare('UPDATE weddings SET partner_invite_code = ?, updated_at = ? WHERE id = ?').run(
+    newCode,
+    new Date().toISOString(),
+    weddingId
+  );
+  return res.json({ partner_invite_code: newCode });
+});
+
+// Legacy handler reference removed below
+router.post('/novios-create-legacy-disabled', authenticateToken, requireRole(['ADMINISTRADOR']), (req, res) => {
   const userId = req.user!.id;
   const {
     event_type = 'Boda Completa',

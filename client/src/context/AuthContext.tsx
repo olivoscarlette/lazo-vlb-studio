@@ -73,6 +73,7 @@ interface AuthContextType {
   setGeneralDashboardTab: (tab: string) => void;
   navigateToNotification: (notif: NotificationItem) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
+  loginWithPartnerCode: (code: string) => Promise<void>;
   logout: () => Promise<void>;
   switchUserDemo: (role: UserRole) => Promise<void>;
   notifications: NotificationItem[];
@@ -385,6 +386,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await fetchNotifications();
   };
 
+  const loginWithPartnerCode = async (code: string) => {
+    const res = await fetch('/api/auth/partner-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: code.trim().toUpperCase() })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || 'Código de pareja no válido.');
+    }
+    localStorage.setItem('lazo_token', data.token);
+    setToken(data.token);
+    setUser(data.user);
+    await fetchProfile(data.token);
+    await fetchNotifications();
+  };
+
   const logout = async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
@@ -501,6 +519,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setGeneralDashboardTab,
         navigateToNotification,
         login,
+        loginWithPartnerCode,
         logout,
         switchUserDemo,
         notifications,
