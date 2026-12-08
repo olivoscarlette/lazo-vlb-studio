@@ -658,6 +658,21 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
     }
   };
 
+  // Formateador de moneda MXN (declarado antes de los useMemo que lo usan)
+  const fmt = (num: number) => {
+    return `$${Number(num || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  };
+
+  const formatMonthName = (yearMonth: string) => {
+    try {
+      const [y, m] = yearMonth.split('-');
+      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+      return `${months[parseInt(m, 10) - 1]} ${y}`;
+    } catch {
+      return yearMonth;
+    }
+  };
+
   // Lista unificada para la vista de Control de Nómina
   const payrollDisbursements = useMemo(() => {
     const list: Array<{
@@ -782,9 +797,9 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         return (
-          d.eventName.toLowerCase().includes(q) ||
-          d.beneficiaryName.toLowerCase().includes(q) ||
-          d.venue.toLowerCase().includes(q) ||
+          (d.eventName || '').toLowerCase().includes(q) ||
+          (d.beneficiaryName || '').toLowerCase().includes(q) ||
+          (d.venue || '').toLowerCase().includes(q) ||
           (d.settlementItem.notes && d.settlementItem.notes.toLowerCase().includes(q)) ||
           (d.settlementItem.external_staff_names && d.settlementItem.external_staff_names.toLowerCase().includes(q))
         );
@@ -792,21 +807,6 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
       return true;
     });
   }, [payrollDisbursements, payrollRecipientFilter, payrollStatusFilter, searchQuery]);
-
-  // Formateador de moneda MXN
-  const fmt = (num: number) => {
-    return `$${Number(num || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  };
-
-  const formatMonthName = (yearMonth: string) => {
-    try {
-      const [y, m] = yearMonth.split('-');
-      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-      return `${months[parseInt(m, 10) - 1]} ${y}`;
-    } catch {
-      return yearMonth;
-    }
-  };
 
   const copyWhatsAppSummary = (item: VlbEventSettlement, calc: ReturnType<typeof calculateEventSettlement>) => {
     let breakdownText = '';
