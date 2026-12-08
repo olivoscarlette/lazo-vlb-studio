@@ -390,8 +390,12 @@ router.get('/me', authenticateToken, (req, res) => {
   }
 
   const dbUser = db.prepare('SELECT id, name, email, role, phone, wedding_id, avatar_url, salutation, vlb_access FROM users WHERE id = ?').get(req.user.id) as any;
+  const isPartnerCode = Boolean((req.user as any).is_partner_code_login);
   const userData = dbUser ? {
     ...dbUser,
+    name: isPartnerCode ? req.user.name : dbUser.name,
+    wedding_id: isPartnerCode ? (req.user.wedding_id || dbUser.wedding_id) : dbUser.wedding_id,
+    is_partner_code_login: isPartnerCode || undefined,
     vlb_access: dbUser.role === 'ADMINISTRADOR' ? 1 : (dbUser.vlb_access ? 1 : 0)
   } : req.user;
 

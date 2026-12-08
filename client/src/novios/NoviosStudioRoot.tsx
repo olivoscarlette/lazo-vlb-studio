@@ -35,7 +35,7 @@ const NoviosStudioInner: React.FC<NoviosStudioRootProps> = ({
   onTabChange
 }) => {
   const { wedding, flags, loading, saving, updateWedding } = useWedding();
-  const { user, currentWedding } = useAuth();
+  const { user, currentWedding, logout } = useAuth();
   const [activeTab, setActiveTab] = useState<LazoTab>(forcedTab || 'inicio');
   const [dismissedWelcomeIds, setDismissedWelcomeIds] = useState<Record<string, boolean>>({});
 
@@ -50,7 +50,7 @@ const NoviosStudioInner: React.FC<NoviosStudioRootProps> = ({
     onTabChange?.(tab);
   };
 
-  if (loading || !wedding) {
+  if (loading) {
     return (
       <div className="min-h-[60vh] bg-[#FAF7F6] flex flex-col items-center justify-center text-[#4E3841]">
         <div className="w-10 h-10 rounded-full border-2 border-[#ECE2E4] border-t-[#C48B81] animate-spin mb-4" />
@@ -62,6 +62,33 @@ const NoviosStudioInner: React.FC<NoviosStudioRootProps> = ({
         <span className="text-[11px] text-[#8C767E] uppercase tracking-[0.22em] mt-1">
           Cargando información de la boda...
         </span>
+      </div>
+    );
+  }
+
+  if (!wedding) {
+    return (
+      <div className="min-h-[60vh] bg-[#FAF7F6] flex flex-col items-center justify-center text-center px-6 text-[#4E3841] space-y-4">
+        <img src="/lazo-logo.png" alt="Lazo" className="h-10 w-auto object-contain" />
+        <p className="text-sm text-[#6E605C] max-w-sm">
+          No encontramos un evento activo asignado a esta sesión. Intenta recargar o volver a iniciar sesión.
+        </p>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="px-4 py-2 rounded-full bg-white border border-[#ECE2E4] text-xs font-medium text-[#4E3841] hover:bg-[#FAF7F6] cursor-pointer"
+          >
+            Recargar
+          </button>
+          <button
+            type="button"
+            onClick={() => logout()}
+            className="px-4 py-2 rounded-full bg-[#8F606A] text-white text-xs font-medium hover:bg-[#7B505A] cursor-pointer"
+          >
+            Volver al login
+          </button>
+        </div>
       </div>
     );
   }

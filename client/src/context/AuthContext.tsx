@@ -241,7 +241,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           }
         }
 
-        if (initialRoute.type === 'dashboard' && initialRoute.tab !== 'weddings') {
+        if (data.user.role !== 'NOVIOS' && initialRoute.type === 'dashboard' && initialRoute.tab !== 'weddings') {
           setCurrentWeddingState(null);
           setGeneralDashboardTabState(initialRoute.tab);
           return;
@@ -249,11 +249,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
         // Auto select current wedding ONLY for Novios; Admin, Coordinador & Staff land on GeneralDashboard
         if (data.user.role === 'NOVIOS' && weddings.length > 0) {
-          setCurrentWeddingState(weddings[0]);
+          const preferred =
+            (data.user.wedding_id && weddings.find(w => w.id === data.user.wedding_id)) ||
+            weddings[0];
+          setCurrentWeddingState(preferred);
           setActiveTabState('resumen');
-          const targetUrl = `/boda/${weddings[0].id}/resumen`;
+          const targetUrl = `/boda/${preferred.id}/resumen`;
           if (window.location.pathname !== targetUrl) {
-            window.history.replaceState({ type: 'wedding', weddingId: weddings[0].id, tab: 'resumen' }, '', targetUrl);
+            window.history.replaceState({ type: 'wedding', weddingId: preferred.id, tab: 'resumen' }, '', targetUrl);
           }
         } else {
           // Admin, Coordinador & Staff at root / -> GeneralDashboard ("Hola, Nombre")
