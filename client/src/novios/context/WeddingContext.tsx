@@ -423,7 +423,7 @@ export const WeddingProvider: React.FC<{ children: React.ReactNode; weddingDayMo
       isVirtualNovios,
       hasWhatsappRsvp: Boolean((currentWedding as any)?.has_whatsapp_rsvp),
       hasLayout2d: Boolean((currentWedding as any)?.has_layout_2d),
-      isLockedForNovios: Boolean((currentWedding as any)?.is_locked_for_novios),
+      isLockedForNovios: !isVirtualNovios && Boolean((currentWedding as any)?.is_locked_for_novios),
       finalSnapshotAt: (currentWedding as any)?.final_snapshot_at || null,
       whatsappGroupUrl: (currentWedding as any)?.whatsapp_group_url || null,
       packageType: pkg
@@ -463,7 +463,7 @@ export const WeddingProvider: React.FC<{ children: React.ReactNode; weddingDayMo
           isVirtualNovios,
           hasWhatsappRsvp: Boolean(data.wedding?.has_whatsapp_rsvp),
           hasLayout2d: Boolean(data.wedding?.has_layout_2d),
-          isLockedForNovios: Boolean(data.wedding?.is_locked_for_novios),
+          isLockedForNovios: !isVirtualNovios && Boolean(data.wedding?.is_locked_for_novios),
           finalSnapshotAt: data.wedding?.final_snapshot_at || null,
           whatsappGroupUrl: data.wedding?.whatsapp_group_url || null,
           packageType: pkg

@@ -133,8 +133,10 @@ export function requireWeddingAccess(req: Request, res: Response, next: NextFunc
 
     // Hard server-side lock: if Admin/Coordinator froze the wedding for event day, block all mutations from NOVIOS
     if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'OPTIONS') {
-      const lockRow = db.prepare('SELECT is_locked_for_novios FROM weddings WHERE id = ?').get(weddingId) as any;
-      if (lockRow && Boolean(lockRow.is_locked_for_novios)) {
+      const lockRow = db.prepare('SELECT is_locked_for_novios, package_type FROM weddings WHERE id = ?').get(weddingId) as any;
+      const pkgLower = String(lockRow?.package_type || '').toLowerCase();
+      const isVirtualPkg = !pkgLower || pkgLower.includes('virtual') || pkgLower.includes('autónomo');
+      if (lockRow && !isVirtualPkg && Boolean(lockRow.is_locked_for_novios)) {
         return res.status(403).json({
           error: 'Tu boda está en modo producción final. Para cambios de último minuto contacta a tu coordinadora.',
           locked: true
