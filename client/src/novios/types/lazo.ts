@@ -38,6 +38,10 @@ export interface QuoteOption {
   cons: string;
   phone: string;
   selected?: boolean;
+  votes?: {
+    partner1?: boolean;
+    partner2?: boolean;
+  };
 }
 
 export interface PaymentRecord {

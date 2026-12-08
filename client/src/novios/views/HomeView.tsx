@@ -681,17 +681,11 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                     </span>
                   </div>
 
-                  <div className="h-1.5 w-full bg-[#FAF7F6] rounded-full overflow-hidden flex">
+                  <div className="h-1.5 w-full bg-[#F2E8EA] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#577355] transition-all"
+                      className="h-full bg-[#577355] rounded-full transition-all"
                       style={{
                         width: `${totalPasses > 0 ? Math.round((confirmedPasses / totalPasses) * 100) : 0}%`
-                      }}
-                    />
-                    <div
-                      className="h-full bg-[#E5B7AE] transition-all"
-                      style={{
-                        width: `${totalPasses > 0 ? Math.round((pendingPasses / totalPasses) * 100) : 0}%`
                       }}
                     />
                   </div>

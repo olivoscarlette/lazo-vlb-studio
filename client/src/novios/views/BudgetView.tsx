@@ -1117,16 +1117,39 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {quotes.map(q => (
-                <div key={q.id} className="bg-white rounded-2xl p-5 border border-[#ECE2E4] shadow-2xs flex flex-col justify-between space-y-4">
+              {quotes.map(q => {
+                const p1Name = (profile.partner1 || 'Novia').trim().split(' ')[0];
+                const p2Name = (profile.partner2 || '').trim().split(' ')[0];
+                const v1 = Boolean(q.votes?.partner1);
+                const v2 = Boolean(q.votes?.partner2);
+                const bothMatch = Boolean(p2Name && v1 && v2);
+                const toggleVote = (who: 'partner1' | 'partner2') => {
+                  updateWedding(prev => ({
+                    ...prev,
+                    quotes: prev.quotes.map(item =>
+                      item.id === q.id
+                        ? { ...item, votes: { ...(item.votes || {}), [who]: !item.votes?.[who] } }
+                        : item
+                    )
+                  }));
+                };
+                return (
+                <div key={q.id} className={`bg-white rounded-2xl p-5 border shadow-2xs flex flex-col justify-between space-y-4 transition ${bothMatch ? 'border-[#BFD4C1] ring-1 ring-[#D4E2D5]' : 'border-[#ECE2E4]'}`}>
                   <div className="space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF7F6] text-[#8C767E] border border-[#ECE2E4]">
-                        {q.category}
-                      </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF7F6] text-[#8C767E] border border-[#ECE2E4]">
+                          {q.category}
+                        </span>
+                        {bothMatch && (
+                          <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#EEF3EE] text-[#455C44] border border-[#D4E2D5]">
+                            ¡Coinciden!
+                          </span>
+                        )}
+                      </div>
                       <button
                         onClick={() => updateWedding(prev => ({ ...prev, quotes: prev.quotes.filter(x => x.id !== q.id) }))}
-                        className="text-[#8C767E]/50 hover:text-rose-600 p-1 cursor-pointer"
+                        className="text-[#8C767E]/50 hover:text-rose-600 p-1 cursor-pointer shrink-0"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -1150,15 +1173,49 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                     )}
                   </div>
 
-                  <button
-                    onClick={() => handleHireQuote(q)}
-                    className="w-full py-2.5 rounded-full bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
-                  >
-                    <Check className="w-3.5 h-3.5 text-[#C48B81]" />
-                    <span>Elegir y pasar a Contratados</span>
-                  </button>
+                  <div className="space-y-2.5 pt-2 border-t border-[#FAF7F6]">
+                    {/* Voto rápido en pareja */}
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span className="text-[10px] uppercase tracking-wider text-[#8C767E] font-medium">Favorita de:</span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => toggleVote('partner1')}
+                          className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition cursor-pointer ${
+                            v1
+                              ? 'bg-[#F2E8EA] text-[#8F606A] border-[#D9C0C6]'
+                              : 'bg-[#FAF7F6] text-[#8C767E] border-[#ECE2E4] hover:border-[#C48B81]'
+                          }`}
+                        >
+                          {v1 ? '♥' : '♡'} {p1Name}
+                        </button>
+                        {p2Name && (
+                          <button
+                            type="button"
+                            onClick={() => toggleVote('partner2')}
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition cursor-pointer ${
+                              v2
+                                ? 'bg-[#F2E8EA] text-[#8F606A] border-[#D9C0C6]'
+                                : 'bg-[#FAF7F6] text-[#8C767E] border-[#ECE2E4] hover:border-[#C48B81]'
+                            }`}
+                          >
+                            {v2 ? '♥' : '♡'} {p2Name}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={() => handleHireQuote(q)}
+                      className="w-full py-2.5 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
+                    >
+                      <Check className="w-3.5 h-3.5 text-[#C48B81]" />
+                      <span>Elegir y pasar a Contratados</span>
+                    </button>
+                  </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

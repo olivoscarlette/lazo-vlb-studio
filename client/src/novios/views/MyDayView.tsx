@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Trash2, Clock, MapPin, Pencil, Download, Sparkles, CheckCircle2, Circle } from 'lucide-react';
+import { Plus, Trash2, Clock, MapPin, Pencil, Download, Sparkles, CheckCircle2, Circle, FileText, MessageSquare, Printer } from 'lucide-react';
 import { useWedding } from '../context/WeddingContext';
 import { useAuth } from '../../context/AuthContext';
 import { CeremoniesSection } from '../components/CeremoniesSection';
@@ -8,6 +8,7 @@ import { Modal } from '../components/Modal';
 import { VlbCoordinationModal } from '../components/VlbCoordinationModal';
 import { TimelineItem } from '../types/lazo';
 import { exportTimelinePdf, sortTimelineItems } from '../utils/pdfExport';
+import { formatShortDate } from '../data/seedWedding';
 
 export const MyDayView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMode = false }) => {
   const { wedding, flags, updateWedding } = useWedding();
@@ -17,6 +18,10 @@ export const MyDayView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMo
   const [showVlbModal, setShowVlbModal] = useState(false);
   const [allowEditInDayMode, setAllowEditInDayMode] = useState(false);
   const [completedMoments, setCompletedMoments] = useState<Record<string, boolean>>({});
+  const [showCallSheetModal, setShowCallSheetModal] = useState(false);
+  const [callSheetVendorId, setCallSheetVendorId] = useState<string>('');
+  const [callSheetSetupInfo, setCallSheetSetupInfo] = useState('');
+  const [callSheetCoordContact, setCallSheetCoordContact] = useState('Coordinación Lazo · 81 2866 3440');
 
   const liveStorageKey = `lazo_tl_done_${currentWedding?.id || 'default'}_${timelineEvent}`;
 
@@ -183,6 +188,21 @@ export const MyDayView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMo
               <Download className="w-3.5 h-3.5 text-[#C48B81]" />
               <span>{isCivilTimeline ? 'PDF Civil' : 'PDF'}</span>
             </button>
+            {(wedding.vendors || []).length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  const firstId = wedding.vendors[0]?.id || '';
+                  setCallSheetVendorId(prev => (wedding.vendors.some(v => v.id === prev) ? prev : firstId));
+                  setShowCallSheetModal(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium shadow-2xs transition cursor-pointer"
+                title="Generar Hoja de Llamado personalizada por proveedor (sin precios)"
+              >
+                <FileText className="w-3.5 h-3.5 text-[#C48B81]" />
+                <span>Hoja de Llamado</span>
+              </button>
+            )}
             {weddingDayMode ? (
               <button
                 type="button"
@@ -634,6 +654,153 @@ export const MyDayView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMo
             </div>
           </div>
         </form>
+      </Modal>
+
+      {/* Modal: Hoja de Llamado por Proveedor (1 clic, cero precios) */}
+      <Modal
+        isOpen={showCallSheetModal}
+        onClose={() => setShowCallSheetModal(false)}
+        title="Hoja de Llamado por Proveedor"
+        subtitle="Resumen limpio para el gran día · sin montos ni otros proveedores"
+        maxWidthClass="max-w-lg"
+      >
+        {(() => {
+          const allVendors = wedding.vendors || [];
+          const selectedVendor = allVendors.find(v => v.id === callSheetVendorId) || allVendors[0];
+          const sortedMoments = sortTimelineItems(isCivilTimeline ? civilTimeline : timeline);
+          const coupleTitle = profile.partner2?.trim()
+            ? `${profile.partner1} & ${profile.partner2}`
+            : profile.partner1;
+          const dateLabel = formatShortDate(isCivilTimeline && ceremonies.civilDate ? ceremonies.civilDate : profile.weddingDate);
+          const venueLabel = (isCivilTimeline ? ceremonies.civilVenue : profile.city) || 'Por confirmar';
+
+          const normalizeWa = (raw?: string) => {
+            const digits = (raw || '').replace(/\D/g, '');
+            if (!digits) return '';
+            if (digits.length === 10) return '52' + digits;
+            if (digits.length === 13 && digits.startsWith('521')) return '52' + digits.slice(3);
+            return digits;
+          };
+
+          const buildWhatsappText = () => {
+            if (!selectedVendor) return '';
+            const locs = (selectedVendor.locations && selectedVendor.locations.length > 0 ? selectedVendor.locations : ['RECEPCIÓN']).join(', ');
+            const lines = [
+              `✨ *HOJA DE LLAMADO — ${coupleTitle.toUpperCase()}*`,
+              `📅 Fecha: ${dateLabel}`,
+              `📍 Sede: ${venueLabel}`,
+              ``,
+              `👤 *Proveedor:* ${selectedVendor.name} (${selectedVendor.category})`,
+              selectedVendor.contactName ? `🤝 Contacto: ${selectedVendor.contactName}` : '',
+              `📌 Participa en: ${locs}`,
+              callSheetSetupInfo.trim() ? `⏰ *Montaje / Acceso:* ${callSheetSetupInfo.trim()}` : '',
+              callSheetCoordContact.trim() ? `📞 *Coordinación en sitio:* ${callSheetCoordContact.trim()}` : '',
+              selectedVendor.notes?.trim() ? `📝 *Notas de servicio:* ${selectedVendor.notes.trim()}` : '',
+              ``,
+              `🕒 *MINUTO A MINUTO CLAVE:*`,
+              ...sortedMoments.map(m => `• ${m.time || '--:--'} — ${m.title}${m.location ? ` (${m.location})` : ''}`)
+            ].filter(Boolean);
+            return lines.join('\n');
+          };
+
+          const handlePrintCallSheet = () => {
+            if (!selectedVendor) return;
+            const locs = (selectedVendor.locations && selectedVendor.locations.length > 0 ? selectedVendor.locations : ['RECEPCIÓN']).join(' · ');
+            const win = window.open('', '_blank', 'width=820,height=900');
+            if (!win) return;
+            const rowsHtml = sortedMoments
+              .map(
+                m =>
+                  `<tr><td style="padding:8px 10px;border-bottom:1px solid #ECE2E4;font-weight:600;color:#8F606A;width:82px;white-space:nowrap;">${m.time || '--:--'}</td><td style="padding:8px 10px;border-bottom:1px solid #ECE2E4;color:#4E3841;"><strong>${m.title}</strong>${m.location ? `<div style="font-size:11px;color:#8C767E;margin-top:2px;">${m.location}</div>` : ''}</td></tr>`
+              )
+              .join('');
+            win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/><title>Hoja de Llamado — ${selectedVendor.name}</title><style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#4E3841;background:#fff;margin:0;padding:36px;}h1{font-family:Georgia,serif;font-weight:400;margin:4px 0 0;font-size:28px;}table{width:100%;border-collapse:collapse;margin-top:12px;}.meta{background:#FAF7F6;border:1px solid #ECE2E4;border-radius:14px;padding:16px;margin:18px 0;font-size:13px;line-height:1.6;}@media print{body{padding:18px;}}</style></head><body><div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#C48B81;font-weight:600;">Hoja de Llamado · Proveedor</div><h1>${coupleTitle}</h1><div style="font-size:13px;color:#8C767E;margin-top:4px;">${dateLabel} · ${venueLabel}</div><div class="meta"><div><strong>Proveedor:</strong> ${selectedVendor.name} (${selectedVendor.category})</div>${selectedVendor.contactName ? `<div><strong>Contacto:</strong> ${selectedVendor.contactName}</div>` : ''}<div><strong>Participa en:</strong> ${locs}</div>${callSheetSetupInfo.trim() ? `<div><strong>Montaje y acceso:</strong> ${callSheetSetupInfo.trim()}</div>` : ''}${callSheetCoordContact.trim() ? `<div><strong>Coordinación en sitio:</strong> ${callSheetCoordContact.trim()}</div>` : ''}${selectedVendor.notes?.trim() ? `<div style="margin-top:6px;"><strong>Notas:</strong> ${selectedVendor.notes.trim()}</div>` : ''}</div><div style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#C48B81;font-weight:600;margin-top:22px;">Minuto a Minuto</div><table>${rowsHtml || '<tr><td style="padding:10px;color:#8C767E;">Sin momentos registrados aún.</td></tr>'}</table></body></html>`);
+            win.document.close();
+            win.focus();
+            setTimeout(() => win.print(), 250);
+          };
+
+          const waPhone = normalizeWa(selectedVendor?.phone);
+
+          return (
+            <div className="space-y-4">
+              <div>
+                <label className="text-[11px] text-[#8C767E] block mb-1">Seleccionar proveedor</label>
+                <select
+                  value={selectedVendor?.id || ''}
+                  onChange={e => setCallSheetVendorId(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs font-medium text-[#4E3841]"
+                >
+                  {allVendors.map(v => (
+                    <option key={v.id} value={v.id}>
+                      {v.name} — {v.category}{v.contactName ? ` (${v.contactName})` : ''}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="text-[11px] text-[#8C767E] block mb-1">Montaje y acceso (opcional)</label>
+                  <input
+                    type="text"
+                    placeholder="Ej. Montaje 14:00 · Puerta proveedores"
+                    value={callSheetSetupInfo}
+                    onChange={e => setCallSheetSetupInfo(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="text-[11px] text-[#8C767E] block mb-1">Coordinación en sitio</label>
+                  <input
+                    type="text"
+                    value={callSheetCoordContact}
+                    onChange={e => setCallSheetCoordContact(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs"
+                  />
+                </div>
+              </div>
+
+              {selectedVendor && (
+                <div className="rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] p-4 space-y-2 text-xs text-[#4E3841]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-editorial text-base">{selectedVendor.name}</span>
+                    <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white border border-[#ECE2E4] text-[#8C767E]">
+                      {selectedVendor.category}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[#8C767E]">
+                    Incluye fecha ({dateLabel}), sede ({venueLabel}), {sortedMoments.length} momentos del minuto a minuto{selectedVendor.notes ? ' y sus notas de servicio' : ''} — <strong>sin precios ni otros proveedores</strong>.
+                  </p>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={handlePrintCallSheet}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#ECE2E4] text-xs font-medium cursor-pointer transition"
+                >
+                  <Printer className="w-3.5 h-3.5 text-[#C48B81]" />
+                  <span>Imprimir / PDF</span>
+                </button>
+                <a
+                  href={
+                    waPhone
+                      ? `https://wa.me/${waPhone}?text=${encodeURIComponent(buildWhatsappText())}`
+                      : `https://wa.me/?text=${encodeURIComponent(buildWhatsappText())}`
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium cursor-pointer transition"
+                >
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  <span>Enviar por WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          );
+        })()}
       </Modal>
 
       <VlbCoordinationModal
