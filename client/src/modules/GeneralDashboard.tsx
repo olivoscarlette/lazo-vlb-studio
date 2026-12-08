@@ -2194,7 +2194,7 @@ export const GeneralDashboard: React.FC = () => {
                         No hay eventos de Coordinación Viva la Bride con los filtros actuales.
                       </div>
                     ) : (
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5 xl:gap-6">
                         {filteredWeddings.filter(w => !isVirtualWedding(w)).map(w => {
                           const totalGuests = w.total_guests || w.estimated_guests || 0;
                           const confirmedGuests = w.confirmed_guests || w.total_confirmed_seats || 0;
@@ -2225,7 +2225,7 @@ export const GeneralDashboard: React.FC = () => {
                                 {/* Header: Square 1:1 Editorial Photo/Monogram + Couple Name + Actions */}
                                 <div className="flex items-start justify-between gap-3 mb-4">
                                   <div className="flex items-center gap-4 min-w-0 flex-1">
-                                    <div className="w-24 h-24 rounded-2xl bg-[#F5ECEE] border border-[#ECE2E4] overflow-hidden shrink-0 flex items-center justify-center shadow-2xs">
+                                    <div className="w-16 h-16 sm:w-20 sm:h-20 xl:w-24 xl:h-24 rounded-2xl bg-[#F5ECEE] border border-[#ECE2E4] overflow-hidden shrink-0 flex items-center justify-center shadow-2xs">
                                       {w.cover_photo_url ? (
                                         <img
                                           src={w.cover_photo_url}
@@ -2334,7 +2334,7 @@ export const GeneralDashboard: React.FC = () => {
                         No hay eventos de Planner Virtual con los filtros actuales.
                       </div>
                     ) : (
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5 xl:gap-6">
                         {filteredWeddings.filter(w => isVirtualWedding(w)).map(w => {
                           const totalGuests = w.total_guests || w.estimated_guests || 0;
                           const confirmedGuests = w.confirmed_guests || w.total_confirmed_seats || 0;
@@ -2366,7 +2366,7 @@ export const GeneralDashboard: React.FC = () => {
                                 {/* Header: Square 1:1 Editorial Photo/Monogram + Couple Name + Actions */}
                                 <div className="flex items-start justify-between gap-3 mb-4">
                                   <div className="flex items-center gap-4 min-w-0 flex-1">
-                                    <div className="w-24 h-24 rounded-2xl bg-[#F5ECEE] border border-[#ECE2E4] overflow-hidden shrink-0 flex items-center justify-center shadow-2xs">
+                                    <div className="w-16 h-16 sm:w-20 sm:h-20 xl:w-24 xl:h-24 rounded-2xl bg-[#F5ECEE] border border-[#ECE2E4] overflow-hidden shrink-0 flex items-center justify-center shadow-2xs">
                                       {w.cover_photo_url ? (
                                         <img
                                           src={w.cover_photo_url}
@@ -2489,7 +2489,7 @@ export const GeneralDashboard: React.FC = () => {
                         <p className="text-[#8C767E] text-sm">No hay eventos archivados o cancelados que coincidan con la búsqueda.</p>
                       </div>
                     ) : (
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5 xl:gap-6">
                         {filteredWeddings.map(w => {
                           const isCancelled = w.status === 'CANCELLED';
                           const venueName = w.reception_venue || w.ceremony_venue || 'Sede no especificada';
@@ -2564,7 +2564,7 @@ export const GeneralDashboard: React.FC = () => {
                                 )}
                               </div>
 
-                              <div className="flex items-center justify-between pt-3 border-t border-[#F5EFE9]">
+                              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#F5EFE9]">
                                 <button
                                   type="button"
                                   onClick={(e) => handleReactivateWedding(e, w)}
@@ -4047,14 +4047,14 @@ export const GeneralDashboard: React.FC = () => {
       {/* PESTAÑA: AJUSTES Y COPIAS DE SEGURIDAD */}
       {activeTab === 'ajustes' && user?.role === 'ADMINISTRADOR' && (
         <div className="space-y-6">
-          <div className="flex items-center justify-between pb-4 border-b border-[#ECE2E4]">
-            <div className="flex items-center space-x-3.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ECE2E4]">
+            <div className="flex items-center space-x-3.5 min-w-0">
               <div>
                 <h2 className="font-serif text-2xl font-bold text-[#4E3841]">Ajustes y Copias de Seguridad</h2>
                 <p className="text-xs text-[#8C767E] mt-0.5">Respaldo general del sistema, restauración de base de datos y auditoría global.</p>
               </div>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -4152,7 +4152,7 @@ export const GeneralDashboard: React.FC = () => {
       {/* Modal: Crear / Editar Usuario */}
       {showUserModal && (
         <div className="fixed inset-0 bg-stone-900/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200 max-h-[90vh] overflow-y-auto">
             <h3 className="font-serif text-xl font-bold text-stone-900 mb-4">
               {editingUser ? 'Editar Usuario' : 'Crear Nuevo Usuario'}
             </h3>

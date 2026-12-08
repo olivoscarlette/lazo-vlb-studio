@@ -598,7 +598,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
 
             {/* Bottom Shape + Rotation Controls */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-              <div className="inline-flex items-center gap-1 bg-white p-1 rounded-full border border-[#ECE2E4]">
+              <div className="inline-flex flex-wrap items-center gap-1 bg-white p-1 rounded-2xl sm:rounded-full border border-[#ECE2E4]">
                 {(['Redonda', 'Cuadrada', 'Rectangular', 'Imperial'] as TableItem['shape'][]).map(sh => {
                   const active = table.shape === sh;
                   return (

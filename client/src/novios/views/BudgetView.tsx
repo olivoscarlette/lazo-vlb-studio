@@ -704,7 +704,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
         return (
           <div className="space-y-5">
             {/* 3 Executive KPI Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="bg-white rounded-3xl p-5 sm:p-6 border border-[#ECE2E4] shadow-2xs flex flex-col justify-between">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#8C767E]">
@@ -752,7 +752,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                     </button>
                   </form>
                 ) : (
-                  <div className="font-editorial text-3xl text-[#4E3841] mt-1.5">
+                  <div className="font-editorial text-2xl xl:text-3xl text-[#4E3841] mt-1.5 tabular-nums">
                     {formatMXN(profile.budgetGoal)}
                   </div>
                 )}
@@ -760,7 +760,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 <div className="mt-3.5 h-1.5 w-full bg-[#FAF7F6] rounded-full overflow-hidden">
                   <div className="h-full bg-[#C48B81] rounded-full transition-all" style={{ width: `${budgetUsedPct}%` }} />
                 </div>
-                <div className="mt-2 flex items-center justify-between text-[11px] text-[#8C767E] font-light">
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-[#8C767E] font-light">
                   <span>{budgetUsedPct}% contratado</span>
                   <span>
                     {availableBudget >= 0
@@ -774,11 +774,11 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#577355]">
                   Total Liquidado
                 </span>
-                <div className="font-editorial text-3xl text-[#455C44] mt-1.5">{formatMXN(totalPaid)}</div>
+                <div className="font-editorial text-2xl xl:text-3xl text-[#455C44] mt-1.5 tabular-nums">{formatMXN(totalPaid)}</div>
                 <div className="mt-3.5 h-1.5 w-full bg-[#FAF7F6] rounded-full overflow-hidden">
                   <div className="h-full bg-[#577355] rounded-full transition-all" style={{ width: `${paidPct}%` }} />
                 </div>
-                <div className="mt-2 flex items-center justify-between text-[11px] text-[#577355] font-light">
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-[#577355] font-light">
                   <span>{paidPct}% de lo contratado</span>
                   <span>Contratado: {formatMXN(totalContracted)}</span>
                 </div>
@@ -788,8 +788,8 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#855C65]">
                   Saldo Por Liquidar
                 </span>
-                <div className="font-editorial text-3xl text-[#4E3841] mt-1.5">{formatMXN(totalRemaining)}</div>
-                <div className="mt-4 pt-3 border-t border-[#E3D1D5] flex items-center justify-between text-[11px] text-[#7A5866]">
+                <div className="font-editorial text-2xl xl:text-3xl text-[#4E3841] mt-1.5 tabular-nums">{formatMXN(totalRemaining)}</div>
+                <div className="mt-4 pt-3 border-t border-[#E3D1D5] flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-[#7A5866]">
                   <span>
                     {pendingVendors.length} de {vendors.length} proveedores con saldo
                   </span>
@@ -1236,11 +1236,11 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                       className="bg-white rounded-2xl p-5 border border-[#ECE2E4] hover:border-[#C48B81]/70 shadow-2xs space-y-3.5 transition cursor-pointer group"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <div>
+                        <div className="min-w-0 flex-1">
                           <span className="text-[10px] uppercase tracking-wider text-[#8C767E] font-semibold">
                             {v.category}
                           </span>
-                          <h4 className="font-editorial text-xl text-[#4E3841] group-hover:text-[#A86B60] transition-colors">
+                          <h4 className="font-editorial text-xl text-[#4E3841] group-hover:text-[#A86B60] transition-colors break-words">
                             {v.name}
                           </h4>
                           {v.contactName && (
@@ -1268,7 +1268,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                             )}
                           </div>
                         </div>
-                        <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
+                        <div className="flex items-center gap-1 shrink-0" onClick={e => e.stopPropagation()}>
                           {v.phone && (
                             <a
                               href={`https://wa.me/${v.phone.replace(/\D/g, '')}`}
@@ -1828,7 +1828,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
               <>
                 {/* Top Quick Actions */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {selectedVendor.phone && (
                       <a
                         href={`https://wa.me/${selectedVendor.phone.replace(/\D/g, '')}`}

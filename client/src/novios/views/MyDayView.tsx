@@ -247,7 +247,7 @@ export const MyDayView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMo
 
         {/* Dual-day Switcher: Boda Principal vs Boda Civil */}
         {activeSubTab === 'itinerario' && hasCivilTimeline && (
-          <div className="flex items-center p-1 bg-[#FAF7F6] rounded-full border border-[#ECE2E4] shadow-2xs gap-1">
+          <div className="flex flex-wrap sm:flex-nowrap items-center p-1 bg-[#FAF7F6] rounded-2xl sm:rounded-full border border-[#ECE2E4] shadow-2xs gap-1 max-w-full">
             <button
               type="button"
               onClick={() => setTimelineEvent('principal')}

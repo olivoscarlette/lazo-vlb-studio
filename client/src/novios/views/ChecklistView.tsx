@@ -364,9 +364,9 @@ export const ChecklistView: React.FC = () => {
         <aside className="lg:col-span-4 lg:sticky lg:top-24 bg-white rounded-[1.5rem] sm:rounded-[1.75rem] border border-[#ECE2E4] shadow-2xs divide-y divide-[#ECE2E4] overflow-hidden">
           {/* Progress Summary — ultra-clean, zero duplicate counters */}
           <div className="p-4 sm:p-6 space-y-3">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-baseline gap-2">
-                <span className="font-editorial text-3xl sm:text-5xl text-[#4E3841] leading-none">
+                <span className="font-editorial text-3xl xl:text-5xl text-[#4E3841] leading-none">
                   {pct}%
                 </span>
                 <span className="text-xs sm:text-sm text-[#8C767E] font-light">completado</span>

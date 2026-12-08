@@ -233,14 +233,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[#CCDACC]" />
                   <span className="hidden md:inline">Viva la Bride</span>
-                  <span className="md:hidden">Viva la Bride</span>
+                  <span className="md:hidden">VLB</span>
                 </button>
               </div>
             )}
 
             {/* Authentic Role Badge */}
             <div
-              className={`hidden xl:flex text-xs px-3 py-1.5 rounded-full border items-center space-x-1.5 font-medium select-none shrink-0 ${getRoleBadgeStyle(user.role)}`}
+              className={`hidden 2xl:flex text-xs px-3 py-1.5 rounded-full border items-center space-x-1.5 font-medium select-none shrink-0 ${getRoleBadgeStyle(user.role)}`}
               title={`Rol: ${user.role}`}
             >
               <ShieldCheck className="w-4 h-4 shrink-0" />
@@ -390,11 +390,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
 
               <div
                 onClick={() => setShowProfileModal(true)}
-                className="hidden lg:block text-right cursor-pointer group"
+                className="hidden xl:block text-right cursor-pointer group max-w-[155px] 2xl:max-w-[205px]"
                 title="Editar mi perfil y contraseña"
               >
-                <div className="text-sm font-semibold text-[#4E3841] leading-tight group-hover:text-[#C48B81] transition">{user.name}</div>
-                <div className="text-xs text-[#8C767E] leading-tight">{user.email}</div>
+                <div className="text-sm font-semibold text-[#4E3841] leading-tight group-hover:text-[#C48B81] transition truncate">{user.name}</div>
+                <div className="text-xs text-[#8C767E] leading-tight truncate">{user.email}</div>
               </div>
 
               <button

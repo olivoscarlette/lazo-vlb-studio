@@ -911,7 +911,7 @@ export const GuestsView: React.FC<{
                 {showVersionsMenu && (
                   <>
                     <div className="fixed inset-0 z-30" onClick={() => setShowVersionsMenu(false)} />
-                    <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-3xl shadow-xl border border-[#ECE2E4] p-3 z-40 space-y-3">
+                    <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-3xl shadow-xl border border-[#ECE2E4] p-3 z-40 space-y-3">
                       <div>
                         <p className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#8C767E]">
                           Versiones · {isCivilLayout ? 'Boda Civil' : 'Boda Principal'}
@@ -1702,17 +1702,17 @@ export const GuestsView: React.FC<{
 
                 return (
                   <div key={table.id} className="bg-white rounded-2xl p-5 border border-[#ECE2E4] shadow-2xs space-y-3.5">
-                    <div className="flex items-center justify-between pb-3 border-b border-[#FAF8F5]">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] flex items-center justify-center text-[#C48B81]">
+                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#FAF8F5]">
+                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                        <div className="w-9 h-9 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] flex items-center justify-center text-[#C48B81] shrink-0">
                           <Armchair className="w-4 h-4" />
                         </div>
-                        <div>
-                          <h4 className="font-editorial text-lg text-[#4E3841]">{table.name}</h4>
+                        <div className="min-w-0">
+                          <h4 className="font-editorial text-lg text-[#4E3841] truncate">{table.name}</h4>
                           <span className="text-[11px] text-[#8C767E] font-light">{table.shape}</span>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 shrink-0">
                         <span className={`text-xs px-2.5 py-0.5 rounded-full border ${
                           usedSeats > table.capacity
                             ? 'bg-rose-50 text-rose-700 border-rose-200'
@@ -1734,11 +1734,11 @@ export const GuestsView: React.FC<{
                     ) : (
                       <div className="space-y-1.5">
                         {seatedGuests.map(g => (
-                          <div key={g.id} className="flex items-center justify-between text-xs bg-[#FAF7F6] px-3 py-2 rounded-xl">
-                            <span className="text-[#4E3841]">{g.name} ({g.passes})</span>
+                          <div key={g.id} className="flex items-center justify-between gap-2 text-xs bg-[#FAF7F6] px-3 py-2 rounded-xl">
+                            <span className="text-[#4E3841] min-w-0 truncate">{g.name} ({g.passes})</span>
                             <button
                               onClick={() => handleAssignTable(g.id, '')}
-                              className="text-[11px] text-[#A86B60] hover:underline cursor-pointer"
+                              className="text-[11px] text-[#A86B60] hover:underline cursor-pointer shrink-0"
                             >
                               Quitar
                             </button>

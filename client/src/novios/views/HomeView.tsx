@@ -191,7 +191,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
           <div className="bg-white rounded-[1.5rem] sm:rounded-[1.75rem] border border-[#ECE2E4] shadow-2xs overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Left 5 cols (Desktop) / Bottom (Mobile): Pure Emotional Hero (Zero Redundant KPIs) */}
-              <div className="order-2 lg:order-1 lg:col-span-5 p-6 sm:p-9 lg:p-11 flex flex-col justify-center bg-gradient-to-br from-white via-[#FCF9F6] to-[#F7EDEB]/40">
+              <div className="order-2 lg:order-1 lg:col-span-5 p-6 sm:p-8 xl:p-11 flex flex-col justify-center bg-gradient-to-br from-white via-[#FCF9F6] to-[#F7EDEB]/40 min-w-0">
                 {/* Quiet Event Type Eyebrow */}
                 <div className="flex items-center gap-3">
                   <span className="h-px w-7 bg-[#C48B81]/75" />
@@ -201,7 +201,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                 </div>
 
                 {/* Protagonist Event / Couple Title */}
-                <h1 className="font-editorial text-4xl sm:text-[3.1rem] lg:text-[3.55rem] leading-[1.04] tracking-[-0.015em] text-[#4E3841] mt-4">
+                <h1 className="font-editorial text-3xl sm:text-4xl xl:text-[3.55rem] leading-[1.06] tracking-[-0.015em] text-[#4E3841] mt-4 break-words">
                   {hasPartner2 ? (
                     <>
                       {profile.partner1}{' '}
@@ -533,8 +533,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                 </div>
 
                 <div className="space-y-3">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div className="font-editorial text-3xl text-[#4E3841]">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div className="font-editorial text-2xl xl:text-3xl text-[#4E3841] tabular-nums">
                       {formatMXN(totalPaid)}{' '}
                       <span className="text-xs sm:text-sm text-[#8C767E] font-light">
                         liquidado
@@ -594,8 +594,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                 </div>
 
                 <div className="space-y-3">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div className="font-editorial text-3xl text-[#4E3841]">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div className="font-editorial text-2xl xl:text-3xl text-[#4E3841] tabular-nums">
                       {confirmedPasses}{' '}
                       <span className="text-xs sm:text-sm text-[#8C767E] font-light">
                         de {totalPasses || profile.estimatedGuests} confirmados

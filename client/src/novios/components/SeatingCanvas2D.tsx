@@ -1610,7 +1610,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
 
       {/* Main 2D Canvas + Slim Inspector Split */}
       <div
-        className={`grid grid-cols-1 ${readOnly ? '' : 'lg:grid-cols-[minmax(0,1fr)_310px]'} gap-4 ${
+        className={`grid grid-cols-1 ${readOnly ? '' : 'lg:grid-cols-[minmax(0,1fr)_270px] xl:grid-cols-[minmax(0,1fr)_310px]'} gap-4 ${
           isFullscreen ? 'flex-1 min-h-0 items-stretch' : 'items-start'
         }`}
       >
@@ -1665,7 +1665,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
             ) : (
               <span>Rueda = zoom · Arrastra o Shift+Arrastra para seleccionar varios · Clic derecho = menú</span>
             )}
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               {(floorPlanUrl || floorPlanUrl2) && (
                 <div className="flex flex-wrap items-center gap-2 bg-[#FAF7F6] border border-[#ECE2E4] rounded-full px-2.5 py-0.5">
                   <FileImage className="w-3 h-3 text-[#C48B81]" />
