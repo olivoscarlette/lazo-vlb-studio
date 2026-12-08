@@ -97,8 +97,9 @@ router.post('/login', (req, res) => {
 
 // Partner Code Login (second partner enters with the couple's unique code — zero extra user creation)
 router.post('/partner-login', (req, res) => {
-  const rawCode = String(req.body?.code || '').trim().toUpperCase();
-  if (!rawCode) {
+  const rawCode = String(req.body?.code || '').trim().toUpperCase().replace(/^LAZ0/, 'LAZO');
+  const compactCode = rawCode.replace(/[\s-]+/g, '');
+  if (!compactCode) {
     return res.status(400).json({ error: 'Ingresa el código de pareja.' });
   }
 
@@ -118,8 +119,10 @@ router.post('/partner-login', (req, res) => {
   }
 
   const wedding = db
-    .prepare("SELECT * FROM weddings WHERE UPPER(TRIM(partner_invite_code)) = ? AND COALESCE(status, 'ACTIVE') = 'ACTIVE'")
-    .get(rawCode) as any;
+    .prepare(
+      "SELECT * FROM weddings WHERE REPLACE(REPLACE(UPPER(TRIM(COALESCE(partner_invite_code, ''))), '-', ''), ' ', '') = ? AND UPPER(COALESCE(status, 'PLANNING')) != 'CANCELLED'"
+    )
+    .get(compactCode) as any;
 
   if (!wedding) {
     if (process.env.NODE_ENV !== 'test') {
