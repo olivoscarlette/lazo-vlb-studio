@@ -64,7 +64,15 @@ export function authenticateToken(req: Request, res: Response, next: NextFunctio
       }
     }
 
-    req.user = user;
+    const isPartnerCode = Boolean((decoded as any).is_partner_code_login);
+    req.user = isPartnerCode
+      ? {
+          ...user,
+          name: decoded.name || user.name,
+          wedding_id: decoded.wedding_id || user.wedding_id,
+          ...( { is_partner_code_login: true } as any )
+        }
+      : user;
     next();
   } catch (err) {
     return res.status(401).json({ error: 'Sesión expirada o token inválido.' });

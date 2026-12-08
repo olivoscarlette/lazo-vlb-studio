@@ -178,6 +178,7 @@ router.post('/partner-login', (req, res) => {
   return res.json({
     message: '¡Bienvenidos a su boda!',
     token,
+    wedding,
     user: {
       ...tokenPayload,
       avatar_url: null

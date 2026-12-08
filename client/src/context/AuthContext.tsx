@@ -384,7 +384,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     localStorage.setItem('lazo_token', data.token);
     setToken(data.token);
-    setUser(data.user);
     await fetchProfile(data.token);
     await fetchNotifications();
   };
@@ -401,7 +400,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     localStorage.setItem('lazo_token', data.token);
     setToken(data.token);
-    setUser(data.user);
+    if (data.wedding) {
+      setAssignedWeddings([data.wedding]);
+      setCurrentWeddingState(data.wedding);
+    }
     await fetchProfile(data.token);
     await fetchNotifications();
   };
