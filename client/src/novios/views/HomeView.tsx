@@ -69,6 +69,16 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
     setShowEditProfile(false);
   };
   const days = daysUntil(profile.weddingDate);
+  const isPastEvent = Boolean(
+    profile.weddingDate && new Date(profile.weddingDate + 'T23:59:59').getTime() < Date.now()
+  );
+
+  // Upcoming vendor payment within next 15 days
+  const next15DaysIso = new Date(Date.now() + 15 * 86400000).toISOString().split('T')[0];
+  const todayIso = new Date().toISOString().split('T')[0];
+  const nextDueVendor = vendors
+    .filter(v => (v.totalCost || 0) > (v.paidAmount || 0) && v.nextDueDate && v.nextDueDate >= todayIso && v.nextDueDate <= next15DaysIso)
+    .sort((a, b) => (a.nextDueDate || '').localeCompare(b.nextDueDate || ''))[0];
 
   const confirmedPasses = guests
     .filter(g => g.status === 'Confirmado')
@@ -213,34 +223,49 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                   )}
                 </h1>
 
-                {/* Sculptural Editorial Countdown + Date & Venue */}
+                {/* Sculptural Editorial Countdown + Date & Venue (or Post-Wedding Memory Mode) */}
                 <div className="mt-7 pt-6 border-t border-[#ECE2E4] flex items-center gap-5">
-                  <div className="font-editorial text-[3.25rem] sm:text-[3.75rem] leading-none text-[#8F606A] tracking-[-0.02em] shrink-0">
-                    {days === 0 ? '¡Hoy!' : days}
-                  </div>
-                  <div className="h-12 w-px bg-[#E5D7CE] shrink-0" />
-                  <div className="min-w-0 space-y-1">
-                    <div className="text-xs sm:text-[13px] uppercase tracking-[0.18em] font-semibold text-[#4E3841]">
-                      {days === 0
-                        ? isNonWedding
-                          ? 'Es tu gran celebración'
-                          : 'Es el gran día'
-                        : days === 1
-                          ? isNonWedding
-                            ? 'Día para tu celebración'
-                            : 'Día para el gran día'
-                          : isNonWedding
-                            ? 'Días para tu celebración'
-                            : 'Días para el gran día'}
+                  {isPastEvent ? (
+                    <div className="min-w-0 space-y-1.5">
+                      <div className="font-editorial text-2xl sm:text-3xl text-[#8F606A] leading-tight">
+                        {isNonWedding ? '¡Evento celebrado!' : '¡Felicidades, ya son esposos!'}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm sm:text-[15px] text-[#6E605C] font-light">
+                        {profile.weddingDate && <span>{formatShortDate(profile.weddingDate)}</span>}
+                        {profile.weddingDate && profile.city && <span className="text-[#D4BEB7]">·</span>}
+                        {profile.city && <span className="truncate">{profile.city}</span>}
+                      </div>
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm sm:text-[15px] text-[#6E605C] font-light">
-                      {profile.weddingDate && <span>{formatShortDate(profile.weddingDate)}</span>}
-                      {profile.weddingDate && profile.city && (
-                        <span className="text-[#D4BEB7]">·</span>
-                      )}
-                      {profile.city && <span className="truncate">{profile.city}</span>}
-                    </div>
-                  </div>
+                  ) : (
+                    <>
+                      <div className="font-editorial text-[3.25rem] sm:text-[3.75rem] leading-none text-[#8F606A] tracking-[-0.02em] shrink-0">
+                        {days === 0 ? '¡Hoy!' : days}
+                      </div>
+                      <div className="h-12 w-px bg-[#E5D7CE] shrink-0" />
+                      <div className="min-w-0 space-y-1">
+                        <div className="text-xs sm:text-[13px] uppercase tracking-[0.18em] font-semibold text-[#4E3841]">
+                          {days === 0
+                            ? isNonWedding
+                              ? 'Es tu gran celebración'
+                              : 'Es el gran día'
+                            : days === 1
+                              ? isNonWedding
+                                ? 'Día para tu celebración'
+                                : 'Día para el gran día'
+                              : isNonWedding
+                                ? 'Días para tu celebración'
+                                : 'Días para el gran día'}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm sm:text-[15px] text-[#6E605C] font-light">
+                          {profile.weddingDate && <span>{formatShortDate(profile.weddingDate)}</span>}
+                          {profile.weddingDate && profile.city && (
+                            <span className="text-[#D4BEB7]">·</span>
+                          )}
+                          {profile.city && <span className="truncate">{profile.city}</span>}
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -367,6 +392,74 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
 
       {subTab === 'resumen' ? (
         <div className="space-y-6">
+          {/* Modo Recuerdo (post-evento) OR Pulso de la Semana (en planeación) */}
+          {isPastEvent ? (
+            <div className="bg-[#F2E8EA]/70 rounded-3xl p-5 sm:p-6 border border-[#E3D1D5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#8F606A]">
+                  Modo Recuerdo · Archivo de tu celebración
+                </span>
+                <p className="text-sm text-[#4E3841] mt-1 font-light">
+                  Tu portal queda guardado como archivo: consulta tu lista final de invitados, mesas y documentos cuando quieras.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('invitados')}
+                  className="px-4 py-2 rounded-full bg-white hover:bg-[#FAF7F6] text-[#4E3841] border border-[#E3D1D5] text-xs font-medium cursor-pointer transition"
+                >
+                  Lista final ({confirmedPasses})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('presupuesto')}
+                  className="px-4 py-2 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-medium cursor-pointer transition"
+                >
+                  Contratos y pagos
+                </button>
+              </div>
+            </div>
+          ) : (nextDueVendor || nextTasks.length > 0) ? (
+            <div className="bg-white rounded-2xl px-4 py-3 border border-[#ECE2E4] shadow-2xs flex flex-wrap items-center justify-between gap-2.5 text-xs">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 min-w-0">
+                <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#C48B81] shrink-0">
+                  Esta semana
+                </span>
+                {nextTasks[0] && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('checklist')}
+                    className="text-[#4E3841] hover:text-[#8F606A] transition cursor-pointer truncate max-w-[320px] text-left"
+                  >
+                    <span className="text-[#8C767E]">Siguiente paso:</span>{' '}
+                    <strong className="font-medium">{nextTasks[0].title}</strong>
+                  </button>
+                )}
+                {nextDueVendor && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('presupuesto')}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF0EE] text-[#A85549] border border-[#EBCBC5] font-medium cursor-pointer"
+                  >
+                    <span>
+                      Pago próximo: {nextDueVendor.name} ({formatMXN(Math.max(0, nextDueVendor.totalCost - nextDueVendor.paidAmount))} · {formatShortDate(nextDueVendor.nextDueDate)})
+                    </span>
+                  </button>
+                )}
+              </div>
+              {confirmedPasses > 0 && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate('invitados')}
+                  className="text-[11px] font-medium text-[#577355] hover:underline cursor-pointer shrink-0"
+                >
+                  {confirmedPasses} pases confirmados →
+                </button>
+              )}
+            </div>
+          ) : null}
+
           {/* 2. Asymmetric Editorial Magazine Spread: Left 7 cols Checklist/Minuto a Minuto · Right 5 cols Unified Finance & Attendance */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* LEFT 7 COLS: Próximos Pasos (auto-switches to Minuto a Minuto when 100% done) */}

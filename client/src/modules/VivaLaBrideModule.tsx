@@ -855,7 +855,7 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
       const savedFolio = editingQuoteFolio || data.quote?.quote_number || 'guardada';
       showToast(editingQuoteId ? `Cotización ${savedFolio} actualizada con éxito.` : `Cotización ${savedFolio} generada con éxito.`);
       resetQuoteForm();
-      loadData();
+      await loadData();
     } catch (err: any) {
       showToast(err.message, 'error');
     }
@@ -1124,6 +1124,29 @@ export const VivaLaBrideModule: React.FC<VivaLaBrideModuleProps> = ({ onBackToLa
     }
 
     const isCurrent = !targetQuote;
+    // Si estamos editando una cotización existente y se presiona WhatsApp directo, guardar cambios antes de enviar
+    if (isCurrent && editingQuoteId && quoteForm.client_name.trim() && quoteItems.length > 0) {
+      try {
+        const saveRes = await apiFetch(`/api/vlb/quotes/${editingQuoteId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...quoteForm,
+            event_time: standardizeEventTime(quoteForm.event_time),
+            quote_number: editingQuoteFolio || undefined,
+            discount: quoteDiscountAmount,
+            contract_type: selectedContractType,
+            down_payment_pct: quoteTotal > 0 ? Math.round((quoteDownPayment / quoteTotal) * 100) : 50,
+            down_payment_amount: quoteDownPayment,
+            balance_due: quoteBalanceDue,
+            items: quoteItems
+          })
+        });
+        if (saveRes.ok) {
+          await loadData();
+        }
+      } catch {}
+    }
     activeItems = activeItems || (isCurrent ? quoteItems : []);
 
     const clientName = isCurrent ? quoteForm.client_name : targetQuote!.client_name;

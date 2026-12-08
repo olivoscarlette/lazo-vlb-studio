@@ -842,7 +842,7 @@ router.put('/quotes/:id', (req, res) => {
         const quantity = Math.max(1, Number(item.quantity) || 1);
         const total_price = unit_price * quantity;
         subtotal += total_price;
-        const itemId = item.id || ('qitem_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).substring(2, 5));
+        const itemId = 'qitem_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).substring(2, 7);
         insertItemStmt.run(
           itemId,
           id,
@@ -943,7 +943,8 @@ router.put('/quotes/:id', (req, res) => {
     }
     const clientFullName = finalPartnerName ? `${finalClientName} & ${finalPartnerName}` : finalClientName;
 
-    const evtTime = finalEventDate ? new Date(finalEventDate).getTime() : Date.now();
+    const parsedEvt = finalEventDate ? new Date(finalEventDate).getTime() : NaN;
+    const evtTime = Number.isNaN(parsedEvt) ? Date.now() : parsedEvt;
     const voboDeadline = new Date(evtTime - 21 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
     const deliveryDate = new Date(evtTime - 5 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
     const setupDate = finalEventDate;
@@ -1029,32 +1030,32 @@ router.put('/quotes/:id', (req, res) => {
       );
 
       // Sincronizar nómina & liquidación de evento en vlb_event_settlements
-      const existingSettlement = db.prepare('SELECT id FROM vlb_event_settlements WHERE order_id = ? OR quote_id = ?').get(ord.id, id);
-      if (existingSettlement) {
-        db.prepare(`
-          UPDATE vlb_event_settlements SET
-            event_name = ?,
-            event_date = ?,
-            venue = ?,
-            service_amount = ?,
-            stands_amount = ?,
-            stationery_amount = ?,
-            updated_at = ?
-          WHERE order_id = ? OR quote_id = ?
-        `).run(
-          clientFullName,
-          finalEventDate,
-          finalEventVenue || 'Por definir',
-          total,
-          standsTotal,
-          stationeryTotal,
-          now,
-          ord.id,
-          id
-        );
-      } else {
-        const setId = 'set_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
-        try {
+      try {
+        const existingSettlement = db.prepare('SELECT id FROM vlb_event_settlements WHERE order_id = ? OR quote_id = ?').get(ord.id, id);
+        if (existingSettlement) {
+          db.prepare(`
+            UPDATE vlb_event_settlements SET
+              event_name = ?,
+              event_date = ?,
+              venue = ?,
+              service_amount = ?,
+              stands_amount = ?,
+              stationery_amount = ?,
+              updated_at = ?
+            WHERE order_id = ? OR quote_id = ?
+          `).run(
+            clientFullName,
+            finalEventDate,
+            finalEventVenue || 'Por definir',
+            total,
+            standsTotal,
+            stationeryTotal,
+            now,
+            ord.id,
+            id
+          );
+        } else {
+          const setId = 'set_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
           db.prepare(`
             INSERT INTO vlb_event_settlements (
               id, order_id, quote_id, event_name, event_date, venue, service_amount,
@@ -1078,8 +1079,8 @@ router.put('/quotes/:id', (req, res) => {
             stationeryTotal > 0 ? 'SCARLETTE' : 'NINGUNA',
             0, 0, 0, 0, null, 'PENDIENTE', `Pedido ${ord.order_number}`, now, now
           );
-        } catch {}
-      }
+        }
+      } catch {}
     }
 
     // Si la cotización ya estaba marcada como CONVERTIDA y no tenía orden creada, crearla
@@ -2218,7 +2219,7 @@ router.put('/orders/:id', (req, res) => {
       id
     );
 
-    // Sincronizar cambios básicos de vuelta a vlb_quotes si tiene cotización asociada
+    // Sincronizar cambios básicos y montos de vuelta a vlb_quotes si tiene cotización asociada
     if (existing.quote_id) {
       try {
         db.prepare(`
@@ -2229,6 +2230,9 @@ router.put('/orders/:id', (req, res) => {
             client_phone = COALESCE(?, client_phone),
             event_date = COALESCE(?, event_date),
             event_venue = COALESCE(?, event_venue),
+            total = ?,
+            down_payment_amount = ?,
+            balance_due = ?,
             updated_at = ?
           WHERE id = ?
         `).run(
@@ -2238,6 +2242,9 @@ router.put('/orders/:id', (req, res) => {
           client_phone ?? null,
           event_date ?? null,
           event_venue ?? null,
+          total,
+          downPayment,
+          Math.max(0, total - downPayment),
           now,
           existing.quote_id
         );

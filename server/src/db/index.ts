@@ -875,8 +875,6 @@ export function initDatabase() {
     { title: 'Buscar padres para la ceremonia', category: '12 - 16 meses', priority: 'Media', responsible: 'Novios' },
     { title: 'Elaborar un presupuesto inicial (Formato de Presupuesto)', category: '12 - 16 meses', priority: 'Alta', responsible: 'VLB Studio & Novios' },
     { title: 'Hacer un horario tentativo del día de la boda', category: '12 - 16 meses', priority: 'Media', responsible: 'VLB Studio' },
-    { title: 'Definir estilo de despedida de soltera y fecha estimada', category: '12 - 16 meses', priority: 'Media', responsible: 'Novia' },
-    { title: 'Definir lugar para despedidas y estimado de invitados', category: '12 - 16 meses', priority: 'Media', responsible: 'Novios' },
     { title: 'Empezar a buscar vestido de novia y accesorios', category: '12 - 16 meses', priority: 'Alta', responsible: 'Novia' },
     { title: 'Sesión de arranque VLB - 1 / (Integral 1)', category: '12 - 16 meses', priority: 'Alta', responsible: 'VLB Studio' },
 
@@ -884,7 +882,6 @@ export function initDatabase() {
     { title: 'Revisar con iglesia la papelería que se necesita', category: '10 - 11 meses', priority: 'Alta', responsible: 'Novios' },
     { title: 'Ir viendo el modelo del vestido de novia', category: '10 - 11 meses', priority: 'Media', responsible: 'Novia' },
     { title: 'Buscar y contratar florista y/o decorador', category: '10 - 11 meses', priority: 'Alta', responsible: 'VLB Studio & Novios' },
-    { title: 'Cotizar y separar lugar para despedida de soltera', category: '10 - 11 meses', priority: 'Media', responsible: 'Novia' },
     { title: 'Cotizar y separar los servicios que no tenga el recinto como por ejemplo: tarima para el grupo, pista de baile, mobiliario, etc', category: '10 - 11 meses', priority: 'Alta', responsible: 'VLB Studio' },
     { title: 'Separar maquillaje y peinado', category: '10 - 11 meses', priority: 'Alta', responsible: 'Novia' },
     { title: 'Confirmar música para recepción y dar anticipo', category: '10 - 11 meses', priority: 'Alta', responsible: 'Novios & VLB' },
@@ -908,11 +905,10 @@ export function initDatabase() {
     { title: 'Revisar la lista inicial de invitados y ajustar si es necesario', category: '8 - 9 meses', priority: 'Alta', responsible: 'Novios' },
     { title: 'Contratar o planear luna de miel', category: '8 - 9 meses', priority: 'Media', responsible: 'Novios' },
     { title: 'Sacar visas y actualizar pasaportes para la luna de miel (si aplica)', category: '8 - 9 meses', priority: 'Media', responsible: 'Novios' },
-    { title: 'Contratar mesa de postres, queso o botana para la boda y para la despedida de soltera', category: '8 - 9 meses', priority: 'Media', responsible: 'Novios & VLB' },
+    { title: 'Contratar mesa de postres, queso o botana para la boda', category: '8 - 9 meses', priority: 'Media', responsible: 'Novios & VLB' },
     { title: 'Comprar los anillos, arras y lazo', category: '8 - 9 meses', priority: 'Alta', responsible: 'Novios' },
     { title: 'Hacer mesa de regalos', category: '8 - 9 meses', priority: 'Media', responsible: 'Novios' },
     { title: 'Contratar carro para los novios el día de la boda', category: '8 - 9 meses', priority: 'Media', responsible: 'Novios & VLB' },
-    { title: 'Cotizar y separar regalos para la despedida de soltera, música, pastel, show.', category: '8 - 9 meses', priority: 'Media', responsible: 'Novia' },
     { title: 'Mandar hacer la tarjeta de invitación para los testigos civil e iglesia y los padrinos', category: '8 - 9 meses', priority: 'Media', responsible: 'Novios' },
     { title: 'Sesión seguimiento VLB - 3', category: '8 - 9 meses', priority: 'Alta', responsible: 'VLB Studio' },
 
@@ -924,12 +920,9 @@ export function initDatabase() {
     { title: 'Ponerse de acuerdo con las otras novias para compartir decoración (si aplica)', category: '6 - 7 meses', priority: 'Media', responsible: 'Novia' },
     { title: 'Contratar proveedor de iluminación para la boda (si aplica)', category: '6 - 7 meses', priority: 'Media', responsible: 'VLB Studio' },
     { title: 'Contratar proveedor de detalles especiales para ceremonia - happenings', category: '6 - 7 meses', priority: 'Media', responsible: 'VLB Studio' },
-    { title: 'Planear y comprar los juegos y premios para despedida de soltera', category: '6 - 7 meses', priority: 'Media', responsible: 'Novia' },
-    { title: 'Mandar a hacer invitaciones para la despedida de soltera', category: '6 - 7 meses', priority: 'Media', responsible: 'Novia' },
     { title: 'Agendar cita con maquillista para prueba - mismo día del save the date', category: '6 - 7 meses', priority: 'Media', responsible: 'Novia' },
     { title: 'Sesión Save the Date', category: '6 - 7 meses', priority: 'Media', responsible: 'Novios' },
     { title: 'Definir ropa y accesorios para sesión Save the Date', category: '6 - 7 meses', priority: 'Media', responsible: 'Novios' },
-    { title: 'Ir viendo vestido para las mamás - para despedida de soltera', category: '6 - 7 meses', priority: 'Media', responsible: 'Novios' },
     { title: 'Comprar arras con su cofre', category: '6 - 7 meses', priority: 'Alta', responsible: 'Novios' },
     { title: 'Comprar el lazo', category: '6 - 7 meses', priority: 'Alta', responsible: 'Novios' },
     { title: 'Comprar anillos de boda', category: '6 - 7 meses', priority: 'Alta', responsible: 'Novios' },
@@ -939,15 +932,12 @@ export function initDatabase() {
 
     // === ETAPA: 4 - 5 meses ===
     { title: 'Pedirle solicitud de matrimonio al juez', category: '4 - 5 meses', priority: 'Alta', responsible: 'Novios' },
-    { title: 'Hacer la despedida de soltera (cuadrar con maquillista para ir haciendo pruebas)', category: '4 - 5 meses', priority: 'Media', responsible: 'Novia' },
     { title: 'Cotizar y buscar vestidos para los pajecitos y las damas', category: '4 - 5 meses', priority: 'Media', responsible: 'Novia' },
     { title: 'Enviar las invitaciones foráneas', category: '4 - 5 meses', priority: 'Alta', responsible: 'Novios' },
     { title: 'Planear los regalos para testigos y padrinos (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'Novios' },
     { title: 'Reservar el cuarto de hotel para la noche de bodas', category: '4 - 5 meses', priority: 'Alta', responsible: 'Novios' },
     { title: 'Reservar el cuarto de hotel para getting ready (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'Novios' },
     { title: 'Hacer pedido de las pantuflas y termos', category: '4 - 5 meses', priority: 'Media', responsible: 'Novios & VLB' },
-    { title: 'Organizar despedida formal novio', category: '4 - 5 meses', priority: 'Media', responsible: 'Novio' },
-    { title: 'Degustación para despedida formal novia', category: '4 - 5 meses', priority: 'Media', responsible: 'Novia' },
     { title: 'Definir lugar y logística para First Look (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'Novios & VLB' },
     { title: 'Confirmar servicio de valet parking (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'VLB Studio & Novios' },
     { title: 'Definir audio, música y votos o ritual para ceremonia civil (si aplica)', category: '4 - 5 meses', priority: 'Media', responsible: 'Novios & VLB' },
@@ -975,7 +965,6 @@ export function initDatabase() {
     { title: 'Seleccionar música para la cena', category: '2 - 3 meses', priority: 'Media', responsible: 'Novios' },
     { title: 'Mamás y hermanas hacer citas de maquillaje y peinado para la boda', category: '2 - 3 meses', priority: 'Media', responsible: 'Novios' },
     { title: 'Hacer asignación de lectores e involucrados en la misa', category: '2 - 3 meses', priority: 'Alta', responsible: 'Novios' },
-    { title: 'Despedida informal novia', category: '2 - 3 meses', priority: 'Media', responsible: 'Novia' },
     { title: 'Terminar el archivo de invitados para las confirmaciones', category: '2 - 3 meses', priority: 'Alta', responsible: 'Novios & VLB' },
     { title: 'Acudir a presentación religiosa con testigos (2 personas por cada novio)', category: '2 - 3 meses', priority: 'Alta', responsible: 'Novios' },
     { title: 'Sesión seguimiento VLB - 10 / (Integral 3)', category: '2 - 3 meses', priority: 'Alta', responsible: 'VLB Studio' },
@@ -1169,8 +1158,12 @@ export function initDatabase() {
             let changed = false;
             const cleanedMc = parsedMc.filter((t: any) => {
               const isGeneral = String(t?.category || '').trim().toLowerCase() === 'checklist general';
-              if (isGeneral) changed = true;
-              return !isGeneral;
+              const isBodaDespedida =
+                String(t?.event_type || 'Boda Completa') === 'Boda Completa' &&
+                /despedida/i.test(String(t?.title || '')) &&
+                !/mesa de postres/i.test(String(t?.title || ''));
+              if (isGeneral || isBodaDespedida) changed = true;
+              return !isGeneral && !isBodaDespedida;
             });
             // Upgrade legacy titles in catalog if present
             for (const item of cleanedMc) {
