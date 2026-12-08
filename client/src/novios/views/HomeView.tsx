@@ -420,43 +420,25 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                 </button>
               </div>
             </div>
-          ) : (nextDueVendor || nextTasks.length > 0) ? (
-            <div className="bg-white rounded-2xl px-4 py-3 border border-[#ECE2E4] shadow-2xs flex flex-wrap items-center justify-between gap-2.5 text-xs">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 min-w-0">
-                <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#C48B81] shrink-0">
-                  Esta semana
+          ) : nextDueVendor ? (
+            <div className="bg-[#FAF0EE]/75 rounded-2xl px-4 py-3 border border-[#EBCBC5] flex flex-wrap items-center justify-between gap-2.5 text-xs">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+                <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#A85549] shrink-0">
+                  Pago próximo
                 </span>
-                {nextTasks[0] && (
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('checklist')}
-                    className="text-[#4E3841] hover:text-[#8F606A] transition cursor-pointer truncate max-w-[320px] text-left"
-                  >
-                    <span className="text-[#8C767E]">Siguiente paso:</span>{' '}
-                    <strong className="font-medium">{nextTasks[0].title}</strong>
-                  </button>
-                )}
-                {nextDueVendor && (
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('presupuesto')}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF0EE] text-[#A85549] border border-[#EBCBC5] font-medium cursor-pointer"
-                  >
-                    <span>
-                      Pago próximo: {nextDueVendor.name} ({formatMXN(Math.max(0, nextDueVendor.totalCost - nextDueVendor.paidAmount))} · {formatShortDate(nextDueVendor.nextDueDate)})
-                    </span>
-                  </button>
-                )}
+                <span className="text-[#4E3841]">
+                  <strong className="font-medium">{nextDueVendor.name}</strong> ·{' '}
+                  {formatMXN(Math.max(0, nextDueVendor.totalCost - nextDueVendor.paidAmount))} vence el{' '}
+                  {formatShortDate(nextDueVendor.nextDueDate)}
+                </span>
               </div>
-              {confirmedPasses > 0 && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate('invitados')}
-                  className="text-[11px] font-medium text-[#577355] hover:underline cursor-pointer shrink-0"
-                >
-                  {confirmedPasses} pases confirmados →
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => onNavigate('presupuesto')}
+                className="text-[11px] font-semibold text-[#8F606A] hover:underline cursor-pointer shrink-0"
+              >
+                Ver en Presupuesto →
+              </button>
             </div>
           ) : null}
 
