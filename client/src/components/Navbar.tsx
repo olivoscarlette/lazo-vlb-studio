@@ -78,9 +78,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
   return (
     <header className="sticky top-0 z-50 bg-[#FAF7F6] pt-[env(safe-area-inset-top)] border-b border-[#ECE2E4] transition-all">
       <div className="w-full px-2.5 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-[72px]">
+        <div className="flex items-center justify-between gap-2 sm:gap-3 h-16 sm:h-[72px]">
           {/* Left: Hamburger Menu Button + Brand Logo */}
-          <div className="flex items-center space-x-2 sm:space-x-4 min-w-0">
+          <div className="flex items-center space-x-2 sm:space-x-3 min-w-0 flex-1">
             {showHamburger && onToggleSidebar && !sidebarOpen && (
               <button
                 onClick={onToggleSidebar}
@@ -115,16 +115,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
 
             {/* Wedding selector dropdown if user has multiple weddings: ONLY in Lazo mode and inside a wedding */}
             {activeModule === 'lazo' && currentWedding && user.role !== 'NOVIOS' && assignedWeddings.length > 1 && (
-              <div className="relative ml-1 sm:ml-2">
+              <div className="relative ml-1 sm:ml-2 min-w-0">
                 <button
                   onClick={() => setShowWeddingMenu(!showWeddingMenu)}
-                  className="hidden sm:flex items-center space-x-2 text-sm font-medium text-[#4E3841] bg-[#FFFFFF] hover:bg-[#FAF7F6] px-4 py-2 rounded-full border border-[#ECE2E4] transition shadow-xs"
+                  className="hidden sm:flex items-center space-x-2 text-xs lg:text-sm font-medium text-[#4E3841] bg-[#FFFFFF] hover:bg-[#FAF7F6] px-3 py-1.5 lg:py-2 rounded-full border border-[#ECE2E4] transition shadow-xs max-w-full min-w-0 cursor-pointer"
+                  title={currentWedding.name}
                 >
-                  <Building2 className="w-4 h-4 text-[#C48B81]" />
-                  <span className="truncate max-w-[180px]">
+                  <Building2 className="w-4 h-4 text-[#C48B81] shrink-0" />
+                  <span className="truncate max-w-[140px] lg:max-w-[180px] xl:max-w-[220px]">
                     {currentWedding.name}
                   </span>
-                  <ChevronDown className="w-4 h-4 text-[#8C767E]" />
+                  <ChevronDown className="w-4 h-4 text-[#8C767E] shrink-0" />
                 </button>
 
                 {showWeddingMenu && (
@@ -189,8 +190,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
                 className="hidden sm:inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FAF7F6] hover:bg-[#F3ECE2] text-[#4E3841] border border-[#ECE2E4] transition shadow-2xs cursor-pointer shrink-0"
                 title="Abrir Calendario General"
               >
-                <Calendar className="w-3.5 h-3.5 text-[#C48B81]" />
-                <span>Calendario General</span>
+                <Calendar className="w-3.5 h-3.5 text-[#C48B81] shrink-0" />
+                <span className="whitespace-nowrap">
+                  Calendario<span className="hidden 2xl:inline"> General</span>
+                </span>
               </button>
             )}
 
@@ -237,7 +240,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
 
             {/* Authentic Role Badge */}
             <div
-              className={`hidden md:flex text-xs px-3 py-1.5 rounded-full border items-center space-x-1.5 font-medium select-none shrink-0 ${getRoleBadgeStyle(user.role)}`}
+              className={`hidden xl:flex text-xs px-3 py-1.5 rounded-full border items-center space-x-1.5 font-medium select-none shrink-0 ${getRoleBadgeStyle(user.role)}`}
               title={`Rol: ${user.role}`}
             >
               <ShieldCheck className="w-4 h-4 shrink-0" />
