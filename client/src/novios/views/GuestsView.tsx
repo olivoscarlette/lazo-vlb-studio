@@ -162,10 +162,14 @@ export const GuestsView: React.FC<{
     }));
   };
 
+  const weddingDayKey = (profile.weddingDate || '').slice(0, 10);
+  const civilDayKey = (wedding.ceremonies.civilDate || '').slice(0, 10);
+  const isSameDayCivil = Boolean(weddingDayKey && civilDayKey && weddingDayKey === civilDayKey);
   const hasCivilLayout = Boolean(
-    wedding.ceremonies.civilEnabled ||
-      guests.some(g => g.isInvitedCivil) ||
-      (wedding.civilTables && wedding.civilTables.length > 0)
+    !isSameDayCivil &&
+      (wedding.ceremonies.civilEnabled ||
+        guests.some(g => g.isInvitedCivil) ||
+        (wedding.civilTables && wedding.civilTables.length > 0))
   );
   const isCivilLayout = hasCivilLayout && layoutEvent === 'civil';
   const civilTables = wedding.civilTables ?? [];
