@@ -193,17 +193,32 @@ function escapeHtml(str: string): string {
 }
 
 if (fs.existsSync(clientDistPath)) {
-  app.use(express.static(clientDistPath));
+  app.use(
+    express.static(clientDistPath, {
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('index.html')) {
+          res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+        } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        }
+      }
+    })
+  );
 
   app.use((req, res, next) => {
     if (req.method !== 'GET' || req.path.startsWith('/api')) {
       return next();
+    }
+    // Never return index.html for missing hashed JS/CSS assets (avoids MIME error blank screen on deploy)
+    if (req.path.startsWith('/assets/')) {
+      return res.status(404).send('Not found');
     }
 
     const indexPath = path.join(clientDistPath, 'index.html');
     if (!fs.existsSync(indexPath)) {
       return next();
     }
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
 
     // Comprobar si se está consultando una propuesta pública de Viva la Bride
     let proposalKey = '';

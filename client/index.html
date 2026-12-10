@@ -22,6 +22,14 @@
   </head>
   <body class="antialiased selection:bg-[#EFE2DF] selection:text-[#332C2A]">
     <div id="root"></div>
+    <script>
+      window.addEventListener('vite:preloadError', function () {
+        if (!sessionStorage.getItem('lazo_reload_once')) {
+          sessionStorage.setItem('lazo_reload_once', '1');
+          window.location.reload();
+        }
+      });
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

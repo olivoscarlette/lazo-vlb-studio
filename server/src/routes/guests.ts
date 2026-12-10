@@ -512,48 +512,13 @@ router.get('/:weddingId/guests/template', authenticateToken, requireWeddingAcces
     civilCeremony.date.trim().substring(0, 10) !== wedding.wedding_date.trim().substring(0, 10)
   );
 
-  const templateData = isCivilDifferentDay ? [
-    {
-      'NOMBRE': 'María José',
-      'APELLIDO': 'Fernández Silva',
-      'WHATSAPP': '+52 55 1234 5678',
-      'ACOMPAÑANTES': 1,
-      'EVENTO': 'Ambos',
-      'ESTATUS BODA': 'Pendiente de confirmar',
-      'ESTATUS CIVIL': 'Pendiente de confirmar',
-      'OBSERVACIONES': 'Familia cercana de la novia. Menú vegetariano.'
-    },
-    {
-      'NOMBRE': 'Carlos',
-      'APELLIDO': 'Mendoza Lozano',
-      'WHATSAPP': '+52 33 9876 5432',
-      'ACOMPAÑANTES': 0,
-      'EVENTO': 'Principal',
-      'ESTATUS BODA': 'Confirmado',
-      'ESTATUS CIVIL': 'No asistirá',
-      'OBSERVACIONES': 'Viaja desde Guadalajara.'
-    }
-  ] : [
-    {
-      'NOMBRE': 'María José',
-      'APELLIDO': 'Fernández Silva',
-      'WHATSAPP': '+52 55 1234 5678',
-      'ACOMPAÑANTES': 1,
-      'ESTATUS': 'Pendiente de confirmar',
-      'OBSERVACIONES': 'Familia cercana de la novia. Menú vegetariano.'
-    },
-    {
-      'NOMBRE': 'Carlos',
-      'APELLIDO': 'Mendoza Lozano',
-      'WHATSAPP': '+52 33 9876 5432',
-      'ACOMPAÑANTES': 0,
-      'ESTATUS': 'Confirmado',
-      'OBSERVACIONES': 'Viaja desde Guadalajara.'
-    }
-  ];
+  const headers = isCivilDifferentDay
+    ? ['NOMBRE', 'APELLIDO', 'WHATSAPP', 'ACOMPAÑANTES', 'EVENTO', 'ESTATUS BODA', 'ESTATUS CIVIL', 'OBSERVACIONES']
+    : ['NOMBRE', 'APELLIDO', 'WHATSAPP', 'ACOMPAÑANTES', 'ESTATUS', 'OBSERVACIONES'];
 
   const wb = XLSX.utils.book_new();
-  const ws = XLSX.utils.json_to_sheet(templateData);
+  const ws = XLSX.utils.aoa_to_sheet([headers]);
+  ws['!cols'] = headers.map(h => ({ wch: h === 'OBSERVACIONES' ? 32 : h === 'WHATSAPP' ? 18 : 16 }));
   XLSX.utils.book_append_sheet(wb, ws, 'Plantilla Invitados');
 
   const buf = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
