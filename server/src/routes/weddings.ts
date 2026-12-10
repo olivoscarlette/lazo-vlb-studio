@@ -967,20 +967,21 @@ router.get('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
   let studio: any = null;
   try {
     const parsed = wedding.novios_studio_json ? JSON.parse(wedding.novios_studio_json) : null;
-    if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0 && parsed.profile) {
+    if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
       // Always keep authoritative CRM date, event type & couple/event names in sync with weddings table
       const isNonWedding = Boolean(wedding.event_type && !String(wedding.event_type).toLowerCase().includes('boda'));
+      const parsedProfile = parsed.profile && typeof parsed.profile === 'object' ? parsed.profile : {};
       studio = {
         ...parsed,
         profile: {
-          ...parsed.profile,
-          partner1: wedding.partner_1_name || parsed.profile.partner1,
-          partner2: isNonWedding ? (wedding.partner_2_name || '') : (wedding.partner_2_name || parsed.profile.partner2),
-          eventType: wedding.event_type || parsed.profile.eventType || 'Boda Completa',
-          eventName: wedding.name || parsed.profile.eventName,
-          weddingDate: wedding.wedding_date || parsed.profile.weddingDate,
-          city: parsed.profile.city || wedding.reception_venue || wedding.ceremony_venue || '',
-          estimatedGuests: Number(wedding.estimated_guests) || parsed.profile.estimatedGuests || 120
+          ...parsedProfile,
+          partner1: wedding.partner_1_name || parsedProfile.partner1 || '',
+          partner2: isNonWedding ? (wedding.partner_2_name || '') : (wedding.partner_2_name || parsedProfile.partner2 || ''),
+          eventType: wedding.event_type || parsedProfile.eventType || 'Boda Completa',
+          eventName: wedding.name || parsedProfile.eventName || '',
+          weddingDate: wedding.wedding_date || parsedProfile.weddingDate || '',
+          city: parsedProfile.city || wedding.reception_venue || wedding.ceremony_venue || '',
+          estimatedGuests: Number(wedding.estimated_guests) || parsedProfile.estimatedGuests || 120
         }
       };
     }
@@ -1155,8 +1156,9 @@ router.put('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
       if (currentRow?.novios_studio_json) {
         try {
           const existingJson = JSON.parse(currentRow.novios_studio_json);
-          if (existingJson && typeof existingJson === 'object') {
-            mergedStudio = { ...existingJson };
+          if (existingJson && typeof existingJson === 'object' && Object.keys(existingJson).length > 0) {
+            // Preserve concurrent edits from other sections while ensuring base keys (like profile) always exist
+            mergedStudio = { ...studio, ...existingJson };
             for (const key of changedSet) {
               if (key in studio) {
                 mergedStudio[key] = studio[key];
@@ -1479,7 +1481,12 @@ router.put('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
       if (shouldSync('ceremonies') && studio.ceremonies) {
         const c = studio.ceremonies;
         const existingCivil = db.prepare('SELECT id FROM civil_ceremony WHERE wedding_id = ?').get(weddingId) as any;
-        const witnessesJson = JSON.stringify(c.civilWitnessList || []);
+        const cleanWitnesses = Array.isArray(c.civilWitnessList)
+          ? c.civilWitnessList
+              .map((w: any) => String(w || '').trim())
+              .filter((w: string) => Boolean(w) && w !== '[]')
+          : [];
+        const witnessesJson = JSON.stringify(cleanWitnesses);
         const civilReqsJson = JSON.stringify(c.civilRequirements || []);
         const civilSongsJson = JSON.stringify(c.civilMusicSongs || []);
         if (existingCivil) {

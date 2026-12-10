@@ -328,10 +328,17 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
 
   let civilWitnessList: string[] = [];
   if (civilRow?.witnesses) {
-    const parsedW = safeJsonArray<string>(civilRow.witnesses);
-    civilWitnessList = parsedW.length > 0
-      ? parsedW
-      : String(civilRow.witnesses).split(',').map((s: string) => s.trim()).filter(Boolean);
+    const rawW = String(civilRow.witnesses).trim();
+    if (rawW.startsWith('[')) {
+      civilWitnessList = safeJsonArray<string>(rawW)
+        .map(s => String(s || '').trim())
+        .filter(s => Boolean(s) && s !== '[]');
+    } else if (rawW) {
+      civilWitnessList = rawW
+        .split(',')
+        .map((s: string) => s.trim())
+        .filter(s => Boolean(s) && s !== '[]');
+    }
   }
   const civilReqs = safeJsonArray<CeremonyRequirement>(civilRow?.requirements_status);
   const civilSongs = safeJsonArray<CeremonySongItem>(civilRow?.music_songs);
@@ -348,7 +355,10 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
 
   const ceremonies: CeremonyDetails = {
     ...base.ceremonies,
-    civilEnabled: Boolean(civilRow && (civilRow.location || civilRow.juez_oficial || civilRow.time || civilWitnessList.length > 0)),
+    civilEnabled:
+      typeof existingStudio?.ceremonies?.civilEnabled === 'boolean'
+        ? existingStudio.ceremonies.civilEnabled
+        : Boolean(civilRow && (civilRow.location || civilRow.juez_oficial || civilRow.time || civilWitnessList.length > 0)),
     civilDate: civilRow?.date || weddingDate,
     civilTime: civilRow?.time || '16:30',
     civilVenue: civilRow?.location || '',
@@ -359,7 +369,10 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
     civilRequirements: civilReqs.length > 0 ? civilReqs : undefined,
     civilHasMusic: Boolean(civilRow?.has_music || civilSongs.length > 0),
     civilMusicSongs: civilSongs,
-    religiousEnabled: Boolean(relRow && (relRow.temple_name || relRow.officiant || relRow.time || relSongs.length > 0 || relReadings.length > 0)),
+    religiousEnabled:
+      typeof existingStudio?.ceremonies?.religiousEnabled === 'boolean'
+        ? existingStudio.ceremonies.religiousEnabled
+        : Boolean(relRow && (relRow.temple_name || relRow.officiant || relRow.time || relSongs.length > 0 || relReadings.length > 0)),
     religiousDate: relRow?.date || weddingDate,
     religiousTime: relRow?.time || '',
     religiousVenue: relRow?.temple_name || '',
