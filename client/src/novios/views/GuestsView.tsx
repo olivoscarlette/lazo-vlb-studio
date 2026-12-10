@@ -73,11 +73,19 @@ export const GuestsView: React.FC<{
   const pendingPasses = guests.filter(g => g.status === 'Pendiente').reduce((s, g) => s + g.passes, 0);
   const declinedPasses = guests.filter(g => g.status === 'No asistirá').reduce((s, g) => s + g.passes, 0);
 
-  const filteredGuests = guests.filter(g => {
-    if (statusFilter !== 'TODOS' && g.status !== statusFilter) return false;
-    if (search.trim() && !g.name.toLowerCase().includes(search.toLowerCase())) return false;
-    return true;
-  });
+  const normalizeText = (s: string) =>
+    s
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+
+  const filteredGuests = guests
+    .filter(g => {
+      if (statusFilter !== 'TODOS' && g.status !== statusFilter) return false;
+      if (search.trim() && !normalizeText(g.name || '').includes(normalizeText(search.trim()))) return false;
+      return true;
+    })
+    .sort((a, b) => (a.name || '').trim().localeCompare((b.name || '').trim(), 'es', { sensitivity: 'base' }));
 
   const openAddGuest = () => {
     setEditingGuestId(null);
