@@ -16,6 +16,7 @@ interface NoviosStudioRootProps {
   forcedTab?: LazoTab;
   initialGuestsSubTab?: 'lista' | 'mesas';
   weddingDayMode?: boolean;
+  previewAsNovios?: boolean;
   onTabChange?: (tab: LazoTab) => void;
 }
 
@@ -178,7 +179,7 @@ const NoviosStudioInner: React.FC<NoviosStudioRootProps> = ({
 
 export const NoviosStudioRoot: React.FC<NoviosStudioRootProps> = props => {
   return (
-    <WeddingProvider weddingDayMode={props.weddingDayMode}>
+    <WeddingProvider weddingDayMode={props.weddingDayMode} previewAsNovios={props.previewAsNovios}>
       <NoviosStudioInner {...props} />
     </WeddingProvider>
   );

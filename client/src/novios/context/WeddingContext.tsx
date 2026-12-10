@@ -406,15 +406,16 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
   };
 }
 
-export const WeddingProvider: React.FC<{ children: React.ReactNode; weddingDayMode?: boolean }> = ({
+export const WeddingProvider: React.FC<{ children: React.ReactNode; weddingDayMode?: boolean; previewAsNovios?: boolean }> = ({
   children,
-  weddingDayMode = false
+  weddingDayMode = false,
+  previewAsNovios = false
 }) => {
   const { user, currentWedding, token, logout } = useAuth();
   const [wedding, setWedding] = useState<PersistedWeddingState | null>(null);
   const [flags, setFlags] = useState<WeddingFlags>(() => {
     const pkg = currentWedding?.package_type || '';
-    const isAdmin = user?.role !== 'NOVIOS';
+    const isAdmin = !previewAsNovios && user?.role !== 'NOVIOS';
     const isVirtualNovios =
       !isAdmin &&
       Boolean(!pkg || pkg.toLowerCase().includes('virtual') || pkg.toLowerCase().includes('autónomo'));
@@ -454,7 +455,7 @@ export const WeddingProvider: React.FC<{ children: React.ReactNode; weddingDayMo
           return;
         }
         const pkg = data.wedding?.package_type || currentWedding?.package_type || '';
-        const isAdmin = user?.role !== 'NOVIOS';
+        const isAdmin = !previewAsNovios && user?.role !== 'NOVIOS';
         const isVirtualNovios =
           !isAdmin &&
           Boolean(!pkg || pkg.toLowerCase().includes('virtual') || pkg.toLowerCase().includes('autónomo'));

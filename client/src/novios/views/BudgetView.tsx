@@ -82,9 +82,9 @@ const getLocationBadgeClass = (loc: string) => {
 };
 
 export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMode = false }) => {
-  const { wedding, updateWedding } = useWedding();
-  const { user, token } = useAuth();
-  const isInternalTeam = user?.role === 'ADMINISTRADOR' || user?.role === 'COORDINADOR' || user?.role === 'STAFF';
+  const { wedding, flags, updateWedding } = useWedding();
+  const { token } = useAuth();
+  const isInternalTeam = flags.isAdmin;
   const [vendorCategories, setVendorCategories] = useState<string[]>(DEFAULT_VENDOR_CATEGORIES);
   const [subTab, setSubTab] = useState<'resumen' | 'comparador' | 'proveedores' | 'archivos'>('resumen');
   const [breakdownMode, setBreakdownMode] = useState<'actual' | 'guia'>('actual');

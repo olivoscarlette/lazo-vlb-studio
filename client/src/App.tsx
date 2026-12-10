@@ -1019,6 +1019,13 @@ const AppContent: React.FC = () => {
 
   // Always start with the sidebar closed on page load/reload
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [noviosPreviewMode, setNoviosPreviewMode] = useState(false);
+
+  useEffect(() => {
+    if (!currentWedding || user?.role === 'NOVIOS') {
+      setNoviosPreviewMode(false);
+    }
+  }, [currentWedding?.id, user?.role]);
 
   const [activeToast, setActiveToast] = useState<{ title: string; body?: string; link?: string; tag?: string } | null>(null);
   const [checkoutVerifying, setCheckoutVerifying] = useState(false);
@@ -1174,6 +1181,21 @@ const AppContent: React.FC = () => {
     <>
       {user.role === 'NOVIOS' ? (
         <NoviosStudioRoot />
+      ) : noviosPreviewMode && currentWedding ? (
+        <>
+          <NoviosStudioRoot previewAsNovios />
+          <div className="fixed bottom-4 right-4 z-[9998] flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#4E3841] text-white shadow-xl border border-white/15 text-xs">
+            <Eye className="w-3.5 h-3.5 text-[#E5B7AE] shrink-0" />
+            <span className="hidden sm:inline font-light">Vista Novios</span>
+            <button
+              type="button"
+              onClick={() => setNoviosPreviewMode(false)}
+              className="px-2.5 py-0.5 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white font-semibold cursor-pointer transition"
+            >
+              Volver a Admin
+            </button>
+          </div>
+        </>
       ) : user?.role === 'ADMINISTRADOR' && activeModule === 'vlb' ? (
         <div className="min-h-screen flex flex-col bg-[#FAF7F6] text-[#4E3841]">
           <Navbar onToggleSidebar={handleToggleSidebar} sidebarOpen={sidebarOpen} />
@@ -1192,7 +1214,11 @@ const AppContent: React.FC = () => {
         <GeneralDashboard />
       ) : (
         <div className="min-h-screen flex flex-col bg-[#FAF7F6] text-[#4E3841]">
-          <Navbar onToggleSidebar={handleToggleSidebar} sidebarOpen={sidebarOpen} />
+          <Navbar
+            onToggleSidebar={handleToggleSidebar}
+            sidebarOpen={sidebarOpen}
+            onOpenNoviosPreview={() => setNoviosPreviewMode(true)}
+          />
           <MainWorkspace sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
         </div>
       )}

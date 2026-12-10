@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
   Bell, BellRing, LogOut, ChevronDown, Building2,
-  CheckCircle2, ShieldCheck, Menu, PanelLeft, Calendar, Heart, Sparkles
+  CheckCircle2, ShieldCheck, Menu, PanelLeft, Calendar, Heart, Sparkles, Eye
 } from 'lucide-react';
 import { UserRole } from '../types';
 import { UserProfileModal } from './UserProfileModal';
@@ -15,9 +15,10 @@ import {
 interface NavbarProps {
   onToggleSidebar?: () => void;
   sidebarOpen?: boolean;
+  onOpenNoviosPreview?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen, onOpenNoviosPreview }) => {
   const {
     user,
     logout,
@@ -172,8 +173,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, sidebarOpen }) 
             )}
           </div>
 
-          {/* Right Area: Calendario General (solo en Lazo), Switcher de Plataforma, Role Badge, Notifications & User Info */}
+          {/* Right Area: Vista Novios, Calendario General (solo en Lazo), Switcher de Plataforma, Role Badge, Notifications & User Info */}
           <div className="flex items-center space-x-1.5 sm:space-x-2.5 shrink-0">
+            {/* Vista Novios Preview Button (solo dentro de una boda en Lazo para Admin/Coord) */}
+            {onOpenNoviosPreview && user.role !== 'NOVIOS' && activeModule === 'lazo' && currentWedding && (
+              <button
+                type="button"
+                onClick={onOpenNoviosPreview}
+                className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F2E8EA] hover:bg-[#E7D6DA] text-[#8F606A] border border-[#E3D1D5] transition shadow-2xs cursor-pointer shrink-0"
+                title="Ver exactamente lo que ven los novios en esta boda (ideal para demos)"
+              >
+                <Eye className="w-3.5 h-3.5 shrink-0" />
+                <span className="whitespace-nowrap">Vista Novios</span>
+              </button>
+            )}
+
             {/* Calendario General Button for Admin, Coordinador, Staff (OCULTO EN VIVA LA BRIDE) */}
             {user.role !== 'NOVIOS' && activeModule !== 'vlb' && (
               <button
