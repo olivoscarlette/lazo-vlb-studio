@@ -68,29 +68,18 @@ const compressMoodImage = (file: File): Promise<{ blob: Blob; dataUrl: string }>
     reader.readAsDataURL(file);
   });
 
-/** Asymmetric editorial magazine Bento proportions (never uniform squares) */
-const getBentoTileClass = (idx: number, total: number): string => {
-  if (total === 1) return 'col-span-2 md:col-span-12 row-span-2';
-  if (total === 2) {
-    return idx === 0 ? 'col-span-2 md:col-span-7 row-span-2' : 'col-span-2 md:col-span-5 row-span-2';
+/** Hide ugly auto-generated filenames (e.g. Pinterest hashes, IMG_1234, WhatsApp Image) from editorial captions */
+const getCleanMoodCaption = (raw?: string): string => {
+  const txt = (raw || '').trim();
+  if (!txt) return '';
+  if (
+    /^[a-f0-9_-]{12,}$/i.test(txt) ||
+    /^(img|dsc|pxl|screenshot|captura|whatsapp[\s_-]?image|photo|image|sin[\s_-]?t[ií]tulo)[\s_-]*[\d\w-]*$/i.test(txt) ||
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(txt)
+  ) {
+    return '';
   }
-  if (total === 3) {
-    if (idx === 0) return 'col-span-2 md:col-span-5 md:row-span-2 row-span-2';
-    return 'col-span-1 md:col-span-7 row-span-1';
-  }
-  if (total === 4) {
-    if (idx === 0) return 'col-span-2 md:col-span-5 md:row-span-2 row-span-2';
-    if (idx === 1) return 'col-span-2 md:col-span-7 row-span-1';
-    if (idx === 2) return 'col-span-1 md:col-span-4 row-span-1';
-    return 'col-span-1 md:col-span-3 row-span-1';
-  }
-  // 5+ photos: repeating 5-photo Vogue editorial magazine rhythm
-  const mod = idx % 5;
-  if (mod === 0) return 'col-span-2 md:col-span-4 md:row-span-2 row-span-2';
-  if (mod === 1) return 'col-span-2 md:col-span-5 row-span-1';
-  if (mod === 2) return 'col-span-1 md:col-span-3 row-span-1';
-  if (mod === 3) return 'col-span-1 md:col-span-3 row-span-1';
-  return 'col-span-2 md:col-span-5 row-span-1';
+  return txt;
 };
 
 export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
@@ -1075,25 +1064,35 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                 />
               </label>
             ) : (
-              <div className="grid grid-cols-2 md:grid-cols-12 gap-4 auto-rows-[170px] sm:auto-rows-[200px] md:auto-rows-[220px] grid-flow-dense">
-                {filteredMoodPhotos.map((p, idx) => {
-                  const hasLabel = Boolean(p.category || (p.caption && p.caption.trim()));
+              /* Organic Editorial Masonry — preserves every photo's natural aspect ratio without cropping faces or details */
+              <div
+                className={
+                  filteredMoodPhotos.length === 1
+                    ? 'max-w-xl mx-auto'
+                    : filteredMoodPhotos.length === 2
+                    ? 'columns-1 sm:columns-2 gap-4 space-y-4'
+                    : 'columns-2 md:columns-3 gap-4 space-y-4'
+                }
+              >
+                {filteredMoodPhotos.map(p => {
+                  const cleanCaption = getCleanMoodCaption(p.caption);
+                  const hasLabel = Boolean(p.category || cleanCaption);
                   return (
                     <div
                       key={p.id}
                       onClick={() => setLightboxPhotoId(p.id)}
-                      className={`${getBentoTileClass(idx, filteredMoodPhotos.length)} relative group rounded-[18px] overflow-hidden border border-[#ECE2E4] bg-[#FAF7F6] shadow-2xs cursor-pointer`}
+                      className="break-inside-avoid relative group rounded-[18px] overflow-hidden border border-[#ECE2E4] bg-[#FAF7F6] shadow-2xs cursor-pointer"
                     >
                       <img
                         src={p.url}
-                        alt={p.caption || p.category || 'Inspiración del evento'}
+                        alt={cleanCaption || p.category || 'Inspiración del evento'}
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                       />
 
                       {/* Warm plum-tinted subtle scrim only when tag/caption exists */}
                       {hasLabel && (
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#4E3841]/60 via-[#4E3841]/15 to-transparent" />
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#4E3841]/55 via-[#4E3841]/10 to-transparent" />
                       )}
 
                       {/* Frosted Category Tag + Whispered Italic Caption */}
@@ -1104,9 +1103,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                               {p.category}
                             </span>
                           )}
-                          {p.caption && p.caption.trim() && (
-                            <p className="text-[11px] italic text-white/95 line-clamp-1 drop-shadow-xs pl-0.5">
-                              {p.caption}
+                          {cleanCaption && (
+                            <p className="text-[11px] italic text-white/95 line-clamp-2 drop-shadow-xs pl-0.5">
+                              {cleanCaption}
                             </p>
                           )}
                         </div>
@@ -1443,7 +1442,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                   <textarea
                     rows={3}
                     placeholder="Ej. Arco orgánico con follaje ligero, tonos marfil y salvia..."
-                    value={activeLightboxPhoto.caption || ''}
+                    value={getCleanMoodCaption(activeLightboxPhoto.caption)}
                     onChange={e => {
                       const val = e.target.value;
                       updateWedding(prev => ({
