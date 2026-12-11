@@ -279,35 +279,21 @@ export function generateChecklistForDate(weddingDate: string): ChecklistItem[] {
 }
 
 export function createInitialWeddingState(profile: WeddingProfile): WeddingState {
-  const half = Math.round(profile.budgetGoal * 0.35);
-  const family = Math.round(profile.budgetGoal * 0.15);
-
   return {
     onboarded: true,
     profile,
-    contributions: [
-      { id: 'c1', label: profile.partner1 || 'Novia', pledged: half, saved: Math.round(half * 0.25) },
-      { id: 'c2', label: profile.partner2 || 'Novio', pledged: half, saved: Math.round(half * 0.25) },
-      { id: 'c3', label: 'Aportación Familia', pledged: family * 2, saved: 0 }
-    ],
+    contributions: [],
     quotes: [],
     vendors: [],
     guests: [],
-    tables: [
-      { id: 'tbl_1', name: 'Mesa de Novios', shape: 'Imperial', capacity: 2, x: 340, y: 75, rotation: 0 },
-      { id: 'tbl_2', name: 'Mesa 1 · Familia', shape: 'Redonda', capacity: 10, x: 170, y: 245, rotation: 0 },
-      { id: 'tbl_3', name: 'Mesa 2 · Amigos', shape: 'Redonda', capacity: 10, x: 510, y: 245, rotation: 0 }
-    ],
-    floorElements: [
-      { id: 'el_pista', type: 'pista', label: 'Pista de Baile', x: 340, y: 260, width: 148, height: 148 },
-      { id: 'el_dj', type: 'dj', label: 'DJ / Escenario', x: 340, y: 425, width: 150, height: 48 }
-    ],
+    tables: [],
+    floorElements: [],
     checklist: generateChecklistForDate(profile.weddingDate),
     timeline: [],
     ceremonies: {
-      civilEnabled: true,
+      civilEnabled: false,
       civilDate: profile.weddingDate,
-      civilTime: '16:30',
+      civilTime: '',
       civilVenue: '',
       civilWitnesses: '',
       religiousEnabled: false,

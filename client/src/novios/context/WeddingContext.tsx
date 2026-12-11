@@ -90,7 +90,7 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
     eventName: rawName || undefined,
     weddingDate,
     city: w.reception_venue || w.ceremony_venue || existingStudio?.profile?.city || '',
-    budgetGoal: Number(w.budget_estimated) || existingStudio?.profile?.budgetGoal || 350000,
+    budgetGoal: Number(w.budget_estimated) || existingStudio?.profile?.budgetGoal || 0,
     estimatedGuests: Number(w.estimated_guests) || existingStudio?.profile?.estimatedGuests || 120,
     coverPhoto: existingStudio?.profile?.coverPhoto || w.cover_photo_url || DEFAULT_COVER_PHOTOS[0].url,
     coverPositionY: existingStudio?.profile?.coverPositionY ?? parsePositionY(w.cover_photo_position),
@@ -366,7 +366,7 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
         ? existingStudio.ceremonies.civilEnabled
         : Boolean(civilRow && (civilRow.location || civilRow.juez_oficial || civilRow.time || civilWitnessList.length > 0)),
     civilDate: civilRow?.date || weddingDate,
-    civilTime: civilRow?.time || '16:30',
+    civilTime: civilRow?.time || '',
     civilVenue: civilRow?.location || '',
     civilJudge: civilRow?.juez_oficial || '',
     civilNotes: civilRow?.notes || '',

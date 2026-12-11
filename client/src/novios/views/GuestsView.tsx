@@ -672,17 +672,8 @@ export const GuestsView: React.FC<{
 
   // ==================== HERRAMIENTAS EXCEL (PLANTILLA, IMPORTAR, EXPORTAR) ====================
   const handleDownloadTemplate = () => {
-    const sampleRows = [
-      {
-        Nombre: 'Sofía',
-        Apellido: 'Garza',
-        WhatsApp: '+52 81 1234 5678',
-        Acompañantes: 1,
-        Estatus: 'Pendiente',
-        Observaciones: 'Vegetariana'
-      }
-    ];
-    const ws = XLSX.utils.json_to_sheet(sampleRows);
+    const headers = [['Nombre', 'Apellido', 'WhatsApp', 'Acompañantes', 'Estatus', 'Observaciones']];
+    const ws = XLSX.utils.aoa_to_sheet(headers);
     ws['!cols'] = [{ wch: 18 }, { wch: 18 }, { wch: 20 }, { wch: 14 }, { wch: 14 }, { wch: 28 }];
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Plantilla Invitados');
