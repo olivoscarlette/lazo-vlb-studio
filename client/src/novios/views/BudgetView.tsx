@@ -384,9 +384,22 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
     })
     .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
+  const formatWaNumber = (raw?: string) => {
+    const digits = (raw || '').replace(/\D/g, '');
+    if (!digits) return '';
+    return digits.length === 10 ? `52${digits}` : digits;
+  };
+
+  const MAX_CONTRACT_BYTES = 8 * 1024 * 1024; // 8 MB safe limit
+
   const handleUploadVendorContract = (vendor: VendorItem, e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > MAX_CONTRACT_BYTES) {
+      alert('El archivo pesa más de 8 MB. Comprímelo un poco antes de subirlo para no alentar tu boda.');
+      e.target.value = '';
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       const dataUrl = typeof reader.result === 'string' ? reader.result : undefined;
@@ -412,6 +425,11 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
   const handleUploadFileRef = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > MAX_CONTRACT_BYTES) {
+      alert('El archivo pesa más de 8 MB. Comprímelo un poco antes de subirlo para no alentar tu boda.');
+      e.target.value = '';
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       const dataUrl = typeof reader.result === 'string' ? reader.result : undefined;
@@ -1353,7 +1371,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                         <div className="flex items-center gap-1 shrink-0" onClick={e => e.stopPropagation()}>
                           {v.phone && (
                             <a
-                              href={`https://wa.me/${v.phone.replace(/\D/g, '')}`}
+                              href={`https://wa.me/${formatWaNumber(v.phone)}`}
                               target="_blank"
                               rel="noreferrer"
                               className="p-2 rounded-full bg-[#E5EDE6] text-[#384C3A] hover:opacity-80 transition"
@@ -1519,7 +1537,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                                 </button>
                                 {v.phone && (
                                   <a
-                                    href={`https://wa.me/${v.phone.replace(/\D/g, '')}`}
+                                    href={`https://wa.me/${formatWaNumber(v.phone)}`}
                                     target="_blank"
                                     rel="noreferrer"
                                     className="p-1.5 rounded-full bg-[#E5EDE6] text-[#384C3A] hover:opacity-80 transition"
@@ -1736,7 +1754,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                 <a
                   href={previewFile.dataUrl}
                   download={previewFile.name}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium transition"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#8F606A] hover:bg-[#774E57] text-white text-xs font-medium transition"
                 >
                   <Download className="w-3.5 h-3.5 text-[#C48B81]" />
                   <span>Descargar</span>
@@ -1913,7 +1931,7 @@ export const BudgetView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayM
                   <div className="flex flex-wrap items-center gap-2">
                     {selectedVendor.phone && (
                       <a
-                        href={`https://wa.me/${selectedVendor.phone.replace(/\D/g, '')}`}
+                        href={`https://wa.me/${formatWaNumber(selectedVendor.phone)}`}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E5EDE6] text-[#384C3A] text-xs font-medium hover:opacity-85 transition"

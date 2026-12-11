@@ -945,7 +945,7 @@ export const GuestsView: React.FC<{
                         />
                         <button
                           type="submit"
-                          className="px-3 py-1.5 rounded-xl bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium shrink-0 cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-[#8F606A] hover:bg-[#774E57] text-white text-xs font-medium shrink-0 cursor-pointer"
                         >
                           Guardar
                         </button>
@@ -1652,7 +1652,7 @@ export const GuestsView: React.FC<{
               weddingId={currentWedding?.id}
               authToken={token}
               eventType={isCivilLayout ? 'civil' : 'principal'}
-              readOnly={weddingDayMode}
+              readOnly={weddingDayMode || (!flags.isAdmin && flags.isLockedForNovios)}
               highlightedTableId={effectiveHighlightedTableId}
               onReadOnlySelectTable={tid => setReadOnlyTableId(tid)}
               floorPlanUrl={activeFloorPlanUrl}

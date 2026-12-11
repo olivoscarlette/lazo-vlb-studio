@@ -167,7 +167,7 @@ export const VlbCoordinationModal: React.FC<VlbCoordinationModalProps> = ({
                   <ul className={`space-y-1 text-xs ${pkg.dark ? 'text-white/85' : 'text-[#5A524C]'}`}>
                     {pkg.granDia.map(item => (
                       <li key={item} className="flex items-start gap-1.5">
-                        <Check className="w-3.5 h-3.5 text-[#577355] mt-0.5 shrink-0" />
+                        <Check className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${pkg.dark ? 'text-[#F2E8EA]' : 'text-[#577355]'}`} />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -181,7 +181,7 @@ export const VlbCoordinationModal: React.FC<VlbCoordinationModalProps> = ({
                 rel="noreferrer"
                 className={`w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full text-xs font-medium transition ${
                   pkg.dark
-                    ? 'bg-[#8F606A] hover:bg-[#7B505A] text-white'
+                    ? 'bg-white hover:bg-[#FAF7F6] text-[#4E3841] shadow-sm'
                     : 'bg-white hover:bg-[#F2E8EA] text-[#4E3841] border border-[#ECE2E4]'
                 }`}
               >

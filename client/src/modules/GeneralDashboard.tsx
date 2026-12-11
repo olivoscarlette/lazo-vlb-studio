@@ -22,7 +22,7 @@ import {
 } from '../utils/browserNotifications';
 
 export const GeneralDashboard: React.FC = () => {
-  const { user, token, setCurrentWedding, logout, notifications, refreshNotifications, generalDashboardTab, setGeneralDashboardTab, activeModule, setActiveModule } = useAuth();
+  const { user, token, setCurrentWedding, logout, notifications, refreshNotifications, refreshUserData, generalDashboardTab, setGeneralDashboardTab, activeModule, setActiveModule } = useAuth();
   const activeTab = generalDashboardTab || 'weddings';
   const setActiveTab = (t: string) => setGeneralDashboardTab(t);
   const [showNotifMenu, setShowNotifMenu] = useState(false);
@@ -488,10 +488,12 @@ export const GeneralDashboard: React.FC = () => {
         package_type: 'Integral',
         has_whatsapp_rsvp: false,
         has_layout_2d: false,
+        allow_novios_rsvp: null,
         notes: '',
         checklist_option: 'full'
       });
       await fetchWeddings();
+      await refreshUserData();
     } catch (err: any) {
       setCreateError(err.message);
     } finally {
@@ -509,6 +511,7 @@ export const GeneralDashboard: React.FC = () => {
       });
       if (res.ok) {
         await fetchWeddings();
+        await refreshUserData();
       }
     } catch {}
   };

@@ -148,9 +148,17 @@ if (!fs.existsSync(floorplansDir)) {
 
 // Interceptar archivos HEIC/HEIF de iPhone y servirlos convertidos automáticamente a JPEG
 app.use('/uploads', async (req, res, next) => {
-  const reqPath = decodeURIComponent(req.path || '');
+  let reqPath = '';
+  try {
+    reqPath = decodeURIComponent(req.path || '');
+  } catch {
+    return res.status(400).send('Invalid path');
+  }
   if (reqPath.toLowerCase().endsWith('.heic') || reqPath.toLowerCase().endsWith('.heif')) {
-    const filePath = path.join(uploadsDir, reqPath);
+    const filePath = path.resolve(uploadsDir, reqPath.replace(/^\/+/, ''));
+    if (!filePath.startsWith(uploadsDir + path.sep)) {
+      return res.status(403).send('Forbidden');
+    }
     const jpgPath = filePath.replace(/\.(heic|heif)$/i, '.jpg');
 
     if (fs.existsSync(jpgPath)) {

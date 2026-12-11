@@ -21,7 +21,9 @@ export const MyDayView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMo
   const [showCallSheetModal, setShowCallSheetModal] = useState(false);
   const [callSheetVendorId, setCallSheetVendorId] = useState<string>('');
   const [callSheetSetupInfo, setCallSheetSetupInfo] = useState('');
-  const [callSheetCoordContact, setCallSheetCoordContact] = useState('Coordinación Lazo · 81 2866 3440');
+  const [callSheetCoordContact, setCallSheetCoordContact] = useState(
+    flags.isVirtualNovios ? '' : 'Coordinación Viva la Bride'
+  );
 
   const liveStorageKey = `lazo_tl_done_${currentWedding?.id || 'default'}_${timelineEvent}`;
 
@@ -703,6 +705,13 @@ export const MyDayView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMo
             return lines.join('\n');
           };
 
+          const escapeHtmlText = (str: string) =>
+            String(str || '')
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;');
+
           const handlePrintCallSheet = () => {
             if (!selectedVendor) return;
             const locs = (selectedVendor.locations && selectedVendor.locations.length > 0 ? selectedVendor.locations : ['RECEPCIÓN']).join(' · ');
@@ -711,10 +720,10 @@ export const MyDayView: React.FC<{ weddingDayMode?: boolean }> = ({ weddingDayMo
             const rowsHtml = sortedMoments
               .map(
                 m =>
-                  `<tr><td style="padding:8px 10px;border-bottom:1px solid #ECE2E4;font-weight:600;color:#8F606A;width:82px;white-space:nowrap;">${m.time || '--:--'}</td><td style="padding:8px 10px;border-bottom:1px solid #ECE2E4;color:#4E3841;"><strong>${m.title}</strong>${m.location ? `<div style="font-size:11px;color:#8C767E;margin-top:2px;">${m.location}</div>` : ''}</td></tr>`
+                  `<tr><td style="padding:8px 10px;border-bottom:1px solid #ECE2E4;font-weight:600;color:#8F606A;width:82px;white-space:nowrap;">${escapeHtmlText(m.time || '--:--')}</td><td style="padding:8px 10px;border-bottom:1px solid #ECE2E4;color:#4E3841;"><strong>${escapeHtmlText(m.title)}</strong>${m.location ? `<div style="font-size:11px;color:#8C767E;margin-top:2px;">${escapeHtmlText(m.location)}</div>` : ''}</td></tr>`
               )
               .join('');
-            win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/><title>Hoja de Llamado — ${selectedVendor.name}</title><style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#4E3841;background:#fff;margin:0;padding:36px;}h1{font-family:Georgia,serif;font-weight:400;margin:4px 0 0;font-size:28px;}table{width:100%;border-collapse:collapse;margin-top:12px;}.meta{background:#FAF7F6;border:1px solid #ECE2E4;border-radius:14px;padding:16px;margin:18px 0;font-size:13px;line-height:1.6;}@media print{body{padding:18px;}}</style></head><body><div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#C48B81;font-weight:600;">Hoja de Llamado · Proveedor</div><h1>${coupleTitle}</h1><div style="font-size:13px;color:#8C767E;margin-top:4px;">${dateLabel} · ${venueLabel}</div><div class="meta"><div><strong>Proveedor:</strong> ${selectedVendor.name} (${selectedVendor.category})</div>${selectedVendor.contactName ? `<div><strong>Contacto:</strong> ${selectedVendor.contactName}</div>` : ''}<div><strong>Participa en:</strong> ${locs}</div>${callSheetSetupInfo.trim() ? `<div><strong>Montaje y acceso:</strong> ${callSheetSetupInfo.trim()}</div>` : ''}${callSheetCoordContact.trim() ? `<div><strong>Coordinación en sitio:</strong> ${callSheetCoordContact.trim()}</div>` : ''}${selectedVendor.notes?.trim() ? `<div style="margin-top:6px;"><strong>Notas:</strong> ${selectedVendor.notes.trim()}</div>` : ''}</div><div style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#C48B81;font-weight:600;margin-top:22px;">Minuto a Minuto</div><table>${rowsHtml || '<tr><td style="padding:10px;color:#8C767E;">Sin momentos registrados aún.</td></tr>'}</table></body></html>`);
+            win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/><title>Hoja de Llamado — ${escapeHtmlText(selectedVendor.name)}</title><style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#4E3841;background:#fff;margin:0;padding:36px;}h1{font-family:Georgia,serif;font-weight:400;margin:4px 0 0;font-size:28px;}table{width:100%;border-collapse:collapse;margin-top:12px;}.meta{background:#FAF7F6;border:1px solid #ECE2E4;border-radius:14px;padding:16px;margin:18px 0;font-size:13px;line-height:1.6;}@media print{body{padding:18px;}}</style></head><body><div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#C48B81;font-weight:600;">Hoja de Llamado · Proveedor</div><h1>${escapeHtmlText(coupleTitle)}</h1><div style="font-size:13px;color:#8C767E;margin-top:4px;">${escapeHtmlText(dateLabel)} · ${escapeHtmlText(venueLabel)}</div><div class="meta"><div><strong>Proveedor:</strong> ${escapeHtmlText(selectedVendor.name)} (${escapeHtmlText(selectedVendor.category)})</div>${selectedVendor.contactName ? `<div><strong>Contacto:</strong> ${escapeHtmlText(selectedVendor.contactName)}</div>` : ''}<div><strong>Participa en:</strong> ${escapeHtmlText(locs)}</div>${callSheetSetupInfo.trim() ? `<div><strong>Montaje y acceso:</strong> ${escapeHtmlText(callSheetSetupInfo.trim())}</div>` : ''}${callSheetCoordContact.trim() ? `<div><strong>Coordinación en sitio:</strong> ${escapeHtmlText(callSheetCoordContact.trim())}</div>` : ''}${selectedVendor.notes?.trim() ? `<div style="margin-top:6px;"><strong>Notas:</strong> ${escapeHtmlText(selectedVendor.notes.trim())}</div>` : ''}</div><div style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#C48B81;font-weight:600;margin-top:22px;">Minuto a Minuto</div><table>${rowsHtml || '<tr><td style="padding:10px;color:#8C767E;">Sin momentos registrados aún.</td></tr>'}</table></body></html>`);
             win.document.close();
             win.focus();
             setTimeout(() => win.print(), 250);

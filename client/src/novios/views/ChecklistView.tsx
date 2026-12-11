@@ -162,7 +162,7 @@ export const ChecklistView: React.FC = () => {
   }, []);
 
   const thisMonthCount = useMemo(
-    () => checklist.filter(t => !t.completed && t.dueDate <= soonCutoff).length,
+    () => checklist.filter(t => !t.completed && Boolean(t.dueDate) && t.dueDate <= soonCutoff).length,
     [checklist, soonCutoff]
   );
 
@@ -216,7 +216,7 @@ export const ChecklistView: React.FC = () => {
       if (filter === 'LISTAS' && !t.completed) return false;
       if (filter === 'PENDIENTES' && t.completed) return false;
       if (filter === 'URGENTES' && !isUrgentTask(t, currentStage, wedding?.profile.weddingDate, todayIso)) return false;
-      if (filter === 'PRONTO' && (t.completed || t.dueDate > soonCutoff)) return false;
+      if (filter === 'PRONTO' && (t.completed || !t.dueDate || t.dueDate > soonCutoff)) return false;
       return true;
     });
 

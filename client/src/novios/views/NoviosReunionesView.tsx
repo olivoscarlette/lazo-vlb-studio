@@ -305,7 +305,7 @@ export const NoviosReunionesView: React.FC = () => {
                             href={(m as any).meet_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium transition"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#8F606A] hover:bg-[#774E57] text-white text-xs font-medium transition"
                           >
                             <Video className="w-3.5 h-3.5" />
                             <span>Unirme</span>

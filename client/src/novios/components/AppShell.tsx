@@ -311,7 +311,7 @@ export const AppShell: React.FC<AppShellProps> = ({ activeTab, onSelectTab, chil
             )}
             <button
               onClick={exitToLanding}
-              title="Salir a la portada"
+              title="Cerrar sesión"
               className="p-2 rounded-full text-[#8C767E] hover:text-[#4E3841] hover:bg-white border border-transparent hover:border-[#ECE2E4] transition cursor-pointer"
             >
               <LogOut className="w-4 h-4" />

@@ -295,8 +295,9 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
         const wedRes = await apiFetch('/api/weddings');
         if (wedRes.ok) {
           const wedData = await wedRes.json();
-          if (Array.isArray(wedData)) {
-            setAvailableWeddings(wedData);
+          const wedList = Array.isArray(wedData) ? wedData : Array.isArray(wedData?.weddings) ? wedData.weddings : [];
+          if (wedList.length > 0) {
+            setAvailableWeddings(wedList);
           }
         }
       } catch {}
@@ -425,7 +426,7 @@ export const VlbFinanceModule: React.FC<VlbFinanceModuleProps> = ({ user, onBack
 
   const filteredSettlements = useMemo(() => {
     return settlements.filter(s => {
-      if (selectedMonth !== 'ALL' && !s.event_date.startsWith(selectedMonth)) {
+      if (selectedMonth !== 'ALL' && !(s.event_date || '').startsWith(selectedMonth)) {
         return false;
       }
       if (selectedStatus !== 'ALL' && s.status !== selectedStatus) {

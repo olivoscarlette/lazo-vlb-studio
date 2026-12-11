@@ -100,7 +100,7 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
     civilFloorPlanUrl: existingStudio?.profile?.civilFloorPlanUrl || '',
     civilFloorPlanUrl2: existingStudio?.profile?.civilFloorPlanUrl2 || '',
     floorPlanDualLayout: existingStudio?.profile?.floorPlanDualLayout || 'side-by-side',
-    partnerInviteCode: `LAZO-${String(w.id || '0000').slice(-4).toUpperCase()}`,
+    partnerInviteCode: w.partner_invite_code || existingStudio?.profile?.partnerInviteCode || `LAZO-${String(w.id || '0000').slice(-4).toUpperCase()}`,
     welcomeSeen: Boolean(existingStudio?.profile?.welcomeSeen)
   };
 
@@ -145,7 +145,7 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
       isInvitedCivil: Boolean(g.is_invited_civil),
       statusCivil,
       passesCivil,
-      side: 'Ambos',
+      side: prevGuest?.side || 'Ambos',
       whatsappStatus: g.whatsapp_status || undefined
     };
   });
@@ -209,14 +209,18 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
     : (existingStudio?.floorElements ?? []);
 
   // 4. Vendors + Payments (exact tables: vendors.costo_real, vendors.type, vendors.payment_due_date + payments.vendor_id, payments.amount, payments.concept, payments.payment_date, payments.payment_method)
+  const existingVendorsMap = new Map<string, VendorItem>(
+    (existingStudio?.vendors || []).map(sv => [String(sv.id), sv])
+  );
   const allPayments: any[] = seed.payments || [];
   const vendors: VendorItem[] = (seed.vendors || []).map((v: any) => {
+    const prevVendor = existingVendorsMap.get(String(v.id));
     const vPayments: PaymentRecord[] = allPayments
       .filter(p => String(p.vendor_id) === String(v.id))
       .map(p => {
         const rawMethod = String(p.payment_method || '');
         const method: PaymentRecord['method'] =
-          rawMethod === 'Tarjeta' || rawMethod === 'Efectivo' || rawMethod === 'Transferencia'
+          rawMethod === 'Tarjeta' || rawMethod === 'Efectivo' || rawMethod === 'Transferencia' || rawMethod === 'Otro'
             ? rawMethod
             : 'Transferencia';
         return {
@@ -245,11 +249,13 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
     return {
       id: String(v.id),
       name: v.name || 'Proveedor',
+      contactName: v.contact_person || prevVendor?.contactName || '',
       category: v.type || 'Otro',
       phone: v.phone || '',
       totalCost: Number(v.costo_real) || 0,
       paidAmount,
       nextDueDate: v.payment_due_date || '',
+      contractName: prevVendor?.contractName || undefined,
       locations: parsedLocations,
       teamResponsible: v.team_responsible || '',
       notes: v.notes || '',
@@ -383,12 +389,12 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
     religiousRequirements: relReqs.length > 0 ? relReqs : undefined
   };
 
-  // 8. Documents (exact columns: id, category, original_name, stored_filename, mime_type, notes, created_at)
-  const files: FileItem[] = (seed.documents || []).map((d: any) => ({
+  // 8. Documents: merge SQLite documents + files uploaded inside Nuevo Lazo (existingStudio.files)
+  const dbFiles: FileItem[] = (seed.documents || []).map((d: any) => ({
     id: String(d.id),
     name: d.original_name || d.title || 'Documento',
     category:
-      d.category === 'Contrato' || d.category === 'Comprobante' || d.category === 'Cotización'
+      d.category === 'Contrato' || d.category === 'Comprobante' || d.category === 'Cotización' || d.category === 'Personal'
         ? d.category
         : 'Contrato',
     date: (d.created_at || new Date().toISOString()).split('T')[0],
@@ -396,6 +402,14 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
     mimeType: d.mime_type || undefined,
     dataUrl: d.stored_filename ? `/uploads/${d.stored_filename}` : undefined
   }));
+  const studioFiles: FileItem[] = Array.isArray(existingStudio?.files) ? existingStudio.files : [];
+  const seenFileIds = new Set<string>();
+  const files: FileItem[] = [];
+  for (const f of [...studioFiles, ...dbFiles]) {
+    if (!f || !f.id || seenFileIds.has(String(f.id))) continue;
+    seenFileIds.add(String(f.id));
+    files.push(f);
+  }
 
   return {
     ...base,
@@ -502,6 +516,7 @@ export const WeddingProvider: React.FC<{ children: React.ReactNode; weddingDayMo
     const weddingId = currentWedding?.id;
     weddingIdRef.current = weddingId || null;
     dirtyKeysRef.current.clear();
+    setSaving(false);
 
     if (!weddingId || !token) {
       setWedding(null);
@@ -509,6 +524,7 @@ export const WeddingProvider: React.FC<{ children: React.ReactNode; weddingDayMo
       return;
     }
 
+    setWedding(null);
     fetchLatestStudio(weddingId, false);
 
     // Live sync: silently refresh when returning to tab or every 20s while visible & idle
@@ -558,7 +574,16 @@ export const WeddingProvider: React.FC<{ children: React.ReactNode; weddingDayMo
           ...(changedKeys.length > 0 ? { changedKeys } : {})
         })
       })
-        .catch(err => console.error('Error persisting novios studio:', err))
+        .then(res => {
+          if (!res.ok) {
+            changedKeys.forEach(k => dirtyKeysRef.current.add(k));
+            console.error(`Error persisting novios studio: HTTP ${res.status}`);
+          }
+        })
+        .catch(err => {
+          changedKeys.forEach(k => dirtyKeysRef.current.add(k));
+          console.error('Error persisting novios studio:', err);
+        })
         .finally(() => {
           savingInFlightRef.current = false;
           setSaving(false);

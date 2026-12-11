@@ -49,7 +49,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
       setError('');
       setSuccess('');
     }
-  }, [isOpen, user]);
+  }, [isOpen, user, currentWedding?.partner_invite_code]);
 
   // Close on Escape key press
   useEffect(() => {
@@ -241,7 +241,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onCl
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="absolute inset-0 rounded-full bg-black/45 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white transition cursor-pointer"
+                  className="absolute inset-0 rounded-full bg-[#4E3841]/45 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white transition cursor-pointer"
                   title="Cambiar foto de perfil"
                 >
                   <Camera className="w-6 h-6 mb-1" />

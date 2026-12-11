@@ -527,7 +527,7 @@ export const TableSeatModal: React.FC<TableSeatModalProps> = ({
                       textAnchor="middle"
                       fontFamily="Marcellus, Georgia, serif"
                       fontSize="15"
-                      fill="#2B2826"
+                      fill="#4E3841"
                     >
                       {table.name}
                     </text>

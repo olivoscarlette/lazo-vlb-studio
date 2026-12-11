@@ -75,7 +75,6 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<void>;
   loginWithPartnerCode: (code: string) => Promise<void>;
   logout: () => Promise<void>;
-  switchUserDemo: (role: UserRole) => Promise<void>;
   notifications: NotificationItem[];
   refreshUserData: () => Promise<void>;
   refreshNotifications: () => Promise<void>;
@@ -418,21 +417,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(null);
     setCurrentWeddingState(null);
     setAssignedWeddings([]);
+    setNotifications([]);
+    knownNotifIdsRef.current.clear();
+    isInitialNotifFetchRef.current = true;
+    setActiveTab('resumen');
+    setGeneralDashboardTab('weddings');
+    setActiveModule('lazo');
     window.history.pushState({}, '', '/');
-  };
-
-  // Demo Switcher for fast test and QA
-  const switchUserDemo = async (role: UserRole) => {
-    const credentials: Record<UserRole, { email: string; pass: string }> = {
-      ADMINISTRADOR: { email: 'admin@vlb.studio', pass: 'admin123' },
-      COORDINADOR: { email: 'coordinador@vlb.studio', pass: 'coord123' },
-      STAFF: { email: 'staff@vlb.studio', pass: 'staff123' },
-      NOVIOS: { email: 'novios.sofia@vlb.studio', pass: 'novios123' }
-    };
-    const cred = credentials[role];
-    if (cred) {
-      await login(cred.email, cred.pass);
-    }
   };
 
   const navigateToNotification = async (notif: NotificationItem) => {
@@ -526,7 +517,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         login,
         loginWithPartnerCode,
         logout,
-        switchUserDemo,
         notifications,
         refreshUserData,
         refreshNotifications,

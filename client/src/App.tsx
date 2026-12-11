@@ -671,13 +671,18 @@ const MainWorkspace: React.FC<MainWorkspaceProps> = ({ sidebarOpen, setSidebarOp
 
   // Re-evaluate whenever wedding changes
   useEffect(() => {
-    if (!currentWedding) return;
+    if (!currentWedding) {
+      setWeddingDayMode(false);
+      return;
+    }
     const isToday = currentWedding.wedding_date === todayStr;
     const saved = localStorage.getItem(`lazo_day_mode_${currentWedding.id}`);
     if (saved !== null) {
       setWeddingDayMode(saved === 'true');
     } else if (isToday) {
       setWeddingDayMode(true);
+    } else {
+      setWeddingDayMode(false);
     }
   }, [currentWedding?.id, currentWedding?.wedding_date, todayStr]);
 
@@ -746,6 +751,7 @@ const MainWorkspace: React.FC<MainWorkspaceProps> = ({ sidebarOpen, setSidebarOp
     if (mappedNoviosTab) {
       return (
         <NoviosStudioRoot
+          key={currentWedding?.id || 'novios-embedded'}
           embedded
           forcedTab={mappedNoviosTab}
           initialGuestsSubTab={activeTab === 'mesas' ? 'mesas' : 'lista'}
@@ -1146,7 +1152,23 @@ const AppContent: React.FC = () => {
   }
 
   if (!user) {
-    return <LoginView />;
+    return (
+      <>
+        {checkoutNotice && (
+          <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[calc(100%-2rem)] bg-white border border-[#C48B81]/50 text-[#4E3841] rounded-2xl shadow-lg px-4 py-3 flex items-start justify-between gap-3 text-xs">
+            <span className="leading-relaxed">{checkoutNotice}</span>
+            <button
+              type="button"
+              onClick={() => setCheckoutNotice(null)}
+              className="text-[#8C767E] hover:text-[#4E3841] font-semibold shrink-0 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        )}
+        <LoginView />
+      </>
+    );
   }
 
   // Vista previa privada de la nueva portada pública (EXCLUSIVO ADMINISTRADOR con ?preview_landing=1)
@@ -1167,7 +1189,7 @@ const AppContent: React.FC = () => {
             onClick={() => {
               window.location.href = '/';
             }}
-            className="px-3.5 py-1 rounded-full bg-[#8F606A] hover:bg-[#7B505A] text-white text-[11px] font-semibold shrink-0 cursor-pointer"
+            className="px-3.5 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white text-[11px] font-semibold shrink-0 cursor-pointer"
           >
             ← Volver al Dashboard
           </button>

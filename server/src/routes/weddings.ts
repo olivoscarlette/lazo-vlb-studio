@@ -361,19 +361,37 @@ router.post('/', authenticateToken, requireRole(['ADMINISTRADOR']), (req, res) =
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Date.now().toString().slice(-4);
   const now = new Date().toISOString();
 
+  // Generate a unique LAZO-XXXX partner invite code immediately on wedding creation
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let partnerInviteCode = '';
+  for (let attempt = 0; attempt < 15; attempt++) {
+    let suffix = '';
+    for (let i = 0; i < 4; i++) suffix += chars[Math.floor(Math.random() * chars.length)];
+    const candidate = `LAZO-${suffix}`;
+    const exists = db.prepare('SELECT id FROM weddings WHERE partner_invite_code = ?').get(candidate);
+    if (!exists) {
+      partnerInviteCode = candidate;
+      break;
+    }
+  }
+  if (!partnerInviteCode) {
+    partnerInviteCode = `LAZO-${id.slice(-4).toUpperCase()}`;
+  }
+
   db.prepare(`
     INSERT INTO weddings (
       id, name, slug, partner_1_name, partner_2_name, wedding_date,
       ceremony_time, reception_time, ceremony_venue, reception_venue,
       estimated_guests, status, notes, package_type, event_type,
-      has_whatsapp_rsvp, has_layout_2d, allow_novios_rsvp, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PLANNING', ?, ?, ?, ?, ?, ?, ?, ?)
+      has_whatsapp_rsvp, has_layout_2d, allow_novios_rsvp, partner_invite_code, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PLANNING', ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `).run(
     id, name, slug, p1, p2, wedding_date,
     ceremony_time || null, reception_time || null, ceremony_venue || null, reception_venue || null,
     estimated_guests ? parseInt(estimated_guests, 10) : 0, notes || null, package_type || 'Integral', event_type || 'Boda Completa',
     has_whatsapp_rsvp ? 1 : 0, has_layout_2d ? 1 : 0,
     allow_novios_rsvp !== null && allow_novios_rsvp !== undefined ? (allow_novios_rsvp ? 1 : 0) : null,
+    partnerInviteCode,
     now, now
   );
 
@@ -584,6 +602,7 @@ router.put('/:weddingId', authenticateToken, requireWeddingAccess, (req, res) =>
   }
 
   const now = new Date().toISOString();
+  const isStaffAdmin = user.role === 'ADMINISTRADOR' || user.role === 'COORDINADOR';
 
   db.prepare(`
     UPDATE weddings SET
@@ -604,9 +623,9 @@ router.put('/:weddingId', authenticateToken, requireWeddingAccess, (req, res) =>
     ceremony_venue ?? wedding.ceremony_venue,
     reception_venue ?? wedding.reception_venue,
     estimated_guests !== undefined ? parseInt(estimated_guests, 10) : wedding.estimated_guests,
-    status || wedding.status,
+    isStaffAdmin && status ? status : wedding.status,
     notes ?? wedding.notes,
-    package_type || wedding.package_type,
+    isStaffAdmin && package_type ? package_type : wedding.package_type,
     floor_plan_url !== undefined ? floor_plan_url : wedding.floor_plan_url,
     invitation_type !== undefined ? invitation_type : (wedding.invitation_type || 'LINK'),
     invitation_url !== undefined ? invitation_url : wedding.invitation_url,
@@ -614,14 +633,14 @@ router.put('/:weddingId', authenticateToken, requireWeddingAccess, (req, res) =>
     invitation_pdf_filename !== undefined ? invitation_pdf_filename : wedding.invitation_pdf_filename,
     dress_code !== undefined ? dress_code : wedding.dress_code,
     no_children !== undefined ? (no_children ? 1 : 0) : (wedding.no_children || 0),
-    event_type !== undefined ? event_type : (wedding.event_type || 'Boda Completa'),
-    has_whatsapp_rsvp !== undefined ? (has_whatsapp_rsvp ? 1 : 0) : (wedding.has_whatsapp_rsvp || 0),
-    has_layout_2d !== undefined ? (has_layout_2d ? 1 : 0) : (wedding.has_layout_2d || 0),
-    whatsapp_sending_blocked !== undefined ? (whatsapp_sending_blocked ? 1 : 0) : (wedding.whatsapp_sending_blocked || 0),
-    allow_novios_rsvp !== undefined
+    isStaffAdmin && event_type !== undefined ? event_type : (wedding.event_type || 'Boda Completa'),
+    isStaffAdmin && has_whatsapp_rsvp !== undefined ? (has_whatsapp_rsvp ? 1 : 0) : (wedding.has_whatsapp_rsvp || 0),
+    isStaffAdmin && has_layout_2d !== undefined ? (has_layout_2d ? 1 : 0) : (wedding.has_layout_2d || 0),
+    isStaffAdmin && whatsapp_sending_blocked !== undefined ? (whatsapp_sending_blocked ? 1 : 0) : (wedding.whatsapp_sending_blocked || 0),
+    isStaffAdmin && allow_novios_rsvp !== undefined
       ? (allow_novios_rsvp === null ? null : (allow_novios_rsvp ? 1 : 0))
       : (wedding.allow_novios_rsvp ?? null),
-    whatsapp_group_url !== undefined ? (String(whatsapp_group_url || '').trim() || null) : (wedding.whatsapp_group_url || null),
+    isStaffAdmin && whatsapp_group_url !== undefined ? (String(whatsapp_group_url || '').trim() || null) : (wedding.whatsapp_group_url || null),
     now,
     weddingId
   );
@@ -1144,7 +1163,8 @@ router.get('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
       has_layout_2d: Boolean(wedding.has_layout_2d),
       is_locked_for_novios: Boolean(wedding.is_locked_for_novios),
       final_snapshot_at: wedding.final_snapshot_at || null,
-      whatsapp_group_url: wedding.whatsapp_group_url || null
+      whatsapp_group_url: wedding.whatsapp_group_url || null,
+      partner_invite_code: wedding.partner_invite_code || null
     },
     seedFromDb: {
       guests,
@@ -1351,14 +1371,29 @@ router.put('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
           const fn = (g.firstName || parts[0] || 'Invitado').trim();
           const ln = (g.lastName ?? parts.slice(1).join(' ')).trim();
           const phone = String(g.phone || '').trim();
-          const comp = Math.max(0, (Number(g.passes) || 1) - 1);
+          const totalPasses = Math.max(1, Number(g.passes) || 1);
+          const comp = Math.max(0, totalPasses - 1);
           const dbStatus =
             g.status === 'Confirmado'
               ? 'Confirmado'
               : g.status === 'No asistirá'
               ? 'No asistirá'
               : 'Pendiente de confirmar';
-          const tableId = g.tableId && validTableIds.has(String(g.tableId)) ? String(g.tableId) : null;
+          const confirmedPlaces = dbStatus === 'Confirmado' ? totalPasses : 0;
+          const isInvitedPrincipal = g.isInvitedPrincipal === false ? 0 : 1;
+          const isInvitedCivil = g.isInvitedCivil ? 1 : 0;
+          const dbStatusCivil =
+            g.statusCivil === 'Confirmado'
+              ? 'Confirmado'
+              : g.statusCivil === 'No asistirá'
+              ? 'No asistirá'
+              : 'Pendiente de confirmar';
+          const confirmedPlacesCivil =
+            dbStatusCivil === 'Confirmado'
+              ? Math.max(1, Number(g.confirmedPlacesCivil ?? totalPasses) || totalPasses)
+              : 0;
+          const resolvedTableId = g.tableId ? resolveUniqueId('tables', String(g.tableId)) : null;
+          const tableId = resolvedTableId && validTableIds.has(resolvedTableId) ? resolvedTableId : null;
           const obs = String(g.dietary || '').trim();
 
           if (existingIds.has(id)) {
@@ -1367,15 +1402,28 @@ router.put('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
             }
             db.prepare(`
               UPDATE guests
-              SET first_name = ?, last_name = ?, phone = ?, companion_count = ?, status = ?, table_id = ?, observations = ?, updated_at = ?
+              SET first_name = ?, last_name = ?, phone = ?, companion_count = ?, status = ?, confirmed_places = ?,
+                  is_invited_principal = ?, is_invited_civil = ?, status_civil = ?, confirmed_places_civil = ?,
+                  table_id = ?, dietary_requirements = '', observations = ?, updated_at = ?
               WHERE id = ? AND wedding_id = ?
-            `).run(fn, ln, phone, comp, dbStatus, tableId, obs, now, id, weddingId);
+            `).run(
+              fn, ln, phone, comp, dbStatus, confirmedPlaces,
+              isInvitedPrincipal, isInvitedCivil, dbStatusCivil, confirmedPlacesCivil,
+              tableId, obs, now, id, weddingId
+            );
           } else {
             if (tableId) seatingChangedCount += 1;
             db.prepare(`
-              INSERT OR IGNORE INTO guests (id, wedding_id, first_name, last_name, phone, companion_count, status, table_id, observations, created_at, updated_at)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            `).run(id, weddingId, fn, ln, phone, comp, dbStatus, tableId, obs, now, now);
+              INSERT OR IGNORE INTO guests (
+                id, wedding_id, first_name, last_name, phone, companion_count, status, confirmed_places,
+                is_invited_principal, is_invited_civil, status_civil, confirmed_places_civil,
+                table_id, dietary_requirements, observations, created_at, updated_at
+              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?)
+            `).run(
+              id, weddingId, fn, ln, phone, comp, dbStatus, confirmedPlaces,
+              isInvitedPrincipal, isInvitedCivil, dbStatusCivil, confirmedPlacesCivil,
+              tableId, obs, now, now
+            );
           }
         }
         for (const oldId of existingIds) {
@@ -1409,21 +1457,21 @@ router.put('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
               if (isNoviosEditor) {
                 db.prepare(`
                   UPDATE vendors
-                  SET name = ?, phone = ?, type = ?, locations = ?, costo_real = ?, payment_due_date = ?, notes = ?, updated_at = ?
+                  SET name = ?, contact_person = ?, phone = ?, type = ?, locations = ?, costo_real = ?, payment_due_date = ?, notes = ?, updated_at = ?
                   WHERE id = ? AND wedding_id = ?
-                `).run(v.name || 'Proveedor', v.phone || '', v.category || 'Otro', locJson, Number(v.totalCost) || 0, v.nextDueDate || null, v.notes || '', now, vid, weddingId);
+                `).run(v.name || 'Proveedor', v.contactName || '', v.phone || '', v.category || 'Otro', locJson, Number(v.totalCost) || 0, v.nextDueDate || null, v.notes || '', now, vid, weddingId);
               } else {
                 db.prepare(`
                   UPDATE vendors
-                  SET name = ?, phone = ?, type = ?, locations = ?, costo_real = ?, payment_due_date = ?, team_responsible = ?, notes = ?, updated_at = ?
+                  SET name = ?, contact_person = ?, phone = ?, type = ?, locations = ?, costo_real = ?, payment_due_date = ?, team_responsible = ?, notes = ?, updated_at = ?
                   WHERE id = ? AND wedding_id = ?
-                `).run(v.name || 'Proveedor', v.phone || '', v.category || 'Otro', locJson, Number(v.totalCost) || 0, v.nextDueDate || null, v.teamResponsible ? String(v.teamResponsible).trim() : null, v.notes || '', now, vid, weddingId);
+                `).run(v.name || 'Proveedor', v.contactName || '', v.phone || '', v.category || 'Otro', locJson, Number(v.totalCost) || 0, v.nextDueDate || null, v.teamResponsible ? String(v.teamResponsible).trim() : null, v.notes || '', now, vid, weddingId);
               }
             } else {
               db.prepare(`
-                INSERT OR IGNORE INTO vendors (id, wedding_id, name, phone, type, locations, costo_real, payment_due_date, team_responsible, notes, created_at, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-              `).run(vid, weddingId, v.name || 'Proveedor', v.phone || '', v.category || 'Otro', locJson, Number(v.totalCost) || 0, v.nextDueDate || null, !isNoviosEditor && v.teamResponsible ? String(v.teamResponsible).trim() : null, v.notes || '', now, now);
+                INSERT OR IGNORE INTO vendors (id, wedding_id, name, contact_person, phone, type, locations, costo_real, payment_due_date, team_responsible, notes, created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              `).run(vid, weddingId, v.name || 'Proveedor', v.contactName || '', v.phone || '', v.category || 'Otro', locJson, Number(v.totalCost) || 0, v.nextDueDate || null, !isNoviosEditor && v.teamResponsible ? String(v.teamResponsible).trim() : null, v.notes || '', now, now);
             }
           }
 
@@ -1500,13 +1548,13 @@ router.put('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
           keepTlIds.add(eid);
           if (existingTlIds.has(eid)) {
             db.prepare(`
-              UPDATE timeline_events SET time = ?, activity = ?, location = ?, notes = ?, order_index = ?, updated_at = ?
+              UPDATE timeline_events SET time = ?, activity = ?, location = ?, responsible = '', notes = ?, order_index = ?, updated_at = ?
               WHERE id = ? AND wedding_id = ?
             `).run(ev.time || '18:00', ev.title || 'Momento', ev.location || '', ev.notes || '', idx, now, eid, weddingId);
           } else {
             db.prepare(`
-              INSERT OR IGNORE INTO timeline_events (id, wedding_id, time, activity, location, notes, order_index, created_at, updated_at)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+              INSERT OR IGNORE INTO timeline_events (id, wedding_id, time, activity, location, responsible, notes, order_index, created_at, updated_at)
+              VALUES (?, ?, ?, ?, ?, '', ?, ?, ?, ?)
             `).run(eid, weddingId, ev.time || '18:00', ev.title || 'Momento', ev.location || '', ev.notes || '', idx, now, now);
           }
         });
@@ -1736,7 +1784,7 @@ router.post('/:weddingId/restore-final-snapshot', authenticateToken, requireWedd
     if (Array.isArray(snapshot.layout_elements)) {
       db.prepare('DELETE FROM layout_elements WHERE wedding_id = ?').run(weddingId);
       const insertEl = db.prepare(`
-        INSERT INTO layout_elements (id, wedding_id, type, label, x, y, width, height, rotation, created_at, updated_at)
+        INSERT INTO layout_elements (id, wedding_id, type, name, x, y, width, height, rotation, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `);
       for (const el of snapshot.layout_elements) {
@@ -1744,7 +1792,7 @@ router.post('/:weddingId/restore-final-snapshot', authenticateToken, requireWedd
           el.id,
           weddingId,
           el.type || 'decor',
-          el.label || '',
+          el.name || el.label || '',
           el.x ?? 100,
           el.y ?? 100,
           el.width ?? 100,

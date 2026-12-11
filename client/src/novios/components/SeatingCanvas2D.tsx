@@ -2532,7 +2532,7 @@ export const SeatingCanvas2D: React.FC<SeatingCanvas2DProps> = ({
                 <button
                   type="button"
                   onClick={() => setSeatModalTableId(selectedTable.id)}
-                  className="w-full py-2.5 px-3.5 rounded-2xl bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer shadow-2xs"
+                  className="w-full py-2.5 px-3.5 rounded-2xl bg-[#8F606A] hover:bg-[#774E57] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer shadow-2xs"
                 >
                   <Maximize2 className="w-3.5 h-3.5 text-[#C48B81]" />
                   <span>Abrir mesa en grande (asiento por asiento)</span>

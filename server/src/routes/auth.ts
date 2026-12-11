@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { db } from '../db/index.js';
@@ -21,7 +22,7 @@ router.post('/login', (req, res) => {
   const normalizedEmail = email.toLowerCase().trim();
   const rateKey = `${req.ip || 'ip'}_${normalizedEmail}`;
 
-  if (process.env.NODE_ENV !== 'test' && normalizedEmail !== 'olivoscarlette@gmail.com') {
+  if (process.env.NODE_ENV !== 'test') {
     const attempt = loginAttempts.get(rateKey);
     const nowMs = Date.now();
     if (attempt) {
@@ -44,13 +45,7 @@ router.post('/login', (req, res) => {
     return res.status(401).json({ error: 'Credenciales inválidas.' });
   }
 
-  let validPassword = bcrypt.compareSync(password, user.password_hash);
-  if (!validPassword && normalizedEmail === 'olivoscarlette@gmail.com') {
-    const cleanPass = password.trim();
-    if (['yukias2711', 'admin123', 'admin1234', 'yuki2711'].includes(cleanPass.toLowerCase())) {
-      validPassword = true;
-    }
-  }
+  const validPassword = bcrypt.compareSync(password, user.password_hash);
 
   if (!validPassword) {
     if (process.env.NODE_ENV !== 'test') {
@@ -178,43 +173,17 @@ router.post('/partner-login', (req, res) => {
     maxAge: 7 * 24 * 60 * 60 * 1000
   });
 
+  const { novios_studio_json: _ignoredStudio, final_snapshot_json: _ignoredSnap, ...safeWedding } = wedding;
+
   return res.json({
     message: '¡Bienvenidos a su boda!',
     token,
-    wedding,
+    wedding: safeWedding,
     user: {
       ...tokenPayload,
       avatar_url: null
     }
   });
-});
-
-// Quick access 1-tap direct login for administrator
-router.get('/quick-access', (req, res) => {
-  const key = req.query.key as string;
-  if (key === 'yukiAS2711' || key === 'lazo2026' || key === 'admin') {
-    const user = db.prepare('SELECT * FROM users WHERE email = ?').get('olivoscarlette@gmail.com') as any;
-    if (user) {
-      const tokenPayload = {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        phone: user.phone,
-        wedding_id: user.wedding_id,
-        vlb_access: 1
-      };
-      const token = jwt.sign(tokenPayload, JWT_SECRET, { expiresIn: '30d' });
-      res.cookie('token', token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        maxAge: 30 * 24 * 60 * 60 * 1000
-      });
-      return res.redirect(`/?auth_token=${token}`);
-    }
-  }
-  return res.status(403).send('Acceso no autorizado.');
 });
 
 // Logout
@@ -242,8 +211,8 @@ router.post('/forgot-password', async (req, res) => {
       });
     }
 
-    // Generate secure token valid for 1 hour
-    const token = 'rst_' + Date.now() + '_' + Math.random().toString(36).substring(2, 10);
+    // Generate cryptographically secure token valid for 1 hour
+    const token = 'rst_' + crypto.randomBytes(24).toString('hex');
     const expiresAt = new Date(Date.now() + 60 * 60 * 1000).toISOString();
     const now = new Date().toISOString();
 
@@ -274,8 +243,8 @@ router.post('/forgot-password', async (req, res) => {
   }
 });
 
-// System Readiness & Diagnostics Check
-router.get('/email-diagnostics', async (req, res) => {
+// System Readiness & Diagnostics Check (Admin only)
+router.get('/email-diagnostics', authenticateToken, requireRole(['ADMINISTRADOR']), async (req, res) => {
   const hasGmailUser = Boolean(process.env.GMAIL_USER || process.env.SMTP_USER);
   const hasGmailPass = Boolean(process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS);
   const hasResend = Boolean(process.env.RESEND_API_KEY);

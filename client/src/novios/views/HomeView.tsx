@@ -172,6 +172,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
   const completedCount = checklist.filter(t => t.completed).length;
 
   const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!flags.isAdmin && flags.isLockedForNovios) {
+      e.target.value = '';
+      return;
+    }
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -216,6 +220,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
   };
 
   const handleUploadMoodPhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!flags.isAdmin && flags.isLockedForNovios) {
+      e.target.value = '';
+      return;
+    }
     const fileList = e.target.files;
     if (!fileList || fileList.length === 0) return;
     const files = Array.from(fileList);
@@ -865,7 +873,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
               <button
                 type="button"
                 onClick={() => setShowVlbModal(true)}
-                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium shadow-2xs transition cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#8F606A] hover:bg-[#774E57] text-white text-xs font-medium shadow-2xs transition cursor-pointer shrink-0"
               >
                 <span>Conocer Paquetes</span>
                 <ArrowRight className="w-3.5 h-3.5" />

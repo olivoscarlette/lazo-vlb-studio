@@ -53,9 +53,10 @@ router.get('/notifications', authenticateToken, (req, res) => {
   } else {
     notifs = db.prepare(`
       SELECT * FROM notifications
-      WHERE user_id = ? OR user_id IS NULL
+      WHERE user_id = ?
+         OR (user_id IS NULL AND wedding_id IN (SELECT wedding_id FROM wedding_assignments WHERE user_id = ?))
       ORDER BY created_at DESC LIMIT 30
-    `).all(user.id);
+    `).all(user.id, user.id);
   }
 
   return res.json({ notifications: notifs });
