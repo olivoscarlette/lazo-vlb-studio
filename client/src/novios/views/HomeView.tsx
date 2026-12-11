@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  Camera, CheckCircle2, ArrowRight, ChevronUp, ChevronDown, Move, Upload, Trash2, Plus, X, Pencil, Sparkles
+  Camera, CheckCircle2, ArrowRight, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Move, Upload, Trash2, Plus, X, Pencil, Sparkles, Maximize2, Tag
 } from 'lucide-react';
 import { useWedding } from '../context/WeddingContext';
 import { useAuth } from '../../context/AuthContext';
@@ -14,12 +14,94 @@ interface HomeViewProps {
   onNavigate: (tab: LazoTab) => void;
 }
 
+const MOODBOARD_CATEGORIES = [
+  'Flores',
+  'Montaje & Mesas',
+  'Ceremonia',
+  'Vestido & Look',
+  'Papelería',
+  'Pastel',
+  'Iluminación'
+] as const;
+
+/** Compress image client-side (max 1600px, JPEG 0.82) so couples can upload freely without heavy payloads */
+const compressMoodImage = (file: File): Promise<{ blob: Blob; dataUrl: string }> =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('No se pudo leer la imagen'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Formato no compatible con canvas'));
+      img.onload = () => {
+        const MAX_DIM = 1600;
+        let { width, height } = img;
+        if (width > MAX_DIM || height > MAX_DIM) {
+          if (width >= height) {
+            height = Math.round((height * MAX_DIM) / width);
+            width = MAX_DIM;
+          } else {
+            width = Math.round((width * MAX_DIM) / height);
+            height = MAX_DIM;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('Canvas no disponible'));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        canvas.toBlob(
+          blob => {
+            if (blob) resolve({ blob, dataUrl });
+            else reject(new Error('No se pudo comprimir'));
+          },
+          'image/jpeg',
+          0.82
+        );
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+
+/** Asymmetric editorial magazine Bento proportions (never uniform squares) */
+const getBentoTileClass = (idx: number, total: number): string => {
+  if (total === 1) return 'col-span-2 md:col-span-12 row-span-2';
+  if (total === 2) {
+    return idx === 0 ? 'col-span-2 md:col-span-7 row-span-2' : 'col-span-2 md:col-span-5 row-span-2';
+  }
+  if (total === 3) {
+    if (idx === 0) return 'col-span-2 md:col-span-5 md:row-span-2 row-span-2';
+    return 'col-span-1 md:col-span-7 row-span-1';
+  }
+  if (total === 4) {
+    if (idx === 0) return 'col-span-2 md:col-span-5 md:row-span-2 row-span-2';
+    if (idx === 1) return 'col-span-2 md:col-span-7 row-span-1';
+    if (idx === 2) return 'col-span-1 md:col-span-4 row-span-1';
+    return 'col-span-1 md:col-span-3 row-span-1';
+  }
+  // 5+ photos: repeating 5-photo Vogue editorial magazine rhythm
+  const mod = idx % 5;
+  if (mod === 0) return 'col-span-2 md:col-span-4 md:row-span-2 row-span-2';
+  if (mod === 1) return 'col-span-2 md:col-span-5 row-span-1';
+  if (mod === 2) return 'col-span-1 md:col-span-3 row-span-1';
+  if (mod === 3) return 'col-span-1 md:col-span-3 row-span-1';
+  return 'col-span-2 md:col-span-5 row-span-1';
+};
+
 export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
   const { wedding, flags, updateWedding } = useWedding();
   const { currentWedding, token } = useAuth();
   const [subTab, setSubTab] = useState<'resumen' | 'estilo'>('resumen');
   const [isRepositioning, setIsRepositioning] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
+  const [uploadingMoodPhotos, setUploadingMoodPhotos] = useState(false);
+  const [moodCategoryFilter, setMoodCategoryFilter] = useState<string>('Todas');
+  const [lightboxPhotoId, setLightboxPhotoId] = useState<string | null>(null);
   const [coverIsPortrait, setCoverIsPortrait] = useState(false);
   const [showEditProfile, setShowEditProfile] = useState(false);
   const [showVlbModal, setShowVlbModal] = useState(false);
@@ -144,26 +226,96 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
     e.target.value = '';
   };
 
-  const handleUploadMoodPhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
+  const handleUploadMoodPhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const fileList = e.target.files;
+    if (!fileList || fileList.length === 0) return;
+    const files = Array.from(fileList);
+    e.target.value = '';
+
+    setUploadingMoodPhotos(true);
+    const defaultCategory = moodCategoryFilter !== 'Todas' ? moodCategoryFilter : undefined;
+    const uploadedItems: { id: string; url: string; caption: string; category?: string }[] = [];
+
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        let uploadBlob: Blob = file;
+        let fallbackDataUrl: string | null = null;
+        let uploadName = file.name;
+
+        try {
+          const compressed = await compressMoodImage(file);
+          uploadBlob = compressed.blob;
+          fallbackDataUrl = compressed.dataUrl;
+          uploadName = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+        } catch {
+          // If canvas compression fails (e.g. HEIC), upload original file
+        }
+
+        let finalUrl: string | null = null;
+        if (currentWedding?.id && token) {
+          try {
+            const formData = new FormData();
+            formData.append('mood_photo', uploadBlob, uploadName);
+            const res = await fetch(`/api/weddings/${currentWedding.id}/moodboard-photo`, {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${token}` },
+              body: formData
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data.photo_url) {
+              finalUrl = data.photo_url;
+            }
+          } catch {
+            // Fallback below
+          }
+        }
+
+        if (!finalUrl && fallbackDataUrl) {
+          finalUrl = fallbackDataUrl;
+        }
+        if (!finalUrl) {
+          finalUrl = await new Promise<string | null>(resolve => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(file);
+          });
+        }
+
+        if (finalUrl) {
+          uploadedItems.push({
+            id: `insp_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
+            url: finalUrl,
+            caption: '',
+            ...(defaultCategory ? { category: defaultCategory } : {})
+          });
+        }
+      }
+
+      if (uploadedItems.length > 0) {
         updateWedding(prev => ({
           ...prev,
           style: {
             ...prev.style,
-            photos: [
-              { id: `insp_${Date.now()}`, url: reader.result as string, caption: file.name.replace(/\.[^.]+$/, '') },
-              ...prev.style.photos
-            ]
+            photos: [...uploadedItems, ...prev.style.photos]
           }
         }));
       }
-    };
-    reader.readAsDataURL(file);
+    } finally {
+      setUploadingMoodPhotos(false);
+    }
   };
+
+  const filteredMoodPhotos =
+    moodCategoryFilter === 'Todas'
+      ? style.photos
+      : style.photos.filter(p => (p.category || '') === moodCategoryFilter);
+
+  const lightboxIndex = lightboxPhotoId
+    ? filteredMoodPhotos.findIndex(p => p.id === lightboxPhotoId)
+    : -1;
+  const activeLightboxPhoto = lightboxIndex >= 0 ? filteredMoodPhotos[lightboxIndex] : null;
 
   const nudgeCover = (delta: number) => {
     updateWedding(prev => ({
@@ -846,55 +998,151 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                   </button>
                 )}
 
-                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#8F606A] hover:bg-[#181514] text-white text-xs font-medium shadow-2xs transition cursor-pointer ml-1 self-center">
+                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#8F606A] hover:bg-[#774E57] text-white text-xs font-medium shadow-2xs transition cursor-pointer ml-1 self-center">
                   <Upload className="w-3.5 h-3.5 text-[#E5B7AE]" />
-                  <span>Subir foto</span>
-                  <input type="file" accept="image/*" onChange={handleUploadMoodPhoto} className="hidden" />
+                  <span>{uploadingMoodPhotos ? 'Subiendo...' : 'Subir foto'}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    disabled={uploadingMoodPhotos}
+                    onChange={handleUploadMoodPhoto}
+                    className="hidden"
+                  />
                 </label>
               </div>
             </div>
 
-            {/* Organic Masonry Editorial Lookbook */}
-            {style.photos.length === 0 ? (
+            {/* Category Filter Pills */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-none">
+              <button
+                type="button"
+                onClick={() => setMoodCategoryFilter('Todas')}
+                className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
+                  moodCategoryFilter === 'Todas'
+                    ? 'bg-[#8F606A] text-white shadow-2xs'
+                    : 'bg-[#FAF7F6] border border-[#ECE2E4] text-[#4E3841] hover:border-[#C48B81]/60 hover:bg-[#F5EFEB]'
+                }`}
+              >
+                Todas ({style.photos.length})
+              </button>
+              {MOODBOARD_CATEGORIES.map(cat => {
+                const count = style.photos.filter(p => p.category === cat).length;
+                const isActive = moodCategoryFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setMoodCategoryFilter(cat)}
+                    className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
+                      isActive
+                        ? 'bg-[#8F606A] text-white shadow-2xs'
+                        : 'bg-[#FAF7F6] border border-[#ECE2E4] text-[#4E3841] hover:border-[#C48B81]/60 hover:bg-[#F5EFEB]'
+                    }`}
+                  >
+                    {cat}
+                    {count > 0 ? <span className={`ml-1 ${isActive ? 'text-white/80' : 'text-[#8C767E]'}`}>({count})</span> : null}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Asymmetric Editorial Bento Collage */}
+            {filteredMoodPhotos.length === 0 ? (
               <label className="rounded-2xl border border-dashed border-[#D8CFC8] bg-[#FAF7F6] hover:bg-[#F5EFEB] py-16 px-6 flex flex-col items-center justify-center gap-3 text-center text-[#8C767E] cursor-pointer transition">
                 <div className="w-12 h-12 rounded-full bg-white border border-[#ECE2E4] flex items-center justify-center">
                   <Upload className="w-5 h-5 text-[#C48B81]" />
                 </div>
                 <div>
-                  <div className="font-editorial text-xl text-[#4E3841]">Tu Moodboard Editorial</div>
+                  <div className="font-editorial text-xl text-[#4E3841]">
+                    {moodCategoryFilter === 'Todas'
+                      ? 'Tu Moodboard Editorial'
+                      : `Sin referencias en ${moodCategoryFilter} todavía`}
+                  </div>
                   <p className="text-xs text-[#8C767E] font-light mt-1">
-                    Sube referencias de flores, mesa, vestido, iluminación o papelería para dar vida a tu visión.
+                    {moodCategoryFilter === 'Todas'
+                      ? 'Sube una o varias fotos de flores, mesa, vestido, iluminación o papelería para dar vida a tu visión.'
+                      : `Haz clic aquí para subir fotos directamente a la categoría ${moodCategoryFilter}.`}
                   </p>
                 </div>
-                <input type="file" accept="image/*" onChange={handleUploadMoodPhoto} className="hidden" />
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  disabled={uploadingMoodPhotos}
+                  onChange={handleUploadMoodPhoto}
+                  className="hidden"
+                />
               </label>
             ) : (
-              <div className="columns-2 md:columns-3 gap-4 space-y-4">
-                {style.photos.map(p => (
-                  <div
-                    key={p.id}
-                    className="break-inside-avoid relative group rounded-2xl overflow-hidden border border-[#ECE2E4] bg-[#FAF7F6] shadow-2xs"
-                  >
-                    <img
-                      src={p.url}
-                      alt={p.caption || 'Inspiración del evento'}
-                      className="w-full h-auto object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
-                    <button
-                      type="button"
-                      onClick={() =>
-                        updateWedding(prev => ({
-                          ...prev,
-                          style: { ...prev.style, photos: prev.style.photos.filter(x => x.id !== p.id) }
-                        }))
-                      }
-                      className="absolute top-2.5 right-2.5 p-2 rounded-full bg-white/90 text-[#4E3841] hover:text-rose-600 shadow-sm opacity-0 group-hover:opacity-100 transition cursor-pointer"
-                      title="Eliminar foto"
+              <div className="grid grid-cols-2 md:grid-cols-12 gap-4 auto-rows-[170px] sm:auto-rows-[200px] md:auto-rows-[220px] grid-flow-dense">
+                {filteredMoodPhotos.map((p, idx) => {
+                  const hasLabel = Boolean(p.category || (p.caption && p.caption.trim()));
+                  return (
+                    <div
+                      key={p.id}
+                      onClick={() => setLightboxPhotoId(p.id)}
+                      className={`${getBentoTileClass(idx, filteredMoodPhotos.length)} relative group rounded-[18px] overflow-hidden border border-[#ECE2E4] bg-[#FAF7F6] shadow-2xs cursor-pointer`}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ))}
+                      <img
+                        src={p.url}
+                        alt={p.caption || p.category || 'Inspiración del evento'}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+
+                      {/* Warm plum-tinted subtle scrim only when tag/caption exists */}
+                      {hasLabel && (
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#4E3841]/60 via-[#4E3841]/15 to-transparent" />
+                      )}
+
+                      {/* Frosted Category Tag + Whispered Italic Caption */}
+                      {hasLabel && (
+                        <div className="absolute inset-x-3 bottom-3 flex flex-col items-start gap-1 pointer-events-none">
+                          {p.category && (
+                            <span className="px-2.5 py-0.5 rounded-full bg-white/88 backdrop-blur-sm text-[11px] font-medium text-[#4E3841] shadow-2xs">
+                              {p.category}
+                            </span>
+                          )}
+                          {p.caption && p.caption.trim() && (
+                            <p className="text-[11px] italic text-white/95 line-clamp-1 drop-shadow-xs pl-0.5">
+                              {p.caption}
+                            </p>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Top-right hover actions: Expand + Delete */}
+                      <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition">
+                        <button
+                          type="button"
+                          onClick={e => {
+                            e.stopPropagation();
+                            setLightboxPhotoId(p.id);
+                          }}
+                          className="p-2 rounded-full bg-white/90 backdrop-blur-sm text-[#4E3841] hover:text-[#8F606A] shadow-sm cursor-pointer"
+                          title="Ampliar y etiquetar"
+                        >
+                          <Maximize2 className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={e => {
+                            e.stopPropagation();
+                            updateWedding(prev => ({
+                              ...prev,
+                              style: { ...prev.style, photos: prev.style.photos.filter(x => x.id !== p.id) }
+                            }));
+                          }}
+                          className="p-2 rounded-full bg-white/90 backdrop-blur-sm text-[#4E3841] hover:text-rose-600 shadow-sm cursor-pointer"
+                          title="Eliminar foto"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -1075,6 +1323,172 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
         onClose={() => setShowVlbModal(false)}
         profile={profile}
       />
+
+      {/* Editorial Moodboard Lightbox (Zoom + Category + Note) */}
+      {activeLightboxPhoto && (
+        <div
+          className="fixed inset-0 z-50 bg-[#4E3841]/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          onClick={() => setLightboxPhotoId(null)}
+        >
+          <div
+            className="bg-white rounded-[1.75rem] border border-[#ECE2E4] shadow-2xl max-w-4xl w-full overflow-hidden flex flex-col md:flex-row max-h-[90vh]"
+            onClick={e => e.stopPropagation()}
+          >
+            {/* Left / Top: Photo viewer with Prev / Next */}
+            <div className="relative flex-1 bg-[#FAF7F6] flex items-center justify-center min-h-[280px] sm:min-h-[380px] max-h-[55vh] md:max-h-[85vh] overflow-hidden">
+              <img
+                src={activeLightboxPhoto.url}
+                alt={activeLightboxPhoto.caption || activeLightboxPhoto.category || 'Referencia Moodboard'}
+                className="max-w-full max-h-full object-contain"
+              />
+              {filteredMoodPhotos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const prevIdx = (lightboxIndex - 1 + filteredMoodPhotos.length) % filteredMoodPhotos.length;
+                      setLightboxPhotoId(filteredMoodPhotos[prevIdx].id);
+                    }}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm text-[#4E3841] hover:text-[#8F606A] shadow-sm flex items-center justify-center cursor-pointer transition"
+                    title="Anterior"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nextIdx = (lightboxIndex + 1) % filteredMoodPhotos.length;
+                      setLightboxPhotoId(filteredMoodPhotos[nextIdx].id);
+                    }}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm text-[#4E3841] hover:text-[#8F606A] shadow-sm flex items-center justify-center cursor-pointer transition"
+                    title="Siguiente"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                onClick={() => setLightboxPhotoId(null)}
+                className="md:hidden absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#4E3841] flex items-center justify-center shadow-sm cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Right / Bottom: Category & Editorial Note */}
+            <div className="w-full md:w-80 p-5 sm:p-6 flex flex-col justify-between gap-5 bg-white border-t md:border-t-0 md:border-l border-[#ECE2E4] overflow-y-auto">
+              <div className="space-y-5">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#C48B81]">
+                      Referencia {lightboxIndex + 1} de {filteredMoodPhotos.length}
+                    </span>
+                    <h4 className="font-editorial text-xl text-[#4E3841] mt-0.5">Detalle del Moodboard</h4>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxPhotoId(null)}
+                    className="hidden md:flex w-8 h-8 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#4E3841] items-center justify-center cursor-pointer transition"
+                    title="Cerrar"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* Category Selector */}
+                <div className="space-y-2">
+                  <label className="text-[11px] uppercase tracking-wider font-semibold text-[#8C767E] flex items-center gap-1.5">
+                    <Tag className="w-3 h-3 text-[#C48B81]" />
+                    Categoría
+                  </label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {MOODBOARD_CATEGORIES.map(cat => {
+                      const selected = activeLightboxPhoto.category === cat;
+                      return (
+                        <button
+                          key={cat}
+                          type="button"
+                          onClick={() =>
+                            updateWedding(prev => ({
+                              ...prev,
+                              style: {
+                                ...prev.style,
+                                photos: prev.style.photos.map(item =>
+                                  item.id === activeLightboxPhoto.id
+                                    ? { ...item, category: selected ? undefined : cat }
+                                    : item
+                                )
+                              }
+                            }))
+                          }
+                          className={`px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
+                            selected
+                              ? 'bg-[#8F606A] text-white'
+                              : 'bg-[#FAF7F6] border border-[#ECE2E4] text-[#4E3841] hover:border-[#C48B81]'
+                          }`}
+                        >
+                          {cat}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Editorial Note / Caption */}
+                <div className="space-y-2">
+                  <label className="text-[11px] uppercase tracking-wider font-semibold text-[#8C767E] block">
+                    Nota de inspiración
+                  </label>
+                  <textarea
+                    rows={3}
+                    placeholder="Ej. Arco orgánico con follaje ligero, tonos marfil y salvia..."
+                    value={activeLightboxPhoto.caption || ''}
+                    onChange={e => {
+                      const val = e.target.value;
+                      updateWedding(prev => ({
+                        ...prev,
+                        style: {
+                          ...prev.style,
+                          photos: prev.style.photos.map(item =>
+                            item.id === activeLightboxPhoto.id ? { ...item, caption: val } : item
+                          )
+                        }
+                      }));
+                    }}
+                    className="w-full p-3 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-sm text-[#4E3841] focus:outline-none focus:border-[#C48B81] resize-none"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-3 border-t border-[#ECE2E4]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const idToDelete = activeLightboxPhoto.id;
+                    setLightboxPhotoId(null);
+                    updateWedding(prev => ({
+                      ...prev,
+                      style: { ...prev.style, photos: prev.style.photos.filter(x => x.id !== idToDelete) }
+                    }));
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs text-rose-600 hover:text-rose-700 font-medium cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  Eliminar foto
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLightboxPhotoId(null)}
+                  className="px-4 py-1.5 rounded-full bg-[#8F606A] hover:bg-[#774E57] text-white text-xs font-medium cursor-pointer transition"
+                >
+                  Listo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

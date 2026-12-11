@@ -95,6 +95,36 @@ const uploadCover = multer({
   }
 });
 
+const MOODBOARD_DIR = path.resolve(process.cwd(), 'data', 'uploads', 'moodboard');
+if (!fs.existsSync(MOODBOARD_DIR)) {
+  fs.mkdirSync(MOODBOARD_DIR, { recursive: true });
+}
+
+const moodboardStorage = multer.diskStorage({
+  destination: (_req, _file, cb) => {
+    cb(null, MOODBOARD_DIR);
+  },
+  filename: (_req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
+    const uniqueSuffix = 'mood_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
+    cb(null, uniqueSuffix + ext);
+  }
+});
+
+const uploadMoodboard = multer({
+  storage: moodboardStorage,
+  limits: { fileSize: 25 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    const allowed = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/heic', 'image/heif'];
+    const isAllowedExt = /\.(png|jpe?g|webp|heic|heif)$/i.test(file.originalname);
+    if (allowed.includes(file.mimetype) || isAllowedExt) {
+      cb(null, true);
+    } else {
+      cb(new Error('Solo se permiten imágenes (JPG, PNG, WebP o HEIC) para el moodboard.'));
+    }
+  }
+});
+
 // GET /api/weddings - General Dashboard list (scoped by role)
 router.get('/', authenticateToken, (req, res) => {
   const user = req.user!;
@@ -954,6 +984,16 @@ router.put('/:weddingId/cover-position', authenticateToken, requireWeddingAccess
   logAudit(weddingId, req.user!.id, req.user!.name, 'ACTUALIZAR_ENCUADRE_PORTADA', 'WEDDING', weddingId, `Ajuste de encuadre a ${cover_photo_position}`);
 
   return res.json({ success: true, cover_photo_position });
+});
+
+// POST /api/weddings/:weddingId/moodboard-photo - Subir foto de inspiración al moodboard (sin límite de cantidad)
+router.post('/:weddingId/moodboard-photo', authenticateToken, requireWeddingAccess, uploadMoodboard.single('mood_photo'), (req, res) => {
+  const file = req.file;
+  if (!file) {
+    return res.status(400).json({ error: 'No se recibió ninguna imagen.' });
+  }
+  const photoUrl = `/uploads/moodboard/${file.filename}`;
+  return res.json({ success: true, photo_url: photoUrl });
 });
 
 // GET /api/weddings/:weddingId/novios-studio - Cargar estado completo de Nuevo Lazo + hidratación real desde DB

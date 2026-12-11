@@ -191,7 +191,7 @@ export interface StyleBoard {
   vibe: string;
   brideLook: string;
   groomLook: string;
-  photos: { id: string; url: string; caption: string }[];
+  photos: { id: string; url: string; caption: string; category?: string }[];
 }
 
 export interface FileItem {
