@@ -303,14 +303,7 @@ export function createInitialWeddingState(profile: WeddingProfile): WeddingState
       { id: 'el_dj', type: 'dj', label: 'DJ / Escenario', x: 340, y: 425, width: 150, height: 48 }
     ],
     checklist: generateChecklistForDate(profile.weddingDate),
-    timeline: [
-      { id: 'tl_1', time: '10:00', title: 'Getting Ready — Maquillaje y Peinado', location: 'Suite Nupcial', notes: 'Llegada de foto y video' },
-      { id: 'tl_2', time: '15:30', title: 'First Look & Sesión de Pareja', location: 'Jardín Principal', notes: '' },
-      { id: 'tl_3', time: '17:00', title: 'Ceremonia', location: 'Capilla / Jardín', notes: '' },
-      { id: 'tl_4', time: '18:30', title: 'Cóctel de Bienvenida', location: 'Terraza', notes: 'Música acústica y mixología' },
-      { id: 'tl_5', time: '20:00', title: 'Entrada de Novios y Cena', location: 'Salón Principal', notes: '' },
-      { id: 'tl_6', time: '21:30', title: 'Primer Baile y Fiesta', location: 'Pista Central', notes: '' }
-    ],
+    timeline: [],
     ceremonies: {
       civilEnabled: true,
       civilDate: profile.weddingDate,
@@ -328,23 +321,12 @@ export function createInitialWeddingState(profile: WeddingProfile): WeddingState
         { name: 'Marfil', hex: '#FAF8F5' },
         { name: 'Terracota', hex: '#C48B81' },
         { name: 'Salvia', hex: '#6E8C70' },
-        { name: 'Espresso', hex: '#2B2826' }
+        { name: 'Higo', hex: '#8F606A' }
       ],
       vibe: 'Editorial Minimalista · Orgánico y Atemporal',
       brideLook: '',
       groomLook: '',
-      photos: [
-        {
-          id: 'insp_1',
-          url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80',
-          caption: 'Mesa con velas y flores blancas'
-        },
-        {
-          id: 'insp_2',
-          url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80',
-          caption: 'Ramo orgánico atemporal'
-        }
-      ]
+      photos: []
     },
     files: []
   };

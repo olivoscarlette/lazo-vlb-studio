@@ -317,16 +317,16 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
       : generateChecklistForDate(weddingDate);
 
   // 6. Timeline (exact table: timeline_events with column `activity`)
-  const timeline: TimelineItem[] =
-    (seed.timeline || []).length > 0
-      ? seed.timeline.map((t: any) => ({
-          id: String(t.id),
-          time: t.time || '18:00',
-          title: t.activity || t.title || 'Momento',
-          location: t.location || '',
-          notes: [t.responsible, t.notes].filter(Boolean).join(' · ')
-        }))
-      : base.timeline;
+  // Always honor empty array from DB so new weddings or cleared timelines don't show hardcoded demo items
+  const timeline: TimelineItem[] = Array.isArray(seed.timeline)
+    ? seed.timeline.map((t: any) => ({
+        id: String(t.id),
+        time: t.time || '18:00',
+        title: t.activity || t.title || 'Momento',
+        location: t.location || '',
+        notes: [t.responsible, t.notes].filter(Boolean).join(' · ')
+      }))
+    : [];
 
   // 7. Ceremonies (exact tables: civil_ceremony & religious_ceremony)
   const civilRow = seed.civil;
