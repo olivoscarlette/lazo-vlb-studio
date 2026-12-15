@@ -965,6 +965,18 @@ router.post('/:weddingId/cover-photo', authenticateToken, requireWeddingAccess, 
     WHERE id = ?
   `).run(coverUrl, weddingId);
 
+  // Keep novios_studio_json.profile.coverPhoto in sync with cover_photo_url
+  try {
+    const row = db.prepare('SELECT novios_studio_json FROM weddings WHERE id = ?').get(weddingId) as any;
+    if (row?.novios_studio_json) {
+      const parsed = JSON.parse(row.novios_studio_json);
+      if (parsed && typeof parsed === 'object') {
+        parsed.profile = { ...(parsed.profile || {}), coverPhoto: coverUrl };
+        db.prepare('UPDATE weddings SET novios_studio_json = ? WHERE id = ?').run(JSON.stringify(parsed), weddingId);
+      }
+    }
+  } catch {}
+
   logAudit(weddingId, req.user!.id, req.user!.name, 'ACTUALIZAR_PORTADA', 'WEDDING', weddingId, 'Actualización de foto de portada de la boda');
 
   return res.json({ success: true, cover_photo_url: coverUrl });
@@ -979,6 +991,17 @@ router.delete('/:weddingId/cover-photo', authenticateToken, requireWeddingAccess
     SET cover_photo_url = NULL, cover_photo_position = 'center 50%', updated_at = datetime('now')
     WHERE id = ?
   `).run(weddingId);
+
+  try {
+    const row = db.prepare('SELECT novios_studio_json FROM weddings WHERE id = ?').get(weddingId) as any;
+    if (row?.novios_studio_json) {
+      const parsed = JSON.parse(row.novios_studio_json);
+      if (parsed && typeof parsed === 'object' && parsed.profile) {
+        delete parsed.profile.coverPhoto;
+        db.prepare('UPDATE weddings SET novios_studio_json = ? WHERE id = ?').run(JSON.stringify(parsed), weddingId);
+      }
+    }
+  } catch {}
 
   logAudit(weddingId, req.user!.id, req.user!.name, 'ELIMINAR_PORTADA', 'WEDDING', weddingId, 'Restablecimiento de foto de portada predeterminada');
 
