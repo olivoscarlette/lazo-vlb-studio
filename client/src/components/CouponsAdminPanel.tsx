@@ -20,6 +20,7 @@ interface CouponsAdminPanelProps {
 }
 
 export const CouponsAdminPanel: React.FC<CouponsAdminPanelProps> = ({ token }) => {
+  const [isOpen, setIsOpen] = useState(false);
   const [coupons, setCoupons] = useState<Coupon[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -140,21 +141,47 @@ export const CouponsAdminPanel: React.FC<CouponsAdminPanelProps> = ({ token }) =
   };
 
   return (
-    <div className="luxury-card bg-white rounded-3xl p-6 sm:p-7 border border-[#ECE2E4] shadow-xs space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#F5EFEB]">
+    <div className="luxury-card bg-white rounded-3xl p-5 sm:p-6 border border-[#ECE2E4] shadow-xs">
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={() => setIsOpen(prev => !prev)}
+        onKeyDown={e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setIsOpen(prev => !prev);
+          }
+        }}
+        className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer ${
+          isOpen ? 'pb-4 border-b border-[#F5EFEB]' : ''
+        }`}
+      >
         <div>
           <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C48B81]">
             <Tag className="w-3.5 h-3.5" />
             <span>Checkout MercadoPago · Promociones &amp; Upgrades</span>
           </div>
-          <h3 className="font-editorial text-2xl text-[#4E3841] mt-1">
-            Códigos de Descuento
-          </h3>
+          <div className="flex items-center gap-2.5 mt-1">
+            <h3 className="font-editorial text-2xl text-[#4E3841]">
+              Códigos de Descuento
+            </h3>
+            {coupons.length > 0 && (
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F2E8EA] text-[#8F606A]">
+                {coupons.filter(c => c.is_active).length} activos
+              </span>
+            )}
+          </div>
           <p className="text-xs text-[#8C767E] mt-0.5">
             Crea cupones por porcentaje, monto fijo o cortesía (100%) para ex-novias, upgrades o referidas.
           </p>
         </div>
+        <span className="px-3.5 py-1.5 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] text-[#4E3841] font-medium text-xs shrink-0 self-start sm:self-center">
+          {isOpen ? 'Contraer ▴' : 'Gestionar códigos ▾'}
+        </span>
       </div>
+
+      {isOpen && (
+        <div className="pt-5 space-y-6">
 
       {feedback && (
         <div
@@ -355,6 +382,8 @@ export const CouponsAdminPanel: React.FC<CouponsAdminPanelProps> = ({ token }) =
               </div>
             </div>
           ))}
+        </div>
+      )}
         </div>
       )}
     </div>
