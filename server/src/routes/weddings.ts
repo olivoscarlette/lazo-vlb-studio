@@ -1658,6 +1658,9 @@ router.put('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
         loggedActions.add(entry.action);
         logAudit(weddingId, req.user.id, req.user.name, entry.action, entry.entity, weddingId, entry.detail);
       }
+      if (loggedActions.size === 0) {
+        logAudit(weddingId, req.user.id, req.user.name, 'ACTUALIZAR_BODA', 'WEDDING', weddingId, 'Actualizó información de la boda en Estudio');
+      }
     }
 
     return res.json({ success: true });

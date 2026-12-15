@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { AuditLog } from '../types';
-import { History, Shield, User, Clock, AlertCircle, Search, Filter } from 'lucide-react';
+import { History, Shield, User, Clock, AlertCircle, Search, Filter, RefreshCw } from 'lucide-react';
 
 export const BitacoraModule: React.FC = () => {
   const { currentWedding, token } = useAuth();
@@ -29,7 +29,13 @@ export const BitacoraModule: React.FC = () => {
 
   useEffect(() => {
     fetchAudit();
-  }, [currentWedding, token]);
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        fetchAudit();
+      }
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, [currentWedding?.id, token]);
 
   const getActionBadgeColor = (action: string) => {
     if (action.includes('CREAR') || action.includes('AGREGAR')) return 'bg-[#E4ECE5] text-[#2B5235] border border-[#BDD4C1]';
@@ -71,9 +77,19 @@ export const BitacoraModule: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center space-x-2 text-xs text-[#8A7E72] bg-[#FAF7F6] px-3.5 py-1.5 rounded-full border border-[#ECE2E4]">
-          <Shield className="w-3.5 h-3.5 text-[#C48B81]" />
-          <span>Auditoría Certificada Lazo</span>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => fetchAudit()}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4E3841] bg-white hover:bg-[#FAF7F6] px-3.5 py-1.5 rounded-full border border-[#ECE2E4] cursor-pointer transition"
+          >
+            <RefreshCw className="w-3.5 h-3.5 text-[#8F606A]" />
+            <span>Actualizar</span>
+          </button>
+          <div className="flex items-center space-x-2 text-xs text-[#8A7E72] bg-[#FAF7F6] px-3.5 py-1.5 rounded-full border border-[#ECE2E4]">
+            <Shield className="w-3.5 h-3.5 text-[#C48B81]" />
+            <span>Auditoría Certificada Lazo</span>
+          </div>
         </div>
       </div>
 
