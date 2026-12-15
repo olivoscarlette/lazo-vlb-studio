@@ -58,7 +58,8 @@ export const ReunionesModule: React.FC = () => {
     agreementsEditorRef.current.focus();
     try {
       document.execCommand(command, false, value);
-      setMeetingNotes(prev => ({ ...prev, agreements: agreementsEditorRef.current?.innerHTML || '' }));
+      const html = agreementsEditorRef.current?.innerHTML || '';
+      setMeetingNotes(prev => ({ ...prev, agreements: html }));
     } catch {}
   };
 
@@ -1242,14 +1243,18 @@ export const ReunionesModule: React.FC = () => {
                     ref={agreementsEditorRef}
                     contentEditable
                     suppressContentEditableWarning
-                    onInput={e => setMeetingNotes(prev => ({ ...prev, agreements: e.currentTarget.innerHTML }))}
+                    onInput={e => {
+                      const html = e.currentTarget?.innerHTML || '';
+                      setMeetingNotes(prev => ({ ...prev, agreements: html }));
+                    }}
                     onPaste={e => {
                       const html = e.clipboardData.getData('text/html');
                       if (html) {
                         e.preventDefault();
                         const clean = sanitizeMinutaHtml(html);
                         document.execCommand('insertHTML', false, clean);
-                        setMeetingNotes(prev => ({ ...prev, agreements: agreementsEditorRef.current?.innerHTML || '' }));
+                        const nextHtml = agreementsEditorRef.current?.innerHTML || '';
+                        setMeetingNotes(prev => ({ ...prev, agreements: nextHtml }));
                       }
                     }}
                     data-placeholder="Pega aquí tal cual el resumen, notas y acuerdos de Gemini (conserva negritas y viñetas) o dale formato arriba..."
