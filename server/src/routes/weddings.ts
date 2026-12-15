@@ -1007,11 +1007,15 @@ router.put('/:weddingId/cover-position', authenticateToken, requireWeddingAccess
 
 // POST /api/weddings/:weddingId/moodboard-photo - Subir foto de inspiración al moodboard (sin límite de cantidad)
 router.post('/:weddingId/moodboard-photo', authenticateToken, requireWeddingAccess, uploadMoodboard.single('mood_photo'), (req, res) => {
+  const { weddingId } = req.params;
   const file = req.file;
   if (!file) {
     return res.status(400).json({ error: 'No se recibió ninguna imagen.' });
   }
   const photoUrl = `/uploads/moodboard/${file.filename}`;
+  if (req.user) {
+    logAudit(weddingId, req.user.id, req.user.name, 'CREAR_FOTO_MOODBOARD', 'MOODBOARD', weddingId, 'Subió una nueva foto de inspiración al Moodboard');
+  }
   return res.json({ success: true, photo_url: photoUrl });
 });
 
@@ -1613,16 +1617,47 @@ router.put('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
       throw txErr;
     }
 
-    if (seatingChangedCount > 0 && req.user) {
-      logAudit(
-        weddingId,
-        req.user.id,
-        req.user.name,
-        'ACTUALIZAR_MESAS',
-        'SEATING',
-        weddingId,
-        `Asignación de mesa modificada para ${seatingChangedCount} invitado(s) desde Estudio/Layout`
-      );
+    if (req.user) {
+      if (seatingChangedCount > 0) {
+        logAudit(
+          weddingId,
+          req.user.id,
+          req.user.name,
+          'ACTUALIZAR_MESAS',
+          'SEATING',
+          weddingId,
+          `Asignación de mesa modificada para ${seatingChangedCount} invitado(s) desde Estudio/Layout`
+        );
+      }
+
+      // Record granular audit trail for all Nuevo Lazo sections so Bitácora reflects every client/admin edit
+      const keysToAudit = changedSet ? Array.from(changedSet) : [];
+      const auditMap: Record<string, { action: string; entity: string; detail: string }> = {
+        profile: { action: 'ACTUALIZAR_PERFIL', entity: 'WEDDING', detail: 'Actualizó datos generales o meta de presupuesto de la boda' },
+        vendors: { action: 'ACTUALIZAR_PAGO_PROVEEDOR', entity: 'VENDOR', detail: `Actualizó proveedores y/o pagos (${Array.isArray(studio.vendors) ? studio.vendors.length : 0} registrados)` },
+        quotes: { action: 'ACTUALIZAR_COTIZACIONES', entity: 'QUOTE', detail: `Actualizó comparador de cotizaciones (${Array.isArray(studio.quotes) ? studio.quotes.length : 0} opciones)` },
+        guests: { action: 'ACTUALIZAR_INVITADOS', entity: 'GUEST', detail: `Actualizó lista de invitados o confirmaciones (${Array.isArray(studio.guests) ? studio.guests.length : 0} invitados)` },
+        tables: { action: 'ACTUALIZAR_MESAS', entity: 'SEATING', detail: `Modificó el plano de mesas (${Array.isArray(studio.tables) ? studio.tables.length : 0} mesas)` },
+        floorElements: { action: 'ACTUALIZAR_MESAS', entity: 'SEATING', detail: 'Modificó elementos del plano 2D (pista, DJ, barra o áreas)' },
+        civilTables: { action: 'ACTUALIZAR_MESAS', entity: 'SEATING', detail: `Modificó plano de mesas de Boda Civil (${Array.isArray(studio.civilTables) ? studio.civilTables.length : 0} mesas)` },
+        civilFloorElements: { action: 'ACTUALIZAR_MESAS', entity: 'SEATING', detail: 'Modificó elementos del plano 2D de Boda Civil' },
+        layoutSnapshots: { action: 'CREAR_VERSION_PLANO', entity: 'SEATING', detail: 'Guardó o actualizó una versión del plano de mesas' },
+        checklist: { action: 'ACTUALIZAR_CHECKLIST', entity: 'TASK', detail: `Actualizó tareas del checklist (${Array.isArray(studio.checklist) ? studio.checklist.filter((t: any) => t.completed).length : 0}/${Array.isArray(studio.checklist) ? studio.checklist.length : 0} completadas)` },
+        timeline: { action: 'ACTUALIZAR_ITINERARIO', entity: 'TIMELINE', detail: `Actualizó el Minuto a Minuto (${Array.isArray(studio.timeline) ? studio.timeline.length : 0} momentos)` },
+        civilTimeline: { action: 'ACTUALIZAR_ITINERARIO', entity: 'TIMELINE', detail: `Actualizó el Minuto a Minuto de Boda Civil (${Array.isArray(studio.civilTimeline) ? studio.civilTimeline.length : 0} momentos)` },
+        ceremonies: { action: 'ACTUALIZAR_CEREMONIAS', entity: 'CEREMONY', detail: 'Actualizó detalles, testigos o requisitos de Ceremonia Civil / Religiosa' },
+        style: { action: 'ACTUALIZAR_MOODBOARD', entity: 'MOODBOARD', detail: `Actualizó Moodboard, paleta de colores o notas de look (${Array.isArray(studio.style?.photos) ? studio.style.photos.length : 0} fotos)` },
+        files: { action: 'ACTUALIZAR_DOCUMENTOS', entity: 'DOCUMENT', detail: `Actualizó contratos o comprobantes (${Array.isArray(studio.files) ? studio.files.length : 0} archivos)` },
+        handoverItems: { action: 'ACTUALIZAR_ENTREGAS', entity: 'HANDOVER', detail: `Actualizó lista de artículos y entregas (${Array.isArray(studio.handoverItems) ? studio.handoverItems.length : 0} artículos)` }
+      };
+
+      const loggedActions = new Set<string>(seatingChangedCount > 0 ? ['ACTUALIZAR_MESAS'] : []);
+      for (const key of keysToAudit) {
+        const entry = auditMap[key];
+        if (!entry || loggedActions.has(entry.action)) continue;
+        loggedActions.add(entry.action);
+        logAudit(weddingId, req.user.id, req.user.name, entry.action, entry.entity, weddingId, entry.detail);
+      }
     }
 
     return res.json({ success: true });
