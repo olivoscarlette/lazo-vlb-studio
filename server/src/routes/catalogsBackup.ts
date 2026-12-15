@@ -86,6 +86,22 @@ router.patch('/admin/planner-tasks/:taskId/toggle', authenticateToken, requireRo
   return res.json({ success: true, id: taskId, status: nextStatus });
 });
 
+// DELETE /api/admin/planner-tasks/:taskId - Delete an internal planner task directly from Admin Dashboard
+router.delete('/admin/planner-tasks/:taskId', authenticateToken, requireRole(['ADMINISTRADOR', 'COORDINADOR']), (req, res) => {
+  const { taskId } = req.params;
+  const user = req.user!;
+  const task = db.prepare('SELECT * FROM tasks WHERE id = ? AND COALESCE(is_internal, 0) = 1').get(taskId) as any;
+  if (!task) {
+    return res.status(404).json({ error: 'Pendiente interno no encontrado.' });
+  }
+  if (user.role !== 'ADMINISTRADOR') {
+    const assigned = db.prepare('SELECT id FROM wedding_assignments WHERE wedding_id = ? AND user_id = ?').get(task.wedding_id, user.id);
+    if (!assigned) return res.status(403).json({ error: 'Sin acceso a esta boda.' });
+  }
+  db.prepare('DELETE FROM tasks WHERE id = ?').run(taskId);
+  return res.json({ success: true, id: taskId });
+});
+
 // Notifications
 router.get('/notifications', authenticateToken, (req, res) => {
   const user = req.user!;

@@ -66,19 +66,20 @@ export const ReunionesModule: React.FC = () => {
   const parsePendingLinesToRows = (rawText: string) => {
     const lines = String(rawText || '')
       .split(/\r?\n/)
-      .map(l => l.replace(/^[\s•▫▪○●\-\*\d\.\)\[]+(?:\]\s*)?/, '').trim())
+      .map(l => l.replace(/^[\s•▫▪○●\-\*\d\.\)]+/, '').trim())
       .filter(l => l.length > 2);
     return lines.map((rawLine, idx) => {
       const lower = rawLine.toLowerCase();
       const target: 'NOVIOS' | 'NOVIA' | 'NOVIO' | 'PLANNERS' =
+        /^\s*\[?vlb\]?/i.test(rawLine) ||
         lower.includes('[vlb]') ||
-        lower.includes('vlb') ||
         lower.includes('planner') ||
         lower.includes('coordinador') ||
         lower.includes('scarlette')
           ? 'PLANNERS'
           : 'NOVIOS';
-      return { id: `dr_${Date.now()}_${idx}`, title: rawLine, target, due_date: '', sent: false };
+      const cleanTitle = rawLine.replace(/^(?:\s*\[?vlb\]?[\s:\-]*)+/i, '').trim();
+      return { id: `dr_${Date.now()}_${idx}`, title: cleanTitle || rawLine, target, due_date: '', sent: false };
     });
   };
 
