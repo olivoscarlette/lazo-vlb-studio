@@ -51,7 +51,19 @@ export const ReunionesModule: React.FC = () => {
   const [pasteBoxOpen, setPasteBoxOpen] = useState(false);
   const [pasteDraft, setPasteDraft] = useState('');
   const [savingMinuta, setSavingMinuta] = useState(false);
+  const [editingClosedMinuta, setEditingClosedMinuta] = useState(false);
   const agreementsEditorRef = useRef<HTMLDivElement | null>(null);
+
+  const isAdmin = user?.role === 'ADMINISTRADOR';
+  const todayIsoDate = new Date().toISOString().split('T')[0];
+  const isClosedMeeting = Boolean(
+    viewingMeeting &&
+      (viewingMeeting.status === 'REALIZADA' || (Boolean(viewingMeeting.date) && viewingMeeting.date < todayIsoDate))
+  );
+  const isMinutaReadOnly =
+    user?.role === 'NOVIOS' ||
+    user?.role === 'STAFF' ||
+    (isClosedMeeting && (!isAdmin || !editingClosedMinuta));
 
   const applyFormat = (command: string, value?: string) => {
     if (!agreementsEditorRef.current) return;
@@ -87,6 +99,7 @@ export const ReunionesModule: React.FC = () => {
     if (viewingMeeting) {
       setPasteBoxOpen(false);
       setPasteDraft('');
+      setEditingClosedMinuta(false);
       // If an older meeting stored text only in summary, merge it into agreements so user sees everything in 1 clean box
       const initialRich = sanitizeMinutaHtml(viewingMeeting.agreements || viewingMeeting.summary || '');
       if (!viewingMeeting.agreements && viewingMeeting.summary) {
@@ -106,8 +119,21 @@ export const ReunionesModule: React.FC = () => {
       setDispatchRows([]);
       setPasteBoxOpen(false);
       setPasteDraft('');
+      setEditingClosedMinuta(false);
     }
   }, [viewingMeeting?.id]);
+
+  // Populate contentEditable when Admin clicks "Editar minuta" on a closed meeting
+  useEffect(() => {
+    if (viewingMeeting && editingClosedMinuta) {
+      const html = sanitizeMinutaHtml(meetingNotes.agreements || viewingMeeting.agreements || viewingMeeting.summary || '');
+      setTimeout(() => {
+        if (agreementsEditorRef.current) {
+          agreementsEditorRef.current.innerHTML = html;
+        }
+      }, 0);
+    }
+  }, [editingClosedMinuta]);
 
   const parseAcceptedList = (m: Meeting): Array<{ userId: string; userName: string; role: string; acceptedAt: string }> => {
     try {
@@ -1078,9 +1104,16 @@ export const ReunionesModule: React.FC = () => {
           <div className="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-[#ECE2E4]">
             <div className="flex items-start justify-between gap-3 mb-4">
               <div>
-                <h3 className="font-serif text-2xl font-bold text-[#4E3841]">
-                  Minuta: {viewingMeeting.title}
-                </h3>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="font-serif text-2xl font-bold text-[#4E3841]">
+                    Minuta: {viewingMeeting.title}
+                  </h3>
+                  {isClosedMeeting && (
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#FAF7F6] border border-[#ECE2E4] text-[#8F606A]">
+                      🔒 Minuta oficial
+                    </span>
+                  )}
+                </div>
                 <p className="text-xs text-[#8A7E72] mt-0.5">
                   Fecha: {viewingMeeting.date} · {viewingMeeting.time} hrs
                 </p>
@@ -1102,7 +1135,7 @@ export const ReunionesModule: React.FC = () => {
                     Estatus de la Sesión
                   </label>
                   <select
-                    disabled={isNovios}
+                    disabled={isMinutaReadOnly}
                     value={meetingNotes.status}
                     onChange={e => setMeetingNotes({ ...meetingNotes, status: e.target.value })}
                     className="w-full px-3.5 py-2 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841] focus:outline-none focus:border-[#C48B81] disabled:bg-[#FAF7F6]"
@@ -1132,20 +1165,22 @@ export const ReunionesModule: React.FC = () => {
                         <ExternalLink className="w-2.5 h-2.5" />
                       </a>
                     ) : (
-                      <a
-                        href="https://meet.google.com/new"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[11px] text-[#8F606A] hover:underline inline-flex items-center gap-1"
-                      >
-                        <Video className="w-3 h-3" />
-                        <span>Crear Meet</span>
-                      </a>
+                      !isMinutaReadOnly && (
+                        <a
+                          href="https://meet.google.com/new"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-[11px] text-[#8F606A] hover:underline inline-flex items-center gap-1"
+                        >
+                          <Video className="w-3 h-3" />
+                          <span>Crear Meet</span>
+                        </a>
+                      )
                     )}
                   </div>
                   <input
                     type="url"
-                    disabled={isNovios}
+                    disabled={isMinutaReadOnly}
                     placeholder="https://meet.google.com/..."
                     value={meetingNotes.meet_url}
                     onChange={e => setMeetingNotes({ ...meetingNotes, meet_url: e.target.value })}
@@ -1160,7 +1195,7 @@ export const ReunionesModule: React.FC = () => {
                   <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider">
                     Minuta, Resumen y Acuerdos
                   </label>
-                  {!isNovios && (
+                  {!isMinutaReadOnly && (
                     <div className="inline-flex items-center gap-1 bg-[#FAF7F6] border border-[#ECE2E4] rounded-full px-1.5 py-1">
                       <button
                         type="button"
@@ -1232,7 +1267,7 @@ export const ReunionesModule: React.FC = () => {
                     </div>
                   )}
                 </div>
-                {isNovios ? (
+                {isMinutaReadOnly ? (
                   <div
                     className="w-full min-h-[150px] px-4 py-3 border border-[#ECE2E4] rounded-2xl text-sm leading-relaxed text-[#4E3841] bg-[#FAF7F6] [&_h3]:font-semibold [&_h3]:text-[15px] [&_h3]:mt-2.5 [&_h3]:mb-1 [&_h4]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:my-1.5 [&_li]:my-0.5 [&_strong]:font-semibold [&_b]:font-semibold"
                     dangerouslySetInnerHTML={{
@@ -1271,13 +1306,13 @@ export const ReunionesModule: React.FC = () => {
                     <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider">
                       Pendientes de esta Reunión
                     </label>
-                    {!isNovios && (
+                    {!isMinutaReadOnly && (
                       <p className="text-[11px] text-[#8A7E72] mt-0.5">
                         Al guardar, cada pendiente se envía automáticamente al Checklist de <strong>Novios</strong> o de <strong>Equipo VLB (interno)</strong>.
                       </p>
                     )}
                   </div>
-                  {!isNovios && (
+                  {!isMinutaReadOnly && (
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
@@ -1303,7 +1338,7 @@ export const ReunionesModule: React.FC = () => {
                 </div>
 
                 {/* Quick paste helper for Gemini bullet lists */}
-                {!isNovios && pasteBoxOpen && (
+                {!isMinutaReadOnly && pasteBoxOpen && (
                   <div className="p-3.5 rounded-2xl bg-[#FAF7F6] border border-[#DFCED6] space-y-2.5">
                     <textarea
                       rows={3}
@@ -1343,7 +1378,7 @@ export const ReunionesModule: React.FC = () => {
 
                 {dispatchRows.length === 0 ? (
                   <div className="rounded-2xl border border-dashed border-[#ECE2E4] bg-[#FAF7F6]/60 px-4 py-5 text-center text-xs text-[#8A7E72]">
-                    {isNovios
+                    {isMinutaReadOnly
                       ? 'Sin pendientes registrados en esta sesión.'
                       : 'Sin pendientes aún. Usa "Pegar lista de Gemini" o "+ Agregar" para asignarlos a Novios o Equipo VLB.'}
                   </div>
@@ -1356,7 +1391,7 @@ export const ReunionesModule: React.FC = () => {
                       >
                         <input
                           type="text"
-                          disabled={isNovios}
+                          disabled={isMinutaReadOnly}
                           placeholder="Escribe el pendiente..."
                           value={row.title}
                           onChange={e =>
@@ -1366,7 +1401,7 @@ export const ReunionesModule: React.FC = () => {
                           }
                           className="w-full px-3 py-2 rounded-xl bg-white border border-[#ECE2E4] text-sm text-[#4E3841] focus:outline-none focus:border-[#C48B81] disabled:bg-transparent disabled:border-transparent disabled:px-0"
                         />
-                        {!isNovios && (
+                        {!isMinutaReadOnly && (
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="inline-flex items-center gap-1.5 flex-wrap">
                               <button
@@ -1430,24 +1465,39 @@ export const ReunionesModule: React.FC = () => {
                 )}
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-4 border-t border-[#ECE2E4]">
-                <button
-                  type="button"
-                  onClick={() => setViewingMeeting(null)}
-                  className="px-4 py-2.5 text-sm font-medium text-[#5A524C] hover:bg-[#FAF7F6] rounded-full transition cursor-pointer"
-                >
-                  Cerrar
-                </button>
-                {!isNovios && (
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-[#ECE2E4]">
+                <div className="text-[11px] text-[#8A7E72]">
+                  {isClosedMeeting && !isAdmin && 'Minuta cerrada · Solo el administrador puede editarla.'}
+                  {isClosedMeeting && isAdmin && !editingClosedMinuta && 'Modo lectura para evitar cambios accidentales.'}
+                </div>
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    disabled={savingMinuta}
-                    onClick={handleSaveNotes}
-                    className="px-6 py-2.5 text-sm font-semibold bg-[#8F606A] hover:bg-[#774E57] disabled:opacity-50 text-white rounded-full shadow-xs transition cursor-pointer"
+                    onClick={() => setViewingMeeting(null)}
+                    className="px-4 py-2.5 text-sm font-medium text-[#5A524C] hover:bg-[#FAF7F6] rounded-full transition cursor-pointer"
                   >
-                    {savingMinuta ? 'Guardando...' : 'Guardar Minuta'}
+                    Cerrar
                   </button>
-                )}
+                  {isClosedMeeting && isAdmin && !editingClosedMinuta && (
+                    <button
+                      type="button"
+                      onClick={() => setEditingClosedMinuta(true)}
+                      className="px-5 py-2.5 text-sm font-semibold bg-[#FAF7F6] hover:bg-[#F2E8EA] text-[#8F606A] border border-[#DFCED6] rounded-full transition cursor-pointer"
+                    >
+                      Editar minuta
+                    </button>
+                  )}
+                  {!isMinutaReadOnly && (
+                    <button
+                      type="button"
+                      disabled={savingMinuta}
+                      onClick={handleSaveNotes}
+                      className="px-6 py-2.5 text-sm font-semibold bg-[#8F606A] hover:bg-[#774E57] disabled:opacity-50 text-white rounded-full shadow-xs transition cursor-pointer"
+                    >
+                      {savingMinuta ? 'Guardando...' : 'Guardar Minuta'}
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </div>

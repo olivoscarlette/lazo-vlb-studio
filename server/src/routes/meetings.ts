@@ -199,6 +199,15 @@ router.put('/:weddingId/meetings/:meetingId', authenticateToken, requireWeddingA
     return res.status(404).json({ error: 'Reunión no encontrada.' });
   }
 
+  // Once a meeting is completed (REALIZADA) or its date has passed, only ADMINISTRADOR can modify minuta/agreements
+  const todayIso = new Date().toISOString().split('T')[0];
+  const isClosedMeeting = meeting.status === 'REALIZADA' || (Boolean(meeting.date) && String(meeting.date) < todayIso);
+  if (isClosedMeeting && user.role !== 'ADMINISTRADOR') {
+    return res.status(403).json({
+      error: 'Esta reunión ya fue realizada. Solo el administrador puede editar la minuta o acuerdos.'
+    });
+  }
+
   const now = new Date().toISOString();
   let finalStatus = status || meeting.status;
   let finalDate = date || meeting.date;
@@ -358,9 +367,17 @@ router.post('/:weddingId/meetings/:meetingId/dispatch-tasks', authenticateToken,
     return res.status(403).json({ error: 'Solo administradores o coordinadores pueden disparar pendientes al checklist.' });
   }
 
-  const meeting = db.prepare('SELECT id, title, date FROM meetings WHERE id = ? AND wedding_id = ?').get(meetingId, weddingId) as any;
+  const meeting = db.prepare('SELECT id, title, date, status FROM meetings WHERE id = ? AND wedding_id = ?').get(meetingId, weddingId) as any;
   if (!meeting) {
     return res.status(404).json({ error: 'Reunión no encontrada.' });
+  }
+
+  const todayIso = new Date().toISOString().split('T')[0];
+  const isClosedMeeting = meeting.status === 'REALIZADA' || (Boolean(meeting.date) && String(meeting.date) < todayIso);
+  if (isClosedMeeting && user.role !== 'ADMINISTRADOR') {
+    return res.status(403).json({
+      error: 'Esta reunión ya fue realizada. Solo el administrador puede modificar sus pendientes.'
+    });
   }
 
   const rawItems = Array.isArray(req.body?.items) ? req.body.items : [];

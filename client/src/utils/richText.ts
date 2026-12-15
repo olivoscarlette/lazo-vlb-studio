@@ -87,9 +87,11 @@ export function minutaToPlainText(raw?: string): string {
   const input = String(raw || '').trim();
   if (!input) return '';
   if (!/<[a-z][\s\S]*>/i.test(input)) return input;
+  // Insert spaces around block tags so headings and paragraphs never glue together
+  const spaced = input.replace(/<\/(p|div|h[1-6]|li|ul|ol)>|<br\s*\/?>/gi, ' ');
   if (typeof DOMParser === 'undefined') {
-    return input.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    return spaced.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   }
-  const doc = new DOMParser().parseFromString(`<div>${input}</div>`, 'text/html');
+  const doc = new DOMParser().parseFromString(`<div>${spaced}</div>`, 'text/html');
   return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
 }
