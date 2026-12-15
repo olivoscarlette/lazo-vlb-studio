@@ -247,7 +247,7 @@ export const GeneralDashboard: React.FC = () => {
   const [backupsList, setBackupsList] = useState<{ filename: string; size: number; created_at: string }[]>([]);
   const [plannerTasks, setPlannerTasks] = useState<any[]>([]);
   const [showCompletedPlannerTasks, setShowCompletedPlannerTasks] = useState(false);
-  const [plannerPanelOpen, setPlannerPanelOpen] = useState(true);
+  const [plannerPanelOpen, setPlannerPanelOpen] = useState(false);
 
   const fetchPlannerTasks = async () => {
     if (!token || (user?.role !== 'ADMINISTRADOR' && user?.role !== 'COORDINADOR')) return;
@@ -2236,17 +2236,21 @@ export const GeneralDashboard: React.FC = () => {
                         {pendingVlb.length} pendientes
                       </span>
                     </div>
-                    <div className="flex items-center gap-3 text-xs text-[#8C767E]">
-                      <span
-                        onClick={e => {
-                          e.stopPropagation();
-                          setShowCompletedPlannerTasks(v => !v);
-                        }}
-                        className="hover:text-[#4E3841] underline cursor-pointer"
-                      >
-                        {showCompletedPlannerTasks ? 'Ocultar listos' : `Ver todos (${plannerTasks.length})`}
+                    <div className="flex items-center gap-2.5 text-xs text-[#8C767E]">
+                      {plannerPanelOpen && (
+                        <span
+                          onClick={e => {
+                            e.stopPropagation();
+                            setShowCompletedPlannerTasks(v => !v);
+                          }}
+                          className="hover:text-[#4E3841] underline cursor-pointer"
+                        >
+                          {showCompletedPlannerTasks ? 'Solo pendientes' : `Ver todos (${plannerTasks.length})`}
+                        </span>
+                      )}
+                      <span className="px-3 py-1 rounded-full bg-[#FAF7F6] border border-[#ECE2E4] text-[#4E3841] font-medium text-[11px]">
+                        {plannerPanelOpen ? 'Contraer ▴' : 'Ver pendientes ▾'}
                       </span>
-                      <span>{plannerPanelOpen ? '▴' : '▾'}</span>
                     </div>
                   </button>
 

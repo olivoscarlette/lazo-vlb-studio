@@ -36,6 +36,32 @@ router.get('/admin/audit', authenticateToken, requireRole(['ADMINISTRADOR']), (r
 // GET /api/admin/planner-tasks - All internal VLB Planner tasks across weddings (Option B)
 router.get('/admin/planner-tasks', authenticateToken, requireRole(['ADMINISTRADOR', 'COORDINADOR']), (req, res) => {
   const user = req.user!;
+
+  // Auto-clean legacy duplicate VLB] prefixed internal tasks once
+  try {
+    const allInternal = db.prepare(`
+      SELECT id, wedding_id, title, status, created_at
+      FROM tasks
+      WHERE COALESCE(is_internal, 0) = 1
+      ORDER BY created_at ASC
+    `).all() as any[];
+    const seen = new Set<string>();
+    const deleteStmt = db.prepare('DELETE FROM tasks WHERE id = ?');
+    const cleanTitleStmt = db.prepare('UPDATE tasks SET title = ? WHERE id = ?');
+    for (const row of allInternal) {
+      const cleaned = String(row.title || '').replace(/^(?:\s*\[?vlb\]?[\s:\-]*)+/i, '').trim() || String(row.title || '');
+      const key = `${row.wedding_id}::${cleaned.toLowerCase()}`;
+      if (seen.has(key)) {
+        deleteStmt.run(row.id);
+      } else {
+        seen.add(key);
+        if (cleaned !== row.title) {
+          cleanTitleStmt.run(cleaned, row.id);
+        }
+      }
+    }
+  } catch {}
+
   const rows =
     user.role === 'ADMINISTRADOR'
       ? db.prepare(`
