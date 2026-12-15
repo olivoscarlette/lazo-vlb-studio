@@ -245,6 +245,41 @@ export const GeneralDashboard: React.FC = () => {
   // Admin: Global Audit & Backups state
   const [globalLogs, setGlobalLogs] = useState<AuditLog[]>([]);
   const [backupsList, setBackupsList] = useState<{ filename: string; size: number; created_at: string }[]>([]);
+  const [plannerTasks, setPlannerTasks] = useState<any[]>([]);
+  const [showCompletedPlannerTasks, setShowCompletedPlannerTasks] = useState(false);
+  const [plannerPanelOpen, setPlannerPanelOpen] = useState(true);
+
+  const fetchPlannerTasks = async () => {
+    if (!token || (user?.role !== 'ADMINISTRADOR' && user?.role !== 'COORDINADOR')) return;
+    try {
+      const res = await fetch('/api/admin/planner-tasks', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (res.ok) {
+        const d = await res.json();
+        setPlannerTasks(d.tasks || []);
+      }
+    } catch {}
+  };
+
+  const handleTogglePlannerTask = async (taskId: string) => {
+    if (!token) return;
+    setPlannerTasks(prev =>
+      prev.map(t =>
+        t.id === taskId
+          ? { ...t, status: String(t.status || '').toLowerCase().includes('complet') ? 'Pendiente' : 'Completada' }
+          : t
+      )
+    );
+    try {
+      await fetch(`/api/admin/planner-tasks/${taskId}/toggle`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+    } catch {
+      fetchPlannerTasks();
+    }
+  };
   const [restoreMsg, setRestoreMsg] = useState('');
 
   // New wedding / event form
@@ -444,6 +479,7 @@ export const GeneralDashboard: React.FC = () => {
     if (token) {
       fetchWeddings();
       fetchCatalogs();
+      fetchPlannerTasks();
       if (user?.role === 'ADMINISTRADOR') {
         fetchUsers();
         fetchAuditAndBackups();
@@ -2168,6 +2204,92 @@ export const GeneralDashboard: React.FC = () => {
                 />
               </div>
             </div>
+
+            {/* Resumen Global: Pendientes Equipo VLB (de todas las bodas) */}
+            {plannerTasks.length > 0 && (() => {
+              const pendingVlb = plannerTasks.filter(t => !String(t.status || '').toLowerCase().includes('complet'));
+              const visibleVlb = showCompletedPlannerTasks ? plannerTasks : pendingVlb;
+              return (
+                <div className="mb-6 bg-white rounded-[1.5rem] border border-[#ECE2E4] shadow-2xs overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setPlannerPanelOpen(prev => !prev)}
+                    className="w-full px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#FAF7F6]/70 transition cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-2 h-2 rounded-full bg-[#8F606A]" />
+                      <span className="font-editorial text-lg text-[#4E3841]">Pendientes Equipo VLB</span>
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F2E8EA] text-[#8F606A]">
+                        {pendingVlb.length} pendientes
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-3 text-xs text-[#8C767E]">
+                      <span
+                        onClick={e => {
+                          e.stopPropagation();
+                          setShowCompletedPlannerTasks(v => !v);
+                        }}
+                        className="hover:text-[#4E3841] underline cursor-pointer"
+                      >
+                        {showCompletedPlannerTasks ? 'Ocultar listos' : `Ver todos (${plannerTasks.length})`}
+                      </span>
+                      <span>{plannerPanelOpen ? '▴' : '▾'}</span>
+                    </div>
+                  </button>
+
+                  {plannerPanelOpen && (
+                    <div className="px-5 pb-4 pt-1 border-t border-[#F2E8EA] divide-y divide-[#F2E8EA] max-h-72 overflow-y-auto">
+                      {visibleVlb.length === 0 ? (
+                        <div className="py-4 text-xs text-[#8C767E] text-center">
+                          ¡Todo al día! No hay pendientes internos sin completar.
+                        </div>
+                      ) : (
+                        visibleVlb.map(t => {
+                          const isDone = String(t.status || '').toLowerCase().includes('complet');
+                          const linkedWedding = weddings.find(w => w.id === t.wedding_id);
+                          return (
+                            <div key={t.id} className="py-2.5 flex items-start justify-between gap-3">
+                              <button
+                                type="button"
+                                onClick={() => handleTogglePlannerTask(t.id)}
+                                className="flex items-start gap-2.5 text-left flex-1 min-w-0 cursor-pointer"
+                              >
+                                <span
+                                  className={`mt-0.5 w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition ${
+                                    isDone ? 'bg-[#577355] border-[#577355] text-white' : 'border-[#C48B81] bg-white'
+                                  }`}
+                                >
+                                  {isDone && <CheckCircle2 className="w-3 h-3" />}
+                                </span>
+                                <div className="min-w-0">
+                                  <div className={`text-xs sm:text-sm ${isDone ? 'line-through text-[#8C767E]' : 'text-[#4E3841] font-medium'}`}>
+                                    {t.title}
+                                  </div>
+                                  <div className="flex flex-wrap items-center gap-2 mt-0.5 text-[11px] text-[#8C767E]">
+                                    {t.due_date && <span>📅 {t.due_date}</span>}
+                                    {t.notes && <span className="truncate">{t.notes}</span>}
+                                  </div>
+                                </div>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (linkedWedding) setCurrentWedding(linkedWedding);
+                                }}
+                                className="px-2.5 py-1 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] border border-[#ECE2E4] text-[11px] font-medium text-[#8F606A] shrink-0 cursor-pointer transition"
+                                title="Abrir esta boda"
+                              >
+                                {t.wedding_name} →
+                              </button>
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
 
             {/* Grid de Tarjetas de Eventos Limpias y Claras con Separación Editorial */}
             {loading ? (

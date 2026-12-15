@@ -350,4 +350,103 @@ router.put('/:weddingId/meetings/:meetingId', authenticateToken, requireWeddingA
   });
 });
 
+// POST /api/weddings/:weddingId/meetings/:meetingId/dispatch-tasks - Disparar pendientes de minuta al Checklist de Novios o Equipo VLB (Interno)
+router.post('/:weddingId/meetings/:meetingId/dispatch-tasks', authenticateToken, requireWeddingAccess, (req, res) => {
+  const { weddingId, meetingId } = req.params;
+  const user = req.user!;
+  if (user.role !== 'ADMINISTRADOR' && user.role !== 'COORDINADOR') {
+    return res.status(403).json({ error: 'Solo administradores o coordinadores pueden disparar pendientes al checklist.' });
+  }
+
+  const meeting = db.prepare('SELECT id, title, date FROM meetings WHERE id = ? AND wedding_id = ?').get(meetingId, weddingId) as any;
+  if (!meeting) {
+    return res.status(404).json({ error: 'Reunión no encontrada.' });
+  }
+
+  const rawItems = Array.isArray(req.body?.items) ? req.body.items : [];
+  if (rawItems.length === 0) {
+    return res.status(400).json({ error: 'Agrega al menos un pendiente para enviar.' });
+  }
+
+  const now = new Date().toISOString();
+  let createdForNovios = 0;
+  let createdForPlanners = 0;
+  let skippedDuplicates = 0;
+
+  const checkExisting = db.prepare(`
+    SELECT id FROM tasks
+    WHERE wedding_id = ? AND LOWER(TRIM(title)) = LOWER(TRIM(?)) AND COALESCE(is_internal, 0) = ?
+    LIMIT 1
+  `);
+  const insertTask = db.prepare(`
+    INSERT INTO tasks (id, wedding_id, title, category, responsible, due_date, priority, status, notes, is_internal, meeting_id, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, 'Media', 'Pendiente', ?, ?, ?, ?, ?)
+  `);
+
+  for (let i = 0; i < rawItems.length; i++) {
+    const item = rawItems[i];
+    const cleanTitle = String(item?.title || '').trim();
+    if (!cleanTitle) continue;
+
+    const rawTarget = String(item?.target || 'NOVIOS').toUpperCase();
+    const isInternal = rawTarget === 'PLANNERS' ? 1 : 0;
+    const responsible =
+      rawTarget === 'PLANNERS'
+        ? 'Equipo VLB'
+        : rawTarget === 'NOVIA'
+        ? 'Novia'
+        : rawTarget === 'NOVIO'
+        ? 'Novio'
+        : 'Ambos';
+
+    const existing = checkExisting.get(weddingId, cleanTitle, isInternal);
+    if (existing) {
+      skippedDuplicates += 1;
+      continue;
+    }
+
+    const dueDate = item?.due_date ? String(item.due_date).trim() : null;
+    const baseNote = `Minuta: ${meeting.title}${meeting.date ? ` (${meeting.date})` : ''}`;
+    const extraNote = item?.notes ? String(item.notes).trim() : '';
+    const finalNotes = extraNote ? `${baseNote} · ${extraNote}` : baseNote;
+    const tid = `tsk_mtg_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`;
+
+    insertTask.run(
+      tid,
+      weddingId,
+      cleanTitle,
+      'Pendientes Reuniones',
+      responsible,
+      dueDate || null,
+      finalNotes,
+      isInternal,
+      meetingId,
+      now,
+      now
+    );
+
+    if (isInternal) createdForPlanners += 1;
+    else createdForNovios += 1;
+  }
+
+  if (createdForNovios > 0 || createdForPlanners > 0) {
+    logAudit(
+      weddingId,
+      user.id,
+      user.name,
+      'CREAR_PENDIENTES_MINUTA',
+      'TASK',
+      meetingId,
+      `Disparó pendientes de "${meeting.title}": ${createdForNovios} para Novios y ${createdForPlanners} internos para Equipo VLB`
+    );
+  }
+
+  return res.json({
+    success: true,
+    createdForNovios,
+    createdForPlanners,
+    skippedDuplicates
+  });
+});
+
 export default router;

@@ -8,7 +8,8 @@ import {
   Search,
   ChevronDown,
   ChevronRight,
-  Sparkles
+  Sparkles,
+  Lock
 } from 'lucide-react';
 import { useWedding } from '../context/WeddingContext';
 import { CHECKLIST_STAGE_ORDER, formatShortDate } from '../data/seedWedding';
@@ -112,7 +113,9 @@ export const ChecklistView: React.FC = () => {
   );
 
   const [filter, setFilter] = useState<'PENDIENTES' | 'URGENTES' | 'PRONTO' | 'LISTAS'>('PENDIENTES');
-  const [importanceFilter, setImportanceFilter] = useState<'ALL' | 'ESENCIAL' | 'EXTRA'>('ALL');
+  const [importanceFilter, setImportanceFilter] = useState<'ALL' | 'ESENCIAL' | 'EXTRA' | 'INTERNAL'>('ALL');
+  const [newInternalTitle, setNewInternalTitle] = useState('');
+  const [newInternalDue, setNewInternalDue] = useState('');
   const [selectedStage, setSelectedStage] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [expandedStages, setExpandedStages] = useState<Record<string, boolean>>(() => ({
@@ -138,9 +141,12 @@ export const ChecklistView: React.FC = () => {
     dueDate: new Date(Date.now() + 14 * 86400000).toISOString().split('T')[0]
   });
 
-  const checklist = (wedding?.checklist ?? []).filter(
+  const allVisibleChecklist = (wedding?.checklist ?? []).filter(
     t => (t.category || '').trim().toLowerCase() !== 'checklist general'
   );
+  const internalPlannerTasks = flags.isAdmin ? allVisibleChecklist.filter(t => Boolean(t.isInternal)) : [];
+  const internalPendingCount = internalPlannerTasks.filter(t => !t.completed).length;
+  const checklist = allVisibleChecklist.filter(t => !t.isInternal);
   const essentialCount = checklist.filter(t => !isExtraTask(t)).length;
   const extraCount = checklist.length - essentialCount;
   const completedCount = checklist.filter(t => t.completed).length;
@@ -506,7 +512,7 @@ export const ChecklistView: React.FC = () => {
               </div>
             </div>
 
-            {/* Subtle Esenciales vs Extras Filter */}
+            {/* Subtle Esenciales vs Extras Filter + Internal VLB Team Tab (Admin only) */}
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
               {[
                 { id: 'ALL', label: `Todas (${checklist.length})` },
@@ -526,11 +532,153 @@ export const ChecklistView: React.FC = () => {
                   {opt.label}
                 </button>
               ))}
+              {flags.isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => setImportanceFilter('INTERNAL')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full transition cursor-pointer border ${
+                    importanceFilter === 'INTERNAL'
+                      ? 'bg-[#8F606A] text-white border-[#8F606A] font-semibold'
+                      : 'bg-[#FAF7F6] text-[#8F606A] border-[#DFCED6] hover:bg-[#F2E8EA]'
+                  }`}
+                  title="Pendientes internos solo visibles para tu equipo VLB (los novios NO ven esta pestaña)"
+                >
+                  <Lock className="w-3 h-3" />
+                  <span>
+                    Equipo VLB ({internalPendingCount > 0 ? `${internalPendingCount} pend.` : internalPlannerTasks.length})
+                  </span>
+                </button>
+              )}
             </div>
           </div>
 
-          {/* Grouped Accordion Stage Cards */}
-          {groupedByStage.length === 0 ? (
+          {/* Internal VLB Planners Task Panel (Admin/Coordinators only — hidden from Novios) */}
+          {flags.isAdmin && importanceFilter === 'INTERNAL' ? (
+            <div className="bg-white rounded-[1.5rem] p-5 sm:p-6 border border-[#ECE2E4] shadow-2xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#ECE2E4]">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#8F606A]">
+                    <Lock className="w-3 h-3" />
+                    Privado · Oculto para los novios
+                  </span>
+                  <h3 className="font-editorial text-xl text-[#4E3841] mt-0.5">Pendientes Equipo VLB</h3>
+                </div>
+                <span className="text-xs text-[#8C767E]">
+                  {internalPendingCount} pendientes · {internalPlannerTasks.length - internalPendingCount} listos
+                </span>
+              </div>
+
+              <form
+                onSubmit={e => {
+                  e.preventDefault();
+                  const title = newInternalTitle.trim();
+                  if (!title) return;
+                  updateWedding(prev => ({
+                    ...prev,
+                    checklist: [
+                      {
+                        id: `tsk_vlb_${Date.now()}`,
+                        title,
+                        category: 'Pendientes Reuniones',
+                        monthsBefore: 0,
+                        dueDate: newInternalDue || '',
+                        completed: false,
+                        owner: 'Ambos',
+                        isInternal: true,
+                        notes: 'Pendiente interno Equipo VLB'
+                      },
+                      ...prev.checklist
+                    ]
+                  }));
+                  setNewInternalTitle('');
+                  setNewInternalDue('');
+                }}
+                className="flex flex-col sm:flex-row gap-2"
+              >
+                <input
+                  type="text"
+                  placeholder="Agregar pendiente interno para planners (ej. Cotizar pista circular)..."
+                  value={newInternalTitle}
+                  onChange={e => setNewInternalTitle(e.target.value)}
+                  className="flex-1 px-3.5 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs text-[#4E3841] focus:outline-none focus:border-[#8F606A]"
+                />
+                <input
+                  type="date"
+                  value={newInternalDue}
+                  onChange={e => setNewInternalDue(e.target.value)}
+                  className="px-3 py-2 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs text-[#4E3841]"
+                />
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-full bg-[#8F606A] hover:bg-[#774E57] text-white text-xs font-medium cursor-pointer shrink-0 transition"
+                >
+                  + Agregar
+                </button>
+              </form>
+
+              {internalPlannerTasks.length === 0 ? (
+                <div className="py-8 text-center text-xs text-[#8C767E]">
+                  No hay pendientes internos de Equipo VLB en esta boda. Puedes agregarlos aquí o dispararlos desde una minuta en <strong>Reuniones</strong>.
+                </div>
+              ) : (
+                <div className="divide-y divide-[#F2E8EA]">
+                  {internalPlannerTasks.map(task => (
+                    <div key={task.id} className="py-3 flex items-start justify-between gap-3 group">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateWedding(prev => ({
+                            ...prev,
+                            checklist: prev.checklist.map(t => (t.id === task.id ? { ...t, completed: !t.completed } : t))
+                          }))
+                        }
+                        className="flex items-start gap-3 text-left flex-1 min-w-0 cursor-pointer"
+                      >
+                        <span
+                          className={`mt-0.5 w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition ${
+                            task.completed
+                              ? 'bg-[#577355] border-[#577355] text-white'
+                              : 'border-[#C48B81] bg-white'
+                          }`}
+                        >
+                          {task.completed && <CheckCircle2 className="w-3 h-3" />}
+                        </span>
+                        <div className="min-w-0">
+                          <div className={`text-sm ${task.completed ? 'line-through text-[#8C767E]' : 'text-[#4E3841] font-medium'}`}>
+                            {task.title}
+                          </div>
+                          {(task.notes || task.dueDate) && (
+                            <div className="flex flex-wrap items-center gap-2 mt-1 text-[11px] text-[#8C767E]">
+                              {task.dueDate && (
+                                <span className="inline-flex items-center gap-1">
+                                  <Calendar className="w-3 h-3 text-[#C48B81]" />
+                                  {formatShortDate(task.dueDate)}
+                                </span>
+                              )}
+                              {task.notes && <span className="truncate">{task.notes}</span>}
+                            </div>
+                          )}
+                        </div>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateWedding(prev => ({
+                            ...prev,
+                            checklist: prev.checklist.filter(t => t.id !== task.id)
+                          }))
+                        }
+                        className="p-1.5 rounded-lg text-[#8C767E] hover:text-rose-600 opacity-0 group-hover:opacity-100 transition cursor-pointer"
+                        title="Eliminar pendiente"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : groupedByStage.length === 0 ? (
             <div className="bg-white rounded-[1.5rem] p-12 text-center border border-[#ECE2E4] space-y-2">
               <p className="font-editorial text-xl text-[#4E3841]">Todo al día en esta vista</p>
               <p className="text-xs text-[#8C767E] font-light">

@@ -311,6 +311,7 @@ function hydrateWeddingFromLegacyDb(apiData: any, existingStudio?: any): Persist
               c.responsible === 'Novia' || c.responsible === 'Novio'
                 ? c.responsible
                 : 'Ambos',
+            isInternal: Boolean(c.is_internal),
             notes: c.notes || ''
           };
         })

@@ -43,6 +43,83 @@ export const ReunionesModule: React.FC = () => {
   const [rawTranscript, setRawTranscript] = useState('');
   const [isAiProcessing, setIsAiProcessing] = useState(false);
 
+  // Dispatch pending items from Minuta -> Novios Checklist or Internal Planners Checklist
+  const [dispatchRows, setDispatchRows] = useState<
+    Array<{ id: string; title: string; target: 'NOVIOS' | 'NOVIA' | 'NOVIO' | 'PLANNERS'; due_date: string; sent?: boolean }>
+  >([]);
+  const [dispatchingTasks, setDispatchingTasks] = useState(false);
+  const [dispatchFeedback, setDispatchFeedback] = useState('');
+
+  const parsePendingLinesToRows = (rawText: string) => {
+    const lines = String(rawText || '')
+      .split(/\r?\n/)
+      .map(l => l.replace(/^[\s•\-\*\d\.\)\[]+(?:\]\s*)?/, '').trim())
+      .filter(l => l.length > 2);
+    return lines.map((title, idx) => {
+      const lower = title.toLowerCase();
+      const target: 'NOVIOS' | 'NOVIA' | 'NOVIO' | 'PLANNERS' =
+        lower.includes('planner') || lower.includes('vlb') || lower.includes('coordinador') || lower.includes('cotizar')
+          ? 'PLANNERS'
+          : 'NOVIOS';
+      return { id: `dr_${Date.now()}_${idx}`, title, target, due_date: '', sent: false };
+    });
+  };
+
+  useEffect(() => {
+    if (viewingMeeting) {
+      setDispatchFeedback('');
+      setDispatchRows(parsePendingLinesToRows(viewingMeeting.pending_tasks || ''));
+    } else {
+      setDispatchRows([]);
+      setDispatchFeedback('');
+    }
+  }, [viewingMeeting?.id]);
+
+  const handleDispatchTasks = async () => {
+    if (!viewingMeeting || !currentWedding || !token) return;
+    const toSend = dispatchRows.filter(r => r.title.trim() && !r.sent);
+    if (toSend.length === 0) return;
+
+    setDispatchingTasks(true);
+    setDispatchFeedback('');
+    try {
+      // Save current minuta text too so nothing is lost
+      await fetch(`/api/weddings/${currentWedding.id}/meetings/${viewingMeeting.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify(meetingNotes)
+      }).catch(() => {});
+
+      const res = await fetch(`/api/weddings/${currentWedding.id}/meetings/${viewingMeeting.id}/dispatch-tasks`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          items: toSend.map(r => ({
+            title: r.title.trim(),
+            target: r.target,
+            due_date: r.due_date || undefined
+          }))
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setDispatchFeedback(data.error || 'No se pudieron enviar los pendientes.');
+      } else {
+        setDispatchRows(prev => prev.map(r => (r.title.trim() ? { ...r, sent: true } : r)));
+        const parts: string[] = [];
+        if (data.createdForNovios > 0) parts.push(`${data.createdForNovios} a Checklist Novios`);
+        if (data.createdForPlanners > 0) parts.push(`${data.createdForPlanners} a Equipo VLB (interno)`);
+        if (data.skippedDuplicates > 0) parts.push(`${data.skippedDuplicates} ya existían`);
+        setDispatchFeedback(parts.length > 0 ? `✓ Enviado: ${parts.join(' · ')}` : '✓ Pendientes sincronizados');
+        fetchMeetings();
+      }
+    } catch {
+      setDispatchFeedback('Error de conexión al enviar pendientes.');
+    } finally {
+      setDispatchingTasks(false);
+    }
+  };
+
   const parseAcceptedList = (m: Meeting): Array<{ userId: string; userName: string; role: string; acceptedAt: string }> => {
     try {
       if (Array.isArray(m.accepted_by)) return m.accepted_by;
@@ -1099,16 +1176,153 @@ export const ReunionesModule: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Tareas Pendientes Asignadas</label>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider">Tareas Pendientes Asignadas</label>
+                  {!isNovios && meetingNotes.pending_tasks.trim() && (
+                    <button
+                      type="button"
+                      onClick={() => setDispatchRows(parsePendingLinesToRows(meetingNotes.pending_tasks))}
+                      className="text-[11px] font-semibold text-[#8F606A] hover:underline cursor-pointer"
+                    >
+                      ↻ Detectar líneas abajo
+                    </button>
+                  )}
+                </div>
                 <textarea
-                  rows={2}
+                  rows={3}
                   disabled={isNovios}
-                  placeholder="Acciones a realizar antes de la siguiente sesión..."
+                  placeholder="Escribe un pendiente por línea (ej. Elegir menú final / Cotizar pista circular)..."
                   value={meetingNotes.pending_tasks}
                   onChange={e => setMeetingNotes({ ...meetingNotes, pending_tasks: e.target.value })}
                   className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81] disabled:bg-[#FAF7F6]"
                 />
               </div>
+
+              {/* Dispatch pending items to Novios Checklist or Internal Planners Checklist */}
+              {!isNovios && (
+                <div className="p-4 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#8F606A]">
+                        Disparar Pendientes al Checklist
+                      </div>
+                      <p className="text-[11px] text-[#8A7E72] mt-0.5">
+                        Elige qué va al Checklist de los novios y qué se queda interno con Equipo VLB.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setDispatchRows(prev => [
+                          ...prev,
+                          { id: `dr_${Date.now()}`, title: '', target: 'NOVIOS', due_date: '', sent: false }
+                        ])
+                      }
+                      className="px-3 py-1 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] text-[11px] font-semibold text-[#4E3841] cursor-pointer transition"
+                    >
+                      + Agregar pendiente
+                    </button>
+                  </div>
+
+                  {dispatchRows.length === 0 ? (
+                    <div className="text-xs text-[#8A7E72] italic py-2">
+                      Escribe pendientes arriba y pulsa &ldquo;Detectar líneas abajo&rdquo;, o agrega uno manualmente.
+                    </div>
+                  ) : (
+                    <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                      {dispatchRows.map(row => (
+                        <div
+                          key={row.id}
+                          className={`p-2.5 rounded-xl border flex flex-col sm:flex-row sm:items-center gap-2 ${
+                            row.sent ? 'bg-[#E4ECE5]/40 border-[#BDD4C1]' : 'bg-white border-[#ECE2E4]'
+                          }`}
+                        >
+                          <input
+                            type="text"
+                            disabled={row.sent}
+                            placeholder="Descripción del pendiente..."
+                            value={row.title}
+                            onChange={e =>
+                              setDispatchRows(prev =>
+                                prev.map(item => (item.id === row.id ? { ...item, title: e.target.value } : item))
+                              )
+                            }
+                            className="flex-1 text-xs text-[#4E3841] bg-transparent focus:outline-none disabled:opacity-70 min-w-0"
+                          />
+                          <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+                            <select
+                              disabled={row.sent}
+                              value={row.target}
+                              onChange={e =>
+                                setDispatchRows(prev =>
+                                  prev.map(item =>
+                                    item.id === row.id
+                                      ? { ...item, target: e.target.value as 'NOVIOS' | 'NOVIA' | 'NOVIO' | 'PLANNERS' }
+                                      : item
+                                  )
+                                )
+                              }
+                              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border cursor-pointer focus:outline-none ${
+                                row.target === 'PLANNERS'
+                                  ? 'bg-[#F2E8EA] text-[#8F606A] border-[#8F606A]/30'
+                                  : 'bg-[#FAF7F6] text-[#4E3841] border-[#ECE2E4]'
+                              }`}
+                            >
+                              <option value="NOVIOS">Novios (Ambos)</option>
+                              <option value="NOVIA">Novia</option>
+                              <option value="NOVIO">Novio</option>
+                              <option value="PLANNERS">Planners (Interno)</option>
+                            </select>
+                            <input
+                              type="date"
+                              disabled={row.sent}
+                              value={row.due_date}
+                              onChange={e =>
+                                setDispatchRows(prev =>
+                                  prev.map(item => (item.id === row.id ? { ...item, due_date: e.target.value } : item))
+                                )
+                              }
+                              className="px-2 py-1 rounded-lg bg-[#FAF7F6] border border-[#ECE2E4] text-[11px] text-[#4E3841]"
+                              title="Fecha límite (opcional)"
+                            />
+                            {row.sent ? (
+                              <span className="text-[11px] font-semibold text-[#2B5235] px-1.5">✓ Enviado</span>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => setDispatchRows(prev => prev.filter(item => item.id !== row.id))}
+                                className="text-xs text-[#8A7E72] hover:text-rose-600 px-1 cursor-pointer"
+                                title="Quitar"
+                              >
+                                ✕
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {dispatchFeedback && (
+                    <div className="text-xs font-medium text-[#2B5235] bg-[#E4ECE5]/70 border border-[#BDD4C1] px-3 py-2 rounded-xl">
+                      {dispatchFeedback}
+                    </div>
+                  )}
+
+                  {dispatchRows.some(r => r.title.trim() && !r.sent) && (
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        disabled={dispatchingTasks}
+                        onClick={handleDispatchTasks}
+                        className="px-4 py-2 rounded-full bg-[#8F606A] hover:bg-[#774E57] disabled:opacity-50 text-white text-xs font-semibold cursor-pointer transition shadow-2xs"
+                      >
+                        {dispatchingTasks ? 'Enviando al Checklist...' : 'Enviar pendientes al Checklist'}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
 
               <div className="flex justify-end space-x-2 pt-4 border-t border-[#ECE2E4]">
                 <button

@@ -129,6 +129,7 @@ export interface ChecklistItem {
   completed: boolean;
   owner: 'Novia' | 'Novio' | 'Ambos';
   importance?: 'esencial' | 'extra';
+  isInternal?: boolean;
   notes?: string;
 }
 

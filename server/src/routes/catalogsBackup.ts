@@ -33,6 +33,59 @@ router.get('/admin/audit', authenticateToken, requireRole(['ADMINISTRADOR']), (r
   return res.json({ logs });
 });
 
+// GET /api/admin/planner-tasks - All internal VLB Planner tasks across weddings (Option B)
+router.get('/admin/planner-tasks', authenticateToken, requireRole(['ADMINISTRADOR', 'COORDINADOR']), (req, res) => {
+  const user = req.user!;
+  const rows =
+    user.role === 'ADMINISTRADOR'
+      ? db.prepare(`
+          SELECT t.*, w.name as wedding_name, w.wedding_date
+          FROM tasks t
+          INNER JOIN weddings w ON w.id = t.wedding_id
+          WHERE COALESCE(t.is_internal, 0) = 1
+          ORDER BY CASE WHEN LOWER(COALESCE(t.status, '')) LIKE '%complet%' THEN 1 ELSE 0 END ASC,
+                   CASE WHEN t.due_date IS NULL OR TRIM(t.due_date) = '' THEN 1 ELSE 0 END ASC,
+                   t.due_date ASC,
+                   t.created_at DESC
+          LIMIT 200
+        `).all()
+      : db.prepare(`
+          SELECT t.*, w.name as wedding_name, w.wedding_date
+          FROM tasks t
+          INNER JOIN weddings w ON w.id = t.wedding_id
+          WHERE COALESCE(t.is_internal, 0) = 1
+            AND t.wedding_id IN (SELECT wedding_id FROM wedding_assignments WHERE user_id = ?)
+          ORDER BY CASE WHEN LOWER(COALESCE(t.status, '')) LIKE '%complet%' THEN 1 ELSE 0 END ASC,
+                   CASE WHEN t.due_date IS NULL OR TRIM(t.due_date) = '' THEN 1 ELSE 0 END ASC,
+                   t.due_date ASC,
+                   t.created_at DESC
+          LIMIT 200
+        `).all(user.id);
+
+  return res.json({ tasks: rows });
+});
+
+// PATCH /api/admin/planner-tasks/:taskId/toggle - Quick check/uncheck an internal planner task from Admin Dashboard
+router.patch('/admin/planner-tasks/:taskId/toggle', authenticateToken, requireRole(['ADMINISTRADOR', 'COORDINADOR']), (req, res) => {
+  const { taskId } = req.params;
+  const user = req.user!;
+  const task = db.prepare('SELECT * FROM tasks WHERE id = ? AND COALESCE(is_internal, 0) = 1').get(taskId) as any;
+  if (!task) {
+    return res.status(404).json({ error: 'Pendiente interno no encontrado.' });
+  }
+  if (user.role !== 'ADMINISTRADOR') {
+    const assigned = db.prepare('SELECT id FROM wedding_assignments WHERE wedding_id = ? AND user_id = ?').get(task.wedding_id, user.id);
+    if (!assigned) return res.status(403).json({ error: 'Sin acceso a esta boda.' });
+  }
+
+  const currentlyDone = String(task.status || '').toLowerCase().includes('complet');
+  const nextStatus = currentlyDone ? 'Pendiente' : 'Completada';
+  const now = new Date().toISOString();
+  db.prepare('UPDATE tasks SET status = ?, updated_at = ? WHERE id = ?').run(nextStatus, now, taskId);
+
+  return res.json({ success: true, id: taskId, status: nextStatus });
+});
+
 // Notifications
 router.get('/notifications', authenticateToken, (req, res) => {
   const user = req.user!;

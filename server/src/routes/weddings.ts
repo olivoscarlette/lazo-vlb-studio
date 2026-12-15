@@ -1069,7 +1069,12 @@ router.get('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
   try { layoutElements = db.prepare('SELECT * FROM layout_elements WHERE wedding_id = ? ORDER BY created_at ASC').all(weddingId) as any[]; } catch (e) { console.error('hydrate layout_elements err:', e); }
   try { vendors = db.prepare('SELECT * FROM vendors WHERE wedding_id = ? ORDER BY created_at DESC').all(weddingId) as any[]; } catch (e) { console.error('hydrate vendors err:', e); }
   try { payments = db.prepare('SELECT * FROM payments WHERE wedding_id = ? ORDER BY payment_date DESC').all(weddingId) as any[]; } catch (e) { console.error('hydrate payments err:', e); }
-  try { tasks = db.prepare('SELECT * FROM tasks WHERE wedding_id = ? ORDER BY due_date ASC').all(weddingId) as any[]; } catch (e) { console.error('hydrate tasks err:', e); }
+  try {
+    const isNoviosReader = req.user?.role === 'NOVIOS';
+    tasks = isNoviosReader
+      ? (db.prepare('SELECT * FROM tasks WHERE wedding_id = ? AND COALESCE(is_internal, 0) = 0 ORDER BY due_date ASC').all(weddingId) as any[])
+      : (db.prepare('SELECT * FROM tasks WHERE wedding_id = ? ORDER BY due_date ASC').all(weddingId) as any[]);
+  } catch (e) { console.error('hydrate tasks err:', e); }
   try { timeline = db.prepare('SELECT * FROM timeline_events WHERE wedding_id = ? ORDER BY order_index ASC, time ASC').all(weddingId) as any[]; } catch (e) { console.error('hydrate timeline err:', e); }
   try { civil = db.prepare('SELECT * FROM civil_ceremony WHERE wedding_id = ?').get(weddingId) as any; } catch (e) { console.error('hydrate civil err:', e); }
   try { religious = db.prepare('SELECT * FROM religious_ceremony WHERE wedding_id = ?').get(weddingId) as any; } catch (e) { console.error('hydrate religious err:', e); }
@@ -1512,31 +1517,49 @@ router.put('/:weddingId/novios-studio', authenticateToken, requireWeddingAccess,
         }
       }
 
-      // 2f. Tasks / Checklist
+      // 2f. Tasks / Checklist (never let NOVIOS view or delete internal planner tasks)
       if (shouldSync('checklist') && Array.isArray(studio.checklist)) {
+        const isNoviosTaskEditor = req.user?.role === 'NOVIOS';
         const existingTaskIds = new Set(
-          (db.prepare('SELECT id FROM tasks WHERE wedding_id = ?').all(weddingId) as any[]).map(r => String(r.id))
+          (
+            isNoviosTaskEditor
+              ? (db.prepare('SELECT id FROM tasks WHERE wedding_id = ? AND COALESCE(is_internal, 0) = 0').all(weddingId) as any[])
+              : (db.prepare('SELECT id FROM tasks WHERE wedding_id = ?').all(weddingId) as any[])
+          ).map(r => String(r.id))
         );
         const keepTaskIds = new Set<string>();
         for (const t of studio.checklist) {
+          if (isNoviosTaskEditor && t.isInternal) continue;
           const tid = resolveUniqueId('tasks', String(t.id));
           keepTaskIds.add(tid);
           const dbStatus = t.completed ? 'Completada' : 'Pendiente';
+          const isInternalFlag = !isNoviosTaskEditor && t.isInternal ? 1 : 0;
           if (existingTaskIds.has(tid)) {
-            db.prepare(`
-              UPDATE tasks SET title = ?, category = ?, responsible = ?, due_date = ?, status = ?, notes = ?, updated_at = ?
-              WHERE id = ? AND wedding_id = ?
-            `).run(t.title || 'Tarea', t.category || 'General', t.owner || 'Ambos', t.dueDate || null, dbStatus, t.notes || '', now, tid, weddingId);
+            if (isNoviosTaskEditor) {
+              db.prepare(`
+                UPDATE tasks SET title = ?, category = ?, responsible = ?, due_date = ?, status = ?, notes = ?, updated_at = ?
+                WHERE id = ? AND wedding_id = ? AND COALESCE(is_internal, 0) = 0
+              `).run(t.title || 'Tarea', t.category || 'General', t.owner || 'Ambos', t.dueDate || null, dbStatus, t.notes || '', now, tid, weddingId);
+            } else {
+              db.prepare(`
+                UPDATE tasks SET title = ?, category = ?, responsible = ?, due_date = ?, status = ?, notes = ?, is_internal = ?, updated_at = ?
+                WHERE id = ? AND wedding_id = ?
+              `).run(t.title || 'Tarea', t.category || 'General', t.owner || 'Ambos', t.dueDate || null, dbStatus, t.notes || '', isInternalFlag, now, tid, weddingId);
+            }
           } else {
             db.prepare(`
-              INSERT OR IGNORE INTO tasks (id, wedding_id, title, category, responsible, due_date, priority, status, notes, created_at, updated_at)
-              VALUES (?, ?, ?, ?, ?, ?, 'Media', ?, ?, ?, ?)
-            `).run(tid, weddingId, t.title || 'Tarea', t.category || 'General', t.owner || 'Ambos', t.dueDate || null, dbStatus, t.notes || '', now, now);
+              INSERT OR IGNORE INTO tasks (id, wedding_id, title, category, responsible, due_date, priority, status, notes, is_internal, created_at, updated_at)
+              VALUES (?, ?, ?, ?, ?, ?, 'Media', ?, ?, ?, ?, ?)
+            `).run(tid, weddingId, t.title || 'Tarea', t.category || 'General', t.owner || 'Ambos', t.dueDate || null, dbStatus, t.notes || '', isInternalFlag, now, now);
           }
         }
         for (const oldTid of existingTaskIds) {
           if (!keepTaskIds.has(oldTid)) {
-            db.prepare('DELETE FROM tasks WHERE id = ? AND wedding_id = ?').run(oldTid, weddingId);
+            if (isNoviosTaskEditor) {
+              db.prepare('DELETE FROM tasks WHERE id = ? AND wedding_id = ? AND COALESCE(is_internal, 0) = 0').run(oldTid, weddingId);
+            } else {
+              db.prepare('DELETE FROM tasks WHERE id = ? AND wedding_id = ?').run(oldTid, weddingId);
+            }
           }
         }
       }

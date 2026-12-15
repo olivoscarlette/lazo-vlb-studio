@@ -37,6 +37,7 @@ function subtractMonths(dateStr: string, months: number): string {
 }
 
 export const CHECKLIST_STAGE_ORDER = [
+  'Pendientes Reuniones',
   'Concepto y Temática',
   '12 - 16 meses',
   '10 - 11 meses',

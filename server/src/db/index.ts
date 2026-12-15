@@ -628,6 +628,12 @@ export function initDatabase() {
     db.exec("ALTER TABLE guests ADD COLUMN checked_in_count INTEGER DEFAULT 0;");
   } catch {}
   try {
+    db.exec("ALTER TABLE tasks ADD COLUMN is_internal INTEGER DEFAULT 0;");
+  } catch {}
+  try {
+    db.exec("ALTER TABLE tasks ADD COLUMN meeting_id TEXT;");
+  } catch {}
+  try {
     db.exec("ALTER TABLE guests ADD COLUMN checked_in_at TEXT;");
   } catch {}
   try {
