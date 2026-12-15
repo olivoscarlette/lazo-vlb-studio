@@ -43,82 +43,52 @@ export const ReunionesModule: React.FC = () => {
   const [rawTranscript, setRawTranscript] = useState('');
   const [isAiProcessing, setIsAiProcessing] = useState(false);
 
-  // Dispatch pending items from Minuta -> Novios Checklist or Internal Planners Checklist
+  // Clean Minuta pending rows (synced on Guardar Minuta -> Novios Checklist or Internal Planners Checklist)
   const [dispatchRows, setDispatchRows] = useState<
     Array<{ id: string; title: string; target: 'NOVIOS' | 'NOVIA' | 'NOVIO' | 'PLANNERS'; due_date: string; sent?: boolean }>
   >([]);
-  const [dispatchingTasks, setDispatchingTasks] = useState(false);
-  const [dispatchFeedback, setDispatchFeedback] = useState('');
+  const [pasteBoxOpen, setPasteBoxOpen] = useState(false);
+  const [pasteDraft, setPasteDraft] = useState('');
+  const [savingMinuta, setSavingMinuta] = useState(false);
 
   const parsePendingLinesToRows = (rawText: string) => {
     const lines = String(rawText || '')
       .split(/\r?\n/)
-      .map(l => l.replace(/^[\s•\-\*\d\.\)\[]+(?:\]\s*)?/, '').trim())
+      .map(l => l.replace(/^[\s•▫▪○●\-\*\d\.\)\[]+(?:\]\s*)?/, '').trim())
       .filter(l => l.length > 2);
-    return lines.map((title, idx) => {
-      const lower = title.toLowerCase();
+    return lines.map((rawLine, idx) => {
+      const lower = rawLine.toLowerCase();
       const target: 'NOVIOS' | 'NOVIA' | 'NOVIO' | 'PLANNERS' =
-        lower.includes('planner') || lower.includes('vlb') || lower.includes('coordinador') || lower.includes('cotizar')
+        lower.includes('[vlb]') ||
+        lower.includes('vlb') ||
+        lower.includes('planner') ||
+        lower.includes('coordinador') ||
+        lower.includes('scarlette')
           ? 'PLANNERS'
           : 'NOVIOS';
-      return { id: `dr_${Date.now()}_${idx}`, title, target, due_date: '', sent: false };
+      return { id: `dr_${Date.now()}_${idx}`, title: rawLine, target, due_date: '', sent: false };
     });
   };
 
   useEffect(() => {
     if (viewingMeeting) {
-      setDispatchFeedback('');
+      setPasteBoxOpen(false);
+      setPasteDraft('');
+      // If an older meeting stored text only in summary, merge it into agreements so user sees everything in 1 clean box
+      if (!viewingMeeting.agreements && viewingMeeting.summary) {
+        setMeetingNotes(prev => ({
+          ...prev,
+          agreements: viewingMeeting.summary || '',
+          summary: ''
+        }));
+      }
       setDispatchRows(parsePendingLinesToRows(viewingMeeting.pending_tasks || ''));
     } else {
       setDispatchRows([]);
-      setDispatchFeedback('');
+      setPasteBoxOpen(false);
+      setPasteDraft('');
     }
   }, [viewingMeeting?.id]);
-
-  const handleDispatchTasks = async () => {
-    if (!viewingMeeting || !currentWedding || !token) return;
-    const toSend = dispatchRows.filter(r => r.title.trim() && !r.sent);
-    if (toSend.length === 0) return;
-
-    setDispatchingTasks(true);
-    setDispatchFeedback('');
-    try {
-      // Save current minuta text too so nothing is lost
-      await fetch(`/api/weddings/${currentWedding.id}/meetings/${viewingMeeting.id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify(meetingNotes)
-      }).catch(() => {});
-
-      const res = await fetch(`/api/weddings/${currentWedding.id}/meetings/${viewingMeeting.id}/dispatch-tasks`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({
-          items: toSend.map(r => ({
-            title: r.title.trim(),
-            target: r.target,
-            due_date: r.due_date || undefined
-          }))
-        })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setDispatchFeedback(data.error || 'No se pudieron enviar los pendientes.');
-      } else {
-        setDispatchRows(prev => prev.map(r => (r.title.trim() ? { ...r, sent: true } : r)));
-        const parts: string[] = [];
-        if (data.createdForNovios > 0) parts.push(`${data.createdForNovios} a Checklist Novios`);
-        if (data.createdForPlanners > 0) parts.push(`${data.createdForPlanners} a Equipo VLB (interno)`);
-        if (data.skippedDuplicates > 0) parts.push(`${data.skippedDuplicates} ya existían`);
-        setDispatchFeedback(parts.length > 0 ? `✓ Enviado: ${parts.join(' · ')}` : '✓ Pendientes sincronizados');
-        fetchMeetings();
-      }
-    } catch {
-      setDispatchFeedback('Error de conexión al enviar pendientes.');
-    } finally {
-      setDispatchingTasks(false);
-    }
-  };
 
   const parseAcceptedList = (m: Meeting): Array<{ userId: string; userName: string; role: string; acceptedAt: string }> => {
     try {
@@ -323,23 +293,54 @@ export const ReunionesModule: React.FC = () => {
     } catch {}
   };
 
-  // Save notes & agreements
+  // Save minuta + automatically dispatch pending items to Novios / Planners checklists in 1 click
   const handleSaveNotes = async () => {
-    if (!viewingMeeting) return;
+    if (!viewingMeeting || !currentWedding || !token) return;
+    setSavingMinuta(true);
     try {
-      const res = await fetch(`/api/weddings/${currentWedding!.id}/meetings/${viewingMeeting.id}`, {
+      const cleanRows = dispatchRows.filter(r => r.title.trim());
+      const serializedPending = cleanRows
+        .map(r => `• ${r.target === 'PLANNERS' ? '[VLB] ' : ''}${r.title.trim()}`)
+        .join('\n');
+
+      const res = await fetch(`/api/weddings/${currentWedding.id}/meetings/${viewingMeeting.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`
         },
-        body: JSON.stringify(meetingNotes)
+        body: JSON.stringify({
+          ...meetingNotes,
+          pending_tasks: serializedPending,
+          summary: ''
+        })
       });
+
+      if (cleanRows.length > 0) {
+        await fetch(`/api/weddings/${currentWedding.id}/meetings/${viewingMeeting.id}/dispatch-tasks`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            items: cleanRows.map(r => ({
+              title: r.title.trim(),
+              target: r.target,
+              due_date: r.due_date || undefined
+            }))
+          })
+        }).catch(() => {});
+      }
+
       if (res.ok) {
         setViewingMeeting(null);
         fetchMeetings();
       }
-    } catch {}
+    } catch {
+    } finally {
+      setSavingMinuta(false);
+    }
   };
 
   const isNovios = user?.role === 'NOVIOS';
@@ -1048,297 +1049,285 @@ export const ReunionesModule: React.FC = () => {
         </div>
       )}
 
-      {/* Modal: Ver / Editar Acuerdos y Notas */}
+      {/* Modal: Ver / Editar Minuta y Pendientes */}
       {viewingMeeting && (
-        <div className="fixed inset-0 bg-[#8F606A]/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#ECE2E4]">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-serif text-2xl font-bold text-[#4E3841]">
-                Minuta: {viewingMeeting.title}
-              </h3>
-              <button onClick={() => setViewingMeeting(null)} className="text-[#8A7E72] hover:text-[#4E3841] p-1 rounded-lg">
+        <div className="fixed inset-0 bg-[#4E3841]/45 z-50 flex items-center justify-center p-4 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-[#ECE2E4]">
+            <div className="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <h3 className="font-serif text-2xl font-bold text-[#4E3841]">
+                  Minuta: {viewingMeeting.title}
+                </h3>
+                <p className="text-xs text-[#8A7E72] mt-0.5">
+                  Fecha: {viewingMeeting.date} · {viewingMeeting.time} hrs
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setViewingMeeting(null)}
+                className="text-[#8A7E72] hover:text-[#4E3841] p-1.5 rounded-full hover:bg-[#FAF7F6] cursor-pointer transition"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-sm text-[#8A7E72] mb-4">
-              Fecha: {viewingMeeting.date} · {viewingMeeting.time} hrs
-            </p>
 
-            <div className="space-y-4 max-h-[75vh] overflow-y-auto pr-1">
-              <div>
-                <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Estatus de la Sesión</label>
-                <select
-                  disabled={isNovios}
-                  value={meetingNotes.status}
-                  onChange={e => setMeetingNotes({ ...meetingNotes, status: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81] disabled:bg-[#FAF7F6]"
-                >
-                  <option value="PROGRAMADA">PROGRAMADA</option>
-                  <option value="SOLICITADA">SOLICITADA</option>
-                  <option value="PROPUESTA">PROPUESTA</option>
-                  <option value="REALIZADA">REALIZADA</option>
-                  <option value="CANCELADA">CANCELADA</option>
-                </select>
-              </div>
-
-              {/* Google Meet Link (Foto 2) */}
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider">
-                    Enlace de Google Meet
+            <div className="space-y-5 max-h-[75vh] overflow-y-auto pr-1">
+              {/* Row 1: Status + Meet link side by side */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-[#8A7E72] mb-1 uppercase tracking-wider">
+                    Estatus de la Sesión
                   </label>
-                  {meetingNotes.meet_url ? (
-                    <a
-                      href={meetingNotes.meet_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-xs text-[#1967D2] font-semibold hover:underline inline-flex items-center space-x-1"
-                    >
-                      <Video className="w-3.5 h-3.5" />
-                      <span>Abrir Google Meet</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  ) : (
-                    <a
-                      href="https://meet.google.com/new"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[11px] text-[#1967D2] hover:underline inline-flex items-center space-x-1"
-                    >
-                      <Video className="w-3 h-3" />
-                      <span>Crear sala Meet</span>
-                    </a>
-                  )}
+                  <select
+                    disabled={isNovios}
+                    value={meetingNotes.status}
+                    onChange={e => setMeetingNotes({ ...meetingNotes, status: e.target.value })}
+                    className="w-full px-3.5 py-2 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841] focus:outline-none focus:border-[#C48B81] disabled:bg-[#FAF7F6]"
+                  >
+                    <option value="PROGRAMADA">PROGRAMADA</option>
+                    <option value="SOLICITADA">SOLICITADA</option>
+                    <option value="PROPUESTA">PROPUESTA</option>
+                    <option value="REALIZADA">REALIZADA</option>
+                    <option value="CANCELADA">CANCELADA</option>
+                  </select>
                 </div>
-                <input
-                  type="url"
-                  disabled={isNovios}
-                  placeholder="https://meet.google.com/abc-defg-hij"
-                  value={meetingNotes.meet_url}
-                  onChange={e => setMeetingNotes({ ...meetingNotes, meet_url: e.target.value })}
-                  className="w-full px-3.5 py-2 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81] disabled:bg-[#FAF7F6]"
-                />
+
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block text-[11px] font-bold text-[#8A7E72] uppercase tracking-wider">
+                      Enlace de Google Meet
+                    </label>
+                    {meetingNotes.meet_url ? (
+                      <a
+                        href={meetingNotes.meet_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[11px] text-[#8F606A] font-semibold hover:underline inline-flex items-center gap-1"
+                      >
+                        <Video className="w-3 h-3" />
+                        <span>Abrir</span>
+                        <ExternalLink className="w-2.5 h-2.5" />
+                      </a>
+                    ) : (
+                      <a
+                        href="https://meet.google.com/new"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[11px] text-[#8F606A] hover:underline inline-flex items-center gap-1"
+                      >
+                        <Video className="w-3 h-3" />
+                        <span>Crear Meet</span>
+                      </a>
+                    )}
+                  </div>
+                  <input
+                    type="url"
+                    disabled={isNovios}
+                    placeholder="https://meet.google.com/..."
+                    value={meetingNotes.meet_url}
+                    onChange={e => setMeetingNotes({ ...meetingNotes, meet_url: e.target.value })}
+                    className="w-full px-3.5 py-2 border border-[#ECE2E4] rounded-xl text-sm bg-white text-[#4E3841] focus:outline-none focus:border-[#C48B81] disabled:bg-[#FAF7F6]"
+                  />
+                </div>
               </div>
 
-              {/* AI Minuta & Recording Summarizer (Foto 2) */}
-              {!isNovios && (
-                <div className="p-3.5 rounded-2xl bg-[#FCFAF7] border border-[#ECE2E4] space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-1.5 text-xs font-bold text-[#C48B81]">
-                      <Bot className="w-4 h-4" />
-                      <span>Minuta Inteligente con IA (Google Meet / Notas)</span>
-                    </div>
-                    <span className="text-[10px] text-[#8A7E72] bg-white px-2 py-0.5 rounded border border-[#ECE2E4]">
-                      Asistente Lazo IA
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-[#8A7E72] leading-relaxed">
-                    Pega aquí la transcripción automática de Google Meet, enlace de grabación o tus notas rápidas para extraer acuerdos y tareas estructuradas:
-                  </p>
-                  <textarea
-                    rows={2}
-                    placeholder="Ejemplo: 'La novia aprobó el proveedor de audio por $25,000. Queda pendiente que el coordinador envíe el contrato antes del viernes...'"
-                    value={rawTranscript}
-                    onChange={e => setRawTranscript(e.target.value)}
-                    className="w-full px-3 py-2 border border-[#ECE2E4] rounded-xl text-xs bg-white text-[#4E3841] focus:outline-none focus:ring-1 focus:ring-[#C48B81]"
-                  />
-                  <div className="flex justify-end">
-                    <button
-                      type="button"
-                      disabled={isAiProcessing || !rawTranscript.trim()}
-                      onClick={handleGenerateAiMinuta}
-                      className="px-3.5 py-1.5 bg-[#8F606A] hover:bg-[#7B505A] text-white text-xs font-bold rounded-xl shadow-2xs transition inline-flex items-center space-x-1.5 disabled:opacity-50 cursor-pointer"
-                    >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>{isAiProcessing ? 'Analizando grabación...' : 'Generar Acuerdos y Minuta con IA'}</span>
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {meetingNotes.summary && (
-                <div className="p-3 rounded-xl bg-[#FAF7F6] border border-[#ECE2E4] text-xs">
-                  <div className="font-bold text-[#4E3841] mb-1">Resumen Ejecutivo de la Sesión:</div>
-                  <div className="text-[#5A524C] whitespace-pre-line">{meetingNotes.summary}</div>
-                </div>
-              )}
-
+              {/* Block 1: Minuta & Acuerdos (1 solo campo amplio para pegar tal cual el resumen de Gemini) */}
               <div>
-                <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">Acuerdos Principales</label>
+                <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">
+                  Minuta, Resumen y Acuerdos
+                </label>
                 <textarea
-                  rows={3}
+                  rows={6}
                   disabled={isNovios}
-                  placeholder="Compromisos y decisiones tomadas en la sesión..."
+                  placeholder="Pega aquí tal cual el resumen, notas y acuerdos de Gemini (Google Meet) o escribe los compromisos de la sesión..."
                   value={meetingNotes.agreements}
                   onChange={e => setMeetingNotes({ ...meetingNotes, agreements: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81] disabled:bg-[#FAF7F6]"
+                  className="w-full px-4 py-3 border border-[#ECE2E4] rounded-2xl text-sm leading-relaxed text-[#4E3841] bg-[#FAF7F6]/60 focus:bg-white focus:outline-none focus:border-[#C48B81] disabled:bg-[#FAF7F6]"
                 />
               </div>
 
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider">Tareas Pendientes Asignadas</label>
-                  {!isNovios && meetingNotes.pending_tasks.trim() && (
-                    <button
-                      type="button"
-                      onClick={() => setDispatchRows(parsePendingLinesToRows(meetingNotes.pending_tasks))}
-                      className="text-[11px] font-semibold text-[#8F606A] hover:underline cursor-pointer"
-                    >
-                      ↻ Detectar líneas abajo
-                    </button>
-                  )}
-                </div>
-                <textarea
-                  rows={3}
-                  disabled={isNovios}
-                  placeholder="Escribe un pendiente por línea (ej. Elegir menú final / Cotizar pista circular)..."
-                  value={meetingNotes.pending_tasks}
-                  onChange={e => setMeetingNotes({ ...meetingNotes, pending_tasks: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-[#ECE2E4] rounded-xl text-sm text-[#4E3841] focus:outline-none focus:ring-2 focus:ring-[#C48B81] disabled:bg-[#FAF7F6]"
-                />
-              </div>
-
-              {/* Dispatch pending items to Novios Checklist or Internal Planners Checklist */}
-              {!isNovios && (
-                <div className="p-4 rounded-2xl bg-[#FAF7F6] border border-[#ECE2E4] space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#8F606A]">
-                        Disparar Pendientes al Checklist
-                      </div>
+              {/* Block 2: Pendientes de la Reunión (1 sola lista limpia, ancho completo) */}
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider">
+                      Pendientes de esta Reunión
+                    </label>
+                    {!isNovios && (
                       <p className="text-[11px] text-[#8A7E72] mt-0.5">
-                        Elige qué va al Checklist de los novios y qué se queda interno con Equipo VLB.
+                        Al guardar, cada pendiente se envía automáticamente al Checklist de <strong>Novios</strong> o de <strong>Equipo VLB (interno)</strong>.
                       </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setDispatchRows(prev => [
-                          ...prev,
-                          { id: `dr_${Date.now()}`, title: '', target: 'NOVIOS', due_date: '', sent: false }
-                        ])
-                      }
-                      className="px-3 py-1 rounded-full bg-white border border-[#ECE2E4] hover:border-[#C48B81] text-[11px] font-semibold text-[#4E3841] cursor-pointer transition"
-                    >
-                      + Agregar pendiente
-                    </button>
+                    )}
                   </div>
-
-                  {dispatchRows.length === 0 ? (
-                    <div className="text-xs text-[#8A7E72] italic py-2">
-                      Escribe pendientes arriba y pulsa &ldquo;Detectar líneas abajo&rdquo;, o agrega uno manualmente.
-                    </div>
-                  ) : (
-                    <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
-                      {dispatchRows.map(row => (
-                        <div
-                          key={row.id}
-                          className={`p-2.5 rounded-xl border flex flex-col sm:flex-row sm:items-center gap-2 ${
-                            row.sent ? 'bg-[#E4ECE5]/40 border-[#BDD4C1]' : 'bg-white border-[#ECE2E4]'
-                          }`}
-                        >
-                          <input
-                            type="text"
-                            disabled={row.sent}
-                            placeholder="Descripción del pendiente..."
-                            value={row.title}
-                            onChange={e =>
-                              setDispatchRows(prev =>
-                                prev.map(item => (item.id === row.id ? { ...item, title: e.target.value } : item))
-                              )
-                            }
-                            className="flex-1 text-xs text-[#4E3841] bg-transparent focus:outline-none disabled:opacity-70 min-w-0"
-                          />
-                          <div className="flex items-center gap-1.5 flex-wrap shrink-0">
-                            <select
-                              disabled={row.sent}
-                              value={row.target}
-                              onChange={e =>
-                                setDispatchRows(prev =>
-                                  prev.map(item =>
-                                    item.id === row.id
-                                      ? { ...item, target: e.target.value as 'NOVIOS' | 'NOVIA' | 'NOVIO' | 'PLANNERS' }
-                                      : item
-                                  )
-                                )
-                              }
-                              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border cursor-pointer focus:outline-none ${
-                                row.target === 'PLANNERS'
-                                  ? 'bg-[#F2E8EA] text-[#8F606A] border-[#8F606A]/30'
-                                  : 'bg-[#FAF7F6] text-[#4E3841] border-[#ECE2E4]'
-                              }`}
-                            >
-                              <option value="NOVIOS">Novios (Ambos)</option>
-                              <option value="NOVIA">Novia</option>
-                              <option value="NOVIO">Novio</option>
-                              <option value="PLANNERS">Planners (Interno)</option>
-                            </select>
-                            <input
-                              type="date"
-                              disabled={row.sent}
-                              value={row.due_date}
-                              onChange={e =>
-                                setDispatchRows(prev =>
-                                  prev.map(item => (item.id === row.id ? { ...item, due_date: e.target.value } : item))
-                                )
-                              }
-                              className="px-2 py-1 rounded-lg bg-[#FAF7F6] border border-[#ECE2E4] text-[11px] text-[#4E3841]"
-                              title="Fecha límite (opcional)"
-                            />
-                            {row.sent ? (
-                              <span className="text-[11px] font-semibold text-[#2B5235] px-1.5">✓ Enviado</span>
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={() => setDispatchRows(prev => prev.filter(item => item.id !== row.id))}
-                                className="text-xs text-[#8A7E72] hover:text-rose-600 px-1 cursor-pointer"
-                                title="Quitar"
-                              >
-                                ✕
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {dispatchFeedback && (
-                    <div className="text-xs font-medium text-[#2B5235] bg-[#E4ECE5]/70 border border-[#BDD4C1] px-3 py-2 rounded-xl">
-                      {dispatchFeedback}
-                    </div>
-                  )}
-
-                  {dispatchRows.some(r => r.title.trim() && !r.sent) && (
-                    <div className="flex justify-end">
+                  {!isNovios && (
+                    <div className="flex items-center gap-1.5">
                       <button
                         type="button"
-                        disabled={dispatchingTasks}
-                        onClick={handleDispatchTasks}
-                        className="px-4 py-2 rounded-full bg-[#8F606A] hover:bg-[#774E57] disabled:opacity-50 text-white text-xs font-semibold cursor-pointer transition shadow-2xs"
+                        onClick={() => setPasteBoxOpen(v => !v)}
+                        className="px-3 py-1.5 rounded-full bg-[#FAF7F6] hover:bg-[#F2E8EA] border border-[#ECE2E4] text-[11px] font-semibold text-[#8F606A] cursor-pointer transition"
                       >
-                        {dispatchingTasks ? 'Enviando al Checklist...' : 'Enviar pendientes al Checklist'}
+                        Pegar lista de Gemini
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setDispatchRows(prev => [
+                            ...prev,
+                            { id: `dr_${Date.now()}`, title: '', target: 'NOVIOS', due_date: '', sent: false }
+                          ])
+                        }
+                        className="px-3 py-1.5 rounded-full bg-white hover:bg-[#FAF7F6] border border-[#ECE2E4] text-[11px] font-semibold text-[#4E3841] cursor-pointer transition"
+                      >
+                        + Agregar
                       </button>
                     </div>
                   )}
                 </div>
-              )}
 
-              <div className="flex justify-end space-x-2 pt-4 border-t border-[#ECE2E4]">
+                {/* Quick paste helper for Gemini bullet lists */}
+                {!isNovios && pasteBoxOpen && (
+                  <div className="p-3.5 rounded-2xl bg-[#FAF7F6] border border-[#DFCED6] space-y-2.5">
+                    <textarea
+                      rows={3}
+                      placeholder="Pega aquí las líneas de pendientes de Gemini (una por línea). Si dice [VLB] se asigna solo a Planners..."
+                      value={pasteDraft}
+                      onChange={e => setPasteDraft(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#ECE2E4] text-xs text-[#4E3841] focus:outline-none focus:border-[#C48B81]"
+                    />
+                    <div className="flex justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPasteBoxOpen(false);
+                          setPasteDraft('');
+                        }}
+                        className="px-3 py-1 text-xs text-[#8A7E72] cursor-pointer"
+                      >
+                        Cancelar
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const parsed = parsePendingLinesToRows(pasteDraft);
+                          if (parsed.length > 0) {
+                            setDispatchRows(prev => [...prev, ...parsed]);
+                          }
+                          setPasteDraft('');
+                          setPasteBoxOpen(false);
+                        }}
+                        className="px-3.5 py-1.5 rounded-full bg-[#8F606A] hover:bg-[#774E57] text-white text-xs font-semibold cursor-pointer transition"
+                      >
+                        Convertir en pendientes
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {dispatchRows.length === 0 ? (
+                  <div className="rounded-2xl border border-dashed border-[#ECE2E4] bg-[#FAF7F6]/60 px-4 py-5 text-center text-xs text-[#8A7E72]">
+                    {isNovios
+                      ? 'Sin pendientes registrados en esta sesión.'
+                      : 'Sin pendientes aún. Usa "Pegar lista de Gemini" o "+ Agregar" para asignarlos a Novios o Equipo VLB.'}
+                  </div>
+                ) : (
+                  <div className="space-y-2.5">
+                    {dispatchRows.map(row => (
+                      <div
+                        key={row.id}
+                        className="p-3.5 rounded-2xl border border-[#ECE2E4] bg-[#FAF7F6]/60 space-y-2.5"
+                      >
+                        <input
+                          type="text"
+                          disabled={isNovios}
+                          placeholder="Escribe el pendiente..."
+                          value={row.title}
+                          onChange={e =>
+                            setDispatchRows(prev =>
+                              prev.map(item => (item.id === row.id ? { ...item, title: e.target.value } : item))
+                            )
+                          }
+                          className="w-full px-3 py-2 rounded-xl bg-white border border-[#ECE2E4] text-sm text-[#4E3841] focus:outline-none focus:border-[#C48B81] disabled:bg-transparent disabled:border-transparent disabled:px-0"
+                        />
+                        {!isNovios && (
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="inline-flex items-center gap-1.5 flex-wrap">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setDispatchRows(prev =>
+                                    prev.map(item => (item.id === row.id ? { ...item, target: 'NOVIOS' } : item))
+                                  )
+                                }
+                                className={`px-3 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+                                  row.target !== 'PLANNERS'
+                                    ? 'bg-[#8F606A] text-white border-[#8F606A]'
+                                    : 'bg-white text-[#4E3841] border-[#ECE2E4] hover:border-[#C48B81]'
+                                }`}
+                              >
+                                Checklist Novios
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setDispatchRows(prev =>
+                                    prev.map(item => (item.id === row.id ? { ...item, target: 'PLANNERS' } : item))
+                                  )
+                                }
+                                className={`px-3 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+                                  row.target === 'PLANNERS'
+                                    ? 'bg-[#4E3841] text-white border-[#4E3841]'
+                                    : 'bg-white text-[#4E3841] border-[#ECE2E4] hover:border-[#8F606A]'
+                                }`}
+                              >
+                                Equipo VLB (Interno)
+                              </button>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              <input
+                                type="date"
+                                value={row.due_date}
+                                onChange={e =>
+                                  setDispatchRows(prev =>
+                                    prev.map(item => (item.id === row.id ? { ...item, due_date: e.target.value } : item))
+                                  )
+                                }
+                                className="px-2.5 py-1 rounded-lg bg-white border border-[#ECE2E4] text-xs text-[#4E3841]"
+                                title="Fecha límite (opcional)"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => setDispatchRows(prev => prev.filter(item => item.id !== row.id))}
+                                className="p-1.5 rounded-lg text-[#8A7E72] hover:text-rose-600 hover:bg-white cursor-pointer transition"
+                                title="Quitar pendiente"
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-4 border-t border-[#ECE2E4]">
                 <button
                   type="button"
                   onClick={() => setViewingMeeting(null)}
-                  className="px-4 py-2.5 text-sm font-semibold text-[#5A524C] hover:bg-[#FAF7F6] rounded-xl transition"
+                  className="px-4 py-2.5 text-sm font-medium text-[#5A524C] hover:bg-[#FAF7F6] rounded-full transition cursor-pointer"
                 >
                   Cerrar
                 </button>
                 {!isNovios && (
                   <button
                     type="button"
+                    disabled={savingMinuta}
                     onClick={handleSaveNotes}
-                    className="px-5 py-2.5 text-sm font-bold uppercase tracking-wider bg-[#8F606A] hover:bg-[#7B505A] text-white rounded-xl shadow-xs transition"
+                    className="px-6 py-2.5 text-sm font-semibold bg-[#8F606A] hover:bg-[#774E57] disabled:opacity-50 text-white rounded-full shadow-xs transition cursor-pointer"
                   >
-                    Guardar Minuta
+                    {savingMinuta ? 'Guardando...' : 'Guardar Minuta'}
                   </button>
                 )}
               </div>
