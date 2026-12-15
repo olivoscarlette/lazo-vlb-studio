@@ -248,6 +248,7 @@ export const GeneralDashboard: React.FC = () => {
   const [plannerTasks, setPlannerTasks] = useState<any[]>([]);
   const [showCompletedPlannerTasks, setShowCompletedPlannerTasks] = useState(false);
   const [plannerPanelOpen, setPlannerPanelOpen] = useState(false);
+  const [collapsedPlannerWeddings, setCollapsedPlannerWeddings] = useState<Record<string, boolean>>({});
 
   const fetchPlannerTasks = async () => {
     if (!token || (user?.role !== 'ADMINISTRADOR' && user?.role !== 'COORDINADOR')) return;
@@ -2279,10 +2280,35 @@ export const GeneralDashboard: React.FC = () => {
                             const groupPending = group.tasks.filter(
                               t => !String(t.status || '').toLowerCase().includes('complet')
                             ).length;
+                            const isGroupCollapsed = Boolean(collapsedPlannerWeddings[group.weddingId]);
                             return (
                               <div key={group.weddingId} className="rounded-2xl border border-[#ECE2E4] bg-[#FAF7F6]/60 overflow-hidden">
-                                <div className="px-4 py-2.5 bg-[#FAF7F6] border-b border-[#ECE2E4] flex items-center justify-between gap-2">
+                                <div
+                                  role="button"
+                                  tabIndex={0}
+                                  onClick={() =>
+                                    setCollapsedPlannerWeddings(prev => ({
+                                      ...prev,
+                                      [group.weddingId]: !prev[group.weddingId]
+                                    }))
+                                  }
+                                  onKeyDown={e => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                      e.preventDefault();
+                                      setCollapsedPlannerWeddings(prev => ({
+                                        ...prev,
+                                        [group.weddingId]: !prev[group.weddingId]
+                                      }));
+                                    }
+                                  }}
+                                  className={`px-4 py-2.5 bg-[#FAF7F6] hover:bg-[#F2E8EA]/50 flex items-center justify-between gap-2 cursor-pointer transition ${
+                                    isGroupCollapsed ? '' : 'border-b border-[#ECE2E4]'
+                                  }`}
+                                >
                                   <div className="flex items-center gap-2 min-w-0">
+                                    <span className="text-[11px] text-[#8C767E] shrink-0">
+                                      {isGroupCollapsed ? '▸' : '▾'}
+                                    </span>
                                     <span className="font-editorial text-[15px] text-[#4E3841] font-medium truncate">
                                       {group.weddingName}
                                     </span>
@@ -2293,53 +2319,58 @@ export const GeneralDashboard: React.FC = () => {
                                   {linkedWedding && (
                                     <button
                                       type="button"
-                                      onClick={() => setCurrentWedding(linkedWedding)}
+                                      onClick={e => {
+                                        e.stopPropagation();
+                                        setCurrentWedding(linkedWedding);
+                                      }}
                                       className="text-[11px] font-semibold text-[#8F606A] hover:underline shrink-0 cursor-pointer"
                                     >
                                       Abrir boda →
                                     </button>
                                   )}
                                 </div>
-                                <div className="divide-y divide-[#F2E8EA] bg-white px-4">
-                                  {group.tasks.map(t => {
-                                    const isDone = String(t.status || '').toLowerCase().includes('complet');
-                                    const displayTitle = String(t.title || '').replace(/^(?:\s*\[?vlb\]?[\s:\-]*)+/i, '').trim() || t.title;
-                                    return (
-                                      <div key={t.id} className="py-2.5 flex items-start justify-between gap-3 group">
-                                        <button
-                                          type="button"
-                                          onClick={() => handleTogglePlannerTask(t.id)}
-                                          className="flex items-start gap-2.5 text-left flex-1 min-w-0 cursor-pointer"
-                                        >
-                                          <span
-                                            className={`mt-0.5 w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition ${
-                                              isDone ? 'bg-[#577355] border-[#577355] text-white' : 'border-[#C48B81] bg-white'
-                                            }`}
+                                {!isGroupCollapsed && (
+                                  <div className="divide-y divide-[#F2E8EA] bg-white px-4">
+                                    {group.tasks.map(t => {
+                                      const isDone = String(t.status || '').toLowerCase().includes('complet');
+                                      const displayTitle = String(t.title || '').replace(/^(?:\s*\[?vlb\]?[\s:\-]*)+/i, '').trim() || t.title;
+                                      return (
+                                        <div key={t.id} className="py-2.5 flex items-start justify-between gap-3 group">
+                                          <button
+                                            type="button"
+                                            onClick={() => handleTogglePlannerTask(t.id)}
+                                            className="flex items-start gap-2.5 text-left flex-1 min-w-0 cursor-pointer"
                                           >
-                                            {isDone && <CheckCircle2 className="w-3 h-3" />}
-                                          </span>
-                                          <div className="min-w-0">
-                                            <div className={`text-xs sm:text-sm ${isDone ? 'line-through text-[#8C767E]' : 'text-[#4E3841] font-medium'}`}>
-                                              {displayTitle}
+                                            <span
+                                              className={`mt-0.5 w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition ${
+                                                isDone ? 'bg-[#577355] border-[#577355] text-white' : 'border-[#C48B81] bg-white'
+                                              }`}
+                                            >
+                                              {isDone && <CheckCircle2 className="w-3 h-3" />}
+                                            </span>
+                                            <div className="min-w-0">
+                                              <div className={`text-xs sm:text-sm ${isDone ? 'line-through text-[#8C767E]' : 'text-[#4E3841] font-medium'}`}>
+                                                {displayTitle}
+                                              </div>
+                                              <div className="flex flex-wrap items-center gap-2 mt-0.5 text-[11px] text-[#8C767E]">
+                                                {t.due_date && <span>📅 {t.due_date}</span>}
+                                                {t.notes && <span className="truncate">{t.notes}</span>}
+                                              </div>
                                             </div>
-                                            <div className="flex flex-wrap items-center gap-2 mt-0.5 text-[11px] text-[#8C767E]">
-                                              {t.due_date && <span>📅 {t.due_date}</span>}
-                                              {t.notes && <span className="truncate">{t.notes}</span>}
-                                            </div>
-                                          </div>
-                                        </button>
-                                        <button
-                                          type="button"
-                                          onClick={() => handleDeletePlannerTask(t.id)}
-                                          className="p-1.5 rounded-lg text-[#8C767E] hover:text-rose-600 opacity-0 group-hover:opacity-100 transition cursor-pointer shrink-0"
-                                          title="Eliminar pendiente"
-                                        >
-                                          <Trash2 className="w-3.5 h-3.5" />
-                                        </button>
-                                      </div>
-                                    );
-                                  })}
-                                </div>
+                                          </button>
+                                          <button
+                                            type="button"
+                                            onClick={() => handleDeletePlannerTask(t.id)}
+                                            className="p-1.5 rounded-lg text-[#8C767E] hover:text-rose-600 opacity-0 group-hover:opacity-100 transition cursor-pointer shrink-0"
+                                            title="Eliminar pendiente"
+                                          >
+                                            <Trash2 className="w-3.5 h-3.5" />
+                                          </button>
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                )}
                               </div>
                             );
                           });
