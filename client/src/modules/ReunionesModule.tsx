@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { sanitizeMinutaHtml, minutaToPlainText } from '../utils/richText';
 import { Meeting, PackageInfo } from '../types';
 import {
   CalendarCheck2, Plus, Clock, Users, CheckCircle2,
@@ -50,6 +51,16 @@ export const ReunionesModule: React.FC = () => {
   const [pasteBoxOpen, setPasteBoxOpen] = useState(false);
   const [pasteDraft, setPasteDraft] = useState('');
   const [savingMinuta, setSavingMinuta] = useState(false);
+  const agreementsEditorRef = useRef<HTMLDivElement | null>(null);
+
+  const applyFormat = (command: string, value?: string) => {
+    if (!agreementsEditorRef.current) return;
+    agreementsEditorRef.current.focus();
+    try {
+      document.execCommand(command, false, value);
+      setMeetingNotes(prev => ({ ...prev, agreements: agreementsEditorRef.current?.innerHTML || '' }));
+    } catch {}
+  };
 
   const parsePendingLinesToRows = (rawText: string) => {
     const lines = String(rawText || '')
@@ -75,13 +86,19 @@ export const ReunionesModule: React.FC = () => {
       setPasteBoxOpen(false);
       setPasteDraft('');
       // If an older meeting stored text only in summary, merge it into agreements so user sees everything in 1 clean box
+      const initialRich = sanitizeMinutaHtml(viewingMeeting.agreements || viewingMeeting.summary || '');
       if (!viewingMeeting.agreements && viewingMeeting.summary) {
         setMeetingNotes(prev => ({
           ...prev,
-          agreements: viewingMeeting.summary || '',
+          agreements: initialRich,
           summary: ''
         }));
       }
+      setTimeout(() => {
+        if (agreementsEditorRef.current) {
+          agreementsEditorRef.current.innerHTML = initialRich;
+        }
+      }, 0);
       setDispatchRows(parsePendingLinesToRows(viewingMeeting.pending_tasks || ''));
     } else {
       setDispatchRows([]);
@@ -303,6 +320,9 @@ export const ReunionesModule: React.FC = () => {
         .map(r => `• ${r.target === 'PLANNERS' ? '[VLB] ' : ''}${r.title.trim()}`)
         .join('\n');
 
+      const rawEditorHtml = agreementsEditorRef.current ? agreementsEditorRef.current.innerHTML : meetingNotes.agreements;
+      const cleanAgreementsHtml = sanitizeMinutaHtml(rawEditorHtml);
+
       const res = await fetch(`/api/weddings/${currentWedding.id}/meetings/${viewingMeeting.id}`, {
         method: 'PUT',
         headers: {
@@ -311,6 +331,7 @@ export const ReunionesModule: React.FC = () => {
         },
         body: JSON.stringify({
           ...meetingNotes,
+          agreements: cleanAgreementsHtml,
           pending_tasks: serializedPending,
           summary: ''
         })
@@ -837,7 +858,7 @@ export const ReunionesModule: React.FC = () => {
                 {m.agreements && (
                   <div className="mt-4 pt-3 border-t border-[#FAF8F5] text-sm">
                     <span className="font-bold text-[#4E3841]">Acuerdos pactados:</span>{' '}
-                    <span className="text-[#5A524C]">{m.agreements}</span>
+                    <span className="text-[#5A524C] line-clamp-2">{minutaToPlainText(m.agreements)}</span>
                   </div>
                 )}
               </div>
@@ -1131,19 +1152,110 @@ export const ReunionesModule: React.FC = () => {
                 </div>
               </div>
 
-              {/* Block 1: Minuta & Acuerdos (1 solo campo amplio para pegar tal cual el resumen de Gemini) */}
+              {/* Block 1: Minuta & Acuerdos (Editor enriquecido con negritas, títulos y viñetas; conserva formato de Gemini/Docs) */}
               <div>
-                <label className="block text-xs font-bold text-[#4E3841] mb-1.5 uppercase tracking-wider">
-                  Minuta, Resumen y Acuerdos
-                </label>
-                <textarea
-                  rows={6}
-                  disabled={isNovios}
-                  placeholder="Pega aquí tal cual el resumen, notas y acuerdos de Gemini (Google Meet) o escribe los compromisos de la sesión..."
-                  value={meetingNotes.agreements}
-                  onChange={e => setMeetingNotes({ ...meetingNotes, agreements: e.target.value })}
-                  className="w-full px-4 py-3 border border-[#ECE2E4] rounded-2xl text-sm leading-relaxed text-[#4E3841] bg-[#FAF7F6]/60 focus:bg-white focus:outline-none focus:border-[#C48B81] disabled:bg-[#FAF7F6]"
-                />
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <label className="block text-xs font-bold text-[#4E3841] uppercase tracking-wider">
+                    Minuta, Resumen y Acuerdos
+                  </label>
+                  {!isNovios && (
+                    <div className="inline-flex items-center gap-1 bg-[#FAF7F6] border border-[#ECE2E4] rounded-full px-1.5 py-1">
+                      <button
+                        type="button"
+                        onMouseDown={e => {
+                          e.preventDefault();
+                          applyFormat('bold');
+                        }}
+                        className="px-2 py-0.5 rounded-full text-xs font-bold text-[#4E3841] hover:bg-white cursor-pointer transition"
+                        title="Negritas (Cmd+B)"
+                      >
+                        B
+                      </button>
+                      <button
+                        type="button"
+                        onMouseDown={e => {
+                          e.preventDefault();
+                          applyFormat('italic');
+                        }}
+                        className="px-2 py-0.5 rounded-full text-xs italic font-serif text-[#4E3841] hover:bg-white cursor-pointer transition"
+                        title="Cursiva (Cmd+I)"
+                      >
+                        I
+                      </button>
+                      <button
+                        type="button"
+                        onMouseDown={e => {
+                          e.preventDefault();
+                          applyFormat('underline');
+                        }}
+                        className="px-2 py-0.5 rounded-full text-xs underline text-[#4E3841] hover:bg-white cursor-pointer transition"
+                        title="Subrayado"
+                      >
+                        U
+                      </button>
+                      <span className="w-px h-3.5 bg-[#ECE2E4] mx-0.5" />
+                      <button
+                        type="button"
+                        onMouseDown={e => {
+                          e.preventDefault();
+                          applyFormat('formatBlock', 'H3');
+                        }}
+                        className="px-2 py-0.5 rounded-full text-[11px] font-semibold text-[#4E3841] hover:bg-white cursor-pointer transition"
+                        title="Subtítulo"
+                      >
+                        Título
+                      </button>
+                      <button
+                        type="button"
+                        onMouseDown={e => {
+                          e.preventDefault();
+                          applyFormat('insertUnorderedList');
+                        }}
+                        className="px-2 py-0.5 rounded-full text-[11px] font-medium text-[#4E3841] hover:bg-white cursor-pointer transition"
+                        title="Lista con viñetas"
+                      >
+                        • Lista
+                      </button>
+                      <button
+                        type="button"
+                        onMouseDown={e => {
+                          e.preventDefault();
+                          applyFormat('insertOrderedList');
+                        }}
+                        className="px-2 py-0.5 rounded-full text-[11px] font-medium text-[#4E3841] hover:bg-white cursor-pointer transition"
+                        title="Lista numerada"
+                      >
+                        1. Lista
+                      </button>
+                    </div>
+                  )}
+                </div>
+                {isNovios ? (
+                  <div
+                    className="w-full min-h-[150px] px-4 py-3 border border-[#ECE2E4] rounded-2xl text-sm leading-relaxed text-[#4E3841] bg-[#FAF7F6] [&_h3]:font-semibold [&_h3]:text-[15px] [&_h3]:mt-2.5 [&_h3]:mb-1 [&_h4]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:my-1.5 [&_li]:my-0.5 [&_strong]:font-semibold [&_b]:font-semibold"
+                    dangerouslySetInnerHTML={{
+                      __html: sanitizeMinutaHtml(meetingNotes.agreements) || '<span class="text-[#8A7E72]">Sin acuerdos registrados.</span>'
+                    }}
+                  />
+                ) : (
+                  <div
+                    ref={agreementsEditorRef}
+                    contentEditable
+                    suppressContentEditableWarning
+                    onInput={e => setMeetingNotes(prev => ({ ...prev, agreements: e.currentTarget.innerHTML }))}
+                    onPaste={e => {
+                      const html = e.clipboardData.getData('text/html');
+                      if (html) {
+                        e.preventDefault();
+                        const clean = sanitizeMinutaHtml(html);
+                        document.execCommand('insertHTML', false, clean);
+                        setMeetingNotes(prev => ({ ...prev, agreements: agreementsEditorRef.current?.innerHTML || '' }));
+                      }
+                    }}
+                    data-placeholder="Pega aquí tal cual el resumen, notas y acuerdos de Gemini (conserva negritas y viñetas) o dale formato arriba..."
+                    className="w-full min-h-[160px] max-h-[280px] overflow-y-auto px-4 py-3 border border-[#ECE2E4] rounded-2xl text-sm leading-relaxed text-[#4E3841] bg-[#FAF7F6]/60 focus:bg-white focus:outline-none focus:border-[#C48B81] empty:before:content-[attr(data-placeholder)] empty:before:text-[#8A7E72]/75 [&_h3]:font-semibold [&_h3]:text-[15px] [&_h3]:mt-2.5 [&_h3]:mb-1 [&_h4]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:my-1.5 [&_li]:my-0.5 [&_strong]:font-semibold [&_b]:font-semibold"
+                  />
+                )}
               </div>
 
               {/* Block 2: Pendientes de la Reunión (1 sola lista limpia, ancho completo) */}

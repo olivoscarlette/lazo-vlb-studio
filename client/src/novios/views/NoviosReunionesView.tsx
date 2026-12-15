@@ -12,6 +12,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { sanitizeMinutaHtml } from '../../utils/richText';
 import { Meeting, PackageInfo } from '../../types';
 import { Modal } from '../components/Modal';
 import { formatShortDate } from '../data/seedWedding';
@@ -524,10 +525,13 @@ export const NoviosReunionesView: React.FC = () => {
 
             {viewingMeeting.agreements && (
               <div className="bg-[#FAF7F6] rounded-2xl p-4 border border-[#ECE2E4]">
-                <span className="text-[10px] uppercase tracking-wider font-semibold text-[#577355] block mb-1">
-                  Acuerdos
+                <span className="text-[10px] uppercase tracking-wider font-semibold text-[#577355] block mb-1.5">
+                  Minuta, Resumen y Acuerdos
                 </span>
-                <p className="whitespace-pre-line leading-relaxed text-[#4E3841]">{viewingMeeting.agreements}</p>
+                <div
+                  className="leading-relaxed text-[#4E3841] [&_h3]:font-semibold [&_h3]:text-[15px] [&_h3]:mt-2.5 [&_h3]:mb-1 [&_h4]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:my-1.5 [&_li]:my-0.5 [&_strong]:font-semibold [&_b]:font-semibold"
+                  dangerouslySetInnerHTML={{ __html: sanitizeMinutaHtml(viewingMeeting.agreements) }}
+                />
               </div>
             )}
 
